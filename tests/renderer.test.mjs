@@ -6,7 +6,8 @@ import { Civilization } from '../src/simulation.js';
 import { IslandRenderer } from '../src/renderer.js';
 import {startCinema} from '../src/spectacle.js';
 import {ENDINGS} from '../src/story.js';
-import {drawAnimals,isPasture} from '../src/animals.js';
+import {drawAnimals} from '../src/animals.js';
+import {isPasture} from '../src/fields.js';
 
 function canvasHarness(width=1200,height=575) {
   const calls=[];

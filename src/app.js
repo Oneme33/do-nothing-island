@@ -11,14 +11,16 @@ import {ensureFamily,currentRelative,familyLore,sentenceCase} from './family.js'
 import {tourStops} from './tour.js';
 import {museumExhibits} from './museum.js';
 import {ALBUM_STORAGE_KEY,readAlbum,albumMoment,albumCaption,addPhoto,snapshot} from './album.js';
-import {Soundscape} from './sound.js';
+import {soundPlaces,Soundscape} from './sound.js';
 import {islandIdentity,flagSVG} from './identity.js';
-import {makePostcard,makeEndCard,downloadCanvas} from './postcard.js';
+import {CARD_STYLES,makeStyledCard,makeEndCard,downloadCanvas} from './postcard.js';
 import {DAY_SECONDS} from './daylight.js';
 import {feelings} from './feel.js';
 import {react} from './react.js';
 import {ARCHIPELAGO_KEY,readArchipelago,addToArchipelago,meetNeighbour,letterLines,bottleWaiting,openBottle,pickBottle,pickNeighbour} from './bottle.js';
-import {isPasture,grazerOn} from './animals.js';
+import {grazerOn} from './animals.js';
+import {isPasture} from './fields.js';
+import {awakeHome} from './daytime.js';
 import {residentOf,thoughtFor} from './resident.js';
 import {advanceQuiet,QUIET_CATALOG} from './quiet.js';
 import {WEATHER,weatherActive} from './weather.js';
@@ -568,7 +570,7 @@ function frame(now){
   watchQuiet(now,modal);advanceCompanion(now);watchBottle();
   // Doing truly nothing for ten minutes is rewarded with something rare.
   if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
-  if(soundscape?.enabled&&now-soundAt>400){soundAt=now;soundscape.update({era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
+  if(soundscape?.enabled&&now-soundAt>400){soundAt=now;const middle=renderer.screenToTile(renderer.width/2,renderer.height/2),L=renderer.light||{};soundscape.update({place:soundPlaces((x,y)=>sim.tile(x,y),middle.x,middle.y,Math.max(2,Math.min(6,Math.round(4.5/renderer.zoom)))),winter:L.winter>.6,summer:L.summer>.5,era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
   if(cinemaActive()&&!touring()&&!paused&&!modal&&!document.hidden){if(advanceCinema(sim,dt))completeCinema();else updateCinemaUI();}
   if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type!=='gift'&&signal.moment)maybeDive(signal.x,signal.y,true);if(signal.moment){soundscape?.play(signal.moment.sound);showToast(signal.moment.text,5200);}}sim.signals=[];}
   presentMoment(now);
@@ -648,9 +650,9 @@ $('tour-skip').addEventListener('click',finishTour);
 // 3.6: photo mode hides the interface, offers day or night and saves a postcard.
 let photoPaused=false,photoOn=false;
 function setPhotoMode(on){
-  photoOn=on;
+  photoOn=on;renderer.posing=on;
   $('island-window').classList.toggle('photo-mode',on);$('photo-bar').hidden=!on;$('photo-mode').setAttribute('aria-pressed',String(on));
-  if(on){photoPaused=paused;paused=true;}else paused=photoPaused;updatePause();
+  if(on){photoPaused=paused;paused=true;}else paused=photoPaused;updatePause();setCardStyle(cardStyle);
 }
 function setPhotoLight(night){const day=Math.floor(renderer.dayClock/DAY_SECONDS);renderer.dayClock=(day+(night?.02:.5))*DAY_SECONDS;renderer.draw(performance.now());}
 $('photo-mode').addEventListener('click',()=>setPhotoMode(!photoOn));
@@ -658,7 +660,12 @@ $('photo-mode').setAttribute('title','Vrij zicht: verberg de knoppen, zoom vrij 
 $('photo-done').addEventListener('click',()=>setPhotoMode(false));
 $('photo-day').addEventListener('click',()=>setPhotoLight(false));
 $('photo-night').addEventListener('click',()=>setPhotoLight(true));
-$('photo-save').addEventListener('click',()=>{try{const id=islandIdentity(sim);downloadCanvas(makePostcard(canvas,{identity:id,year:sim.year,line:`${Math.floor(sim.population).toLocaleString('nl-NL')} inwoners · ${nl(sim.age.name)}`}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-jaar-${sim.year}.png`);showToast('Ansichtkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
+// Four kinds of card. The view already shows roughly what the chosen one will look like.
+let cardStyle=0;
+function setCardStyle(n){cardStyle=(n+CARD_STYLES.length)%CARD_STYLES.length;const style=CARD_STYLES[cardStyle];$('photo-style').textContent=`Stijl: ${style.label}`;const box=$('island-window');for(const s of CARD_STYLES)box.classList.toggle(`card-${s.id}`,photoOn&&s.id===style.id&&s.id!=='card');}
+$('photo-style').addEventListener('click',()=>setCardStyle(cardStyle+1));
+$('photo-save').addEventListener('click',()=>{try{const id=islandIdentity(sim),style=CARD_STYLES[cardStyle].id;downloadCanvas(makeStyledCard(style,canvas,{identity:id,year:sim.year,line:`${Math.floor(sim.population).toLocaleString('nl-NL')} inwoners · ${nl(sim.age.name)}`}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-jaar-${sim.year}${style==='card'?'':'-'+style}.png`);showToast('Ansichtkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
+$('album-photo').addEventListener('click',()=>{for(const d of document.querySelectorAll('dialog'))if(d.open)d.close();setPhotoMode(true);});
 function islandLink(){try{return `${location.origin}${location.pathname}?seed=${sim.seed}`;}catch{return `?seed=${sim.seed}`;}}
 $('ending-card').addEventListener('click',()=>{try{const id=islandIdentity(sim),o=sim.outcome||ENDINGS.independent,family=ensureFamily(sim),keur=currentScores(sim,o.scores),score=keur.total;
   const lines=creditsFor(sim);downloadCanvas(makeEndCard({identity:id,title:nl(o.title),quote:nl(o.quote),familyName:family.lastName,generations:family.generations.length,seed:sim.seed,year:o.year||sim.year,score,before:sim.snapshots[0]?.land,after:o.coast||sim.land.map(t=>`${t.x},${t.y}`),link:islandLink(),photo:canvas,keur,awards:lines.filter(l=>l.kind==='award'),stats:lines.filter(l=>l.kind==='stat')}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-eindkaart.png`);showToast('Eindkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
@@ -783,8 +790,10 @@ $('wish-help').addEventListener('click',()=>{
 });
 let drag=null,keyCursor=null;
 // Looking around tickles a little: leaves rustle, a bell rings, a fish jumps. It never counts as an intervention.
+const AWAKE_LINES=['Hier is nog iemand wakker. Het boek is te spannend.','Hier brandt nog licht. Iemand bakt alvast het brood van morgen.','Hier is nog iemand wakker. Er moest nog één brief af.','Hier brandt nog licht. Er wordt geluisterd naar de zee.'];
 function tickle(at,x,y){
   const tile=sim.tile(at.x,at.y),sound=react(renderer,tile,{x:(x-renderer.origin.x)/renderer.zoom,y:(y-renderer.origin.y)/renderer.zoom},t=>isPasture(t)&&grazerOn(t,sim.year));
+  if(tile&&(renderer.light?.darkness||0)>.6&&awakeHome(renderer)===tile)showToast(AWAKE_LINES[Math.floor(renderer.dayClock/150)%AWAKE_LINES.length],4200);
   if(!sound)return;renderer.needsDraw=true;soundscape?.play(sound);if(sound==='splash')renderer.ripple(x,y);
 }
 function actOnTile(tile){

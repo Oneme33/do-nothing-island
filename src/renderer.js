@@ -4,7 +4,8 @@ import {nl} from './language.js';
 import {daylightAt,drawDaylight,seasonalLeaf,randomDaylightStart,buildingGrowthScale,LIGHTHOUSE_SCALE,LIGHTHOUSE_LANTERN_Y} from './daylight.js';
 import {drawSeaLife} from './sea.js';
 import {drawInterventionFx} from './fx.js';
-import {drawAnimals,isPasture} from './animals.js';
+import {drawAnimals} from './animals.js';
+import {isPasture,fieldOf,drawField,drawPasture,pastureFence} from './fields.js';
 import {drawFestive} from './festive.js';
 import {drawSeasonal,drawNightSky,drawNightLife,drawSummerSun,drawFestivities,drawIdleEvent} from './ambient.js';
 import {drawWeather} from './weatherfx.js';
@@ -17,6 +18,12 @@ import {squareRole} from './square.js';
 import {islandIdentity} from './identity.js';
 import {drawQuiet} from './quiet.js';
 import {drawBottle,drawNeighbour} from './bottle.js';
+import {homeShape,drawHome} from './homes.js';
+import {figureOf,drawFolk} from './people.js';
+import {lateHoursAt,streetLife,awakeHome,drawLongShadows,drawMorningMist,drawBustle} from './daytime.js';
+import {drawPranks} from './pranks.js';
+import {openSea,onShore,drawShallowWater,roundCorners,plotOutline,drawReeds,drawOldPosts,drawCoastExtras} from './shore.js';
+import {residentOf} from './resident.js';
 import {drawReactions,shakeOf} from './react.js';
 import {LayerCache} from './layers.js';
 import { drawFlames, drawBonfire, drawFestivalGround, drawLifeWorld, drawComicBubbles } from './pageants.js';
@@ -209,12 +216,13 @@ export class IslandRenderer {
     this.drawWater();
     drawNightSky(this);
     c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);
-    let coastTop=Infinity;for(const t of land)coastTop=Math.min(coastTop,this.p(t.x,t.y).y);
-    this.outline={left:minX,right:maxX,top:coastTop};drawNeighbour(this);drawIslets(this);
+    let coastTop=Infinity,coastBottom=-Infinity;for(const t of land){const {y}=this.p(t.x,t.y);coastTop=Math.min(coastTop,y);coastBottom=Math.max(coastBottom,y);}
+    this.outline={left:minX,right:maxX,top:coastTop,bottom:coastBottom};drawNeighbour(this);drawIslets(this);
     const sorted=land.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
     this.drawTerrain(sorted,{minX,maxX,minY,maxY});
+    if(!this.interacting||this.width>=700)drawLongShadows(this);
     if(this.focus){const p=this.p(this.focus.x,this.focus.y);this.diamond(p.x,p.y-2,31,15,'#ead98c25','#c2ac6b');}
     this.scene=[];
     for(const t of sorted){
@@ -225,10 +233,11 @@ export class IslandRenderer {
       else if(t.kind==='land'&&!t.building&&!t.buildSite&&!t.landform&&!t.road&&t.reservedFor!=='square'&&t.reservedFor!=='bridge-approach'&&!t.foundingHome&&hash(t.x*5+1,t.y*3-2)<.24)this.scene.push({depth:depth-2,draw:()=>{if(!kept.meadow(t,hash(t.y*3,t.x*7)))this.meadowTree(t);}});
       if(t.treasure&&this.sim.year-t.treasure.year<40)this.scene.push({depth:depth+1,draw:()=>this.treasureChest(t)});
       if(t.building==='farm'&&isPasture(t)&&!t.fire&&!t.buildSite)this.scene.push({depth:depth+6,draw:()=>this.pastureFront(t)});
-      if(t.landform||t.building||t.buildSite)this.scene.push({depth,draw:()=>{if(t.landform)this.drawLandform(t);if(t.building&&!kept.building(t))this.drawBuilding(t);if(t.buildSite)this.drawBuildingSite(t);}});
+      // A field lies flat: whoever walks along its far side stays in front of it.
+      if(t.landform||t.building||t.buildSite)this.scene.push({depth:t.building==='farm'&&!t.buildSite?p.y-12:depth,draw:()=>{if(t.landform)this.drawLandform(t);if(t.building&&!kept.building(t))this.drawBuilding(t);if(t.buildSite)this.drawBuildingSite(t);}});
     }
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
-    if(!this.interacting)this.drawWorkers();
+    if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>drawFolk(this,x,y,id,this.figureAt(id),right));drawPranks(this);drawCoastExtras(this);}
     drawInterventionFx(this);
     if(!this.interacting){drawAnimals(this);drawSeasonal(this);drawFestive(this);}
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawHazards(this);this.giftMarkers();
@@ -244,6 +253,7 @@ export class IslandRenderer {
     }
     if(!this.interacting){this.drawBoats();drawSeaLife(this);}
     drawBottle(this);
+    if(!this.interacting)drawMorningMist(this);
     c.restore();
     if(!this.interacting){this.drawCloudShadows();this.drawClouds();this.drawBirds();}
     this.drawRipples();
@@ -265,11 +275,12 @@ export class IslandRenderer {
     const kept=this.kept,isle=this.sim.islets?.linked!=null?this.sim.islets.list[this.sim.islets.linked]:null,far=isle&&this.p(isle.x,isle.y);
     const bounds={x0:Math.min(minX,far?far.x:minX)-95,x1:Math.max(maxX,far?far.x:maxX)+95,y0:Math.min(minY,far?far.y:minY)-55,y1:Math.max(maxY,far?far.y:maxY)+55};
     const signature=kept.on?kept.groundSignature():'';
-    if(kept.on&&(this.coastSignature!==signature||this.coastSim!==this.sim)){this.coastSignature=signature;this.coastSim=this.sim;this.coastTiles=sorted.filter(t=>t.kind==='land'&&neighbors(t).some(([x,y])=>this.sim.tile(x,y)?.kind==='water'));}
+    if(kept.on&&(this.coastSignature!==signature||this.coastSim!==this.sim)){this.coastSignature=signature;this.coastSim=this.sim;this.coastTiles=sorted.filter(t=>onShore(this.sim,t));}
     const shore=()=>{this.drawShallows();for(const t of this.coastTiles)this.drawShore(t,'sand');};
     const ground=()=>{
       for(const t of this.coastTiles)this.drawShore(t,'dunes');
       this.drawFlatLand(sorted);
+      for(const t of this.coastTiles)drawReeds(this,t);
     };
     if(kept.on&&kept.layer('shore',signature,bounds,shore)){
       for(const t of this.coastTiles)if(kept.inView(t))this.drawShore(t,'waves');
@@ -283,12 +294,7 @@ export class IslandRenderer {
   }
   drawShallows(){
     // Shore water is derived from current geography, so the coast follows every project.
-    for(const t of this.sim.tiles.values()){
-      if(t.kind!=='water')continue;
-      const coast=neighbors(t).some(([x,y])=>this.sim.tile(x,y)?.kind!=='water'&&this.sim.tile(x,y));
-      const near=coast||neighbors(t).some(([x,y])=>neighbors({x,y}).some(([a,b])=>this.sim.tile(a,b)?.kind==='land'));
-      if(near){const p=this.p(t.x,t.y);this.diamond(p.x,p.y,23.8,12,t.rift?'#708c87':coast?'#bdd8cc':'#c3dbd2');if(t.rift)this.line([[p.x-15,p.y],[p.x,p.y+7],[p.x+15,p.y]],'#716e5e',2);}
-    }
+    drawShallowWater(this);
     drawCauseway(this);
   }
   drawFlatLand(sorted){
@@ -303,7 +309,7 @@ export class IslandRenderer {
   // Something that moves inside a drawing that may be kept: painted now, or handed over to be painted every frame.
   live(draw){if(this.capturing)this.capturing.live.push({draw,m:this.ctx.getTransform()});else draw();}
   // Later at night more lights go out.
-  lateHours(){return this.light.phase<.25?.25:0;}
+  lateHours(){return lateHoursAt(this.light.phase);}
   // A question mark floats over every open wish; in Help mode the asking resident stands beside it.
   wishResidentPoint(){
     // The preference and dismiss button silence the text cloud, never an active map marker.
@@ -321,7 +327,7 @@ export class IslandRenderer {
   pickWalker(sx,sy,reach=11){
     let best=null,near=Math.max(reach,7*this.zoom);
     for(let i=0,count=this.walkerCount();i<count;i++){
-      const p=this.sampleWalker(i);if(!p||!Number.isFinite(p.x)||p.alpha<.5)continue;
+      const p=this.sampleWalker(i);if(!p||!Number.isFinite(p.x)||p.alpha<.5||this.indoors(i))continue;
       const d=Math.hypot(this.origin.x+p.x*this.zoom-sx,this.origin.y+(p.y-5)*this.zoom-sy);if(d<near){near=d;best=i;}
     }
     return best;
@@ -344,7 +350,7 @@ export class IslandRenderer {
   }
   pickWishResident(x,y){const p=this.wishResidentPoint();return !!p&&Math.hypot(x-p.x,y-p.y)<=22;}
   drawWishResident(){
-    const p=this.wishResidentPoint();if(!p)return;
+    const p=this.wishResidentPoint();if(!p||this.posing)return;
     const c=this.ctx,bob=this.reduced||p.edge?0:Math.sin(this.time*2.2)*1.3;
     if(this.mode==='help'&&!p.edge){c.save();c.translate(p.ground.x+16*this.zoom,p.ground.y+8*this.zoom);c.scale(this.zoom,this.zoom);this.ellipse(0,0,7,3,'#8c9e6e44');this.person(0,0,'#a37b5f',0);c.restore();}
     c.save();c.translate(p.x,p.y+bob);
@@ -482,13 +488,15 @@ export class IslandRenderer {
     // Remember where the water really runs, so footbridges sit on it.
     this.prepareRiverCrossings(bent,append);
     const n=bent.length,stroke=(width,color)=>{for(let i=0;i<n-1;i++){const a=bent[i],b=bent[i+1],m0=i?{x:(bent[i-1].x+a.x)/2,y:(bent[i-1].y+a.y)/2}:a,m1={x:(a.x+b.x)/2,y:(a.y+b.y)/2};c.beginPath();c.moveTo(m0.x,m0.y);c.quadraticCurveTo(a.x,a.y,m1.x,m1.y);if(i===n-2)c.lineTo(b.x,b.y);c.strokeStyle=color;c.lineWidth=width(i/(n-1));c.lineCap='round';c.lineJoin='round';c.stroke();}};
-    stroke(u=>6+u*9,'#cdbd8e');stroke(u=>3+u*7,'#7fb2bd');stroke(u=>1.2+u*2.4,'#a9d4dc');
+    // In a real winter it freezes over, wide enough for skaters.
+    const ice=(this.light?.winter||0)>.6;if(!append)this.riverCourse={sim:this.sim,points:bent};
+    stroke(u=>6+u*9,ice?'#e3e0d0':'#cdbd8e');stroke(u=>3+u*7+(ice?1.5:0),ice?'#c4dbe1':'#7fb2bd');stroke(u=>(ice?2.2:1.2)+u*(ice?5:2.4),ice?'#e4f0f2':'#a9d4dc');
     // A small spring and waterfall at the source.
     const src=bent[0];if(!append){this.ellipse(src.x,src.y,5,2.4,'#7fb2bd');this.line([[src.x-1,src.y-12],[src.x,src.y-1]],'#cfe8ec',1.4);this.line([[src.x+1.5,src.y-10],[src.x+1,src.y-1]],'#b5dde3',.9);}
     for(let i=1;i<n-1;i++){const p=bent[i],h=hash(i,tiles[0][0]);
       if(h<.45)for(let k=0;k<3;k++)this.line([[p.x+7+k*1.5,p.y+2],[p.x+6+k*1.8,p.y-4-k]],'#6f8f4f',.8);
       else if(h<.6){this.ellipse(p.x-8,p.y+2,1.8,1.1,'#a9a69a');this.ellipse(p.x-5,p.y+3,1.2,.8,'#bdb9ab');}
-      if(!this.reduced)this.live(()=>{const f=(this.time*.35+i*.37)%1,q=bent[i+1],at={x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f};if(!this.riverBridgeAt(at))this.ellipse(at.x,at.y,1.6,.5,'rgba(255,255,255,.65)');});}
+      if(!this.reduced&&!ice)this.live(()=>{const f=(this.time*.35+i*.37)%1,q=bent[i+1],at={x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f};if(!this.riverBridgeAt(at))this.ellipse(at.x,at.y,1.6,.5,'rgba(255,255,255,.65)');});}
   }
   prepareRiverCrossings(bent,append=false){
     const roads=[...this.sim.tiles.values()].filter(t=>t.road&&t.kind==='land');
@@ -556,11 +564,12 @@ export class IslandRenderer {
     const sand=!part||part==='sand',waves=!part||part==='waves',dunes=!part||part==='dunes';
     const p=this.p(t.x,t.y),c=this.ctx;
     const corners=[[0,-11.5],[23,0],[0,11.5],[-23,0]];
-    const adj=[[t.x,t.y-1],[t.x+1,t.y],[t.x,t.y+1],[t.x-1,t.y]];
+    const adj=[[t.x,t.y-1],[t.x+1,t.y],[t.x,t.y+1],[t.x-1,t.y]],worn=roundCorners(this.sim,t);
     for(let i=0;i<4;i++){
       const n=this.sim.tile(...adj[i]);
-      if(n?.kind==='water'){
-        const a=corners[i],b=corners[(i+1)%4];
+      if(openSea(n)){
+        // Where a corner is worn round, sand and foam stop short of the old point.
+        const near=(from,to,soft)=>soft?[from[0]+(to[0]-from[0])*.2,from[1]+(to[1]-from[1])*.2]:from,a=near(corners[i],corners[(i+1)%4],worn[i]),b=near(corners[(i+1)%4],corners[i],worn[(i+1)%4]);
         const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,len=Math.hypot(mx,my*2)||1,nx=mx/len,ny=my/len;
         const sandColor=t.landform?'#a9b198':'#e0d8a7';
         const sandDark=t.landform?'#9fa68a':'#d2c594';
@@ -627,9 +636,9 @@ export class IslandRenderer {
           }
         }
 
-        // From 1980 the polder edges soften into sand and dunes, so the coast stops looking ruled with a pencil.
-        if(dunes&&t.reclaimed&&this.sim.year>=1980&&!['harbor','dock'].includes(n.building)){
-          for(let k=0;k<5;k++){const f=(k+.5)/5,h=hash(t.x*7+i*3+k,t.y*5-k),ex=p.x+a[0]+(b[0]-a[0])*f+nx*(2+h*6),ey=p.y+a[1]+(b[1]-a[1])*f+ny*(2+h*6)+2;this.ellipse(ex,ey,4+h*5,(4+h*5)*.48,'#e2d5a6');}
+        // Polder edges soften into sand and grass, and from 1980 into real dunes, so no coast looks ruled with a pencil.
+        if(dunes&&t.reclaimed&&!['harbor','dock'].includes(n?.building)){
+          for(let k=0;k<5;k++){const f=(k+.5)/5,h=hash(t.x*7+i*3+k,t.y*5-k),out=this.sim.year>=1980?1:.6,ex=p.x+a[0]+(b[0]-a[0])*f+nx*(2+h*6)*out,ey=p.y+a[1]+(b[1]-a[1])*f+ny*(2+h*6)*out+2;this.ellipse(ex,ey,4+h*5*out,(4+h*5*out)*.48,out===1?'#e2d5a6':'#d3cc9f');}
           for(let k=0;k<3;k++){const f=.2+k*.3,h=hash(t.y+k,t.x*3+i),gx=p.x+a[0]+(b[0]-a[0])*f,gy=p.y+a[1]+(b[1]-a[1])*f;if(h<.6)for(let g=0;g<3;g++)this.line([[gx+g*1.4-1.4,gy+1],[gx+g*1.8-2,gy-3]],'#8ea06a',.7);}
         }
       }
@@ -646,17 +655,24 @@ export class IslandRenderer {
       this.diamond(x,y+1,21,10,'#b5d2c0');
       return;
     }
-    // Two exposed earth faces, with a grassy top. No expensive mesh rebuilds.
-    if(this.sim.tile(t.x+1,t.y)?.kind!=='land')this.poly([[x,y+10],[x+23,y-1],[x+23,y+4],[x,y+16]],t.reclaimed?'#a7a184':'#bdb286');
-    if(this.sim.tile(t.x,t.y+1)?.kind!=='land')this.poly([[x-23,y-1],[x,y+10],[x,y+16],[x-23,y+4]],t.reclaimed?'#b2ac89':'#d2c594');
+    // Two exposed earth faces, with a grassy top. Corners that stick out into the sea are worn round.
+    const corners=roundCorners(this.sim,t),worn=corners.some(Boolean),top=color=>worn?this.poly(plotOutline(x,y-2,23.2,11.6,corners),color):this.diamond(x,y-2,23.2,11.6,color);
+    const earth=(side,points,color)=>{
+      if(this.sim.tile(t.x+(side?1:0),t.y+(side?0:1))?.kind==='land')return;
+      if(!worn){this.poly(points,color);return;}
+      // Only the half that faces this way: everything beyond the middle folds onto it.
+      this.poly(plotOutline(x,y+4,23.2,11.6,corners).map(([u,v])=>[side?Math.max(x,u):Math.min(x,u),v]),color);
+    };
+    earth(1,[[x,y+10],[x+23,y-1],[x+23,y+4],[x,y+16]],t.reclaimed?'#a7a184':'#bdb286');
+    earth(0,[[x-23,y-1],[x,y+10],[x,y+16],[x-23,y+4]],t.reclaimed?'#b2ac89':'#d2c594');
     const districtColors={heritage:'#bfc29d',knowledge:'#bec9b3',industry:'#b3b8a1',fields:'#afbe7d',town:'#c2c3a1',gardens:'#a4b984',skyline:'#b5c2a3'};
     const terrain={'town-square':this.sim.year>=120?'#d9d1b3':'#cdbf96','palace-square':'#d4d0b0','campus-square':'#d6d6bc',beach:'#e0d2a2',forest:'#91a574',park:'#acc28a',playground:'#c8bc8c',fairground:'#c7bc93',factory:'#b7bba3',powerplant:'#b7bba3','science-center':'#c1d0b8',school:'#c8d2b3'};
-    this.diamond(x,y-2,23.2,11.6,terrain[t.building]||(this.showDistricts&&t.building&&t.district?districtColors[t.district]:null)||(t.reservedFor==='bridge-approach'?'#d3c9aa':t.reservedFor==='monument'?'#d6cfb4':t.reclaimed?'#b2bc86':palette[Math.floor(t.variant*palette.length)]));
-    if(this.light.autumn>0&&t.building!=='beach')this.diamond(x,y-2,23.2,11.6,`rgba(206,150,80,${(this.light.autumn*.13).toFixed(3)})`);
-    if(this.light.winter>0)this.diamond(x,y-2,23.2,11.6,`rgba(244,246,247,${(this.light.winter*.5).toFixed(3)})`);
+    top(terrain[t.building]||(this.showDistricts&&t.building&&t.district?districtColors[t.district]:null)||(t.reservedFor==='bridge-approach'?'#d3c9aa':t.reservedFor==='monument'?'#d6cfb4':t.reclaimed?'#b2bc86':palette[Math.floor(t.variant*palette.length)]));
+    if(this.light.autumn>0&&t.building!=='beach')top(`rgba(206,150,80,${(this.light.autumn*.13).toFixed(3)})`);
+    if(this.light.winter>0)top(`rgba(244,246,247,${(this.light.winter*.5).toFixed(3)})`);
     if(t.reclaimed){
       const edge=neighbors(t).some(([x,y])=>this.sim.tile(x,y)?.kind==='water');
-      if(edge)this.line([[x-23,y-1],[x,y+10],[x+23,y-1]],'#a59c7a',2.2);
+      if(edge&&!worn)this.line([[x-23,y-1],[x,y+10],[x+23,y-1]],'#a59c7a',2.2);
       this.line([[x-17,y-2],[x+16,y-2]],'#c6c59a88',1);
     }
     if(t.building==='town-square'&&this.sim.year>=120){
@@ -829,8 +845,7 @@ export class IslandRenderer {
     else if(b==='fairground')this.fairground();
     else if((b==='hut'||b==='house')&&this.sim.year>=150&&this.nearFields(t))this.farmhouse(t);
     else if(b==='hut')this.house(t.variant,t.material==='stone'?1:0);
-    else if(b==='house')this.house(t.variant,1);
-    else if(b==='townhouse')this.house(t.variant,2);
+    else if(b==='house'||b==='townhouse'){const shape=this.shapeOf(t);if(shape==='plain')this.house(t.variant,b==='house'?1:2);else drawHome(this,t,shape,this.look);}
     else if(b==='tower')this.tower(t.variant);
     else if(b==='lighthouse')this.lighthouse();
     else if(b==='town-square')this.townSquare(t);
@@ -857,7 +872,7 @@ export class IslandRenderer {
     else if(b==='royal-garden')this.formalGarden();
     else if(b==='campus-square'){this.line([[-17,0],[0,8],[17,0]],'#aab7a0',2);this.ellipse(0,-3,6,2.5,'#b6c5af');this.poly([[-4,-4],[0,-9],[4,-4],[0,-2]],'#eee9c8');}
     else if(b==='palace-square'){this.ellipse(0,-3,7,3,'#a7beb3');this.line([[0,-3],[0,-16]],'#b9cbbd',1.5);this.ellipse(0,-17,2,1,'#d8e3cf');}
-    else if(b==='farm'){if(isPasture(t))this.pasture(t);else this.farm(t.variant);}
+    else if(b==='farm'){const field=this.fieldAt(t);if(field.crop==='pasture')drawPasture(this,t,field);else drawField(this,t,field,tulipTime(this.sim)?['#d9534a','#e8c040','#f1a5c0','#f6f2e6','#c64a42']:null);}
     else if(b==='workshop')this.workshop();
     else if(b==='factory')this.factory();
     else if(b==='campfire'){this.campfire();drawFlames(this,0,-4,.95);}
@@ -891,10 +906,21 @@ export class IslandRenderer {
     if(t.extensionLevel){this.poly([[12,3],[23,8],[31,3],[31,-8],[19,-14],[12,-9]],'#d5c5a1');this.poly([[10,-8],[20,-17],[34,-9],[24,-1]],'#b68b6c');for(let i=0;i<Math.min(4,t.extensionLevel);i++)this.rect(17+i*3,-6+i,2,3,'#829c8b');}
     if(t.inspired){this.line([[14,4],[14,-8]],'#b2a273',1);this.poly([[14,-8],[21,-6],[14,-3]],'#c9ab60');this.ellipse(16,5,2.4,1.2,'#d5ba86');}
     if(t.retrofitted){this.line([[-12,2],[0,8],[12,2]],'#a49878',2.8);for(const x of [-9,0,9])this.line([[x,4-Math.abs(x)*.4],[x,7-Math.abs(x)*.4]],'#dad0b1',1.7);}
-    if(t.material==='stone'&&['hut','house','townhouse'].includes(b)){for(let i=0;i<3;i++)this.line([[-11,-3-i*4],[-1,2-i*4]],'#a28f7766',.7);this.ellipse(9,-9,2,2,'#c8a469');}
+    if(t.material==='stone'&&['hut','house','townhouse'].includes(b)&&this.shapeOf(t)==='plain'){for(let i=0;i<3;i++)this.line([[-11,-3-i*4],[-1,2-i*4]],'#a28f7766',.7);this.ellipse(9,-9,2,2,'#c8a469');}
     if(t.quakeDamage){this.line([[-6,-13],[-2,-9],[-4,-5],[0,0]],'#816c51',1.2);this.person(14,4,'#b69768',3);this.ellipse(9,-21,5,3,'#e6d7a9');}
     if(b==='tree'||b==='original-tree'||b==='forest'||(b==='origin'&&t.originId==='ancient-oak'))this.recordLightBlocker(b);
     c.restore();
+  }
+  // The shape of a home is worked out once and kept until its plot, age or surroundings change.
+  shapeOf(t){
+    if(t.building==='farm'){const f=this.fieldAt(t);return f.crop+f.sides.map(Number).join('');}
+    if(t.building!=='house'&&t.building!=='townhouse')return'plain';
+    this.shapes??=new WeakMap();const kept=this.shapes.get(t),stamp=`${this.sim.year>>3}|${t.building}|${t.architecture}|${t.material}`;if(kept?.stamp===stamp)return kept.shape;
+    const shape=homeShape(this.sim,t);this.shapes.set(t,{stamp,shape});return shape;
+  }
+  fieldAt(t){
+    this.fields??=new WeakMap();const kept=this.fields.get(t),stamp=this.sim.year;if(kept?.stamp===stamp)return kept.field;
+    const field=fieldOf(this.sim,t);this.fields.set(t,{stamp,field});return field;
   }
   forest(v){
     this.line([[-19,4],[-6,0],[5,3],[18,-3]],'#c7bd8e',2.3);
@@ -1298,7 +1324,7 @@ export class IslandRenderer {
     if(!this.capturing&&this.light.darkness<.15||!this.currentTile)return;
     // Not every window is lit: each has its own habits, and later at night more lights go out. Castles keep theirs on.
     const t=this.currentTile,grand=t.castle||['palace','manor','royal-palace'].includes(t.building),n=this.windowTile===t?++this.windowNumber:(this.windowTile=t,this.windowNumber=0),habit=hash(t.x*7+n,t.y*13-n);
-    if(!this.capturing&&!grand&&habit>.62-this.lateHours())return;
+    if(!this.capturing&&!grand&&habit>.62-this.lateHours()&&awakeHome(this)!==t)return;
     const mapped=points.map(([x,y])=>this.screenPoint(x,y)),base=this.screenPoint(0,0);if(mapped.every(Boolean)&&base)this.litWindows.push({tile:t,points:mapped,baseY:base[1],unit:this.zoom*this.dpr,grand,habit});
   }
   lavaLight(x,y,size=1){if(!this.capturing&&this.light.darkness<.1)return;const p=this.screenPoint(x,y);if(!p)return;const m=this.ctx.getTransform();this.litLava.push({x:p[0],y:p[1],scale:Math.hypot(m.a,m.b)*size});}
@@ -1844,39 +1870,10 @@ export class IslandRenderer {
     if(L.flowers)for(let i=0;i<3;i++)this.ellipse(6+i*1.5,-9.5-i*.8,1.1,.9,L.flowers);
     this.ellipse(-15,3,2,1.2,'#b7a37a');
   }
-  // A pasture: grass, a wooden fence round the edge and a water trough.
-  pasture(t){
-    const L=this.light||{},grass=L.winter>.6?'#e4e9e4':L.autumn>.5?'#a9b06e':'#9fbb73';
-    this.diamond(0,-1,21,10,grass);
-    for(let i=0;i<7;i++){const x=(hash(i,t.x)-.5)*30,y=(hash(t.y,i)-.5)*13-1;this.line([[x,y],[x-1,y-2.4]],shadeColor(grass,.8),.8);this.line([[x+1,y],[x+1.6,y-2]],shadeColor(grass,.85),.7);}
-    // Only the back half of the fence here; the front half is drawn after the animals, so they stand inside it.
-    this.pastureFence(0,2);
-    this.poly([[6,2],[12,5],[12,3.5],[6,.5]],'#7f6a52');this.poly([[6,.5],[12,3.5],[13,3],[7,0]],'#9fc4cf');
-  }
-  pastureFence(from,to){
-    const corners=[[-21,-1],[0,-11],[21,-1],[0,9]];
-    for(let i=from;i<to;i++){const a=corners[i],b=corners[(i+1)%4];for(let k=0;k<=4;k++){const f=k/4,x=mix(a[0],b[0],f),y=mix(a[1],b[1],f);this.line([[x,y],[x,y-4]],'#8a6a4c',.9);}this.line([[a[0],a[1]-3],[b[0],b[1]-3]],'#a08260',.7);this.line([[a[0],a[1]-1.6],[b[0],b[1]-1.6]],'#a08260',.6);}
-  }
   pastureFront(t){
     const p=this.p(t.x,t.y),c=this.ctx;c.save();c.translate(p.x,p.y-2);
     if(t.builtYear&&this.sim.year-t.builtYear<3){const s=.75+(this.sim.year-t.builtYear)/12;c.scale(s,s);}
-    this.pastureFence(2,4);c.restore();
-  }
-  farm(v){
-    this.diamond(0,-1,21,10,'#b0a575');
-    this.diamond(0,-1,18,8,'#9b9561');
-    for(let i=-2;i<=2;i++){
-      const x=i*5;
-      this.line([[x-8,-5],[x+7,3]],'#c1b480',2);
-      for(let j=0;j<4;j++){
-        const xx=x-6+j*3.8,yy=-4+j*1.9;
-        this.line([[xx,yy],[xx,yy-3.5-(this.capturing?0:Math.sin(this.time*.7+j)*.3)]],v>.4?'#889d55':'#c8bd72',1.5);
-        this.line([[xx,yy-2],[xx+1.5,yy-3]],'#b3bb70',1);
-        if(tulipTime(this.sim))this.ellipse(xx,yy-4,1.3,1.5,['#d9534a','#e8c040','#f1a5c0','#f6f2e6','#c64a42'][(i+2)%5]);
-      }
-    }
-    if(v>.5){this.line([[-19,-5],[-19,-11]],'#a08c60',1.3);this.line([[-19,-10],[-14,-8]],'#bca575',1.4);}
-    if(v>.76){this.rect(12,-8,4,4,'#b99e71');this.line([[14,-8],[14,-18]],'#9b8760',1.1);this.line([[10,-16],[18,-13]],'#a18f62',2);}
+    pastureFence(this,this.fieldAt(t),1);c.restore();
   }
   // The harbour grows with the ages: a wooden jetty, a pier on piles, a stone quay with a treadwheel crane,
   // bollards, lamps and a steamer, a concrete quay with containers and a tug, and finally a marina.
@@ -1961,15 +1958,26 @@ export class IslandRenderer {
     this.line([[x-1.9,y-6*k],[x-2.5+step*.6,y-3.4*k]],color,1);this.line([[x+1.9,y-6*k],[x+2.5-step*.6,y-3.4*k]],color,1);
     this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);
   }
+  // At night most people are home; whoever you walk along with simply keeps going.
+  indoors(index){return this.follow?.index!==index&&hash(index*3+1,17)>streetLife(this.light?.phase??.5);}
+  // How a resident looks is settled for as long as they live here.
+  figureAt(index){
+    const life=Math.floor((this.sim.year-1)/48);if(this.figureSim!==this.sim||this.figureLife!==life){this.figureSim=this.sim;this.figureLife=life;this.figures=new Map();}
+    let f=this.figures.get(index);if(!f)this.figures.set(index,f=figureOf(this.sim,index,residentOf(this.sim,index).occupation));return f;
+  }
+  // Which way somebody walks across the screen; standing still, they keep looking where they were going.
+  facing(index,p){
+    this.lastSeen??=new Map();const last=this.lastSeen.get(index)||{x:p.x,right:true};if(Math.abs(p.x-last.x)>.02)last.right=p.x>last.x;last.x=p.x;this.lastSeen.set(index,last);return last.right;
+  }
   drawWorkers(){
     const tiles=this.sim.land.filter(t=>!t.landform);
     const count=this.walkerCount();
-    const colors=['#a18463','#d4c08a','#7a8d6b','#b89774','#d6d0ae'];
     for(let i=0;i<count;i++){
-      const p=this.sampleWalker(i);if(!p||p.stage==='inside')continue;
+      const p=this.sampleWalker(i);if(!p||p.stage==='inside'||this.indoors(i))continue;
       this.enqueueActor(p.y+3,()=>{
-        this.ctx.save();this.ctx.globalAlpha=p.alpha;this.person(p.x,p.y,colors[i%colors.length],i);
-        if(i%3===0){this.rect(p.x+1,p.y-5,3,2,'#bd9f69');this.line([[p.x+1,p.y-5],[p.x+4,p.y-5]],'#e0c995',.5);}this.ctx.restore();
+        this.ctx.save();this.ctx.globalAlpha=p.alpha;drawFolk(this,p.x,p.y,i,this.figureAt(i),this.facing(i,p));this.ctx.restore();
+        // After dark some of them carry a lantern.
+        if(this.light.darkness>.35&&i%3===0){this.line([[p.x+2.4,p.y-5],[p.x+4,p.y-4]],'#6b5a4a',.6);this.ellipse(p.x+4,p.y-3,1.1,1.4,'#f7dd96');this.lampLight(p.x+4,p.y-3);}
       });
     }
     this.drawTraffic();
@@ -2117,7 +2125,7 @@ export class IslandRenderer {
     for(const t of tiles){
       const p=this.p(t.x,t.y);
       if(t.oldDike&&t.kind==='land'&&aroundLand(this.sim,t)){this.line([[p.x-17,p.y],[p.x,p.y+8],[p.x+17,p.y]],'#9e9c7b',1.2);}
-      if(t.abandonedYear&&t.kind==='water'){this.line([[p.x-6,p.y],[p.x,p.y-3],[p.x+6,p.y]],'#a1ae96',1.5);}
+      if(t.abandonedYear&&t.kind==='water')drawOldPosts(this,t);
       if(this.showHistory&&t.floodHistory)this.diamond(p.x,p.y,21,10,'#88b2be33','#82a4b0');
     }
   }

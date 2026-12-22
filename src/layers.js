@@ -3,11 +3,12 @@
 // is drawn live on top. When a picture is missing, the renderer simply draws the real thing, so nothing ever lacks.
 
 import {shakeOf} from './react.js';
+import {awakeHome} from './daytime.js';
 // How far each kind of building reaches around its spot, in island units: left, top, right, bottom.
 // An annexe from the visitor (extensionLevel) sticks out further to the right.
 export const KEPT_BUILDINGS={
- hut:[-25,-57,29,12],house:[-25,-64,29,12],townhouse:[-25,-72,29,12],'palace-wing':[-22,-60,24,12],
- farm:[-24,-23,24,11],'castle-garden':[-26,-33,26,12],forest:[-26,-36,26,11],tree:[-23,-55,23,10],park:[-24,-34,24,11],
+ hut:[-25,-61,29,12],house:[-28,-67,29,12],townhouse:[-28,-73,29,12],'palace-wing':[-22,-60,24,12],
+ farm:[-25,-23,25,13],'castle-garden':[-26,-33,26,12],forest:[-26,-36,26,11],tree:[-23,-55,23,10],park:[-24,-34,24,11],
  garden:[-23,-22,23,11],beach:[-20,-26,24,11],tower:[-17,-86,24,12],school:[-25,-49,28,15],library:[-24,-43,24,12],
  'science-center':[-25,-52,25,12],solar:[-21,-22,21,12]
 };
@@ -67,8 +68,8 @@ export class LayerCache{
   for(const v of lists.live){c.save();c.transform(...v.m);v.draw();c.restore();}
   if(L.darkness>=.1)for(const l of lists.lava)r.litLava.push({x:X(l.x),y:Y(l.y),scale:l.scale*k});
   if(L.darkness<.15)return;
-  const late=r.lateHours();
-  for(const w of lists.windows)if(w.grand||w.habit<=.62-late)r.litWindows.push({tile:w.tile,points:w.points.map(([x,y])=>[X(x),Y(y)]),baseY:Y(w.baseY),unit:k,grand:w.grand});
+  const late=r.lateHours(),awake=awakeHome(r);
+  for(const w of lists.windows)if(w.grand||w.habit<=.62-late||w.tile===awake)r.litWindows.push({tile:w.tile,points:w.points.map(([x,y])=>[X(x),Y(y)]),baseY:Y(w.baseY),unit:k,grand:w.grand});
   for(const l of lists.lamps)r.litLamps.push({x:X(l.x),y:Y(l.y),baseY:Y(l.baseY),scale:l.scale*k,tile:l.tile});
   for(const b of lists.blockers)r.lightBlockers.push({x:X(b.x),y:Y(b.y),rx:b.rx*k,ry:b.ry*k,depth:Y(b.depth)});
  }
@@ -76,7 +77,7 @@ export class LayerCache{
  building(t){
   const r=this.r,box=KEPT_BUILDINGS[t.building],year=r.sim.year;
   if(!box||t.kind!=='land'||t.quakeDamage||t.builtYear&&year-t.builtYear<3)return false;
-  const look=`${t.building}|${t.material||''}|${t.architecture||r.sim.age.id}|${t.extensionLevel||0}|${t.inspired?1:0}|${t.retrofitted?1:0}|${t.gardenStyle||''}`;
+  const look=`${t.building}|${t.material||''}|${t.architecture||r.sim.age.id}|${t.extensionLevel||0}|${t.inspired?1:0}|${t.retrofitted?1:0}|${t.gardenStyle||''}|${r.shapeOf(t)}`;
   return this.sprite('b',t,look,t.extensionLevel?[box[0],box[1],42,box[3]]:box,()=>r.drawBuilding(t),LEAFY.has(t.building)?t.variant:null);
  }
  yard(t){return keepsYard(t)&&this.sprite('y',t,`${t.yardOf.type}|${t.yardOf.i}`,YARD_BOX,()=>this.r.delightYard(t),null);}

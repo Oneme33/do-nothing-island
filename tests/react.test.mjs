@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { Civilization } from '../src/simulation.js';
 import { IslandRenderer } from '../src/renderer.js';
 import { react, reactionKind, shakeOf } from '../src/react.js';
-import { isPasture, grazerOn } from '../src/animals.js';
+import { grazerOn } from '../src/animals.js';
+import { isPasture } from '../src/fields.js';
 
 globalThis.matchMedia=()=>({matches:false});globalThis.window={devicePixelRatio:1};globalThis.ResizeObserver=class{observe(){} disconnect(){}};
 const canvas=()=>{const context=new Proxy({createRadialGradient:()=>({addColorStop(){}}),measureText:text=>({width:text.length*5})},{get:(t,k)=>k in t?t[k]:()=>{},set:(t,k,v)=>{t[k]=v;return true;}});return{getContext:()=>context,getBoundingClientRect:()=>({width:1200,height:700})};};

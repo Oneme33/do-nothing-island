@@ -1529,5 +1529,18 @@ export const englishCatalog={
  "Er drijft een fles langs de kust. Er zit een brief in.": "A bottle is drifting along the coast. There is a letter inside.",
  "Post van het vorige eiland": "Mail from the previous island",
  "Een fles met een brief van een eiland dat je al kende. Bij helder weer ligt het aan de horizon.": "A bottle with a letter from an island you already knew. On a clear day it lies on the horizon.",
- "Wie ooit ergens anders keek, krijgt soms nog post.": "Those who once watched elsewhere sometimes still get mail."
+ "Wie ooit ergens anders keek, krijgt soms nog post.": "Those who once watched elsewhere sometimes still get mail.",
+ "Hier is nog iemand wakker. Het boek is te spannend.": "Someone is still awake here. The book is too exciting.",
+ "Hier brandt nog licht. Iemand bakt alvast het brood van morgen.": "There is still a light on here. Someone is already baking tomorrow's bread.",
+ "Hier is nog iemand wakker. Er moest nog één brief af.": "Someone is still awake here. One more letter had to be finished.",
+ "Hier brandt nog licht. Er wordt geluisterd naar de zee.": "There is still a light on here. Someone is listening to the sea.",
+ "Stijl: {0}": "Style: {0}",
+ "Ansichtkaart": "Postcard",
+ "Miniatuur": "Miniature",
+ "Zeekaart": "Sea chart",
+ "Polaroid": "Polaroid",
+ "Kies hoe de kaart eruitziet": "Choose how the card looks",
+ "Maak een ansichtkaart": "Make a postcard",
+ "Jaar {0}. Niets gedaan.": "Year {0}. Did nothing.",
+ "Zoals gezien in het jaar {0}": "As seen in the year {0}"
 };

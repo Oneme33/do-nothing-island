@@ -1,3 +1,4 @@
+import {isPasture} from './fields.js';
 // Animals make the island feel lived in. They are drawn only and never change the simulation.
 const animalHash=(a,b)=>{const n=Math.sin(a*41.3+b*289.1)*24634.6;return n-Math.floor(n);};
 // Each animal faces right and is a little larger than life, so it reads at a glance.
@@ -56,7 +57,6 @@ function houseCat(r,x,y,color){
  r.ctx.beginPath();r.ctx.moveTo(x-1.6,y-.6);r.ctx.quadraticCurveTo(x-4.4,y-1,x-3.4,y-4.2);r.ctx.strokeStyle=color;r.ctx.lineWidth=.9;r.ctx.lineCap='round';r.ctx.stroke();
 }
 // Some farm plots are pasture (grass, a fence and animals), the others are crop fields; never both on one plot.
-export const isPasture=t=>animalHash(t.x*7+3,t.y*11+5)<.4;
 export function grazerOn(t,year){const h=animalHash(t.x,t.y);return h<.45?'sheep':h<.75?'cow':year>=600?'horse':'sheep';}
 export function drawAnimals(r){
  const s=r.sim,still=r.reduced,t=still?0:r.activityTime,winter=(r.light?.winter||0)>.6,night=r.light?.night;

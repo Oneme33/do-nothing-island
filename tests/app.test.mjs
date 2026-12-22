@@ -206,7 +206,8 @@ test('a new age shows a short title card on the island',async()=>{
 test('photo mode hides the interface, pauses the island and restores the previous state',async()=>{
  const a=await appHarness(new Civilization(31)),e=a.elements;a.frame(16);
  e.get('photo-mode').handlers.click();assert.equal(e.get('photo-bar').hidden,false);const year=e.get('year').textContent;a.advance(5);assert.equal(e.get('year').textContent,year,'the island holds still for the photo');
- e.get('photo-done').handlers.click();assert.equal(e.get('photo-bar').hidden,true);a.advance(5);assert.ok(Number(e.get('year').textContent)>Number(year));
+ const on=new Set(),box={contains:n=>on.has(n),toggle:(n,yes)=>yes?on.add(n):on.delete(n),add:n=>on.add(n),remove:n=>on.delete(n)},seen=[];e.get('island-window').classList=box;for(let i=0;i<4;i++){e.get('photo-style').handlers.click();seen.push(['card-polaroid','card-miniature','card-chart'].filter(n=>box.contains(n)).join());}assert.deepEqual(seen,['card-polaroid','card-miniature','card-chart',''],'one style at a time');
+ e.get('photo-style').handlers.click();e.get('photo-done').handlers.click();assert.equal(e.get('photo-bar').hidden,true);a.advance(5);assert.equal(box.contains('card-polaroid'),false,'the preview ends with photo mode');assert.ok(Number(e.get('year').textContent)>Number(year));
 });
 test('stores read as feelings and show exact numbers on request',async()=>{
  const sim=new Civilization(31);sim.food=4000;const a=await appHarness(sim),e=a.elements;a.frame(16);

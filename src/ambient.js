@@ -1,11 +1,12 @@
 // Seasonal customs and night life: only scenery, never a change to the island itself.
 import {constellationsFor} from './constellations.js';
+import {isPasture} from './fields.js';
 const ambHash=(a,b)=>{const n=Math.sin(a*73.1+b*19.7)*31415.9;return n-Math.floor(n);};
 export function drawSeasonal(r){
  const L=r.light||{},still=r.reduced,t=still?0:r.time;
  for(const tile of r.visibleTiles||[]){
   if(tile.kind!=='land')continue;const p=r.p(tile.x,tile.y),h=ambHash(tile.x,tile.y);
-  if(L.autumn>.5&&tile.building==='farm'&&h<.6){
+  if(L.autumn>.5&&tile.building==='farm'&&h<.5&&!isPasture(tile)){
    // Harvest time: a haystack and a few pumpkins.
    r.enqueueActor(p.y+2,()=>{r.ellipse(p.x+9,p.y-1,6,2.4,'#5a5a3d22');r.poly([[p.x+3,p.y-1],[p.x+9,p.y-12],[p.x+15,p.y-1]],'#d8b45c');r.line([[p.x+6,p.y-5],[p.x+12,p.y-5]],'#b8943c',.8);for(let i=0;i<3;i++)r.ellipse(p.x-10+i*5,p.y+3-i,2.2,1.6,'#d9822b');});
   }else if(L.winter>.6&&!tile.building&&!tile.road&&!tile.buildSite&&!tile.landform&&h<.05){

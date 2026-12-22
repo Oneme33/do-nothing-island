@@ -17,6 +17,7 @@ import {advanceFamous,advanceDigs} from './famous.js';
 import {advanceMedieval} from './medieval.js';
 import {lavaFlow,registerHit,advanceHazards} from './hazards.js';
 import {ensureOrigin} from './origin.js';
+import {keepsView} from './homes.js';
 import { ensureStory, eventPriority, rememberIntervention, advanceEconomy, advanceEnvironment, growEstate, advanceCivicStory, advanceFinale, finishStory, captureSnapshot, districtFor } from './story.js';
 export const SAVE_VERSION = 1;
 // New islands sit in a 29×29 sea; the natural island stays within the original 25×25, so the extra sea is room for polders.
@@ -285,7 +286,7 @@ export class Civilization {
     if(this.inOldTown(tile)||this.isCoast(tile)||this.nearFarms(tile))return'house';
     if(this.year>=1960){
       const c=this.skylineCentre(),near=Math.hypot(tile.x-c.x,tile.y-c.y)<=TOWER_RADIUS;
-      if(near&&(tile.building==='tower'||this.houses.filter(t=>t.building==='tower').length<TOWER_CAP))return'tower';
+      if(near&&!keepsView(this,tile)&&(tile.building==='tower'||this.houses.filter(t=>t.building==='tower').length<TOWER_CAP))return'tower';
     }
     return(((tile.x*73856093)^(tile.y*19349663))>>>0)%4===0?'house':'townhouse';
   }
@@ -518,7 +519,7 @@ export class Civilization {
     const bounds=this.layoutBounds();let changed=false,moves=0;
     // Foreground homes stay low; the skyline belongs behind everyday street life.
     const centre=this.skylineCentre();
-    for(const home of this.houses)if(home.building==='tower'&&Math.hypot(home.x-centre.x,home.y-centre.y)>TOWER_RADIUS){home.building='townhouse';changed=true;}
+    for(const home of this.houses)if(home.building==='tower'&&(Math.hypot(home.x-centre.x,home.y-centre.y)>TOWER_RADIUS||keepsView(this,home))){home.building='townhouse';changed=true;}
     const movable=this.houses.filter(t=>!t.foundingHome&&!t.buildSite&&!t.quakeDamage&&t.district!=='heritage');
     for(const type of ['farm','factory','powerplant','school','science-center']){
       const misplaced=this.buildings.filter(t=>t.building===type).filter(t=>{

@@ -377,3 +377,17 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 .letter-dialog #letter-body p{font-family:var(--serif);font-size:16px;line-height:1.65;color:#46523c;margin:0 0 11px}
 .letter-sign{font-family:var(--serif);font-style:italic;font-size:17px;margin:4px 0 20px;color:#46523c}
 .letter-wave{font-size:13px;min-height:44px;padding:10px 20px;border-radius:22px;background:#dfe9c9;border:1px solid #c3d1a8;color:#3f5536;cursor:pointer}
+
+/* Card styles: a rough preview in photo mode; the saved card is made properly. */
+.photo-bar{flex-wrap:wrap;justify-content:center;max-width:calc(100% - 20px)}
+.photo-bar button{min-height:36px}
+.island-window.card-chart canvas{filter:sepia(.85) contrast(.92) brightness(1.02)}
+.island-window.card-polaroid canvas{filter:sepia(.18) saturate(.95)}
+.island-window.card-miniature canvas{filter:saturate(1.3) contrast(1.06)}
+.island-window.card-polaroid::after{content:"";position:absolute;left:50%;top:46%;width:min(66vh,78vw);aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:0 0 0 22px #fdfbf4,0 60px 0 22px #fdfbf4,0 0 0 200vmax #d9d4c2b8;z-index:3;pointer-events:none}
+.island-window.card-miniature::before,.island-window.card-miniature::after{content:"";position:absolute;left:0;right:0;height:32%;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:3;pointer-events:none}
+.island-window.card-miniature::before{top:0;-webkit-mask-image:linear-gradient(#000 45%,#0000);mask-image:linear-gradient(#000 45%,#0000)}
+.island-window.card-miniature::after{bottom:0;-webkit-mask-image:linear-gradient(#0000,#000 55%);mask-image:linear-gradient(#0000,#000 55%)}
+.album-photo{font-size:13px;min-height:40px;padding:8px 18px;margin:0 0 14px;border-radius:20px;background:#dfe9c9;border:1px solid #c3d1a8;color:#3f5536;cursor:pointer}
+@media(pointer:coarse){.photo-bar button{min-height:44px;font-size:12px}.album-photo{min-height:44px}}
+.island-window.photo-mode .interference-buttons,.island-window.photo-mode .timeline{opacity:0;pointer-events:none}
