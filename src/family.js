@@ -25,6 +25,11 @@ function makeRelative(seed,index,lastName,reconstructed=false){
  const since=1+index*FAMILY_GENERATION_YEARS;
  return{id:`family-${seed}-${index}`,generation:index+1,parentId:index?`family-${seed}-${index-1}`:null,name,lastName,born:since-24,since,occupation:professionAt(since,seed,index),quirk:quirkAt(seed,index),moments:[],reconstructed};
 }
+// Any other islander: an own name, trade and habit, without using the island's own dice.
+export function islanderAt(s,n){
+ const h=familyHash(s.seed^0x51ed,n);
+ return{name:familyFirstNames[h%familyFirstNames.length],lastName:familyLastNames[(h>>>8)%familyLastNames.length],occupation:professionAt(s.year,s.seed,1+n),quirk:familyQuirks[(h>>>14)%familyQuirks.length]};
+}
 export function ensureFamily(s,{restoring=false}={}){
  if(s.family?.version===1&&Array.isArray(s.family.generations)&&s.family.generations.length)return s.family;
  const lastName=familyLastNames[Math.abs((s.seed+96)|0)%familyLastNames.length];

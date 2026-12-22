@@ -125,6 +125,15 @@ export class Soundscape{
   else if(type==='wish'){this.tone(1319,.5,{volume:.018});this.tone(1976,.7,{volume:.014,delay:.16});}
   else if(type==='flood'){this.hiss(3,{volume:.07,frequency:320,attack:.6});this.hiss(2.4,{volume:.03,filter:'bandpass',frequency:900,attack:.8,delay:.4});}
   else if(type==='treasure'){[1047,1319,1568,2093].forEach((f,i)=>this.tone(f,.4,{type:'triangle',volume:.025,delay:i*.07}));}
+  else if(type==='rustle'){this.hiss(.5,{volume:.03,filter:'bandpass',frequency:3200,attack:.08});this.hiss(.6,{volume:.02,filter:'bandpass',frequency:2300,attack:.1,delay:.28});}
+  else if(type==='bell'){for(let i=0;i<3;i++){this.tone(523,2.4,{volume:.032,delay:i*1.05});this.tone(1244,1.2,{volume:.01,delay:i*1.05});this.tone(262,2,{volume:.014,delay:i*1.05});}}
+  else if(type==='flutter'){for(let i=0;i<7;i++)this.hiss(.05,{volume:.022,delay:i*.07,filter:'bandpass',frequency:1300+i*90,attack:.01});}
+  else if(type==='gulls'){for(let i=0;i<3;i++)this.tone(1250-i*60,.26,{type:'triangle',volume:.014,delay:i*.24,to:780});}
+  else if(type==='knock'){for(const d of [0,.16])this.hiss(.05,{volume:.06,delay:d,filter:'bandpass',frequency:420,attack:.002});this.tone(660,.35,{volume:.012,delay:.5,to:740});}
+  else if(type==='chime-soft'){[1568,2093].forEach((f,i)=>this.tone(f,.8,{volume:.01,delay:i*.14}));}
+  else if(type==='animal'){this.tone(196,.7,{type:'triangle',volume:.03,to:150});this.tone(392,.5,{volume:.008,to:300});}
+  else if(type==='echo'){[0,.75,1.5].forEach((d,i)=>{this.tone(440,.22,{volume:.024/(1+i*1.4),delay:d});this.tone(349,.34,{volume:.024/(1+i*1.4),delay:d+.2});});}
+  else if(type==='splash'){this.hiss(.35,{volume:.035,filter:'bandpass',frequency:1500,attack:.01});this.tone(620,.12,{volume:.014,delay:.05,to:980});this.hiss(.4,{volume:.03,filter:'bandpass',frequency:1100,attack:.01,delay:.85});}
   else if(type==='horn'){this.tone(98,2.2,{type:'sawtooth',volume:.018,to:92});this.tone(147,2,{type:'triangle',volume:.014,to:139});}
   else if(type==='whoosh'){this.hiss(2.4,{volume:.05,filter:'bandpass',frequency:600,attack:.8});}
   else if(type==='chime'){[1319,1568,1976].forEach((f,i)=>this.tone(f,1.4,{volume:.02,delay:i*.22}));}

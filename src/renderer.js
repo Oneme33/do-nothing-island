@@ -15,6 +15,8 @@ import {drawMedieval,tulipTime,CATHEDRAL_YEARS} from './medieval.js';
 import {drawHazards} from './hazards.js';
 import {squareRole} from './square.js';
 import {islandIdentity} from './identity.js';
+import {drawQuiet} from './quiet.js';
+import {drawReactions,shakeOf} from './react.js';
 import {LayerCache} from './layers.js';
 import { drawFlames, drawBonfire, drawFestivalGround, drawLifeWorld, drawComicBubbles } from './pageants.js';
 const aroundLand=(s,t)=>neighbors(t).every(([x,y])=>s.tile(x,y)?.kind==='land');
@@ -87,7 +89,7 @@ export class IslandRenderer {
   // Zooming holds on to the spot under the pointer or between the fingers, if one is given.
   setZoom(delta,sx,sy,toX=sx,toY=sy){
     this.userZoom=Math.max(.65,Math.min(2.4,this.userZoom*delta));
-    if(sx==null||this.flight||!this.origin)return;
+    if(sx==null||this.flight||this.follow||!this.origin)return;
     this.focus=null;this.glide=null;
     // During one pinch the fingers keep the same spot, however many moves arrive before the next frame.
     if(!this.held||!this.anchor)this.anchor={x:(sx-this.origin.x)/this.zoom,y:(sy-this.origin.y)/this.zoom};
@@ -98,12 +100,12 @@ export class IslandRenderer {
   // Past the edge the camera gives way less and less, instead of hitting a wall.
   dragBy(dx,dy){
     const l=this.panLimits(),give=(v,d,limit)=>{const over=Math.abs(v)-limit;return v+(over>0&&v*d>0?d*Math.max(.06,.6-over/160):d);};
-    this.focus=null;this.glide=null;this.anchor=null;
+    this.focus=null;this.glide=null;this.anchor=null;this.follow=null;
     this.pan={x:give(this.pan.x,dx,l.x),y:give(this.pan.y,dy,l.y)};
   }
   // Letting go while moving lets the camera coast to a stop. Speed in pixels per second.
   letGo(vx=0,vy=0){this.held=false;const speed=Math.hypot(vx,vy);if(!this.reduced&&speed>90){const k=Math.min(1,2600/speed);this.glide={vx:vx*k,vy:vy*k};}}
-  stopCamera(){this.pan={x:0,y:0};this.userZoom=1;this.glide=null;this.anchor=null;}
+  stopCamera(){this.pan={x:0,y:0};this.userZoom=1;this.glide=null;this.anchor=null;this.follow=null;}
   moveCamera(dt){
     if(this.held||this.anchor)return;
     const l=this.panLimits(),x=Math.max(-l.x,Math.min(l.x,this.pan.x)),y=Math.max(-l.y,Math.min(l.y,this.pan.y)),out=x!==this.pan.x||y!==this.pan.y;
@@ -173,6 +175,8 @@ export class IslandRenderer {
     // The story starts close to the first home and the first residents, then widens as the island grows.
     const early=this.focus||cinemaVisible(this.sim)?1:Math.min(1,Math.max(0,(this.sim.year-1)/350));
     if(!this.focus)target=Math.max(target,mix(mobile?1.3:1.5,target,early));
+    if(this.flight||cinemaVisible(this.sim))this.follow=null;
+    const led=this.followed(dt);if(led)target=mobile?1.75:2.2;
     if(cinemaVisible(this.sim)&&!this.touring){this.focus=null;target=mobile?.72:.9;}
     if(this.focus){this.focus.remaining-=dt;if(this.focus.remaining<=0)this.focus=null;}
     if(this.focus)target=this.focus.zoom?this.focus.zoom*(mobile?.85:1):mobile?1.65:2.05;
@@ -180,11 +184,11 @@ export class IslandRenderer {
     const desiredZoom=mix(this.zoom,target*this.userZoom,Math.min(1,dt*(this.userZoom!==1||this.anchor?8:2)));
     // Your own zoom (pinch, wheel, buttons) follows quickly; the automatic framing glides.
     const step=this.userZoom!==1?.18:.065;this.zoom+=Math.max(-step,Math.min(step,desiredZoom-this.zoom));
-    const focusPoint=this.focus?this.p(this.focus.x,this.focus.y):null;
+    const focusPoint=led?{x:led.x,y:led.y+18}:this.focus?this.p(this.focus.x,this.focus.y):null,glide=Math.min(1,dt*(led?2.6:.9));
     const home=this.p(-1,1);
-    this.center.x=mix(this.center.x,focusPoint?focusPoint.x:mix(home.x,(minX+maxX)/2,early),Math.min(1,dt*.9));
+    this.center.x=mix(this.center.x,focusPoint?focusPoint.x:mix(home.x,(minX+maxX)/2,early),glide);
     // During the closing tour the focus sits higher, above the caption card.
-    this.center.y=mix(this.center.y,focusPoint?focusPoint.y-24+(this.touring?this.height*.32/this.zoom:0):mix(home.y-10,(minY+maxY)/2+15,early),Math.min(1,dt*.9));
+    this.center.y=mix(this.center.y,focusPoint?focusPoint.y-24+(this.touring?this.height*.32/this.zoom:0):mix(home.y-10,(minY+maxY)/2+15,early),glide);
     // A camera flight overrides the usual framing: an eased path through waypoints with a gentle zoom-out in the middle.
     if(this.flight){
       const f=this.flight;f.start??=now;const u=this.reduced?1:Math.min(1,(now-f.start)/1000/f.duration),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -227,11 +231,12 @@ export class IslandRenderer {
     if(!this.interacting){drawAnimals(this);drawSeasonal(this);drawFestive(this);}
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawHazards(this);this.giftMarkers();
     if(!this.interacting){this.drawVisitors();drawLifeWorld(this);}
+    drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
     for(const item of this.scene)item.draw();
     this.scene=null;
     if(this.showHistory)this.drawCoastOverlay();
-    this.drawWorldEffects();
+    this.drawWorldEffects();drawReactions(this);this.drawFollowed();
     if(this.hover){
       for(const t of land){const distance=Math.abs(t.x-this.hover.x)+Math.abs(t.y-this.hover.y);if(distance<=(['rain','rumble'].includes(this.mode)?2:0)){const p=this.p(t.x,t.y);this.diamond(p.x,p.y-1,23,11.5,this.mode==='rumble'?'#d39a6c22':'#ffffff22',this.mode==='rain'?'#e9f4e8aa':'#f9f9dbaa');}}
     }
@@ -309,6 +314,31 @@ export class IslandRenderer {
     if(x<(this.width<600?150:210)&&y<(this.width<600?200:230))y=Math.min(bottom,this.width<600?210:240);
     return {x,y,ground,wish,radius:12,edge:x!==rawX||y!==rawY};
   }
+  // The resident under the pointer, if any. People are small, so a near miss counts too.
+  pickWalker(sx,sy,reach=11){
+    let best=null,near=Math.max(reach,7*this.zoom);
+    for(let i=0,count=this.walkerCount();i<count;i++){
+      const p=this.sampleWalker(i);if(!p||!Number.isFinite(p.x)||p.alpha<.5)continue;
+      const d=Math.hypot(this.origin.x+p.x*this.zoom-sx,this.origin.y+(p.y-5)*this.zoom-sy);if(d<near){near=d;best=i;}
+    }
+    return best;
+  }
+  walkerCount(){return Math.min(64,Math.max(6,Math.floor(this.sim.population*.65)));}
+  followWalker(index){this.stopCamera();this.focus=null;this.flight=null;this.follow={index,lost:0};}
+  // Where the followed resident is now. Indoors the camera waits at the door.
+  followed(dt){
+    const f=this.follow;if(!f)return null;
+    const p=this.sampleWalker(f.index);f.step=p;
+    if(p&&Number.isFinite(p.x)){f.x=p.x;f.y=p.y;f.lost=0;}
+    else if(p?.stage==='inside')f.lost=0;
+    else if((f.lost+=dt)>4){this.follow=null;return null;}
+    return Number.isFinite(f.x)?f:null;
+  }
+  drawFollowed(){
+    const f=this.follow;if(!f||!Number.isFinite(f.x)||f.step?.stage==='inside')return;
+    const bob=this.reduced?0:Math.sin(this.time*3)*1.2,y=f.y-15-bob;
+    this.poly([[f.x-3,y-4],[f.x+3,y-4],[f.x,y]],'#fffdf2','#7c8a5c',.5);
+  }
   pickWishResident(x,y){const p=this.wishResidentPoint();return !!p&&Math.hypot(x-p.x,y-p.y)<=22;}
   drawWishResident(){
     const p=this.wishResidentPoint();if(!p)return;
@@ -356,7 +386,7 @@ export class IslandRenderer {
     if(trip&&time<trip.lastTime)trip=null;
     if(!trip||clock>=trip.start+trip.cycle){
       // Keep a resident on the same trip while the town grows and reorders its destinations.
-      const count=Math.min(64,Math.max(6,Math.floor(this.sim.population*.65)));
+      const count=this.walkerCount();
       const route=trip&&routes.find(r=>r[0]===trip.route[0]&&r.at(-1)===trip.route.at(-1))||
         routes[Math.floor(index*routes.length/count)%routes.length];
       if(!route||route.length<2)return null;
@@ -1213,7 +1243,7 @@ export class IslandRenderer {
       return;
     }
     const s=original?1.23:.85;c.save();c.scale(s,s);
-    const sway=this.reduced||this.capturing?0:Math.sin(this.time*.8+v)*.8;
+    const sway=this.reduced||this.capturing?0:Math.sin(this.time*.8+v)*.8+shakeOf(this,this.currentTile);
     this.line([[0,0],[-1,-23],[-8,-35]],'#756b45',4);
     this.line([[-1,-15],[7,-29],[12,-36]],'#80764b',2.7);
     this.line([[-1,-21],[-10,-28]],'#756b45',2.2);
@@ -1930,7 +1960,7 @@ export class IslandRenderer {
   }
   drawWorkers(){
     const tiles=this.sim.land.filter(t=>!t.landform);
-    const count=Math.min(64,Math.max(6,Math.floor(this.sim.population*.65)));
+    const count=this.walkerCount();
     const colors=['#a18463','#d4c08a','#7a8d6b','#b89774','#d6d0ae'];
     for(let i=0;i<count;i++){
       const p=this.sampleWalker(i);if(!p||p.stage==='inside')continue;

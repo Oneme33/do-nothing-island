@@ -356,3 +356,18 @@ test('new islands sit in a larger sea and the growing limit rises to 720 when th
  assert.equal(s.growthLimit,560);s.year=2010;s.prosperity=70;s.freshwater=80;assert.equal(s.growthLimit,720);s.prosperity=10;assert.equal(s.growthLimit,720,'an earned limit stays');
  const fixed=new Civilization(31,{maxTiles:480});fixed.year=2100;fixed.prosperity=90;assert.equal(fixed.growthLimit,480);
 });
+test('looking up a tile gives the same answer as the map, also outside the island and after a restore',()=>{
+  const sim=new Civilization(12);for(let i=0;i<60;i++)sim.tick();
+  for(const s of [sim,Civilization.restore(sim.serialize())]){
+    for(let x=-16;x<=16;x++)for(let y=-16;y<=16;y++)assert.equal(s.tile(x,y),s.tiles.get(`${x},${y}`));
+    assert.equal(s.tile(1.5,0),undefined);assert.equal(s.tile(40,0),undefined);assert.equal(s.tile('1','1'),s.tile(1,1));
+    for(const type of ['hut','farm','cathedral'])assert.equal(s.hasBuilding(type),s.buildings.some(t=>t.building===type));
+  }
+  sim.tiles=new Map([['0,0',{x:0,y:0,kind:'land'}]]);assert.equal(sim.tile(1,0),undefined);sim.tiles.set('1,0',{x:1,y:0,kind:'water'});assert.equal(sim.tile(1,0).kind,'water');
+});
+test('every road of the network leads back to the first home',()=>{
+  const sim=new Civilization(31);for(let i=0;i<900;i++)sim.tick();
+  const roads=sim.land.filter(t=>t.road),name=t=>`${t.x},${t.y}`,start=roads.find(t=>t.foundingHome)||sim.houses.find(t=>t.road),seen=new Set([name(start)]),queue=[start];
+  for(const t of queue)for(const id of t.roadLinks)if(!seen.has(id)){seen.add(id);queue.push(sim.tiles.get(id));}
+  assert.ok(roads.length>50);assert.ok(roads.every(t=>seen.has(name(t))));assert.ok(sim.routes.length<=80);for(const route of sim.routes)assert.equal(route[0],sim.routes[0][0]);
+});

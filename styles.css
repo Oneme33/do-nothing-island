@@ -316,7 +316,7 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 
 /* Window mode: nobody touched anything for a while, so only the island remains. */
 .site-header,.interference-tools,.island-story,.island-window>:not(canvas){transition:opacity .35s ease}
-.window-mode .site-header,.window-mode .interference-tools,.window-mode .island-story,.window-mode .toast,.window-mode .island-window>:not(canvas):not(.title-card):not(.age-card){opacity:0!important;pointer-events:none!important;transition:opacity 1.8s ease}
+.window-mode .site-header,.window-mode .interference-tools,.window-mode .island-story,.window-mode .toast,.window-mode .island-window>:not(canvas):not(.title-card):not(.age-card):not(.resident-card){opacity:0!important;pointer-events:none!important;transition:opacity 1.8s ease}
 .window-mode :is(.site-header,.interference-tools,.island-story,.toast,.island-window>:not(canvas)) *{pointer-events:none!important}
 .window-mode canvas{cursor:none!important}
 
@@ -357,3 +357,17 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
  .island-toolbar .new-island-button{justify-content:center}
 }
 #wish-speaker,#wish-text,#toast,#toast-text{font-size:11px!important}
+/* Walking along with a resident: a small card, still there when the controls fade away. */
+.resident-card{position:absolute;left:50%;bottom:84px;z-index:13;width:min(330px,calc(100% - 28px));transform:translateX(-50%);padding:12px 40px 12px 16px;text-align:left;color:#34422f;background:rgba(250,249,240,.95);border:1px solid #d3dbc2;border-radius:12px;box-shadow:0 6px 22px rgba(60,80,50,.12);animation:resident-in .5s ease}
+.resident-card[hidden]{display:none}
+.resident-card strong{display:block;font-family:var(--serif);font-size:19px;font-weight:400;line-height:1.25}
+.resident-card small{display:block;font-size:11.5px;line-height:1.45;color:#66765a}
+.resident-card small:empty{display:none}
+.resident-card p{margin:7px 0 0;min-height:2.9em;font-size:13.5px;line-height:1.45}
+.resident-card p+small{margin-top:4px}
+.resident-card .is-thought:before{content:'“'}.resident-card .is-thought:after{content:'”'}
+.resident-card .card-close{position:absolute;top:0;right:0;width:44px;height:44px}
+.island-window:has(.resident-card:not([hidden])) :is(.wish-bubble,.tile-inspector,#inspector-close,.story-chip,.away-summary){display:none!important}
+@keyframes resident-in{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.resident-card{bottom:150px}.window-mode .resident-card{bottom:40px}}
+@media(prefers-reduced-motion:reduce){.resident-card{animation:none}}

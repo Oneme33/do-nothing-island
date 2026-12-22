@@ -61,7 +61,9 @@ const REMARKS = {
   modern:['The council has discovered subcommittees.','The skyline is getting ahead of itself.','The rent has developed ambition.','Someone would like to preserve the old bakery.','Yesterday’s future is today’s maintenance bill.','The city is considering a second postcode.','A neighborhood association has formed opinions.','The town planner has bought an eraser.'],
   future:['The future still has a queue.','The engineers are negotiating with geography.','The city would like to optimize the sunset.','The original tree has outlived several development plans.','The skyline has requested a taller map.','The council has industrialized its excuses.','The sea is becoming a planning dispute.','A very advanced civilization has misplaced its keys.'],
 };
-export const key = (x,y) => `${x},${y}`;
+// The same name is always the same piece of text, which makes looking it up a good deal faster.
+const TILE_NAMES=[];
+export const key = (x,y) => (x|0)===x&&(y|0)===y&&x>=-32&&x<32&&y>=-32&&y<32?TILE_NAMES[(x+32)*64+y+32]??=`${x},${y}`:`${x},${y}`;
 export const neighbors = t => [[t.x+1,t.y],[t.x-1,t.y],[t.x,t.y+1],[t.x,t.y-1]];
 export function bridgeAxis(sim,t){
   const bank=(dx,dy)=>{const n=sim.tile(t.x+dx,t.y+dy);return n&&(n.kind==='land'&&!n.landform&&!['tree','original-tree'].includes(n.building)||n.kind==='water'&&n.building==='bridge');};
@@ -83,6 +85,7 @@ export function landscapeForSeed(seed) {
   return{kind:roll<.28?'volcanic':roll<.72?'highlands':'rolling',name:roll<.28?'Volcanic island':roll<.72?'Highland island':'Rolling green island',radiusX:11.2+draw()*.65,radiusY:10+draw()*.6,angle:(draw()-.5)*1.4,phase:draw()*Math.PI*2,detailSeed:draw()*1000};
 }
 
+const HOME_KINDS=new Set(['hut','house','townhouse','tower','manor','palace']);
 export class Civilization {
   constructor(seed=Date.now(), config={}) {
     this.seed = seed >>> 0 || 1;
@@ -191,16 +194,25 @@ export class Civilization {
     this.randomState >>>= 0;
     return ((n ^ n >>> 14) >>> 0) / 4294967296;
   }
-  tile(x,y) { return this.tiles.get(key(x,y)); }
-  get land() { return [...this.tiles.values()].filter(isUsable); }
-  get reclaimed() { return [...this.tiles.values()].filter(t=>t.reclaimed && t.kind !== 'water'); }
-  get freeLand() { return this.land.filter(t=>!t.building && !t.buildSite && !t.landform && !t.reservedFor); }
-  get buildings() { return this.land.filter(t=>t.building); }
-  get houses() { return this.land.filter(t=>['hut','house','townhouse','tower','manor','palace'].includes(t.building)); }
-  get farms() { return this.land.filter(t=>t.building === 'farm'); }
-  get forests() { return this.land.filter(t=>t.building==='forest'); }
-  get beaches() { return this.land.filter(t=>t.building==='beach' && this.isCoast(t)); }
-  get recreation() { return this.land.filter(t=>RECREATION.includes(t.building)); }
+  // Neighbours are looked up tens of thousands of times a year, so tiles also lie in a plain grid.
+  #grid=[];#gridOf=null;#gridSize=0;
+  tile(x,y) {
+    if((x|0)!==x||(y|0)!==y)return this.tiles.get(key(x,y));
+    if(this.#gridOf!==this.tiles||this.#gridSize!==this.tiles.size){this.#grid=[];this.#gridOf=this.tiles;this.#gridSize=this.tiles.size;for(const t of this.tiles.values())this.#grid[(t.x+32)*64+t.y+32]=t;}
+    return x>=-32&&x<32&&y>=-32&&y<32?this.#grid[(x+32)*64+y+32]:undefined;
+  }
+  // The land tiles that fit, in map order.
+  landWith(fits) { const found=[];for(const t of this.tiles.values())if(isUsable(t)&&fits(t))found.push(t);return found; }
+  hasBuilding(type) { for(const t of this.tiles.values())if(t.building===type&&isUsable(t))return true;return false; }
+  get land() { const found=[];for(const t of this.tiles.values())if(isUsable(t))found.push(t);return found; }
+  get reclaimed() { const found=[];for(const t of this.tiles.values())if(t.reclaimed&&t.kind!=='water')found.push(t);return found; }
+  get freeLand() { return this.landWith(t=>!t.building && !t.buildSite && !t.landform && !t.reservedFor); }
+  get buildings() { return this.landWith(t=>t.building); }
+  get houses() { return this.landWith(t=>HOME_KINDS.has(t.building)); }
+  get farms() { return this.landWith(t=>t.building === 'farm'); }
+  get forests() { return this.landWith(t=>t.building==='forest'); }
+  get beaches() { return this.landWith(t=>t.building==='beach' && this.isCoast(t)); }
+  get recreation() { return this.landWith(t=>RECREATION.includes(t.building)); }
   get endgameYear() { const i=this.influence||{};return this.endgameStarted?this.endgameAt:Math.max(1950,2085-Math.min(150,(i.fire||0)*5+(i.rumble||0)*9+(i.nudge||0)*4+(i.rain||0)*3+(i.rescues||0)*2)); }
   isCoast(tile) { return tile?.kind==='land' && neighbors(tile).some(([x,y])=>this.tile(x,y)?.kind==='water'&&!this.tile(x,y)?.building); }
   get capacity() { return this.houses.reduce((sum,t)=>sum+ERAS[this.era].housing*(t.building==='palace'?4:t.building==='manor'?2:1)*(t.quakeDamage?.5:1)*(t.inspired?1.1:1)*(1+(t.extensionLevel||0)*.25),0); }
@@ -208,7 +220,7 @@ export class Civilization {
   get age() { return [...AGES].reverse().find(age=>this.year>=age.year)||AGES[0]; }
   get temperament() { return CHARACTERS.find(p=>p.id===this.character)||{food:1,trade:1,science:1,growth:1}; }
   // 0: a slow village; 1: the windmill age from 1250; 2: land actually won from the sea.
-  get housingBoom() { return this.reclaimed.length>0?2:this.year>=1250&&this.buildings.some(t=>t.building==='windmill')?1:0; }
+  get housingBoom() { return this.reclaimed.length>0?2:this.year>=1250&&this.hasBuilding('windmill')?1:0; }
   // With the 'grows along' setting (720) the limit rises as the island does well; lower settings are fixed.
   get growthLimit() {
     const chosen=Math.min(this.config.maxTiles,this.tiles.size);if(chosen<720)return chosen;
@@ -226,7 +238,9 @@ export class Civilization {
   get carCount() { return this.year>=1900 && this.era>=3 && this.power>0 && this.routes.length>2 ? Math.min(9,Math.floor(this.population/45*Math.min(1,this.power/Math.max(1,this.powerDemand)))) : 0; }
   get bikeCount() { return this.year>=1860&&this.era>=2&&this.routes.length>2?Math.min(14,Math.floor(this.population/28)):0; }
   layoutBounds() {
-    const land=this.land;return{back:Math.min(...land.map(t=>t.x+t.y)),front:Math.max(...land.map(t=>t.x+t.y)),left:Math.min(...land.map(t=>t.x-t.y)),right:Math.max(...land.map(t=>t.x-t.y))};
+    let back=Infinity,front=-Infinity,left=Infinity,right=-Infinity;
+    for(const t of this.tiles.values())if(isUsable(t)){const depth=t.x+t.y,side=t.x-t.y;if(depth<back)back=depth;if(depth>front)front=depth;if(side<left)left=side;if(side>right)right=side;}
+    return{back,front,left,right};
   }
   plotPosition(tile,bounds=this.layoutBounds()) {
     return{depth:(tile.x+tile.y-bounds.back)/Math.max(1,bounds.front-bounds.back),side:(tile.x-tile.y-bounds.left)/Math.max(1,bounds.right-bounds.left)};
@@ -275,10 +289,10 @@ export class Civilization {
     }
     return(((tile.x*73856093)^(tile.y*19349663))>>>0)%4===0?'house':'townhouse';
   }
-  get energySource() { return this.power>0?(this.era>=4?'Advanced grid':this.buildings.some(t=>t.building==='solar')?'Steam + sun + wind':'Wood-fired steam'):this.buildings.some(t=>t.building==='windmill')?'Fire + wind power':'Campfires'; }
+  get energySource() { return this.power>0?(this.era>=4?'Advanced grid':this.hasBuilding('solar')?'Steam + sun + wind':'Wood-fired steam'):this.hasBuilding('windmill')?'Fire + wind power':'Campfires'; }
   chooseRemark() {
     const pool=[...REMARKS[['early','village','industry','modern','future'][this.era]]];
-    const has=type=>this.buildings.some(t=>t.building===type);
+    const has=type=>this.hasBuilding(type);
     if(this.storm)pool.push('The sea is taking this personally.','The weather forecast has been amended to “indoors”.');
     if(this.rainBoost)pool.push('The carrots are suspiciously optimistic.','The farmers thank a very localized cloud.');
     if(has('palace'))pool.push('The palace calls itself a modest extension.','The royal doorstep was once the first hut.','The palace has more curtains than the rest of the village.');
@@ -338,7 +352,7 @@ export class Civilization {
     }
     const workers=Math.max(1,this.population);
     advanceEconomy(this);
-    this.technology += (.012 + Math.min(.04,workers*.0005)) * (this.prosperity/80) * (this.food>2?1:.3) * (this.inspiration?1.65:1) * this.temperament.science * (this.buildings.some(t=>t.building==='library')?1.18:1) * (this.buildings.some(t=>t.building==='school')?1.1:1) * (this.buildings.some(t=>t.building==='science-center')?1.25:1);
+    this.technology += (.012 + Math.min(.04,workers*.0005)) * (this.prosperity/80) * (this.food>2?1:.3) * (this.inspiration?1.65:1) * this.temperament.science * (this.hasBuilding('library')?1.18:1) * (this.hasBuilding('school')?1.1:1) * (this.hasBuilding('science-center')?1.25:1);
     let era = this.era;
     for(let i=0;i<ERAS.length;i++) if(this.technology >= ERAS[i].threshold&&this.year>=ERAS[i].year) era=i;
     if(era > this.era) {
@@ -367,7 +381,7 @@ export class Civilization {
     if(this.year%10===0)this.chooseRemark();
     this.updatePower();
     this.updateCivicPressure();
-    if(this.era>=1 && this.year%67===this.seed%19 && this.buildings.some(t=>t.building==='statue')){
+    if(this.era>=1 && this.year%67===this.seed%19 && this.hasBuilding('statue')){
       this.prosperity=Math.min(99,this.prosperity+5);this.log(['The village holds a festival. The music is better than the planning.','A sculptor unveils new work. The pigeons are the first patrons.','A tiny parade celebrates something. Nobody quite agrees what.'][Math.floor(this.random()*3)],'culture');this.signal('celebrate',this.buildings.find(t=>t.building==='statue'),'A very local festival!');
     }
     advanceRiverBridges(this);
@@ -451,7 +465,7 @@ export class Civilization {
       const t=this.choosePlot(wanted,free);
       this.planBuilding(t,needFood?'farm':this.homeTypeFor(t));
     } else if(free.length>5){
-      const has=type=>this.buildings.some(t=>t.building===type)||planned.some(t=>t.buildSite.type===type);
+      const has=type=>this.hasBuilding(type)||planned.some(t=>t.buildSite.type===type);
       if(this.year>=10 && !has('well'))this.planBuilding(free[0],'well');
       else if(this.population>=12 && !has('market'))this.planBuilding(free[0],'market');
       else if(this.era>=1 && this.farms.length>=3 && !has('windmill'))this.planBuilding(free[0],'windmill');
@@ -477,7 +491,7 @@ export class Civilization {
     return true;
   }
   ensureInfrastructure() {
-    const has=type=>this.buildings.some(t=>t.building===type)||this.land.some(t=>t.buildSite?.type===type);
+    const has=type=>this.hasBuilding(type)||this.land.some(t=>t.buildSite?.type===type);
     let types=[];
     if(this.era>=1)types.push('school','library','statue',this.temperament.building||'garden','theater','windmill');
     if(this.era>=2)types.unshift('factory','powerplant');
@@ -526,7 +540,7 @@ export class Civilization {
     if(changed){this.rebuildRoads();if(moves&&!this.history.some(h=>h.type==='zoning'))this.log('The town planner groups the fields, workshops and civic buildings. Tall homes move to the back. The view improves.','zoning');}
   }
   ensureNeighborhoods() {
-    const has=type=>this.buildings.some(t=>t.building===type)||this.land.some(t=>t.buildSite?.type===type);
+    const has=type=>this.hasBuilding(type)||this.land.some(t=>t.buildSite?.type===type);
     const types=['park'];
     if(this.population>=10)types.push('shop');
     if(this.era>=1)types.push('bakery','playground','festival-ground');
@@ -637,7 +651,7 @@ export class Civilization {
       if(t.commissioned)this.signal('gift',t,'Je cadeau is klaar!',{sound:'fanfare',text:`Je cadeau is klaar: de bewoners hebben je ${(COMMISSIONS[type]?.name||'bouwwerk').toLowerCase()} afgebouwd.`});
       if(DELIGHT_OPENINGS[type]&&(this.seed+this.year)%3!==0)startParty(this,t,`Opening: ${DELIGHT_LABELS[type]}`,['Er wordt een lint doorgeknipt. Het lint is er niet blij mee.','Gratis koffie! De hele wijk komt kijken.','De fanfare oefent nog. Het klinkt bijna als muziek.'],8);
       if(type==='powerplant'&&this.year>=1980)openings.powerplant='Een regelbare reservecentrale versterkt het stroomnet. De stad kiest voor leveringszekerheid.';
-      if(['school','library','science-center'].includes(type)){const court=neighbors(t).map(([x,y])=>this.tile(x,y)).find(p=>p?.kind==='land'&&!p.building&&!p.buildSite&&!p.landform&&(!p.reservedFor||p.reservedFor==='knowledge')&&p.district==='knowledge');if(court&&!this.buildings.some(p=>p.building==='campus-square')){court.building='campus-square';court.civicLegacy='The knowledge quarter';court.builtYear=this.year;}}
+      if(['school','library','science-center'].includes(type)){const court=neighbors(t).map(([x,y])=>this.tile(x,y)).find(p=>p?.kind==='land'&&!p.building&&!p.buildSite&&!p.landform&&(!p.reservedFor||p.reservedFor==='knowledge')&&p.district==='knowledge');if(court&&!this.hasBuilding('campus-square')){court.building='campus-square';court.civicLegacy='The knowledge quarter';court.builtYear=this.year;}}
       if(openings[type])this.log(this.buildings.filter(t=>t.building===type).length>1?`${openings[type].replace(/The first /,'Another ')} A new neighborhood gets its turn.`:openings[type],DELIGHT_OPENINGS[type]?'delight':['statue','garden','theater','park','forest','beach','playground','fairground'].includes(type)?'culture':['shop','bakery','cafe'].includes(type)?'trade':'technology',{x:t.x,y:t.y});
       else if(this.buildings.length<18)this.log(type==='farm'?'Another field is planted. Dinner looks increasingly likely.':'A new home is finished. The neighbors come over to inspect it.','home',{x:t.x,y:t.y});
     }
@@ -659,13 +673,14 @@ export class Civilization {
   }
   rebuildRoads() {
     for(const t of this.tiles.values())if(t.building==='bridge'||t.riverBridge)claimBridgeApproaches(this,t,t.riverBridge?.axis||bridgeAxis(this,t));
-    const old=new Set([...this.tiles].filter(([,t])=>t.road).map(([id])=>id));
+    const old=new Set();for(const [id,t] of this.tiles)if(t.road)old.add(id);
     for(const t of this.tiles.values()){t.road=false;t.roadLinks=[];t.walkable=false;}
     const walk=t=>t && !t.landform && (!t.river||t.riverBridge) && (t.kind==='land'||t.kind==='water'&&t.building==='bridge');
     const crosses=(a,b)=>{
       const axis=a.y===b.y?'x':'y',front=this.tile(Math.min(a.x,b.x)+1,Math.min(a.y,b.y)+1);
       if(front?.river&&!a.riverBridge&&!b.riverBridge&&front.riverBridge?.axis!==axis)return false;
-      return [a,b].every(t=>t.building!=='bridge'&&!t.riverBridge||((t.riverBridge?.axis||bridgeAxis(this,t))==='x'?a.y===b.y:a.x===b.x));
+      const fits=t=>t.building!=='bridge'&&!t.riverBridge||((t.riverBridge?.axis||bridgeAxis(this,t))==='x'?a.y===b.y:a.x===b.x);
+      return fits(a)&&fits(b);
     };
     const root=this.houses.find(t=>t.foundingHome&&walk(t))||this.houses.find(walk)||this.land.find(walk);
     this.routes=[];this.journeys=[];
@@ -673,7 +688,7 @@ export class Civilization {
     const rootId=key(root.x,root.y),parents=new Map([[rootId,null]]),queue=[root];
     for(let i=0;i<queue.length;i++)for(const [x,y]of neighbors(queue[i])){
       const t=this.tile(x,y),id=key(x,y);
-      if(!walk(t)||!crosses(queue[i],t)||parents.has(id)||['tree','original-tree'].includes(t.building))continue;
+      if(!walk(t)||t.building==='tree'||t.building==='original-tree'||parents.has(id)||!crosses(queue[i],t))continue;
       parents.set(id,key(queue[i].x,queue[i].y));queue.push(t);
     }
     for(const id of parents.keys())this.tiles.get(id).walkable=true;
@@ -684,15 +699,15 @@ export class Civilization {
     // Docks meet the road at their landward end.
     for(const dock of [...this.tiles.values()].filter(t=>['dock','harbor'].includes(t.building))){const shore=neighbors(dock).map(([x,y])=>this.tile(x,y)).find(t=>t?.kind==='land');if(shore){destinations.push(shore);roadTargets.push(shore);}}
     roadTargets.push(...this.land.filter(t=>t.riverBridge));
-    let connected=0;
-    for(const target of roadTargets){
-      let id=key(target.x,target.y);if(!parents.has(id))continue;
-      const route=[];
-      while(id){const t=this.tiles.get(id);t.road=true;if(!old.has(id))t.roadYear=this.year;route.push(id);const next=parents.get(id);if(next&&!t.roadLinks.includes(next)){t.roadLinks.push(next);this.tiles.get(next).roadLinks.push(id);}id=next;}
-      if(route.length>1)this.routes.push(route.reverse());
-      connected++;
+    const reached=roadTargets.map(t=>key(t.x,t.y)).filter(id=>parents.has(id)),connected=reached.length,laid=new Set();
+    // Every road leads home. Once it meets a road laid just now, the rest of the way is there already.
+    for(let id of reached)while(id&&!laid.has(id)){
+      const t=this.tiles.get(id),next=parents.get(id);laid.add(id);t.road=true;if(!old.has(id))t.roadYear=this.year;
+      if(next&&!t.roadLinks.includes(next)){t.roadLinks.push(next);this.tiles.get(next).roadLinks.push(id);}
+      id=next;
     }
-    this.routes=this.routes.slice(-80);
+    const paths=new Map(),pathTo=id=>{let r=paths.get(id);if(!r){r=[];for(let at=id;at;at=parents.get(at))r.push(at);r.reverse();paths.set(id,r);}return r;};
+    this.routes=reached.filter(id=>parents.get(id)).slice(-80).map(id=>pathTo(id).slice());
     const homes=this.houses.filter(t=>parents.has(key(t.x,t.y)));
     const homeIds=new Set(homes.map(t=>key(t.x,t.y)));
     const jobs=destinations.filter(t=>(!homeIds.has(key(t.x,t.y))||t.fire)&&parents.has(key(t.x,t.y)));
@@ -702,11 +717,11 @@ export class Civilization {
     const roam=[];
     for(let i=0;i<8&&open.length;i++){
       const angle=i*Math.PI/4,x=Math.cos(angle)*7,y=Math.sin(angle)*7;
-      const target=open.reduce((best,t)=>Math.hypot(t.x-x,t.y-y)<Math.hypot(best.x-x,best.y-y)?t:best);
+      let target=open[0],near=Math.hypot(target.x-x,target.y-y);for(const t of open){const d=Math.hypot(t.x-x,t.y-y);if(d<near){near=d;target=t;}}
       if(!roam.includes(target))roam.push(target);
     }
-    const stops=[...new Set([...jobs,...naturalPlaces,...roam])].sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));
-    const path=t=>{let id=key(t.x,t.y),r=[];if(!parents.has(id))return r;while(id){r.push(id);id=parents.get(id);}return r.reverse();};
+    const stops=[...new Set([...jobs,...naturalPlaces,...roam])].map(t=>[Math.atan2(t.y,t.x),t]).sort((a,b)=>a[0]-b[0]).map(([,t])=>t);
+    const path=t=>{const id=key(t.x,t.y);return parents.has(id)?pathTo(id):[];};
     this.journeys=stops.flatMap((job,i)=>{let home=homes[i%Math.max(1,homes.length)];if(home===job)home=homes[(i+1)%Math.max(1,homes.length)];if(!home)return[];const a=path(home),b=path(job);if(!a.length||!b.length)return[];let common=0;while(common<Math.min(a.length,b.length)&&a[common]===b[common])common++;const route=[...a.slice(common-1).reverse(),...b.slice(common)];return route.length>1?[{route,from:key(home.x,home.y),to:key(job.x,job.y),purpose:job.fire?'rescue':job.buildSite?'building':['shop','market','bakery','cafe'].includes(job.building)?'shopping':['school','library','science-center'].includes(job.building)?'learning':['farm','factory','workshop','powerplant','pump'].includes(job.building)?'work':roam.includes(job)?'exploring':'leisure'}]:[];});
     // A stroll across each bridge keeps new shortcuts visible even before the far bank develops.
     for(const t of this.tiles.values())if(t.building==='bridge'||t.riverBridge){
@@ -785,7 +800,7 @@ export class Civilization {
     // Small embankments need established drainage engineering; steam-era
     // projects use pumps. Spare inland plots must be used before buying ocean.
     if(this.year<1250 || this.technology<3) return false;
-    if(this.era===1 && !this.buildings.some(t=>t.building==='windmill')) return false;
+    if(this.era===1 && !this.hasBuilding('windmill')) return false;
     const total=this.land.length+this.reclaimed.filter(t=>t.kind==='flooded').length;
     const limit=this.growthLimit;
     if(total>=limit) return false;
@@ -806,13 +821,19 @@ export class Civilization {
     // Follow one connected coast; each additional tile touches this project or existing land.
     const angle=this.random()*Math.PI*2;
     frontier.sort((a,b)=>(b.x*Math.cos(angle)+b.y*Math.sin(angle))-(a.x*Math.cos(angle)+a.y*Math.sin(angle)));
-    const picked=[frontier[0]];
+    const picked=[frontier[0]],order=new Map([...this.tiles.values()].map((t,i)=>[t,i]));
     let isArtificial=this.era===4 && this.projectCount%4===3 && batch>=3;
     while(picked.length<batch) {
-      const candidate=[...this.tiles.values()].filter(t=>t.kind==='water' && !t.building && !this.inHarborBasin(t) && !t.naturalBay && !picked.includes(t) && (ambition||!neighbors(t).some(([x,y])=>this.tile(x,y)?.protectedCoast)) && neighbors(t).some(([x,y])=>picked.includes(this.tile(x,y))) && (!isArtificial || !neighbors(t).some(([x,y])=>this.tile(x,y)?.kind==='land'))).sort((a,b)=>{
-        const distance=t=>Math.abs(t.x-picked[0].x)+Math.abs(t.y-picked[0].y)+Math.hypot(t.x,t.y)*.5;
-        return distance(a)-distance(b);
-      })[0];
+      // The nearest fitting water next to what was picked; the first in map order wins a tie.
+      let candidate=null,nearest=Infinity;
+      for(const beside of picked)for(const [bx,by] of neighbors(beside)){
+        const t=this.tile(bx,by);
+        if(!t||t.kind!=='water'||t.building||t.naturalBay||picked.includes(t))continue;
+        const distance=Math.abs(t.x-picked[0].x)+Math.abs(t.y-picked[0].y)+Math.hypot(t.x,t.y)*.5;
+        if(distance>nearest||distance===nearest&&(t===candidate||order.get(t)>order.get(candidate)))continue;
+        if(this.inHarborBasin(t)||!ambition&&neighbors(t).some(([x,y])=>this.tile(x,y)?.protectedCoast)||isArtificial&&neighbors(t).some(([x,y])=>this.tile(x,y)?.kind==='land'))continue;
+        candidate=t;nearest=distance;
+      }
       if(!candidate){
         if(isArtificial && picked.length===1){isArtificial=false;continue;}
         break;

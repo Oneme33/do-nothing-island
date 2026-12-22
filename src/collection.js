@@ -2,6 +2,7 @@ import {ENDINGS} from './story.js';
 import {CHALLENGE_CATALOG} from './challenges.js';
 import {nl} from './language.js';
 import {TREASURE_CATALOG} from './coast.js';
+import {QUIET_CATALOG} from './quiet.js';
 
 export const COLLECTION_STORAGE_KEY='do-nothing-island-collection-v1';
 const endingHints={artists:'Een eiland vol beroemde makers kiest misschien voor de kunst.',funfair:'Wie houdt van dieren, draaimolens en feest…',seafarers:'Bezoekers, buren en veerboten verbinden een eiland met de wereld.',independent:'Soms is blijven kijken genoeg.',sanctuary:'Misschien hoeft vooruitgang niet alles te vullen.',miracles:'Wat als de hemel deel van de begroting wordt?',fortress:'Een onrustige grond laat sporen in een cultuur.',phoenix:'As kan het begin van iets moois zijn.',retreat:'Een stap terug kan ook een toekomst zijn.','last-drop':'Er bestaat een grens aan winnen van de zee.'};
@@ -32,9 +33,10 @@ export const COLLECTION_CATALOG=[
  {id:'intervention:many',group:'interventions',title:'De hand die bleef',description:'Vijfentwintig ingrepen later is de Hand geen bezoek meer, maar een weerbericht met meningen.',hint:'Blijf je wel eens vaker dan je van plan was?'},
  ...SECRET_CATALOG.map(secret=>({...secret,id:`secret:${secret.discovery}`,group:'secrets'})),
  ...TREASURE_CATALOG.map(t=>({id:`treasure:${t.id}`,group:'treasures',title:t.title,description:t.description,hint:t.hint})),
+ ...QUIET_CATALOG.map(({id,title,description,hint})=>({id:`quiet:${id}`,group:'quiet',title,description,hint})),
  ...CHALLENGE_CATALOG.map(goal=>({id:`challenge:${goal.id}`,group:'challenges',title:goal.title,description:goal.description,hint:goal.experiment?'Een ongewoon idee van een eiland wacht op uitvoering.':'Sommige eilanden hebben een klein extra idee. Zoek hun uitdagingen op.'}))
 ];
-export const COLLECTION_GROUPS={endings:'Eindes',moments:'Bijzondere momenten',interventions:'Jouw ingrepen',challenges:'Uitdagingen',secrets:'Geheimen',treasures:'Schatten'};
+export const COLLECTION_GROUPS={endings:'Eindes',moments:'Bijzondere momenten',interventions:'Jouw ingrepen',challenges:'Uitdagingen',secrets:'Geheimen',treasures:'Schatten',quiet:'Stille gasten'};
 const validCollectionRecord=r=>r&&Number.isInteger(r.seed)&&r.seed>=0&&r.seed<=0xffffffff&&Number.isInteger(r.year)&&r.year>=1;
 export function readCollection(raw){
  const result={version:1,entries:{}};let parsed;

@@ -24,7 +24,7 @@ Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden ui
 
 - [x] **11.6 ★ Vaste delen niet steeds opnieuw tekenen.** *(groot)* Elk beeld wordt nu het hele eiland opnieuw getekend. Grond, wegen, kust en rivier in een tussenbeeld bewaren en alleen verversen als er iets verandert; daarna hetzelfde voor gebouwen. Vervangt 10.5. → *Klaar: `src/layers.js`. Grond en kust in twee tussenbeelden, huizen/akkers/bomen als losse plaatjes; rook, golven, bladeren en mensen blijven live. Laat eiland op nagebootste trage telefoon van 65 naar 25 ms per beeld, desktop van 14 naar 5 ms. Hoogstens 0,1% van de pixels wijkt zichtbaar af van de oude tekenwijze.*
   *Nu gemeten:* laat eiland op desktop ongeveer 50 beelden per seconde, op een nagebootste tragere telefoon ongeveer 14 (jaar 908: 27). *Doel:* 60 en minstens 30. Ook op een echte telefoon controleren.
-- [ ] **11.7 Geen hapering bij 10×.** *(middel)* Eén jaar doorrekenen kost laat in het spel soms 20 tot 28 milliseconden, meer dan een heel beeld. De zwaarste stappen opsporen en over meerdere beelden verdelen.
+- [x] **11.7 Geen hapering bij 10×.** *(middel)* Eén jaar doorrekenen kost laat in het spel soms 20 tot 28 milliseconden, meer dan een heel beeld. De zwaarste stappen opsporen en over meerdere beelden verdelen. → *Klaar: tegels opzoeken en wegen leggen gaat veel sneller, zonder dat er één uitkomst verandert (zes eilanden stap voor stap vergeleken). Zwaarste jaar van 29 naar 14 ms; op 10× op desktop nog 6 van de 894 beelden te laat.*
 - [x] **11.8 Zachte camera.** *(klein)* Slepen met uitloop, zoomen naar de plek onder je vinger of muis, en een zachte rem aan de rand in plaats van een harde stop. → *Klaar: uitloop na slepen, zoomen en knijpen houdt de plek onder muis of vingers vast (ook verschuiven met twee vingers), de rand veert mee, en een trackpad zoomt niet meer met sprongen.*
 
 ### C. Mooier
@@ -36,9 +36,9 @@ Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden ui
 
 ### D. Leuker
 
-- [ ] **11.13 ★ De stilte lokt.** *(middel)* Het hart van het spel: hoe langer je niets aanraakt, hoe meer het eiland durft. Na één minuut een hert aan de bosrand, na drie een vos op het plein, na vijf zeehonden op het strand, na tien het bestaande zeldzame moment. Eén aanraking en ze schieten weg. Wat je zag, komt in de verzameling.
-- [ ] **11.14 ★ Loop een dagje mee.** *(middel)* Tik op een bewoner: de camera loopt mee en een klein kaartje toont naam, beroep en een gedachte. Soms is het een nazaat van de eerste familie. Vervangt 10.2.
-- [ ] **11.15 Alles reageert een beetje.** *(middel)* Een boom ritselt en er vliegen vogels op, de kerkklok luidt en mensen kijken omhoog, een bootje deint, een koe kijkt je aan. Zonder gevolgen voor de keur. Vervangt 10.3.
+- [x] **11.13 ★ De stilte lokt.** *(middel)* Het hart van het spel: hoe langer je niets aanraakt, hoe meer het eiland durft. Na één minuut een hert aan de bosrand, na drie een vos op het plein, na vijf zeehonden op het strand, na tien het bestaande zeldzame moment. Eén aanraking en ze schieten weg. Wat je zag, komt in de verzameling. → *Klaar: `src/quiet.js`. Hert met kalf na 1 minuut, vos na 3, zeehonden na 5, en het bestaande moment na 10. Ze kiezen elke keer een andere open plek in beeld. Nieuwe groep ‘Stille gasten’ in de verzameling; bij de eerste keer hoor je achteraf wat er stond. Pauze en een verborgen tabblad tellen niet als stilte.*
+- [x] **11.14 ★ Loop een dagje mee.** *(middel)* Tik op een bewoner: de camera loopt mee en een klein kaartje toont naam, beroep en een gedachte. Soms is het een nazaat van de eerste familie. Vervangt 10.2. → *Klaar: `src/resident.js`. Tik met het wensen-gereedschap op een bewoner; de camera loopt mee en een kaartje toont naam, beroep en gedachten bij de bestemming, het weer en het seizoen. Eén bewoner heeft de sleutel van het eerste huis. Slepen, Esc of het kruisje stopt.*
+- [x] **11.15 Alles reageert een beetje.** *(middel)* Een boom ritselt en er vliegen vogels op, de kerkklok luidt en mensen kijken omhoog, een bootje deint, een koe kijkt je aan. Zonder gevolgen voor de keur. Vervangt 10.3. → *Klaar: `src/react.js`. Met het wensen-gereedschap ritselen bomen en vliegen er vogels op, luidt de klok, klinkt er een antwoord uit huis, springt er een vis en geeft de berg een echo, elk met een eigen zacht geluid. Verandert niets aan het eiland of de keur.*
 - [ ] **11.16 ★ Flessenpost van je vorige eiland.** *(middel)* Er spoelt een fles aan met een briefje van de laatste nazaat van je vorige eiland. Bij helder weer zie je dat eiland als silhouet aan de horizon. Zo worden losse potjes één archipel.
 - [ ] **11.17 Elke eeuw één ding om te onthouden.** *(groot)* Vooral het middenstuk kan het gebruiken: de winter waarin de zee bevriest, het jaar van de verdwaalde walvis, de grote kaasruzie, de nacht zonder lantaarns. Per eiland een andere greep, zodat opnieuw spelen loont.
 - [ ] **11.18 Kleine seizoensgrappen.** *(klein per stuk)* Schaatsers op de slotgracht, een zandkasteel dat door de vloed wordt opgegeten, een vlieger vast in de oude boom. Vervangt 10.7.
@@ -49,7 +49,7 @@ Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden ui
 - [ ] **11.20 Je eiland in twintig seconden.** *(middel)* Aan het eind een versnelde terugblik van eerste hut tot laatste jaar, te bewaren als filmpje.
 - [ ] **11.21 Warmer geluid.** *(middel)* Rondere klanken, een stillere nacht en geluid dat past bij waar je kijkt: strand, markt of bos. Vervangt 10.4.
 - [ ] **11.22 Ansichtkaarten met een stijl.** *(middel)* Polaroid, miniatuureffect en een oude zeekaart in sepia. Vervangt 10.6.
-- [ ] **11.23 Mooie voorvertoning bij delen.** *(klein)* Een gedeelde link heeft nu geen afbeelding of titelkaart. Eén goede eilandfoto met titel toevoegen.
+- [x] **11.23 Mooie voorvertoning bij delen.** *(klein)* Een gedeelde link heeft nu geen afbeelding of titelkaart. Eén goede eilandfoto met titel toevoegen. → *Klaar: `share.jpg` (1200×630, een echt eiland uit het spel) met titel en omschrijving in de pagina. Werkt pas als deze versie online staat.*
 
 ### Voorgestelde volgorde
 

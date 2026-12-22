@@ -16,6 +16,10 @@ import {islandIdentity,flagSVG} from './identity.js';
 import {makePostcard,makeEndCard,downloadCanvas} from './postcard.js';
 import {DAY_SECONDS} from './daylight.js';
 import {feelings} from './feel.js';
+import {react} from './react.js';
+import {isPasture,grazerOn} from './animals.js';
+import {residentOf,thoughtFor} from './resident.js';
+import {advanceQuiet,QUIET_CATALOG} from './quiet.js';
 import {WEATHER,weatherActive} from './weather.js';
 import {COMMISSIONS,ensureCommissions,placeCommission,canCommission} from './commissions.js';
 import {ensureWishes,dismissWish,WISH_OUTCOMES,canHelpWish,helpActiveWish} from './wishes.js';
@@ -76,7 +80,7 @@ function renderCollection(){
   const total=COLLECTION_CATALOG.length,found=Object.keys(collection.entries).length;
   $('collection-progress').textContent=`${found} van ${total} vondsten`;
   $('collection-storage').textContent=collectionStorageAvailable?'Bewaard in deze browser, over al je eilanden heen. Nieuw eiland en Herstel vorig eiland wissen je vondsten niet.':'Bewaren lukt hier niet. Deze verzameling blijft tijdens dit bezoek in het geheugen.';
-  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z'};
+  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21'};
   $('collection-groups').replaceChildren(...Object.entries(COLLECTION_GROUPS).map(([group,label])=>{
     const section=document.createElement('section'),heading=document.createElement('h3'),list=document.createElement('ol'),items=COLLECTION_CATALOG.filter(item=>item.group===group);
     heading.textContent=`${label} · ${items.filter(item=>collection.entries[item.id]).length} / ${items.length}`;list.className='collection-grid';
@@ -312,9 +316,44 @@ window.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')
 const autoZoomOn=()=>sim.config.autoZoom??!(typeof window!=='undefined'&&window.innerWidth<700);
 function maybeDive(x,y,important=false){
   const now=performance.now();
-  if(!autoZoomOn()||tour||photoOn||paused||renderer.reduced||otherDialogOpen()||now-lastUserActivity<20000||!important&&now-lastDive<90000)return;
+  if(!autoZoomOn()||tour||photoOn||renderer.follow||paused||renderer.reduced||otherDialogOpen()||now-lastUserActivity<20000||!important&&now-lastDive<90000)return;
   lastDive=now;renderer.dive(x,y,6);
 }
+// Stillness only counts while the island is really on show; a paused or hidden island teaches the deer nothing.
+let quietSeen=[],quietAt=performance.now();
+function meetQuietly(id){
+  sim.collectionRecords??={};const first=!collection.entries[`quiet:${id}`];
+  if(!Number.isInteger(sim.collectionRecords[`quiet:${id}`]))sim.collectionRecords[`quiet:${id}`]=sim.year;
+  syncCollection();return first;
+}
+function watchQuiet(now,modal){
+  const gap=now-quietAt;quietAt=now;
+  if(gap>1500||paused||modal||photoOn||document.hidden||sim.ending||cinemaActive())idleSince=Math.min(now,idleSince+gap);
+  const still=sim.ending||cinemaActive()?0:(now-idleSince)/1000;
+  for(const id of advanceQuiet(renderer,still))if(meetQuietly(id))quietSeen.push(id);
+  // What you missed by looking away is told afterwards, once.
+  if(quietSeen.length&&still<1&&!modal){const guest=QUIET_CATALOG.find(q=>q.id===quietSeen.at(-1));quietSeen=[];if(guest?.seen)showToast(guest.seen,5200);}
+}
+// Walk along with one resident: the camera keeps up and a small card tells who it is and what they are thinking.
+let companion=null;
+function walkAlong(index){
+  renderer.followWalker(index);inspectionPinned=false;$('tile-inspector').hidden=true;
+  companion={person:residentOf(sim,index),turn:-1,stage:'',at:-Infinity};
+  $('resident-name').textContent=`${companion.person.name} ${companion.person.lastName}`;$('resident-trade').textContent=sentenceCase(companion.person.occupation);$('resident-bond').textContent=companion.person.bond;
+  $('resident-card').hidden=false;advanceCompanion(performance.now());
+}
+function advanceCompanion(now){
+  if(!companion)return;
+  if(!renderer.follow||sim.ending||cinemaActive()||tour){renderer.follow=null;companion=null;$('resident-card').hidden=true;return;}
+  const step=renderer.follow.step||renderer.sampleWalker(companion.person.index),stage=step?.stage==='inside'?'inside':step?.stage==='leaving'?'leaving':'out';
+  // A new thought every nine seconds, or as soon as they step in or out of a door.
+  if(now-companion.at<9000&&(stage===companion.stage||stage==='out'))return;
+  companion.at=now;companion.stage=stage;companion.turn++;
+  const thought=thoughtFor(sim,step,{turn:companion.turn,light:renderer.light,index:companion.person.index});
+  const aside=stage==='inside'?`${companion.person.name} ${thought}`:companion.turn%5===4?sentenceCase(`${companion.person.quirk}.`):'';
+  $('resident-thought').classList.toggle('is-thought',!aside);$('resident-thought').textContent=aside||thought;
+}
+$('resident-close').addEventListener('click',()=>{renderer.recenter();advanceCompanion(performance.now());});
 function announceAge(){
   const age=sim.age;if(shownAge===null||sim.ending){shownAge=age.id;return;}
   if(age.id===shownAge)return;shownAge=age.id;if(!AGE_LINES[age.id])return;
@@ -525,8 +564,9 @@ function frame(now){
   }
   advanceTour(now);offerGift();
   if(!paused&&!modal&&!document.hidden&&!sim.ending&&!cinemaActive()){sim.watch??={total:0,slow:0};sim.watch.total+=dt;if(speed===1)sim.watch.slow+=dt;}
+  watchQuiet(now,modal);advanceCompanion(now);
   // Doing truly nothing for ten minutes is rewarded with something rare.
-  if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
+  if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
   if(soundscape?.enabled&&now-soundAt>400){soundAt=now;soundscape.update({era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
   if(cinemaActive()&&!touring()&&!paused&&!modal&&!document.hidden){if(advanceCinema(sim,dt))completeCinema();else updateCinemaUI();}
   if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type!=='gift'&&signal.moment)maybeDive(signal.x,signal.y,true);if(signal.moment){soundscape?.play(signal.moment.sound);showToast(signal.moment.text,5200);}}sim.signals=[];}
@@ -725,9 +765,14 @@ $('wish-help').addEventListener('click',()=>{
   $('book-dialog').close();const point=renderer.point(wish.x,wish.y);showIntervention(point.x,point.y);
 });
 let drag=null,keyCursor=null;
+// Looking around tickles a little: leaves rustle, a bell rings, a fish jumps. It never counts as an intervention.
+function tickle(at,x,y){
+  const tile=sim.tile(at.x,at.y),sound=react(renderer,tile,{x:(x-renderer.origin.x)/renderer.zoom,y:(y-renderer.origin.y)/renderer.zoom},t=>isPasture(t)&&grazerOn(t,sim.year));
+  if(!sound)return;renderer.needsDraw=true;soundscape?.play(sound);if(sound==='splash')renderer.ripple(x,y);
+}
 function actOnTile(tile){
   if(cinemaActive()||sim.ending)return;
-  if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));}return;}
+  if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{const at=renderer.point(tile.x,tile.y);inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));tickle(tile,at.x,at.y);}return;}
   sim.interfere(tile.x,tile.y,interferenceMode);const point=renderer.point(tile.x,tile.y);showIntervention(point.x,point.y);inspectTile(sim.tile(tile.x,tile.y));
 }
 // Two fingers zoom and move the island at the point between them; one finger keeps dragging and tapping as before.
@@ -757,6 +802,7 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
   const r=canvas.getBoundingClientRect();renderer.hover=renderer.pick(e.clientX-r.left,e.clientY-r.top);
+  if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(interferenceMode==='help'||interferenceMode==='look')&&renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null?'pointer':'';
   inspectionPinned=false;
   {inspectTile(sim.tile(renderer.hover.x,renderer.hover.y));const panel=$('tile-inspector');panel.style.left=`${Math.min(r.width-230,e.clientX-r.left+16)}px`;panel.style.top=`${Math.min(r.height-60,e.clientY-r.top+18)}px`;}
   if(!drag||touches.size>1)return;
@@ -776,7 +822,8 @@ canvas.addEventListener('pointerup',e=>{
     if(cinemaActive()){cheerCinema();renderer.ripple(x,y);drag=null;return;}
     if(commissionChoice){const t=sim.tile(tile.x,tile.y);if(canCommission(sim,t)&&placeCommission(sim,commissionChoice,tile.x,tile.y)){showToast(`De bouwers beginnen aan je ${COMMISSIONS[commissionChoice].name.toLowerCase()}.`,3200);commissionChoice=null;chooseMode('nudge');dirtyHistory=true;updateUI();save();}else showToast('Daar kan het niet. Kies een vrije plek, of een boom, bos, park, tuin of akker.',2800);drag=null;return;}
     if(renderer.pickWishResident(x,y)){openWishes();drag=null;return;}
-    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));}drag=null;return;}
+    if(interferenceMode==='help'||interferenceMode==='look'){const walker=renderer.pickWalker(x,y,e.pointerType==='touch'?17:10);if(walker!==null&&walker!==renderer.follow?.index){walkAlong(walker);drag=null;return;}}
+    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));tickle(tile,x,y);}drag=null;return;}
     if(sim.ending){showToast("Hun verhaal is klaar. Open het naschrift om vrij verder te spelen.");drag=null;return;}
     sim.interfere(tile.x,tile.y,interferenceMode);
     showIntervention(x,y);
@@ -793,6 +840,7 @@ canvas.addEventListener('wheel',e=>{
 },{passive:false});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,button') || otherDialogOpen())return;
+  if(e.key==='Escape'&&renderer.follow)renderer.recenter();
   if(e.code==='Space'){e.preventDefault();togglePause();}
   if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();setPhotoMode(!photoOn);}
   if(e.key==='+'||e.key==='=')zoomMiddle(1.15);
