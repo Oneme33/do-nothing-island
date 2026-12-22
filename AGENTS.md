@@ -40,3 +40,9 @@
 - Portfolio: `scripts/update-portfolio.py` plaatst Doe Niks Eiland als eerste onder persoonlijke projecten, vóór Film Atlas. Backup server: `~/audit/dni-portfolio-20261102/index-before.html`.
 - Validatie: volledige suite 210/210; laatste taaltests 4/4 en app/bundelcontroles 6/6. Browser: Engelse bediening en verhaal, terugschakelen naar Nederlands en logo gecontroleerd.
 - Vuurtorenlicht: vaste lichtbundelhoogte vervangen door dezelfde schaal en groeifactor als de toren (`daylight.js`). Gerichte regressie vergelijkt de werkelijk getekende lantaarn met het bundelbegin tijdens groei, pannen en zoomen; 8 dag/nachtcontroles geslaagd.
+
+## Ronde 11 (22 en 23-12-2026)
+- Nieuwe modules: `layers.js` (bewaarde tekeningen tussen beelden), `quiet.js`, `bottle.js`, `homes.js`, `fields.js`, `people.js`, `daytime.js`, `pranks.js`, `shore.js`, `centuries.js`, `filmlog.js`, `timelapse.js`. Een nieuwe module hoort ook in de vaste volgorde in `scripts/build.mjs`; de build stopt bij dubbele namen op het hoogste niveau.
+- Wat in een bewaarde tekening verandert, moet in de sleutel staan: `season`/`groundSignature` in `layers.js`. Anders blijft het oude beeld staan.
+- Versiering gebruikt een eigen hash of `r.time`, nooit het toeval van de simulatie. Controle: zelfde seed voor en na geeft dezelfde bevolking en hetzelfde einde.
+- Eeuwmomenten veranderen tijdelijk het licht via `centuryLight`; het filmpje tekent een kopie van het eiland zonder latere gebeurtenissen.

@@ -78,6 +78,7 @@ export function drawDaylight(r,light){
    for(const t of r.visibleTiles||[]){
    if(t.kind!=='land')continue;const p=r.p(t.x,t.y);
    if(t.building==='lighthouse'){
+    if(r.lightsOut)continue;
     // A slow sweep of light over the sea; the beam is a soft wedge from the lantern room.
     const angle=(r.dayClock*.8)%DAY_TAU,x=p.x,y=p.y-2+LIGHTHOUSE_LANTERN_Y*LIGHTHOUSE_SCALE*buildingGrowthScale(r.sim.year,t),len=280,spread=.12;
     c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(angle-spread)*len,y+Math.sin(angle-spread)*len*.5);c.lineTo(x+Math.cos(angle+spread)*len,y+Math.sin(angle+spread)*len*.5);c.closePath();
@@ -89,11 +90,12 @@ export function drawDaylight(r,light){
   }
   // Only real windows and real lamp posts light up: their shapes were recorded while the island was drawn.
   c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';
-  for(const w of r.litWindows||[]){if((!w.grand&&windowHidden(r.sim,w))||lightBlocked(r,w))continue;c.beginPath();w.points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=`rgba(255,214,130,${(.85*d).toFixed(3)})`;c.fill();}
+  // One night without a single lamp.
+  if(!r.lightsOut)for(const w of r.litWindows||[]){if((!w.grand&&windowHidden(r.sim,w))||lightBlocked(r,w))continue;c.beginPath();w.points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=`rgba(255,214,130,${(.85*d).toFixed(3)})`;c.fill();}
   c.globalCompositeOperation='lighter';
   // Glowing lava stays bright in the dark.
   for(const l of r.litLava||[]){glow(l.x,l.y,16*l.scale,8*l.scale,`rgba(255,110,40,${(.32*d).toFixed(3)})`);glow(l.x,l.y,5*l.scale,2.6*l.scale,`rgba(255,190,90,${(.75*d).toFixed(3)})`);}
-  for(const l of r.litLamps||[]){if(l.tile&&lightHidden(r.sim,l.tile))continue;if(lightBlocked(r,{baseY:l.baseY??l.y,points:[[l.x,l.y]]}))continue;glow(l.x,l.y,9*l.scale,6*l.scale,`rgba(255,215,150,${(.16*d).toFixed(3)})`);glow(l.x,l.y,2.2*l.scale,2*l.scale,`rgba(255,236,180,${(.7*d).toFixed(3)})`);}
+  if(!r.lightsOut)for(const l of r.litLamps||[]){if(l.tile&&lightHidden(r.sim,l.tile))continue;if(lightBlocked(r,{baseY:l.baseY??l.y,points:[[l.x,l.y]]}))continue;glow(l.x,l.y,9*l.scale,6*l.scale,`rgba(255,215,150,${(.16*d).toFixed(3)})`);glow(l.x,l.y,2.2*l.scale,2*l.scale,`rgba(255,236,180,${(.7*d).toFixed(3)})`);}
  }
  c.restore();
 }

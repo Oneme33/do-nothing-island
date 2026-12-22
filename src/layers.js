@@ -2,6 +2,7 @@
 // houses, fields and trees are kept as small pictures. Everything that moves (smoke, waves, falling leaves, people)
 // is drawn live on top. When a picture is missing, the renderer simply draws the real thing, so nothing ever lacks.
 
+import {seaFrozen} from './centuries.js';
 import {shakeOf} from './react.js';
 import {awakeHome} from './daytime.js';
 // How far each kind of building reaches around its spot, in island units: left, top, right, bottom.
@@ -37,7 +38,7 @@ export class LayerCache{
   this.painted=0;this.spent=0;
   const epoch=`${s.year}|${s.interferences}|${s.history.length}|${s.tiles.size}`;
   this.fresh=epoch!==this.epoch;this.epoch=epoch;
-  this.season=[L.autumn,L.winter,L.spring,L.summer].map(n=>Math.round((n||0)*32)).join('|')+(tulips(s)?'|t':'');
+  this.season=[L.autumn,L.winter,L.spring,L.summer].map(n=>Math.round((n||0)*32)).join('|')+(tulips(s)?'|t':'')+(seaFrozen(r)?'|i':'');
   this.limit=(r.width<700?48:120)*MEGABYTE;
   if(this.frame%180===0)this.evict(180);
  }
@@ -160,7 +161,7 @@ export class LayerCache{
    this.ground=`${h}|${s.era}|${s.power>0}|${year>=120}|${year>=1250}|${year>=1750}|${year>=1950}|${year>=1980}|${court?`${court.x},${court.y}`:''}|${river?.tiles?.length||0}|${river?.branches?.length||0}|${s.islets?.linked??''}`;
   }
   const L=r.light;
-  return `${this.ground}|${Math.round((L.autumn||0)*48)}|${Math.round((L.winter||0)*48)}|${r.showDistricts}|${r.showHistory?`${r.historySnapshot?.year??'natural'}|${year}`:''}`;
+  return `${this.ground}|${Math.round((L.autumn||0)*48)}|${Math.round((L.winter||0)*48)}|${r.showDistricts}|${seaFrozen(r)}|${r.showHistory?`${r.historySnapshot?.year??'natural'}|${year}`:''}`;
  }
 }
 const offGrid=n=>Math.abs(n-Math.round(n))>.06;

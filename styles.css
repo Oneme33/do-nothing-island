@@ -391,3 +391,9 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 .album-photo{font-size:13px;min-height:40px;padding:8px 18px;margin:0 0 14px;border-radius:20px;background:#dfe9c9;border:1px solid #c3d1a8;color:#3f5536;cursor:pointer}
 @media(pointer:coarse){.photo-bar button{min-height:44px;font-size:12px}.album-photo{min-height:44px}}
 .island-window.photo-mode .interference-buttons,.island-window.photo-mode .timeline{opacity:0;pointer-events:none}
+
+/* Twenty seconds of island. */
+.film-dialog{width:min(1040px,calc(100% - 24px));max-width:none;padding:14px;background:#fbf7e9;border:1px solid #ddd2b0;border-radius:12px}
+.film-dialog canvas{display:block;width:100%;height:auto;border-radius:6px;background:#cbdedb}
+.film-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.film-actions button:disabled{opacity:.5;cursor:default}

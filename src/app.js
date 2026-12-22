@@ -20,6 +20,8 @@ import {react} from './react.js';
 import {ARCHIPELAGO_KEY,readArchipelago,addToArchipelago,meetNeighbour,letterLines,bottleWaiting,openBottle,pickBottle,pickNeighbour} from './bottle.js';
 import {grazerOn} from './animals.js';
 import {isPasture} from './fields.js';
+import {filmReady,FILM_SECONDS} from './filmlog.js';
+import {IslandFilm,filmRecorder} from './timelapse.js';
 import {awakeHome} from './daytime.js';
 import {residentOf,thoughtFor} from './resident.js';
 import {advanceQuiet,QUIET_CATALOG} from './quiet.js';
@@ -83,7 +85,7 @@ function renderCollection(){
   const total=COLLECTION_CATALOG.length,found=Object.keys(collection.entries).length;
   $('collection-progress').textContent=`${found} van ${total} vondsten`;
   $('collection-storage').textContent=collectionStorageAvailable?'Bewaard in deze browser, over al je eilanden heen. Nieuw eiland en Herstel vorig eiland wissen je vondsten niet.':'Bewaren lukt hier niet. Deze verzameling blijft tijdens dit bezoek in het geheugen.';
-  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21'};
+  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21',centuries:'M6 3 H18 M6 21 H18 M7 3 V7 L12 12 7 17 V21 M17 3 V7 L12 12 17 17 V21'};
   $('collection-groups').replaceChildren(...Object.entries(COLLECTION_GROUPS).map(([group,label])=>{
     const section=document.createElement('section'),heading=document.createElement('h3'),list=document.createElement('ol'),items=COLLECTION_CATALOG.filter(item=>item.group===group);
     heading.textContent=`${label} · ${items.filter(item=>collection.entries[item.id]).length} / ${items.length}`;list.className='collection-grid';
@@ -666,6 +668,24 @@ function setCardStyle(n){cardStyle=(n+CARD_STYLES.length)%CARD_STYLES.length;con
 $('photo-style').addEventListener('click',()=>setCardStyle(cardStyle+1));
 $('photo-save').addEventListener('click',()=>{try{const id=islandIdentity(sim),style=CARD_STYLES[cardStyle].id;downloadCanvas(makeStyledCard(style,canvas,{identity:id,year:sim.year,line:`${Math.floor(sim.population).toLocaleString('nl-NL')} inwoners · ${nl(sim.age.name)}`}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-jaar-${sim.year}${style==='card'?'':'-'+style}.png`);showToast('Ansichtkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
 $('album-photo').addEventListener('click',()=>{for(const d of document.querySelectorAll('dialog'))if(d.open)d.close();setPhotoMode(true);});
+// The island in twenty seconds. The first showing is filmed, so it can be kept.
+let film=null,filmFile=null;
+function playFilm(){
+  if(film)stopFilm();
+  if(!filmReady(sim)){showToast('Er is nog te weinig gebeurd voor een film. Precies zoals het hoort.',3600);return;}
+  const small=window.innerWidth<700;let screening;
+  try{screening=new IslandFilm($('film-canvas'),Civilization.restore(sim.serialize()),small?{width:854,height:480}:{});}catch{showToast('Dit filmpje lukt niet in deze browser.');return;}
+  film={screening,recorder:filmFile?null:filmRecorder($('film-canvas')),from:null};$('film-save').disabled=!filmFile;if(!$('film-dialog').open)$('film-dialog').showModal();
+  const mine=film,show=now=>{if(film!==mine)return;mine.from??=now;const t=(now-mine.from)/1000;screening.draw(Math.min(FILM_SECONDS,t));
+    if(t<FILM_SECONDS){requestAnimationFrame(show);return;}
+    const recorder=mine.recorder;mine.recorder=null;recorder?.stop().then(blob=>{if(blob){filmFile={blob,extension:recorder.extension,name:`${islandIdentity(sim).name.replace(/\s+/g,'-').toLowerCase()}-in-20-seconden`};$('film-save').disabled=false;}});};
+  requestAnimationFrame(show);
+}
+function stopFilm(){const old=film;film=null;old?.recorder?.stop();old?.screening.close();}
+$('film-dialog').addEventListener('close',()=>{stopFilm();filmFile=null;});
+$('film-again').addEventListener('click',playFilm);
+$('film-save').addEventListener('click',()=>{if(!filmFile)return;const url=URL.createObjectURL(filmFile.blob),a=document.createElement('a');a.href=url;a.download=`${filmFile.name}.${filmFile.extension}`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);showToast('Filmpje bewaard.',2400);});
+for(const id of ['ending-film','album-film'])$(id).addEventListener('click',playFilm);
 function islandLink(){try{return `${location.origin}${location.pathname}?seed=${sim.seed}`;}catch{return `?seed=${sim.seed}`;}}
 $('ending-card').addEventListener('click',()=>{try{const id=islandIdentity(sim),o=sim.outcome||ENDINGS.independent,family=ensureFamily(sim),keur=currentScores(sim,o.scores),score=keur.total;
   const lines=creditsFor(sim);downloadCanvas(makeEndCard({identity:id,title:nl(o.title),quote:nl(o.quote),familyName:family.lastName,generations:family.generations.length,seed:sim.seed,year:o.year||sim.year,score,before:sim.snapshots[0]?.land,after:o.coast||sim.land.map(t=>`${t.x},${t.y}`),link:islandLink(),photo:canvas,keur,awards:lines.filter(l=>l.kind==='award'),stats:lines.filter(l=>l.kind==='stat')}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-eindkaart.png`);showToast('Eindkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});

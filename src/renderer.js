@@ -12,6 +12,7 @@ import {drawWeather} from './weatherfx.js';
 import {drawOverseas} from './visitors.js';
 import {drawIslets,drawCauseway} from './islets.js';
 import {drawFamous} from './famous.js';
+import {centuryLight,centuryNow,seaFrozen,drawSeaIce,drawCenturies,drawCenturySky} from './centuries.js';
 import {drawMedieval,tulipTime,CATHEDRAL_YEARS} from './medieval.js';
 import {drawHazards} from './hazards.js';
 import {squareRole} from './square.js';
@@ -162,7 +163,7 @@ export class IslandRenderer {
     const dt=Math.max(0,Math.min(.08,(now-this.lastFrame)/1000||.016));this.lastFrame=now;
     if(!this.reduced) this.time+=dt;
     if(!this.paused)this.dayClock+=clockDt*Math.min(4,Math.max(1,this.daySpeed||1));
-    this.light=daylightAt(this.dayClock,this.dayNight!==false);
+    this.light=centuryLight(this,daylightAt(this.dayClock,this.dayNight!==false),dt);
     if(!this.reduced && !this.paused)this.activityTime+=dt*Math.min(5,Math.max(.5,this.activityRate));
     if(!this.reduced && !this.paused && this.sim.power>0 && !this.sim.storm)this.wheelTime+=dt*Math.min(3,Math.max(.5,this.activityRate));
     for(const effect of this.effects)effect.elapsed+=dt;
@@ -240,7 +241,7 @@ export class IslandRenderer {
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>drawFolk(this,x,y,id,this.figureAt(id),right));drawPranks(this);drawCoastExtras(this);}
     drawInterventionFx(this);
     if(!this.interacting){drawAnimals(this);drawSeasonal(this);drawFestive(this);}
-    drawOverseas(this);drawFamous(this);drawMedieval(this);drawHazards(this);this.giftMarkers();
+    drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
     if(!this.interacting){this.drawVisitors();drawLifeWorld(this);}
     drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
@@ -251,7 +252,7 @@ export class IslandRenderer {
     if(this.hover){
       for(const t of land){const distance=Math.abs(t.x-this.hover.x)+Math.abs(t.y-this.hover.y);if(distance<=(['rain','rumble'].includes(this.mode)?2:0)){const p=this.p(t.x,t.y);this.diamond(p.x,p.y-1,23,11.5,this.mode==='rumble'?'#d39a6c22':'#ffffff22',this.mode==='rain'?'#e9f4e8aa':'#f9f9dbaa');}}
     }
-    if(!this.interacting){this.drawBoats();drawSeaLife(this);}
+    if(!this.interacting&&!seaFrozen(this)){this.drawBoats();drawSeaLife(this);}
     drawBottle(this);
     if(!this.interacting)drawMorningMist(this);
     c.restore();
@@ -261,7 +262,7 @@ export class IslandRenderer {
     drawWeather(this);
     drawSummerSun(this);
     drawDaylight(this,this.light);
-    drawNightLife(this);
+    drawNightLife(this);drawCenturySky(this);
     drawFestivities(this);drawIdleEvent(this);
     if(!this.quiet)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
@@ -273,7 +274,7 @@ export class IslandRenderer {
   // live between the two kept pictures; the ground then covers them where the land is in front.
   drawTerrain(sorted,{minX,maxX,minY,maxY}){
     const kept=this.kept,isle=this.sim.islets?.linked!=null?this.sim.islets.list[this.sim.islets.linked]:null,far=isle&&this.p(isle.x,isle.y);
-    const bounds={x0:Math.min(minX,far?far.x:minX)-95,x1:Math.max(maxX,far?far.x:maxX)+95,y0:Math.min(minY,far?far.y:minY)-55,y1:Math.max(maxY,far?far.y:maxY)+55};
+    const ice=seaFrozen(this)?36:0,bounds={x0:Math.min(minX,far?far.x:minX)-95-ice,x1:Math.max(maxX,far?far.x:maxX)+95+ice,y0:Math.min(minY,far?far.y:minY)-55-ice,y1:Math.max(maxY,far?far.y:maxY)+55+ice};
     const signature=kept.on?kept.groundSignature():'';
     if(kept.on&&(this.coastSignature!==signature||this.coastSim!==this.sim)){this.coastSignature=signature;this.coastSim=this.sim;this.coastTiles=sorted.filter(t=>onShore(this.sim,t));}
     const shore=()=>{this.drawShallows();for(const t of this.coastTiles)this.drawShore(t,'sand');};
@@ -283,7 +284,7 @@ export class IslandRenderer {
       for(const t of this.coastTiles)drawReeds(this,t);
     };
     if(kept.on&&kept.layer('shore',signature,bounds,shore)){
-      for(const t of this.coastTiles)if(kept.inView(t))this.drawShore(t,'waves');
+      if(!seaFrozen(this))for(const t of this.coastTiles)if(kept.inView(t))this.drawShore(t,'waves');
       if(!kept.layer('ground',signature,bounds,ground))ground();
       return;
     }
@@ -294,7 +295,7 @@ export class IslandRenderer {
   }
   drawShallows(){
     // Shore water is derived from current geography, so the coast follows every project.
-    drawShallowWater(this);
+    drawShallowWater(this);if(seaFrozen(this))drawSeaIce(this);
     drawCauseway(this);
   }
   drawFlatLand(sorted){
@@ -1959,7 +1960,7 @@ export class IslandRenderer {
     this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);
   }
   // At night most people are home; whoever you walk along with simply keeps going.
-  indoors(index){return this.follow?.index!==index&&hash(index*3+1,17)>streetLife(this.light?.phase??.5);}
+  indoors(index){return this.follow?.index!==index&&(centuryNow(this.sim)==='nothing-day'||hash(index*3+1,17)>streetLife(this.light?.phase??.5));}
   // How a resident looks is settled for as long as they live here.
   figureAt(index){
     const life=Math.floor((this.sim.year-1)/48);if(this.figureSim!==this.sim||this.figureLife!==life){this.figureSim=this.sim;this.figureLife=life;this.figures=new Map();}

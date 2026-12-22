@@ -15,9 +15,11 @@ import {advanceVisitors} from './visitors.js';
 import {advanceIslets} from './islets.js';
 import {advanceFamous,advanceDigs} from './famous.js';
 import {advanceMedieval} from './medieval.js';
+import {advanceCenturies} from './centuries.js';
 import {lavaFlow,registerHit,advanceHazards} from './hazards.js';
 import {ensureOrigin} from './origin.js';
 import {keepsView} from './homes.js';
+import {recordFilm} from './filmlog.js';
 import { ensureStory, eventPriority, rememberIntervention, advanceEconomy, advanceEnvironment, growEstate, advanceCivicStory, advanceFinale, finishStory, captureSnapshot, districtFor } from './story.js';
 export const SAVE_VERSION = 1;
 // New islands sit in a 29×29 sea; the natural island stays within the original 25×25, so the extra sea is room for polders.
@@ -337,6 +339,7 @@ export class Civilization {
   }
   tick() {
     if(this.ending) return;
+    recordFilm(this);
     this.year++;
     for(const tile of this.tiles.values())if(tile.futureBuilding&&this.year>=unlockYear(tile.futureBuilding)){
       tile.building=tile.futureBuilding==='tower'?this.homeTypeFor(tile):tile.futureBuilding;delete tile.futureBuilding;tile.architecture=this.age.id;tile.builtYear=this.year;
@@ -430,7 +433,7 @@ export class Civilization {
     if(this.year%9===4&&!this.storm)planDelight(this);
     if(this.year>=200&&this.year%10===7)reserveDelightGrounds(this);
     advanceMonuments(this);advanceWeather(this);advanceCommissions(this);
-    advanceVisitors(this);advanceIslets(this);advanceFamous(this);advanceDigs(this);advanceMedieval(this);advanceHazards(this);
+    advanceVisitors(this);advanceIslets(this);advanceFamous(this);advanceDigs(this);advanceCenturies(this);advanceMedieval(this);advanceHazards(this);
     if(this.pendingHit){registerHit(this,this.pendingHit.mode,this.tile(this.pendingHit.x,this.pendingHit.y));this.pendingHit=null;}
     if(this.year>=1955&&this.year%10===3)this.placeAirfield();
     if(this.year%50===21)for(const ch of this.land.filter(t=>t.building==='church'))this.claimGraveyard(ch);

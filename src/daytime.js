@@ -34,13 +34,17 @@ export function drawLongShadows(r){
 }
 // Thin sheets of mist lie on the water at dawn and drift off once the sun is up.
 export function drawMorningMist(r){
- const phase=r.light?.phase??.5,amount=mistAt(phase);if(amount<.02||r.sim.storm||!r.outline)return;
+ const phase=r.light?.phase??.5,thick=r.mood?.mist||0,amount=Math.max(mistAt(phase),thick*1.5);if(amount<.02||r.sim.storm||!r.outline)return;
  const c=r.ctx,o=r.outline,t=r.reduced?0:r.time,w=o.right-o.left,h=(o.bottom??o.top+w/2)-o.top,cx=(o.left+o.right)/2,cy=o.top+h/2;c.beginPath();
  for(let i=0;i<13;i++){
   const a=i/13*Math.PI*2+.3,out=1.02+timeHash(i,3)*.16,x=cx+Math.cos(a)*w*.5*out+Math.sin(t*.05+i*2)*16+(phase-.3)*160*(i%2?1:-1),y=cy+Math.sin(a)*h*.5*out;
   for(let k=0;k<3;k++){const rx=(46+timeHash(i,k)*40)*(k===1?1.25:.8),ry=3.6+timeHash(k,i)*3.4,ex=x+(k-1)*38,ey=y+(k-1)*3.4*(i%2?1:-1);c.moveTo(ex+rx,ey);c.ellipse(ex,ey,rx,ry,0,0,Math.PI*2);}
  }
  c.fillStyle=`rgba(246,248,243,${(.42*amount).toFixed(3)})`;c.fill('nonzero');
+ if(thick<.02)return;
+ // Once in a few centuries it lies over the whole village, in flat banks that drift past the roofs.
+ c.save();c.setTransform(r.dpr,0,0,r.dpr,0,0);c.fillStyle=`rgba(238,242,238,${(.34*thick).toFixed(3)})`;c.fillRect(0,0,r.width,r.height);c.restore();
+ for(const layer of [0,1]){c.beginPath();for(let i=layer;i<26;i+=2){const x=cx+((timeHash(i,11)+t*.004*(layer?1:-1)+9)%1-.5)*w*1.05,y=o.top-26+(i+.5)/26*(h+30),rx=(60+timeHash(i,13)*70)*(1+w/1600),ry=8+timeHash(i,17)*7;for(const [dx,dy,k] of [[0,0,1],[-.62,4,.6],[.58,-4,.66]]){const ex=x+dx*rx,ey=y+dy;c.moveTo(ex+rx*k,ey);c.ellipse(ex,ey,rx*k,ry*k,0,0,Math.PI*2);}}c.fillStyle=`rgba(247,249,245,${(.5*thick).toFixed(3)})`;c.fill('nonzero');}
 }
 const STALLS=new Set(['market','shop','bakery','cafe']);
 // Shoppers and talkers around the shops, most of them around noon.
