@@ -559,8 +559,10 @@ for(const button of document.querySelectorAll('[data-speed]')) button.addEventLi
   save();
 });
 for(const button of document.querySelectorAll('[data-speed]')){const selected=Number(button.dataset.speed)===speed;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));}
-$('zoom-in').addEventListener('click',()=>renderer.setZoom(1.18));
-$('zoom-out').addEventListener('click',()=>renderer.setZoom(1/1.18));
+// Buttons and keys zoom in on the middle of the view.
+const zoomMiddle=delta=>renderer.setZoom(delta,renderer.width*.5,renderer.height*.52);
+$('zoom-in').addEventListener('click',()=>zoomMiddle(1.18));
+$('zoom-out').addEventListener('click',()=>zoomMiddle(1/1.18));
 $('recenter').addEventListener('click',()=>renderer.recenter());
 $('help').addEventListener('click',()=>$('guide-dialog').showModal());
 $('settings').addEventListener('click',()=>{$('restart-confirm').hidden=true;$('restart').hidden=false;$('settings-dialog').showModal();});
@@ -728,28 +730,46 @@ function actOnTile(tile){
   if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));}return;}
   sim.interfere(tile.x,tile.y,interferenceMode);const point=renderer.point(tile.x,tile.y);showIntervention(point.x,point.y);inspectTile(sim.tile(tile.x,tile.y));
 }
-// Two fingers pinch to zoom; one finger keeps dragging and tapping as before.
-const touches=new Map();let pinch=0;
-canvas.addEventListener('pointerdown',e=>{touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2){const [a,b]=[...touches.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
-canvas.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2&&pinch){const [a,b]=[...touches.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>0){renderer.setZoom(d/pinch);pinch=d;}if(drag)drag.moved=true;}});
-const releaseTouch=e=>{touches.delete(e.pointerId);if(touches.size<2)pinch=0;};
+// Two fingers zoom and move the island at the point between them; one finger keeps dragging and tapping as before.
+const touches=new Map();let pinch=null;
+const onCanvas=(x,y)=>{const r=canvas.getBoundingClientRect();return[x-r.left,y-r.top];};
+const pinchNow=()=>{const [a,b]=[...touches.values()];return{size:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};};
+canvas.addEventListener('pointerdown',e=>{touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2){pinch=pinchNow();renderer.anchor=null;}});
+canvas.addEventListener('pointermove',e=>{
+  if(!touches.has(e.pointerId))return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(touches.size!==2||!pinch)return;
+  const next=pinchNow();renderer.held=true;
+  // Hold on to what was between the fingers and bring that spot to where the fingers are now.
+  if(next.size>0&&pinch.size>0)renderer.setZoom(next.size/pinch.size,...onCanvas(pinch.x,pinch.y),...onCanvas(next.x,next.y));
+  pinch=next;if(drag)drag.moved=true;
+});
+const releaseTouch=e=>{
+  touches.delete(e.pointerId);if(touches.size<2)pinch=null;
+  if(!touches.size)renderer.held=false;
+};
 canvas.addEventListener('pointerup',releaseTouch);canvas.addEventListener('pointercancel',releaseTouch);
 document.querySelector('.population-card')?.addEventListener('click',e=>e.currentTarget.classList.toggle('expanded'));
 canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0)return;
-  drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);
+  // A second finger never starts its own drag, and touching the island stops it from coasting.
+  const second=drag&&touches.size>1;renderer.glide=null;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,at:e.timeStamp,vx:0,vy:0,moved:!!second};canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove',e=>{
   const r=canvas.getBoundingClientRect();renderer.hover=renderer.pick(e.clientX-r.left,e.clientY-r.top);
   inspectionPinned=false;
   {inspectTile(sim.tile(renderer.hover.x,renderer.hover.y));const panel=$('tile-inspector');panel.style.left=`${Math.min(r.width-230,e.clientX-r.left+16)}px`;panel.style.top=`${Math.min(r.height-60,e.clientY-r.top+18)}px`;}
-  if(!drag)return;
+  if(!drag||touches.size>1)return;
+  if(drag.id!==e.pointerId){drag={...drag,id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,vx:0,vy:0,moved:true};return;}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>7)drag.moved=true;
-  if(drag.moved){renderer.focus=null;renderer.pan.x=Math.max(-renderer.width*.65,Math.min(renderer.width*.65,renderer.pan.x+dx));renderer.pan.y=Math.max(-renderer.height*.65,Math.min(renderer.height*.65,renderer.pan.y+dy));}
+  if(drag.moved){renderer.held=true;renderer.dragBy(dx,dy);}
+  const ms=Math.max(1,e.timeStamp-drag.at),k=Math.min(1,ms/45);drag.vx+=(dx/ms*1000-drag.vx)*k;drag.vy+=(dy/ms*1000-drag.vy)*k;drag.at=e.timeStamp;
   drag.x=e.clientX;drag.y=e.clientY;
 });
 canvas.addEventListener('pointerup',e=>{
+  if(touches.size)return;
+  if(drag?.moved){if(e.timeStamp-drag.at<70)renderer.letGo(drag.vx,drag.vy);else renderer.letGo();}
   if(drag && !drag.moved){
     const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     const tile=renderer.pick(x,y);
@@ -764,18 +784,22 @@ canvas.addEventListener('pointerup',e=>{
   }
   drag=null;
 });
-canvas.addEventListener('pointercancel',()=>{drag=null;});
+canvas.addEventListener('pointercancel',()=>{drag=null;renderer.letGo();});
 canvas.addEventListener('pointerleave',()=>{renderer.hover=null;if(!inspectionPinned)$('tile-inspector').hidden=true;});
-canvas.addEventListener('wheel',e=>{e.preventDefault();renderer.setZoom(e.deltaY<0?1.065:1/1.065);},{passive:false});
+// A mouse wheel moves in steps, a trackpad in many small ones (and a pinch on it arrives with ctrlKey).
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();const d=Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode===1?20:1)));
+  renderer.setZoom(Math.exp(-d*(e.ctrlKey?.011:.0018)),...onCanvas(e.clientX,e.clientY));
+},{passive:false});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,button') || otherDialogOpen())return;
   if(e.code==='Space'){e.preventDefault();togglePause();}
   if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();setPhotoMode(!photoOn);}
-  if(e.key==='+'||e.key==='=')renderer.setZoom(1.15);
-  if(e.key==='-')renderer.setZoom(1/1.15);
+  if(e.key==='+'||e.key==='=')zoomMiddle(1.15);
+  if(e.key==='-')zoomMiddle(1/1.15);
   if(document.activeElement===canvas){
     const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-    if(step&&e.shiftKey){e.preventDefault();renderer.pan.x-=step[0]*20;renderer.pan.y-=step[1]*20;}
+    if(step&&e.shiftKey){e.preventDefault();renderer.dragBy(-step[0]*20,-step[1]*20);}
     // Without a mouse: arrows move a tile cursor, Enter acts on it exactly like a click.
     else if(step){e.preventDefault();keyCursor={x:(keyCursor?.x??0)+step[0],y:(keyCursor?.y??1)+step[1]};renderer.hover=keyCursor;inspectionPinned=true;inspectTile(sim.tile(keyCursor.x,keyCursor.y));}
     else if(e.key==='Enter'&&keyCursor){e.preventDefault();actOnTile(keyCursor);}

@@ -84,10 +84,38 @@ export class IslandRenderer {
     }
     return this.screenToTile(sx,sy);
   }
-  setZoom(delta){this.userZoom=Math.max(.65,Math.min(2.4,this.userZoom*delta));}
-  focusTile(tile,seconds=9){if(!tile)return;this.focus={x:tile.x,y:tile.y,remaining:seconds};this.pan={x:0,y:0};this.userZoom=1;}
-  recenter(){this.focus=null;this.flight=null;this.pan={x:0,y:0};this.userZoom=1;}
-  flyTo(points,duration,{dip=.35,hold=true}={}){this.focus=null;this.pan={x:0,y:0};this.userZoom=1;this.flight={points:[{x:this.center.x,y:this.center.y,zoom:this.zoom},...points],start:null,duration,dip,hold};}
+  // Zooming holds on to the spot under the pointer or between the fingers, if one is given.
+  setZoom(delta,sx,sy,toX=sx,toY=sy){
+    this.userZoom=Math.max(.65,Math.min(2.4,this.userZoom*delta));
+    if(sx==null||this.flight||!this.origin)return;
+    this.focus=null;this.glide=null;
+    // During one pinch the fingers keep the same spot, however many moves arrive before the next frame.
+    if(!this.held||!this.anchor)this.anchor={x:(sx-this.origin.x)/this.zoom,y:(sy-this.origin.y)/this.zoom};
+    this.anchor.sx=toX;this.anchor.sy=toY;
+  }
+  // How far the island may be pushed aside; zoomed in there is more of it to walk past.
+  panLimits(){const grow=Math.max(1,this.userZoom);return{x:this.width*.65*grow,y:this.height*.65*grow};}
+  // Past the edge the camera gives way less and less, instead of hitting a wall.
+  dragBy(dx,dy){
+    const l=this.panLimits(),give=(v,d,limit)=>{const over=Math.abs(v)-limit;return v+(over>0&&v*d>0?d*Math.max(.06,.6-over/160):d);};
+    this.focus=null;this.glide=null;this.anchor=null;
+    this.pan={x:give(this.pan.x,dx,l.x),y:give(this.pan.y,dy,l.y)};
+  }
+  // Letting go while moving lets the camera coast to a stop. Speed in pixels per second.
+  letGo(vx=0,vy=0){this.held=false;const speed=Math.hypot(vx,vy);if(!this.reduced&&speed>90){const k=Math.min(1,2600/speed);this.glide={vx:vx*k,vy:vy*k};}}
+  stopCamera(){this.pan={x:0,y:0};this.userZoom=1;this.glide=null;this.anchor=null;}
+  moveCamera(dt){
+    if(this.held||this.anchor)return;
+    const l=this.panLimits(),x=Math.max(-l.x,Math.min(l.x,this.pan.x)),y=Math.max(-l.y,Math.min(l.y,this.pan.y)),out=x!==this.pan.x||y!==this.pan.y;
+    if(this.glide){
+      const g=this.glide,slow=Math.exp(-dt*(out?16:4.2));this.pan.x+=g.vx*dt;this.pan.y+=g.vy*dt;g.vx*=slow;g.vy*=slow;
+      if(Math.hypot(g.vx,g.vy)<8)this.glide=null;
+    }
+    if(out){const back=this.reduced?1:Math.min(1,dt*7);this.pan.x+=(x-this.pan.x)*back;this.pan.y+=(y-this.pan.y)*back;}
+  }
+  focusTile(tile,seconds=9){if(!tile)return;this.focus={x:tile.x,y:tile.y,remaining:seconds};this.stopCamera();}
+  recenter(){this.focus=null;this.flight=null;this.stopCamera();}
+  flyTo(points,duration,{dip=.35,hold=true}={}){this.focus=null;this.stopCamera();this.flight={points:[{x:this.center.x,y:this.center.y,zoom:this.zoom},...points],start:null,duration,dip,hold};}
   // Glide in close to one place for a few seconds; afterwards the camera eases back to the whole island.
   dive(x,y,seconds=6){const p=this.p(x,y);this.flyTo([{x:p.x,y:p.y-24,zoom:this.width<600?1.9:2.35}],2.8,{dip:0,hold:true});this.flight.release=seconds;}
   // A short sightseeing flight from one side of the island to the other, then back to the usual view.
@@ -149,7 +177,7 @@ export class IslandRenderer {
     if(this.focus){this.focus.remaining-=dt;if(this.focus.remaining<=0)this.focus=null;}
     if(this.focus)target=this.focus.zoom?this.focus.zoom*(mobile?.85:1):mobile?1.65:2.05;
     this.fitZoom=target;
-    const desiredZoom=mix(this.zoom,target*this.userZoom,Math.min(1,dt*2));
+    const desiredZoom=mix(this.zoom,target*this.userZoom,Math.min(1,dt*(this.userZoom!==1||this.anchor?8:2)));
     // Your own zoom (pinch, wheel, buttons) follows quickly; the automatic framing glides.
     const step=this.userZoom!==1?.18:.065;this.zoom+=Math.max(-step,Math.min(step,desiredZoom-this.zoom));
     const focusPoint=this.focus?this.p(this.focus.x,this.focus.y):null;
@@ -166,7 +194,13 @@ export class IslandRenderer {
       if(f.release&&now-f.start>(f.duration+f.release)*1000)this.flight=null;
     }
     const quake=this.reduced?0:this.effects.filter(e=>e.type==='rumble'&&e.elapsed<1).reduce((s,e)=>s+Math.sin(e.elapsed*55)*(1-e.elapsed)*3,0);
-    this.origin={x:this.width*(mobile?.54:.55)-this.center.x*this.zoom+this.pan.x+quake,y:this.height*(cinemaVisible(this.sim)?.62:mobile?.54:.52)-this.center.y*this.zoom+this.pan.y};
+    this.moveCamera(dt);
+    const baseX=this.width*(mobile?.54:.55)-this.center.x*this.zoom,baseY=this.height*(cinemaVisible(this.sim)?.62:mobile?.54:.52)-this.center.y*this.zoom;
+    if(this.anchor){
+      const a=this.anchor;this.pan={x:a.sx-a.x*this.zoom-baseX,y:a.sy-a.y*this.zoom-baseY};
+      if(!this.held&&Math.abs(target*this.userZoom-this.zoom)<.004)this.anchor=null;
+    }
+    this.origin={x:baseX+this.pan.x+quake,y:baseY+this.pan.y};
     this.drawWater();
     drawNightSky(this);
     c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);

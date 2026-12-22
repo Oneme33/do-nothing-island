@@ -25,7 +25,7 @@ Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden ui
 - [x] **11.6 ★ Vaste delen niet steeds opnieuw tekenen.** *(groot)* Elk beeld wordt nu het hele eiland opnieuw getekend. Grond, wegen, kust en rivier in een tussenbeeld bewaren en alleen verversen als er iets verandert; daarna hetzelfde voor gebouwen. Vervangt 10.5. → *Klaar: `src/layers.js`. Grond en kust in twee tussenbeelden, huizen/akkers/bomen als losse plaatjes; rook, golven, bladeren en mensen blijven live. Laat eiland op nagebootste trage telefoon van 65 naar 25 ms per beeld, desktop van 14 naar 5 ms. Hoogstens 0,1% van de pixels wijkt zichtbaar af van de oude tekenwijze.*
   *Nu gemeten:* laat eiland op desktop ongeveer 50 beelden per seconde, op een nagebootste tragere telefoon ongeveer 14 (jaar 908: 27). *Doel:* 60 en minstens 30. Ook op een echte telefoon controleren.
 - [ ] **11.7 Geen hapering bij 10×.** *(middel)* Eén jaar doorrekenen kost laat in het spel soms 20 tot 28 milliseconden, meer dan een heel beeld. De zwaarste stappen opsporen en over meerdere beelden verdelen.
-- [ ] **11.8 Zachte camera.** *(klein)* Slepen met uitloop, zoomen naar de plek onder je vinger of muis, en een zachte rem aan de rand in plaats van een harde stop.
+- [x] **11.8 Zachte camera.** *(klein)* Slepen met uitloop, zoomen naar de plek onder je vinger of muis, en een zachte rem aan de rand in plaats van een harde stop. → *Klaar: uitloop na slepen, zoomen en knijpen houdt de plek onder muis of vingers vast (ook verschuiven met twee vingers), de rand veert mee, en een trackpad zoomt niet meer met sprongen.*
 
 ### C. Mooier
 

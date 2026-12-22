@@ -61,6 +61,19 @@ test('tile selection remains accurate through adaptive zoom, panning and recente
   }
   renderer.recenter();assert.deepEqual(renderer.pan,{x:0,y:0});assert.equal(renderer.userZoom,1);
 });
+test('zooming holds on to the spot under the pointer, and the camera coasts and gives way softly at the edge',()=>{
+  const sim=new Civilization(42),{canvas}=canvasHarness(),renderer=new IslandRenderer(canvas,sim);let now=100;const run=n=>{for(let i=0;i<n;i++)renderer.draw(now+=16);};
+  run(200);const spot=[300,180],at=()=>[(spot[0]-renderer.origin.x)/renderer.zoom,(spot[1]-renderer.origin.y)/renderer.zoom],before=at(),zoom=renderer.zoom;
+  renderer.setZoom(1.6,...spot);run(120);
+  assert.ok(renderer.zoom>zoom*1.5);assert.ok(Math.hypot(at()[0]-before[0],at()[1]-before[1])<2,'the same spot is still under the pointer');assert.equal(renderer.anchor,null);
+  renderer.recenter();run(200);const held=at();renderer.held=true;for(let i=0;i<10;i++)renderer.setZoom(1.04,spot[0]+i*5,spot[1],spot[0]+i*5+5,spot[1]);renderer.held=false;run(150);
+  assert.ok(Math.hypot((350-renderer.origin.x)/renderer.zoom-held[0],(180-renderer.origin.y)/renderer.zoom-held[1])<2,'two moving fingers keep their spot');
+  renderer.recenter();run(200);renderer.dragBy(30,0);renderer.letGo(900,0);run(5);const early=renderer.pan.x;assert.ok(early>60,'keeps moving after letting go');
+  run(200);const rest=renderer.pan.x;assert.ok(rest>early&&rest<400);assert.equal(renderer.glide,null);
+  const edge=renderer.panLimits().x;renderer.held=true;for(let i=0;i<60;i++)renderer.dragBy(40,0);const past=renderer.pan.x;assert.ok(past>edge&&past<edge+250,'gives way less and less');
+  renderer.letGo();run(200);assert.ok(Math.abs(renderer.pan.x-edge)<1,'and settles at the edge');
+  renderer.reduced=true;renderer.letGo(900,0);assert.equal(renderer.glide,null,'no coasting with reduced motion');
+});
 test('clicking a roof selects its home rather than an unrelated ground tile behind it',()=>{
   const {canvas}=canvasHarness(),renderer=new IslandRenderer(canvas,new Civilization(42));
   for(let i=0;i<30;i++)renderer.draw(i*16+100);
