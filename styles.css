@@ -371,3 +371,9 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 @keyframes resident-in{from{opacity:0}to{opacity:1}}
 @media(max-width:700px){.resident-card{bottom:150px}.window-mode .resident-card{bottom:40px}}
 @media(prefers-reduced-motion:reduce){.resident-card{animation:none}}
+/* A letter from the island you left. */
+.letter-dialog{width:min(480px,calc(100% - 28px));padding:30px 32px 26px;background:#fbf7e9;border:1px solid #ddd2b0;border-radius:6px;max-height:90vh;overflow:auto}
+.letter-dialog h2{font-size:26px;line-height:1.25;margin:8px 0 14px}
+.letter-dialog #letter-body p{font-family:var(--serif);font-size:16px;line-height:1.65;color:#46523c;margin:0 0 11px}
+.letter-sign{font-family:var(--serif);font-style:italic;font-size:17px;margin:4px 0 20px;color:#46523c}
+.letter-wave{font-size:13px;min-height:44px;padding:10px 20px;border-radius:22px;background:#dfe9c9;border:1px solid #c3d1a8;color:#3f5536;cursor:pointer}

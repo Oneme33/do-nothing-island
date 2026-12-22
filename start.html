@@ -391,6 +391,12 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 @keyframes resident-in{from{opacity:0}to{opacity:1}}
 @media(max-width:700px){.resident-card{bottom:150px}.window-mode .resident-card{bottom:40px}}
 @media(prefers-reduced-motion:reduce){.resident-card{animation:none}}
+/* A letter from the island you left. */
+.letter-dialog{width:min(480px,calc(100% - 28px));padding:30px 32px 26px;background:#fbf7e9;border:1px solid #ddd2b0;border-radius:6px;max-height:90vh;overflow:auto}
+.letter-dialog h2{font-size:26px;line-height:1.25;margin:8px 0 14px}
+.letter-dialog #letter-body p{font-family:var(--serif);font-size:16px;line-height:1.65;color:#46523c;margin:0 0 11px}
+.letter-sign{font-family:var(--serif);font-style:italic;font-size:17px;margin:4px 0 20px;color:#46523c}
+.letter-wave{font-size:13px;min-height:44px;padding:10px 20px;border-radius:22px;background:#dfe9c9;border:1px solid #c3d1a8;color:#3f5536;cursor:pointer}
 </style>
   <script src="/stats/visits.js" defer></script>
 </head>
@@ -467,7 +473,8 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
   <dialog id="guide-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN KLEINE HANDLEIDING</span><h2>Welkom bij het nietsdoen.</h2><p>Eén huisje, een kleine akker en zes mensen. De beschaving groeit vanzelf. Jij kiest of je toekijkt of ingrijpt.</p><div class="guide-steps"><div><span>01</span><p><strong>Neem de tijd.</strong> Het eiland begint op 1×. Met de balk op het eiland kies je de snelheid of pauzeer je. Een open eilandboek, handleiding of instellingenvenster zet het leven even stil.<br>Na een halve minuut stilte verdwijnen de knoppen. Beweeg en ze zijn terug. Tik op een bewoner om een eindje mee te lopen.</p></div><div><span>02</span><p><strong>Alles laat sporen achter.</strong> Bouw helpt de bewoners. Regen voedt de akkers. Vuur en bevingen kunnen blijvende veranderingen veroorzaken. Probeer dingen uit en kijk wat de bewoners ermee doen.</p></div><div><span>03</span><p><strong>Help een inwoner.</strong> Zie je een vraagteken op het eiland? Klik erop, lees de wens en kies of je helpt. Een klik op andere gebouwen toont bewoners, bouwjaar en herinneringen. Versleep de kaart of zoom om de rest te zien. Rond 2100 begint het laatste hoofdstuk, met een eigen eindscène en eilandscore.</p></div></div><p class="dialog-note">Spatie: pauze · F: vrij zicht · Scroll of +/−: zoom · Slepen: verkennen<br>Na acht ingrepen tekent de nacht je eerste sterrenbeeld. Je eiland wordt automatisch bewaard.</p><button class="primary-button" data-close>Ik laat ze even hun gang gaan ↗</button></dialog>
 
   <dialog id="book-dialog" class="book-dialog" aria-label="Het eilandboek"><div class="book-bar"><div class="book-tabs" role="tablist" aria-label="Hoofdstukken van het eilandboek"><button id="book-tab-journal" role="tab" aria-controls="book-journal" aria-selected="true" tabindex="0"><span aria-hidden="true">✳</span> Kroniek</button><button id="book-tab-family" role="tab" aria-controls="book-family" aria-selected="false" tabindex="-1"><span aria-hidden="true">♧</span> Familie</button><button id="book-tab-wishes" role="tab" aria-controls="book-wishes" aria-selected="false" tabindex="-1"><span aria-hidden="true">♡</span> Wensen</button><button id="book-tab-challenges" role="tab" aria-controls="book-challenges" aria-selected="false" tabindex="-1"><span aria-hidden="true">✧</span> Uitdagingen</button><button id="book-tab-museum" role="tab" aria-controls="book-museum" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌂</span> Museum</button><button id="book-tab-album" role="tab" aria-controls="book-album" aria-selected="false" tabindex="-1"><span aria-hidden="true">▣</span> Album</button><button id="book-tab-collection" role="tab" aria-controls="book-collection" aria-selected="false" tabindex="-1"><span aria-hidden="true">▧</span> Verzameling</button></div><button id="book-close" class="dialog-close book-close" aria-label="Sluit het eilandboek">×</button></div><section id="book-journal" class="book-page journal-page" role="tabpanel" aria-labelledby="book-tab-journal"><span class="eyebrow">HET EILANDARCHIEF</span><h2>De kroniek van jouw eiland.</h2><p>Hoofdstukken vol familie, eigen ideeën en jouw ingrepen. Laat zien brengt je naar de plek zoals die er nu bij ligt.</p><div class="chronicle-legend"><span>♧ Familie</span><span>✳ Jouw ingreep</span></div><nav id="journal-chapters" class="journal-chapters" aria-label="Hoofdstukken van de kroniek"></nav><p class="dialog-note">De kroniek bewaart maximaal 350 berichten. Grote momenten en familie krijgen voorrang op dagelijkse nieuwtjes.</p><div id="journal-entries"></div></section><section id="book-family" class="book-page family-page" role="tabpanel" aria-labelledby="book-tab-family" hidden><span class="eyebrow">DE FAMILIE VAN HET EERSTE HUIS</span><h2 id="family-title"></h2><p>Het huis blijft. Iedere generatie geeft de sleutel door.</p><section id="family-current" class="family-current"></section><p id="family-note" class="dialog-note"></p><div class="family-navigation"><button id="family-oldest">Naar de eerste generatie ↑</button><button id="family-latest">Naar de huidige generatie ↓</button><button id="family-find-home">Bekijk hun huis ↗</button></div><ol id="family-generations" class="family-generations" aria-label="Generaties van de eerste familie"></ol></section><section id="book-wishes" class="book-page wishes-page" role="tabpanel" aria-labelledby="book-tab-wishes" hidden><span class="eyebrow">EEN VRAAG VAN HET EILAND</span><h2 id="wishes-title">Wensen van inwoners</h2><p>Je mag helpen of gewoon blijven kijken. Hulp vergroot hun vertrouwen én de verwachting dat je terugkomt. Zonder ingreep zoeken ze hun eigen weg.</p><section id="commission-box" class="commission-box" hidden><h3>Jouw opdracht</h3><p id="commission-note"></p><label class="setting-row commission-auto"><span>Laat de bewoners de plek kiezen</span><input id="commission-auto" type="checkbox"></label><div class="commission-choices"><button id="commission-watchtower">Uitkijktoren</button><button id="commission-rose-garden">Rozentuin</button><button id="commission-grand-fountain">Grote fontein</button><button id="commission-carillon">Klokkentoren</button></div></section><section id="wish-current" class="family-current"></section><div class="wish-actions"><button id="wish-help" class="primary-button" hidden>Help deze inwoner</button><button id="wish-find" class="secondary-button" hidden>Bekijk inwoner ↗</button></div><label class="setting-row"><span>Toon kleine wenswolkjes</span><input id="wish-bubbles" type="checkbox"></label><h3>Eerdere wensen</h3><ol id="wish-history" class="wish-history"></ol></section><section id="book-challenges" class="book-page challenges-page" role="tabpanel" aria-labelledby="book-tab-challenges" hidden><span class="eyebrow">ALLEEN ALS JE ZIN HEBT</span><h2 id="challenges-title">Kleine uitdagingen</h2><p>Dit eiland heeft een paar vrijblijvende ideeën. Er hangt geen beloning of straf aan. Gewoon kijken blijft genoeg.</p><p id="challenge-note" class="dialog-note"></p><ol id="challenge-list" class="challenge-list"></ol><h3>De eilandkeur tot nu toe</h3><p id="keur-now" class="dialog-note"></p><ul id="keur-now-list" class="keur-list"></ul></section><section id="book-museum" class="book-page museum-page" role="tabpanel" aria-labelledby="book-tab-museum" hidden><span class="eyebrow">EEN TIJDCAPSULE</span><h2>Het eilandmuseum</h2><p id="museum-note"></p><ol id="museum-list" class="challenge-list"></ol></section><section id="book-album" class="book-page album-page" role="tabpanel" aria-labelledby="book-tab-album" hidden><span class="eyebrow">VANZELF GEKIEKT</span><h2>Het fotoalbum</h2><p id="album-note"></p><div id="album-grid" class="album-grid"></div></section><section id="book-collection" class="book-page collection-page" role="tabpanel" aria-labelledby="book-tab-collection" hidden><span class="eyebrow">SPOREN VAN AL JE EILANDEN</span><h2 id="collection-title">De verzameling</h2><p id="collection-progress"></p><p id="collection-storage" class="dialog-note"></p><div id="collection-groups"></div></section></dialog>
-  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 00:03</span></p></dialog>
+  <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">FLESSENPOST</span><h2 id="letter-title"></h2><div id="letter-body"></div><p class="letter-sign" id="letter-sign"></p><button id="letter-wave" class="letter-wave">Zwaai terug</button></dialog>
+  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 00:08</span></p></dialog>
 
   <dialog id="ending-dialog" class="ending-dialog"><button id="ending-close" class="dialog-close" aria-label="Sluit het naschrift">×</button><span class="eyebrow">HET EILAND HEEFT EEN VERHAAL</span><div class="ending-symbol">◉</div><h2 id="ending-title">De erfenis van het eiland.</h2><p class="ending-quote" id="ending-quote"></p><p id="ending-description"></p><div class="ending-shortage"><span>WAT ZE ACHTERLATEN</span><strong id="ending-consequence"></strong><p id="ending-detail"></p></div><section class="island-scores" aria-label="De eilandkeur"><span class="eyebrow">DE EILANDKEUR</span><div class="keur-head"><div id="keur-medal" class="keur-medal"><strong id="ending-score"></strong><small>van 100</small></div><div><h3 id="keur-title"></h3><p id="keur-line"></p></div></div><div id="score-breakdown"></div><details class="keur-fold"><summary id="keur-count" class="keur-count"></summary><ul id="keur-list" class="keur-list"></ul></details><details class="keur-fold"><summary class="keur-count">Hoe werkt de keur?</summary><p>De keur telt vijf onderdelen, samen 100 punten: compleet, welzijn, natuur, veerkracht en band. Ze trekken tegen elkaar in: helpen maakt ze dankbaar maar afhankelijk, en een paar beproevingen maken ze sterk, maar te veel breekt ze. Alleen toekijken levert een mooi eiland op; een perfect eiland vraagt om het midden: ongeveer de helft van de wensen helpen en ze een paar keer op de proef stellen.</p><p id="score-recipe" class="dialog-note"></p></details></section><p id="ending-stats"></p><div class="ending-maps"><figure><svg id="ending-before" viewBox="0 0 250 250" role="img" aria-label="Het oorspronkelijke eiland"></svg><figcaption>Het begin</figcaption></figure><figure><svg id="ending-after" viewBox="0 0 250 250" role="img" aria-label="Het uiteindelijke eiland"></svg><figcaption>Het eiland dat zij maakten</figcaption></figure></div><details class="keur-fold ending-more"><summary class="keur-count">Meer over dit eiland</summary><p id="ending-causes"></p><div id="ending-chronicle"></div></details><button id="ending-continue" class="primary-button">Bekijk het uiteindelijke eiland ↗</button><button id="ending-replay" class="secondary-button">Speel de eindscène opnieuw ↻</button><button id="ending-sandbox" class="secondary-button">Speel vrij verder →</button><button id="ending-new" class="secondary-button">Begin een nieuw eiland ↻</button><button id="ending-card" class="secondary-button">Bewaar eindkaart ↓</button><button id="ending-link" class="secondary-button">Kopieer link naar dit eiland</button></dialog>
   <script>(()=>{
@@ -2574,7 +2581,29 @@ const englishCatalog={
  "Mèèè.": "Baaa.",
  "Mèh.": "Bah.",
  "Hihihi.": "Neigh.",
- "Prrr.": "Snort."
+ "Prrr.": "Snort.",
+ "FLESSENPOST": "MESSAGE IN A BOTTLE",
+ "Een brief van {0}": "A letter from {0}",
+ "Zwaai terug": "Wave back",
+ "Beste nieuwe buren,": "Dear new neighbours,",
+ "Ik ben {0}, {1} op {2}. Onze familie heeft al {3} generaties dezelfde sleutel.": "I am {0}, {1} on {2}. Our family has held the same key for {3} generations.",
+ "Vroeger keek er iemand met ons mee. Die deed nooit iets. Dat was precies genoeg.": "Someone used to watch over us. They never did a thing. That was exactly enough.",
+ "Vroeger keek er iemand met ons mee, die af en toe hielp. We hebben nooit bedankt. Bij dezen.": "Someone used to watch over us and helped now and then. We never said thank you. Consider it said.",
+ "Vroeger was er iemand die zich overal mee bemoeide. We missen het een beetje.": "There used to be someone who meddled with everything. We rather miss it.",
+ "Ons verhaal is klaar. Het eiland weet dat niet en gaat gewoon door.": "Our story is finished. The island does not know that and simply carries on.",
+ "Wij zijn nog lang niet klaar. Dat geeft niet, er kijkt nu niemand.": "We are far from finished. That is all right, nobody is watching now.",
+ "Een tip: zet de soep op vóór het feest begint, niet erna.": "A tip: put the soup on before the party starts, not after.",
+ "Een tip: geef de zee nooit gelijk. Ze onthoudt dat.": "A tip: never admit the sea is right. It remembers.",
+ "Een tip: laat altijd één boom staan. Jullie weten later wel waarom.": "A tip: always leave one tree standing. You will know why later.",
+ "Een tip: als niemand weet wie het moet doen, wacht dan even. Vaak hoeft het niet.": "A tip: if nobody knows who should do it, wait a while. Often it does not need doing.",
+ "Een tip: bouw de vergaderzaal klein. Dan gaan de mensen vanzelf weer naar buiten.": "A tip: build a small meeting hall. People will go back outside by themselves.",
+ "Bij helder weer kunnen jullie ons zien liggen. Wij zwaaien op zondag.": "On a clear day you can see us from there. We wave on Sundays.",
+ "Er spoelt een fles aan met een brief van {0} van {1}. Niemand wist dat daar iemand woonde.": "A bottle washes ashore with a letter from {0} of {1}. Nobody knew anyone lived there.",
+ "Je zwaait. Op {0} knippert iemand met een lamp.": "You wave. On {0} someone blinks a lamp.",
+ "Er drijft een fles langs de kust. Er zit een brief in.": "A bottle is drifting along the coast. There is a letter inside.",
+ "Post van het vorige eiland": "Mail from the previous island",
+ "Een fles met een brief van een eiland dat je al kende. Bij helder weer ligt het aan de horizon.": "A bottle with a letter from an island you already knew. On a clear day it lies on the horizon.",
+ "Wie ooit ergens anders keek, krijgt soms nog post.": "Those who once watched elsewhere sometimes still get mail."
 };
 
 let activeLanguage='nl';
@@ -3977,6 +4006,100 @@ const GUEST_ART={
  }
 };
 
+// A letter in a bottle from the island you left, and its silhouette on the horizon: loose games become one archipelago.
+const ARCHIPELAGO_KEY='do-nothing-island-archipelago-v1';
+const BOTTLE_YEAR=30;
+const ARCHIPELAGO_MAX=6,PROFILE=26;
+const postHash=(a,b)=>{const n=Math.sin((a%9973)*12.9898+b*78.233)*43758.5453;return n-Math.floor(n);};
+const SKYLINE={tree:30,'original-tree':46,forest:30,hut:26,house:36,townhouse:48,tower:74,manor:48,palace:88,'royal-palace':96,church:62,cathedral:74,monastery:40,lighthouse:78,windmill:56,factory:50,powerplant:52,carillon:56,watchtower:50,turbine:70,statue:46,monument:46,fairground:46,museum:34,station:28,'science-center':40};
+// What the neighbours may remember: a name, a face, a skyline. Small enough to keep for years.
+function rememberIsland(s){
+ const id=islandIdentity(s),family=ensureFamily(s),person=currentRelative(s),land=s.land;
+ const sides=land.map(t=>t.x-t.y),left=Math.min(...sides),width=Math.max(1,Math.max(...sides)-left),profile=Array(PROFILE).fill(0);
+ for(const t of land){const i=Math.min(PROFILE-1,Math.floor((t.x-t.y-left)/width*PROFILE)),h=t.landform?(t.relief||55)*1.7:SKYLINE[t.building]||5;profile[i]=Math.max(profile[i],Math.round(Math.min(120,h)));}
+ return{seed:s.seed,name:id.name,main:id.main,second:id.second,year:s.year,lastName:family.lastName,writer:person.name,trade:person.occupation,quirk:person.quirk,generations:family.generations.length,helped:s.interferences||0,ending:s.outcome?.title||null,profile};
+}
+const validNeighbour=r=>r&&Number.isInteger(r.seed)&&typeof r.name==='string'&&typeof r.writer==='string'&&typeof r.lastName==='string'&&Number.isInteger(r.year)&&Array.isArray(r.profile)&&r.profile.every(Number.isFinite);
+function readArchipelago(raw){
+ try{const list=typeof raw==='string'?JSON.parse(raw):raw;return Array.isArray(list)?list.filter(validNeighbour).slice(0,ARCHIPELAGO_MAX):[];}catch{return [];}
+}
+function addToArchipelago(list,s){
+ if(s.year<40)return list;
+ return[rememberIsland(s),...list.filter(r=>r.seed!==s.seed)].slice(0,ARCHIPELAGO_MAX);
+}
+// The newest island that is not this one becomes the neighbour across the water.
+function meetNeighbour(s,list){const found=list.find(r=>r.seed!==s.seed);if(found&&!s.neighbour)s.neighbour={...found,readYear:null};return s.neighbour||null;}
+function letterLines(n){
+ const pick=(k,list)=>list[Math.floor(postHash(n.seed,k)*list.length)%list.length];
+ return[
+  'Beste nieuwe buren,',
+  `Ik ben ${n.writer} ${n.lastName}, ${n.trade} op ${n.name}. Onze familie heeft al ${n.generations} generaties dezelfde sleutel.`,
+  n.helped===0?'Vroeger keek er iemand met ons mee. Die deed nooit iets. Dat was precies genoeg.':n.helped<=10?'Vroeger keek er iemand met ons mee, die af en toe hielp. We hebben nooit bedankt. Bij dezen.':'Vroeger was er iemand die zich overal mee bemoeide. We missen het een beetje.',
+  n.ending?'Ons verhaal is klaar. Het eiland weet dat niet en gaat gewoon door.':'Wij zijn nog lang niet klaar. Dat geeft niet, er kijkt nu niemand.',
+  pick(5,['Een tip: zet de soep op vóór het feest begint, niet erna.','Een tip: geef de zee nooit gelijk. Ze onthoudt dat.','Een tip: laat altijd één boom staan. Jullie weten later wel waarom.','Een tip: als niemand weet wie het moet doen, wacht dan even. Vaak hoeft het niet.','Een tip: bouw de vergaderzaal klein. Dan gaan de mensen vanzelf weer naar buiten.']),
+  'Bij helder weer kunnen jullie ons zien liggen. Wij zwaaien op zondag.'
+ ];
+}
+const bottleWaiting=s=>!!s.neighbour&&!s.neighbour.readYear&&s.year>=BOTTLE_YEAR&&!s.ending;
+function openBottle(s){
+ if(!s.neighbour||s.neighbour.readYear)return false;
+ s.neighbour.readYear=s.year;s.log(`Er spoelt een fles aan met een brief van ${s.neighbour.writer} van ${s.neighbour.name}. Niemand wist dat daar iemand woonde.`,'islet');
+ s.collectionRecords??={};s.collectionRecords['moment:letter']??=s.year;return true;
+}
+// The bottle bobs along a bit of open coast on the near side, where nothing hides it.
+function bottleSpot(r){
+ const s=r.sim,key=`${s.seed}|${s.land.length}`;if(r.bottleKey===key&&s.tile(r.bottleTile?.x,r.bottleTile?.y)?.kind==='water')return r.bottleTile;
+ let best=null,score=-Infinity;
+ for(const t of s.tiles.values()){
+  if(t.kind!=='water'||t.building||s.tile(t.x-1,t.y)?.kind!=='land'&&s.tile(t.x,t.y-1)?.kind!=='land')continue;
+  if([[1,0],[0,1],[1,1]].some(([x,y])=>{const n=s.tile(t.x+x,t.y+y);return n&&(n.kind!=='water'||n.building);}))continue;
+  const value=postHash(s.seed+t.x*7,t.y)+(t.x+t.y)*.05-Math.abs(t.x-t.y)*.12;if(value>score){score=value;best=t;}
+ }
+ r.bottleKey=key;r.bottleTile=best;return best;
+}
+function bottlePoint(r){
+ if(!bottleWaiting(r.sim))return null;const t=bottleSpot(r);if(!t)return null;const p=r.p(t.x,t.y),time=r.reduced?0:r.time;
+ return{x:p.x+Math.sin(time*.35)*5,y:p.y-3+Math.sin(time*1.4)*1.2,tilt:Math.sin(time*.9)*.22};
+}
+function pickBottle(r,sx,sy,reach=20){const p=bottlePoint(r);return !!p&&Math.hypot(r.origin.x+p.x*r.zoom-sx,r.origin.y+(p.y-6)*r.zoom-sy)<Math.max(reach,14*r.zoom);}
+function drawBottle(r){
+ const p=bottlePoint(r);if(!p)return;const c=r.ctx,time=r.reduced?0:r.time;
+ r.ellipse(p.x,p.y+3,13+Math.sin(time*1.4)*1.5,4,'rgba(255,255,255,.35)');
+ c.save();c.translate(p.x,p.y);c.rotate(-.5+p.tilt);c.scale(1.5,1.5);
+ r.poly([[-3,2],[3,2],[3,-6],[1.4,-9],[1.4,-12],[-1.4,-12],[-1.4,-9],[-3,-6]],'#8fbda2dd','#5f8f77',.6);
+ r.poly([[-1.9,1],[1.6,1],[1.6,-5],[-1.9,-5]],'#fbf6e2');r.line([[-1.2,-3.6],[1,-3.6]],'#a99b74',.5);r.line([[-1.2,-2],[.6,-2]],'#a99b74',.5);r.line([[-2.2,-5.4],[-2.2,.6]],'#e4f3e8',.7);
+ r.poly([[-1.5,-12],[1.5,-12],[1.2,-14.2],[-1.2,-14.2]],'#b58b58');c.restore();
+ // A glint now and then, so it catches the eye without shouting.
+ const shine=r.reduced?.6:Math.max(0,Math.sin(time*1.1)-.72)/.28;if(shine>0){c.globalAlpha=shine;const x=p.x+7,y=p.y-17;r.poly([[x,y-5],[x+1.1,y-1.1],[x+5,y],[x+1.1,y+1.1],[x,y+5],[x-1.1,y+1.1],[x-5,y],[x-1.1,y-1.1]],'#fffdf0');c.globalAlpha=1;}
+}
+const FAR={width:132};
+// In the open water up on the left: beside the top of the coast, and on a phone close enough to stay in the picture.
+function farPoint(r){
+ const o=r.outline||{left:-300,right:300,top:-160},half=(o.right-o.left)/2,room=r.width/2/Math.max(.3,r.fitZoom||r.zoom)-FAR.width*.62,x=Math.min(half*.56,Math.max(40,room));
+ return{x:(o.left+o.right)/2-x,y:o.top-26-Math.max(0,.45-x/Math.max(1,half))*70};
+}
+function pickNeighbour(r,sx,sy){
+ if(!r.sim.neighbour?.readYear||(r.neighbourShown||0)<.3)return false;const p=farPoint(r),x=(sx-r.origin.x)/r.zoom-p.x,y=(sy-r.origin.y)/r.zoom-p.y;return Math.abs(x)<FAR.width/2+8&&y>-46&&y<14;
+}
+// Far away and pale: one flat shape in the colour of the haze. Rain and fog take it away.
+function drawNeighbour(r){
+ const n=r.sim.neighbour;if(!n?.readYear)return;
+ const clear=r.sim.storm||weatherActive(r.sim)?0:1;r.neighbourShown=r.neighbourShown==null||r.reduced?clear:r.neighbourShown+(clear-r.neighbourShown)*.02;
+ if(r.neighbourShown<.02)return;
+ const c=r.ctx,p=farPoint(r),w=FAR.width,step=w/PROFILE,L=r.light||{},x0=p.x-w/2,edge=i=>Math.min(1,Math.min(i,PROFILE-1-i)/3.2);
+ c.save();c.globalAlpha=r.neighbourShown;
+ r.ellipse(p.x,p.y+3,w*.6,6,'#d9e8e2');
+ const points=[[x0-7,p.y+2]];n.profile.slice(0,PROFILE).forEach((h,i)=>{const y=p.y-3-h*.3*edge(i);points.push([x0+i*step,y+(h>60?3:1)],[x0+(i+.5)*step,y],[x0+(i+1)*step,y+(h>60?3:1)]);});points.push([x0+w+7,p.y+2],[p.x+w*.3,p.y+5],[p.x-w*.3,p.y+5]);
+ r.poly(points,'#b3ccc6');r.poly([[x0-7,p.y+2],[x0+w+7,p.y+2],[p.x+w*.3,p.y+5],[p.x-w*.3,p.y+5]],'#c6d9d0');
+ const flag=x0+w*.62,top=p.y-34;r.line([[flag,p.y-8],[flag,top]],'#9fb7b0',.9);const wave=r.reduced?0:Math.sin(r.time*2)*1.2;r.poly([[flag,top],[flag+10,top+1.5+wave],[flag,top+5.5]],n.main);
+ // By night a few of their windows are lit, and someone who waves gets an answer.
+ const answer=r.waveAt!=null?r.time-r.waveAt:99,blink=answer<4.5&&Math.sin(answer*5)>0;
+ for(let i=2;i<PROFILE-2;i++){const h=n.profile[i]||0;if(h<24||postHash(n.seed,i)>.55)continue;const x=x0+(i+.5)*step,y=p.y-4-h*.14;if((L.darkness||0)>.3)r.litLamps?.push(...farLamp(r,x,y));}
+ if(blink){r.ellipse(flag-14,p.y-15,7,5,'rgba(255,240,190,.55)');r.ellipse(flag-14,p.y-15,2.6,2.2,'#fff3c4');}
+ c.restore();
+}
+function farLamp(r,x,y){const p=r.screenPoint(x,y);return p?[{x:p[0],y:p[1],baseY:1e9,scale:r.zoom*r.dpr*.55}]:[];}
+
 
 const COLLECTION_STORAGE_KEY='do-nothing-island-collection-v1';
 const endingHints={artists:'Een eiland vol beroemde makers kiest misschien voor de kunst.',funfair:'Wie houdt van dieren, draaimolens en feest…',seafarers:'Bezoekers, buren en veerboten verbinden een eiland met de wereld.',independent:'Soms is blijven kijken genoeg.',sanctuary:'Misschien hoeft vooruitgang niet alles te vullen.',miracles:'Wat als de hemel deel van de begroting wordt?',fortress:'Een onrustige grond laat sporen in een cultuur.',phoenix:'As kan het begin van iets moois zijn.',retreat:'Een stap terug kan ook een toekomst zijn.','last-drop':'Er bestaat een grens aan winnen van de zee.'};
@@ -3997,6 +4120,7 @@ const COLLECTION_CATALOG=[
  {id:'moment:generations',group:'moments',title:'Tien keer de sleutel',description:'Tien generaties hebben de sleutel van het eerste huis doorgegeven.',hint:'Niet alles wat groeit, staat op de kaart.'},
  {id:'moment:volcano',group:'moments',title:'De berg heeft een mening',description:'Je zag een vulkaan ontwaken. De bouwers houden de gratis steen.',hint:'Niet iedere berg blijft voor altijd stil.'},
  {id:'moment:rebirth',group:'moments',title:'Sterker uit de as',description:'Een uitgebrand gebouw werd herbouwd in steen. De oude brand bleef in de gevel herdacht.',hint:'Een ruïne hoeft geen eindpunt te zijn.'},
+ {id:'moment:letter',group:'moments',title:'Post van het vorige eiland',description:'Een fles met een brief van een eiland dat je al kende. Bij helder weer ligt het aan de horizon.',hint:'Wie ooit ergens anders keek, krijgt soms nog post.'},
  {id:'moment:waterfront',group:'moments',title:'De wijk komt terug',description:'Een overstroomde wijk heropende met hoogwaterstrepen en sterkere funderingen.',hint:'Zoek een nieuw begin waar het water net vertrokken is.'},
  {id:'intervention:fire',group:'interventions',title:'Het eerste vuur',description:'Je eerste vonk werd een kampvuur, een verhaal en een gewoonte om naar te kijken.',hint:'Soms begint een traditie met één klein vuur.'},
  {id:'intervention:rain',group:'interventions',title:'De eerste regen',description:'Je eerste bui trok irrigatieslootjes en een beetje vertrouwen door de akkers.',hint:'Een droge akker onthoudt de eerste regen.'},
@@ -7452,7 +7576,8 @@ class IslandRenderer {
     this.drawWater();
     drawNightSky(this);
     c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);
-    drawIslets(this);
+    let coastTop=Infinity;for(const t of land)coastTop=Math.min(coastTop,this.p(t.x,t.y).y);
+    this.outline={left:minX,right:maxX,top:coastTop};drawNeighbour(this);drawIslets(this);
     const sorted=land.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
@@ -7485,6 +7610,7 @@ class IslandRenderer {
       for(const t of land){const distance=Math.abs(t.x-this.hover.x)+Math.abs(t.y-this.hover.y);if(distance<=(['rain','rumble'].includes(this.mode)?2:0)){const p=this.p(t.x,t.y);this.diamond(p.x,p.y-1,23,11.5,this.mode==='rumble'?'#d39a6c22':'#ffffff22',this.mode==='rain'?'#e9f4e8aa':'#f9f9dbaa');}}
     }
     if(!this.interacting){this.drawBoats();drawSeaLife(this);}
+    drawBottle(this);
     c.restore();
     if(!this.interacting){this.drawCloudShadows();this.drawClouds();this.drawBirds();}
     this.drawRipples();
@@ -10114,7 +10240,7 @@ function frame(now){
   }
   advanceTour(now);offerGift();
   if(!paused&&!modal&&!document.hidden&&!sim.ending&&!cinemaActive()){sim.watch??={total:0,slow:0};sim.watch.total+=dt;if(speed===1)sim.watch.slow+=dt;}
-  watchQuiet(now,modal);advanceCompanion(now);
+  watchQuiet(now,modal);advanceCompanion(now);watchBottle();
   // Doing truly nothing for ten minutes is rewarded with something rare.
   if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
   if(soundscape?.enabled&&now-soundAt>400){soundAt=now;soundscape.update({era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
@@ -10266,12 +10392,27 @@ function switchIsland(next,message){
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
   save();updatePause();updateUI();showToast(message);
 }
+// Every island you leave stays somewhere out there; the next one may hear from it.
+let archipelago=[],archipelagoBefore=null;try{archipelago=readArchipelago(localStorage.getItem(ARCHIPELAGO_KEY));}catch{}
+const keepArchipelago=list=>{archipelago=list;try{localStorage.setItem(ARCHIPELAGO_KEY,JSON.stringify(list));}catch{}};
+function readLetter(){
+  const n=sim.neighbour;if(!n)return;openBottle(sim);dirtyHistory=true;soundscape?.play('chime');
+  $('letter-title').textContent=`Een brief van ${n.name}`;
+  $('letter-body').replaceChildren(...letterLines(n).map(line=>{const p=document.createElement('p');p.textContent=line;return p;}));
+  $('letter-sign').textContent=`${n.writer} ${n.lastName}`;$('letter-dialog').showModal();updateUI();save();
+}
+function waveAcross(){renderer.waveAt=renderer.time;soundscape?.play('chime-soft');showToast(`Je zwaait. Op ${sim.neighbour.name} knippert iemand met een lamp.`,4200);}
+$('letter-wave').addEventListener('click',()=>{$('letter-dialog').close();renderer.recenter();waveAcross();});
+// Once a bottle is bobbing along the coast, mention it a single time.
+function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;showToast('Er drijft een fles langs de kust. Er zit een brief in.',5200);}}
 function newIsland(){
+  archipelagoBefore=archipelago;keepArchipelago(addToArchipelago(archipelago,sim));
   previousIsland=sim.serialize();
   let seed;
   try{seed=crypto.getRandomValues(new Uint32Array(1))[0];}catch{seed=(Date.now()^Math.floor(Math.random()*0xffffffff))>>>0;}
   if(!seed||seed===sim.seed)seed=(sim.seed+1)>>>0||1;
-  switchIsland(new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles}), "Een nieuwe kust. Nieuwe bergen. De bewoners weten van niets.");
+  const next=new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles});meetNeighbour(next,archipelago);
+  switchIsland(next,"Een nieuwe kust. Nieuwe bergen. De bewoners weten van niets.");
   $('undo-reset').hidden=false;clearTimeout(undoTimer);
   undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},10000);
 }
@@ -10283,6 +10424,7 @@ $('island-toolbar').append($('new-island'),$('undo-reset'),$('open-ending'));
 $('confirm-restart').addEventListener('click',newIsland);
 $('undo-reset').addEventListener('click',()=>{
   const previous=previousIsland&&Civilization.restore(previousIsland);if(!previous)return;
+  if(archipelagoBefore){keepArchipelago(archipelagoBefore);archipelagoBefore=null;}
   clearTimeout(undoTimer);previousIsland=null;$('undo-reset').hidden=true;switchIsland(previous,"Je vorige eiland is terug. Niemand heeft de omweg gemerkt.");
 });
 const modeHints={look:'Je kijkt alleen. Kies links een ingreep als je toch iets wilt doen.',help:'Klik op een vraagteken om te lezen wat iemand vraagt. Kies zelf of je helpt.',nudge:'Klik op een huis: een aanbouw. Op een veld: irrigatie. Op lege grond: bouwers.',rain:'Klik: regen, natte grond en betere oogst. Op een brand: meteen blussen.',rumble:'Klik: de grond scheurt en huizen raken beschadigd. De inwoners reageren.',fire:'Klik op lege grond: een kampvuur. Op een gebouw: brand en een blusploeg.'};
@@ -10352,7 +10494,7 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
   const r=canvas.getBoundingClientRect();renderer.hover=renderer.pick(e.clientX-r.left,e.clientY-r.top);
-  if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(interferenceMode==='help'||interferenceMode==='look')&&renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null?'pointer':'';
+  if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(pickBottle(renderer,e.clientX-r.left,e.clientY-r.top)||(interferenceMode==='help'||interferenceMode==='look')&&(renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null||pickNeighbour(renderer,e.clientX-r.left,e.clientY-r.top)))?'pointer':'';
   inspectionPinned=false;
   {inspectTile(sim.tile(renderer.hover.x,renderer.hover.y));const panel=$('tile-inspector');panel.style.left=`${Math.min(r.width-230,e.clientX-r.left+16)}px`;panel.style.top=`${Math.min(r.height-60,e.clientY-r.top+18)}px`;}
   if(!drag||touches.size>1)return;
@@ -10372,8 +10514,9 @@ canvas.addEventListener('pointerup',e=>{
     if(cinemaActive()){cheerCinema();renderer.ripple(x,y);drag=null;return;}
     if(commissionChoice){const t=sim.tile(tile.x,tile.y);if(canCommission(sim,t)&&placeCommission(sim,commissionChoice,tile.x,tile.y)){showToast(`De bouwers beginnen aan je ${COMMISSIONS[commissionChoice].name.toLowerCase()}.`,3200);commissionChoice=null;chooseMode('nudge');dirtyHistory=true;updateUI();save();}else showToast('Daar kan het niet. Kies een vrije plek, of een boom, bos, park, tuin of akker.',2800);drag=null;return;}
     if(renderer.pickWishResident(x,y)){openWishes();drag=null;return;}
+    if(pickBottle(renderer,x,y,e.pointerType==='touch'?26:18)){readLetter();drag=null;return;}
     if(interferenceMode==='help'||interferenceMode==='look'){const walker=renderer.pickWalker(x,y,e.pointerType==='touch'?17:10);if(walker!==null&&walker!==renderer.follow?.index){walkAlong(walker);drag=null;return;}}
-    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));tickle(tile,x,y);}drag=null;return;}
+    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));if(pickNeighbour(renderer,x,y))waveAcross();else tickle(tile,x,y);}drag=null;return;}
     if(sim.ending){showToast("Hun verhaal is klaar. Open het naschrift om vrij verder te spelen.");drag=null;return;}
     sim.interfere(tile.x,tile.y,interferenceMode);
     showIntervention(x,y);

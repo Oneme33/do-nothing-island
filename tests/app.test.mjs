@@ -32,6 +32,7 @@ test('the delivered game starts, creates fresh islands immediately and can undo 
  assert.equal(a.saved().seed,8);assert.equal(a.saved().year,1);assert.equal(e.get('undo-reset').hidden,false);assert.doesNotThrow(()=>a.frame(16));
  assert.equal(a.saved().tiles.filter(([,t])=>t.building==='hut').length,1);assert.equal(a.saved().tiles.some(([,t])=>t.road),false);
  e.get('new-island').handlers.click();assert.equal(a.saved().seed,12);e.get('undo-reset').handlers.click();assert.equal(a.saved().seed,8);assert.equal(e.get('undo-reset').hidden,true);
+ const far=JSON.parse(a.storage.get('do-nothing-island-archipelago-v1'));assert.deepEqual(far.map(n=>n.seed),[31]);assert.equal(a.saved().neighbour.seed,31,'the new island has a neighbour');
 });
 test('Help allows looking around without interference; deliberately choosing rain changes the world',async()=>{
  const a=await appHarness(new Civilization(31)),e=a.elements,c=e.get('island');a.frame(16);

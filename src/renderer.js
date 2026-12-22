@@ -16,6 +16,7 @@ import {drawHazards} from './hazards.js';
 import {squareRole} from './square.js';
 import {islandIdentity} from './identity.js';
 import {drawQuiet} from './quiet.js';
+import {drawBottle,drawNeighbour} from './bottle.js';
 import {drawReactions,shakeOf} from './react.js';
 import {LayerCache} from './layers.js';
 import { drawFlames, drawBonfire, drawFestivalGround, drawLifeWorld, drawComicBubbles } from './pageants.js';
@@ -208,7 +209,8 @@ export class IslandRenderer {
     this.drawWater();
     drawNightSky(this);
     c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);
-    drawIslets(this);
+    let coastTop=Infinity;for(const t of land)coastTop=Math.min(coastTop,this.p(t.x,t.y).y);
+    this.outline={left:minX,right:maxX,top:coastTop};drawNeighbour(this);drawIslets(this);
     const sorted=land.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
@@ -241,6 +243,7 @@ export class IslandRenderer {
       for(const t of land){const distance=Math.abs(t.x-this.hover.x)+Math.abs(t.y-this.hover.y);if(distance<=(['rain','rumble'].includes(this.mode)?2:0)){const p=this.p(t.x,t.y);this.diamond(p.x,p.y-1,23,11.5,this.mode==='rumble'?'#d39a6c22':'#ffffff22',this.mode==='rain'?'#e9f4e8aa':'#f9f9dbaa');}}
     }
     if(!this.interacting){this.drawBoats();drawSeaLife(this);}
+    drawBottle(this);
     c.restore();
     if(!this.interacting){this.drawCloudShadows();this.drawClouds();this.drawBirds();}
     this.drawRipples();

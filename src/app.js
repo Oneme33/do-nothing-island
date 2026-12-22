@@ -17,6 +17,7 @@ import {makePostcard,makeEndCard,downloadCanvas} from './postcard.js';
 import {DAY_SECONDS} from './daylight.js';
 import {feelings} from './feel.js';
 import {react} from './react.js';
+import {ARCHIPELAGO_KEY,readArchipelago,addToArchipelago,meetNeighbour,letterLines,bottleWaiting,openBottle,pickBottle,pickNeighbour} from './bottle.js';
 import {isPasture,grazerOn} from './animals.js';
 import {residentOf,thoughtFor} from './resident.js';
 import {advanceQuiet,QUIET_CATALOG} from './quiet.js';
@@ -564,7 +565,7 @@ function frame(now){
   }
   advanceTour(now);offerGift();
   if(!paused&&!modal&&!document.hidden&&!sim.ending&&!cinemaActive()){sim.watch??={total:0,slow:0};sim.watch.total+=dt;if(speed===1)sim.watch.slow+=dt;}
-  watchQuiet(now,modal);advanceCompanion(now);
+  watchQuiet(now,modal);advanceCompanion(now);watchBottle();
   // Doing truly nothing for ten minutes is rewarded with something rare.
   if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
   if(soundscape?.enabled&&now-soundAt>400){soundAt=now;soundscape.update({era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
@@ -716,12 +717,27 @@ function switchIsland(next,message){
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
   save();updatePause();updateUI();showToast(message);
 }
+// Every island you leave stays somewhere out there; the next one may hear from it.
+let archipelago=[],archipelagoBefore=null;try{archipelago=readArchipelago(localStorage.getItem(ARCHIPELAGO_KEY));}catch{}
+const keepArchipelago=list=>{archipelago=list;try{localStorage.setItem(ARCHIPELAGO_KEY,JSON.stringify(list));}catch{}};
+function readLetter(){
+  const n=sim.neighbour;if(!n)return;openBottle(sim);dirtyHistory=true;soundscape?.play('chime');
+  $('letter-title').textContent=`Een brief van ${n.name}`;
+  $('letter-body').replaceChildren(...letterLines(n).map(line=>{const p=document.createElement('p');p.textContent=line;return p;}));
+  $('letter-sign').textContent=`${n.writer} ${n.lastName}`;$('letter-dialog').showModal();updateUI();save();
+}
+function waveAcross(){renderer.waveAt=renderer.time;soundscape?.play('chime-soft');showToast(`Je zwaait. Op ${sim.neighbour.name} knippert iemand met een lamp.`,4200);}
+$('letter-wave').addEventListener('click',()=>{$('letter-dialog').close();renderer.recenter();waveAcross();});
+// Once a bottle is bobbing along the coast, mention it a single time.
+function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;showToast('Er drijft een fles langs de kust. Er zit een brief in.',5200);}}
 function newIsland(){
+  archipelagoBefore=archipelago;keepArchipelago(addToArchipelago(archipelago,sim));
   previousIsland=sim.serialize();
   let seed;
   try{seed=crypto.getRandomValues(new Uint32Array(1))[0];}catch{seed=(Date.now()^Math.floor(Math.random()*0xffffffff))>>>0;}
   if(!seed||seed===sim.seed)seed=(sim.seed+1)>>>0||1;
-  switchIsland(new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles}), "Een nieuwe kust. Nieuwe bergen. De bewoners weten van niets.");
+  const next=new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles});meetNeighbour(next,archipelago);
+  switchIsland(next,"Een nieuwe kust. Nieuwe bergen. De bewoners weten van niets.");
   $('undo-reset').hidden=false;clearTimeout(undoTimer);
   undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},10000);
 }
@@ -733,6 +749,7 @@ $('island-toolbar').append($('new-island'),$('undo-reset'),$('open-ending'));
 $('confirm-restart').addEventListener('click',newIsland);
 $('undo-reset').addEventListener('click',()=>{
   const previous=previousIsland&&Civilization.restore(previousIsland);if(!previous)return;
+  if(archipelagoBefore){keepArchipelago(archipelagoBefore);archipelagoBefore=null;}
   clearTimeout(undoTimer);previousIsland=null;$('undo-reset').hidden=true;switchIsland(previous,"Je vorige eiland is terug. Niemand heeft de omweg gemerkt.");
 });
 const modeHints={look:'Je kijkt alleen. Kies links een ingreep als je toch iets wilt doen.',help:'Klik op een vraagteken om te lezen wat iemand vraagt. Kies zelf of je helpt.',nudge:'Klik op een huis: een aanbouw. Op een veld: irrigatie. Op lege grond: bouwers.',rain:'Klik: regen, natte grond en betere oogst. Op een brand: meteen blussen.',rumble:'Klik: de grond scheurt en huizen raken beschadigd. De inwoners reageren.',fire:'Klik op lege grond: een kampvuur. Op een gebouw: brand en een blusploeg.'};
@@ -802,7 +819,7 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
   const r=canvas.getBoundingClientRect();renderer.hover=renderer.pick(e.clientX-r.left,e.clientY-r.top);
-  if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(interferenceMode==='help'||interferenceMode==='look')&&renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null?'pointer':'';
+  if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(pickBottle(renderer,e.clientX-r.left,e.clientY-r.top)||(interferenceMode==='help'||interferenceMode==='look')&&(renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null||pickNeighbour(renderer,e.clientX-r.left,e.clientY-r.top)))?'pointer':'';
   inspectionPinned=false;
   {inspectTile(sim.tile(renderer.hover.x,renderer.hover.y));const panel=$('tile-inspector');panel.style.left=`${Math.min(r.width-230,e.clientX-r.left+16)}px`;panel.style.top=`${Math.min(r.height-60,e.clientY-r.top+18)}px`;}
   if(!drag||touches.size>1)return;
@@ -822,8 +839,9 @@ canvas.addEventListener('pointerup',e=>{
     if(cinemaActive()){cheerCinema();renderer.ripple(x,y);drag=null;return;}
     if(commissionChoice){const t=sim.tile(tile.x,tile.y);if(canCommission(sim,t)&&placeCommission(sim,commissionChoice,tile.x,tile.y)){showToast(`De bouwers beginnen aan je ${COMMISSIONS[commissionChoice].name.toLowerCase()}.`,3200);commissionChoice=null;chooseMode('nudge');dirtyHistory=true;updateUI();save();}else showToast('Daar kan het niet. Kies een vrije plek, of een boom, bos, park, tuin of akker.',2800);drag=null;return;}
     if(renderer.pickWishResident(x,y)){openWishes();drag=null;return;}
+    if(pickBottle(renderer,x,y,e.pointerType==='touch'?26:18)){readLetter();drag=null;return;}
     if(interferenceMode==='help'||interferenceMode==='look'){const walker=renderer.pickWalker(x,y,e.pointerType==='touch'?17:10);if(walker!==null&&walker!==renderer.follow?.index){walkAlong(walker);drag=null;return;}}
-    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));tickle(tile,x,y);}drag=null;return;}
+    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));if(pickNeighbour(renderer,x,y))waveAcross();else tickle(tile,x,y);}drag=null;return;}
     if(sim.ending){showToast("Hun verhaal is klaar. Open het naschrift om vrij verder te spelen.");drag=null;return;}
     sim.interfere(tile.x,tile.y,interferenceMode);
     showIntervention(x,y);

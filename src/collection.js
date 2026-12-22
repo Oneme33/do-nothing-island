@@ -23,6 +23,7 @@ export const COLLECTION_CATALOG=[
  {id:'moment:generations',group:'moments',title:'Tien keer de sleutel',description:'Tien generaties hebben de sleutel van het eerste huis doorgegeven.',hint:'Niet alles wat groeit, staat op de kaart.'},
  {id:'moment:volcano',group:'moments',title:'De berg heeft een mening',description:'Je zag een vulkaan ontwaken. De bouwers houden de gratis steen.',hint:'Niet iedere berg blijft voor altijd stil.'},
  {id:'moment:rebirth',group:'moments',title:'Sterker uit de as',description:'Een uitgebrand gebouw werd herbouwd in steen. De oude brand bleef in de gevel herdacht.',hint:'Een ruïne hoeft geen eindpunt te zijn.'},
+ {id:'moment:letter',group:'moments',title:'Post van het vorige eiland',description:'Een fles met een brief van een eiland dat je al kende. Bij helder weer ligt het aan de horizon.',hint:'Wie ooit ergens anders keek, krijgt soms nog post.'},
  {id:'moment:waterfront',group:'moments',title:'De wijk komt terug',description:'Een overstroomde wijk heropende met hoogwaterstrepen en sterkere funderingen.',hint:'Zoek een nieuw begin waar het water net vertrokken is.'},
  {id:'intervention:fire',group:'interventions',title:'Het eerste vuur',description:'Je eerste vonk werd een kampvuur, een verhaal en een gewoonte om naar te kijken.',hint:'Soms begint een traditie met één klein vuur.'},
  {id:'intervention:rain',group:'interventions',title:'De eerste regen',description:'Je eerste bui trok irrigatieslootjes en een beetje vertrouwen door de akkers.',hint:'Een droge akker onthoudt de eerste regen.'},
