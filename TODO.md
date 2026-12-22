@@ -18,11 +18,11 @@ Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden ui
   *Klaar als:* de eindjaren van acht onaangeraakte eilanden duidelijk uiteenlopen.
 - [x] **11.3 Bovenbalk op de telefoon.** *(klein)* In het laatste hoofdstuk schuift ‘Jaar 2260 · het laatste hoofdstuk’ over het aantal bewoners heen. Kortere tekst of een tweede regel.
 - [x] **11.4 Knoppen voor duimen.** *(klein)* Op de telefoon zijn de knoppen 25 tot 28 pixels hoog. Het raakvlak naar 44 brengen; het uiterlijk mag klein blijven. Op desktop de kleinste letters (8 tot 9 pixels) naar minstens 11.
-- [ ] **11.5 Groen rondje met streep.** *(klein)* Tussen de huizen staat een groot groen rond teken dat nergens bij lijkt te horen (jaar 908, rechts van het midden). Uitzoeken wat het is en herkenbaar maken.
+- [x] **11.5 Groen rondje met streep.** *(klein)* Tussen de huizen staat een groot groen rond teken dat nergens bij lijkt te horen (jaar 908, rechts van het midden). Uitzoeken wat het is en herkenbaar maken. → *Klaar: het was een standbeeld, een ovaal met een schuine glansstreep. Nu is het een haas met gespitste oren.*
 
 ### B. Smoother
 
-- [ ] **11.6 ★ Vaste delen niet steeds opnieuw tekenen.** *(groot)* Elk beeld wordt nu het hele eiland opnieuw getekend. Grond, wegen, kust en rivier in een tussenbeeld bewaren en alleen verversen als er iets verandert; daarna hetzelfde voor gebouwen. Vervangt 10.5.
+- [x] **11.6 ★ Vaste delen niet steeds opnieuw tekenen.** *(groot)* Elk beeld wordt nu het hele eiland opnieuw getekend. Grond, wegen, kust en rivier in een tussenbeeld bewaren en alleen verversen als er iets verandert; daarna hetzelfde voor gebouwen. Vervangt 10.5. → *Klaar: `src/layers.js`. Grond en kust in twee tussenbeelden, huizen/akkers/bomen als losse plaatjes; rook, golven, bladeren en mensen blijven live. Laat eiland op nagebootste trage telefoon van 65 naar 25 ms per beeld, desktop van 14 naar 5 ms. Hoogstens 0,1% van de pixels wijkt zichtbaar af van de oude tekenwijze.*
   *Nu gemeten:* laat eiland op desktop ongeveer 50 beelden per seconde, op een nagebootste tragere telefoon ongeveer 14 (jaar 908: 27). *Doel:* 60 en minstens 30. Ook op een echte telefoon controleren.
 - [ ] **11.7 Geen hapering bij 10×.** *(middel)* Eén jaar doorrekenen kost laat in het spel soms 20 tot 28 milliseconden, meer dan een heel beeld. De zwaarste stappen opsporen en over meerdere beelden verdelen.
 - [ ] **11.8 Zachte camera.** *(klein)* Slepen met uitloop, zoomen naar de plek onder je vinger of muis, en een zachte rem aan de rand in plaats van een harde stop.
