@@ -249,5 +249,11 @@ export function advanceFinale(s){
 }
 // The final age begins once the island has (almost) everything a complete island has.
 // Each island has its own sense of timing, so the last chapter does not start in the same year everywhere.
-export function islandReady(s){if(s.year<2070+(Math.imul(s.seed>>>0,2654435761)>>>0)%6*12)return false;const k=islandScores(s);return k.done>=k.items-3;}
+// Presents for the visitor only come from helping, so they never hold back an island that is left alone.
+const VISITOR_ITEMS=new Set(['commission','gifts','hand']);
+export function islandReady(s){
+ if(s.year<2085+((Math.imul(s.seed>>>0,2654435761)>>>0)>>>8)%17*5)return false;
+ const own=islandScores(s).checklist.filter(item=>!VISITOR_ITEMS.has(item.id));
+ return own.filter(item=>item.done).length>=own.length-3;
+}
 export function resumeSandbox(s){s.sandbox=true;s.ending=false;s.endingSeen=true;if(s.cinematic)s.cinematic.completed=true;}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Civilization} from '../src/simulation.js';
-import {advanceWishes,dismissWish,answerWish} from '../src/wishes.js';
+import {advanceWishes,dismissWish,answerWish,solvesOwnWish} from '../src/wishes.js';
 
 function requesting(kind){
  for(let seed=1;seed<50;seed++)for(let serial=0;serial<40;serial++){const s=new Civilization(seed);s.wishes.serial=serial;s.wishes.nextAt=1;advanceWishes(s);if(s.wishes.active?.kind===kind)return s;}
@@ -27,6 +27,13 @@ test('a real fire can be answered with rain or resolved by the residents themsel
   if(help)s.interfere(farm.x,farm.y,'rain');else{delete farm.fire;advanceWishes(s);}
   assert.equal(s.wishes.history.at(-1).status,help?'helped':'independent');
  }
+});
+test('left alone, every island solves exactly half of its wishes, whatever its seed or the year',()=>{
+ for(const seed of [1,7,31,42,99,123,2024,5555]){
+  let own=0;for(let serial=1;serial<=26;serial++)own+=solvesOwnWish(seed,serial);assert.equal(own,13,`seed ${seed}`);
+ }
+ const order=seed=>Array.from({length:26},(_,i)=>Number(solvesOwnWish(seed,i+1))).join('');
+ assert.ok(new Set([1,7,31,42,99,123].map(order)).size>=5,'islands differ in which wishes they solve');
 });
 test('dismissing is persistent and declining a wish never creates extra dependence',()=>{
  const s=requesting('feast');s.influence.dependence=10;s.influence.trust=10;dismissWish(s);

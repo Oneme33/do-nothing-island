@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {solvesOwnWish} from '../src/wishes.js';
 import {Civilization} from '../src/simulation.js';
 import {advanceFamily,currentRelative} from '../src/family.js';
 import {describePlot} from '../src/inspection.js';
@@ -45,6 +46,7 @@ test('what happens near the first home becomes a family memory that is told to t
 test('an ignored wish is remembered by whoever holds the key when it expires',()=>{
  const s=new Civilization(31),first=currentRelative(s);
  s.wishes.active={id:'wish-old',kind:'spring',mode:'rumble',speaker:`${first.name} ${first.lastName}`,text:'Een bron?',x:3,y:3,issuedAt:20,deadline:40,status:'active',hidden:false};s.wishes.nextAt=9999;
+ s.wishes.serial=[1,2].find(serial=>!solvesOwnWish(s.seed,serial));
  while(s.year<=41)s.tick();const holder=currentRelative(s);assert.notEqual(holder.id,first.id);
  const memory=holder.moments.find(m=>m.kind==='wish');assert.ok(memory);assert.match(memory.text,new RegExp(`samen met ${first.name}`));assert.match(memory.memory,/^de bron die in jaar \d+ nooit kwam$/);
 });

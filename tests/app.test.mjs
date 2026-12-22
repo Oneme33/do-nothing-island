@@ -24,7 +24,7 @@ async function appHarness(initial,{firstVisit=false,persistentStorage=null,rejec
  let nextFrame,now=0;const seeds=[8,12],window={devicePixelRatio:1,addEventListener(){}};
  const runtime=vm.createContext({document,window,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>{if(rejectCollectionWrites&&k==='do-nothing-island-collection-v1')throw new Error('Collection storage denied');storage.set(k,v);}},performance:{now:()=>now},matchMedia:()=>({matches:false}),ResizeObserver:class{observe(){}},requestAnimationFrame:fn=>nextFrame=fn,setTimeout:()=>1,clearTimeout(){},crypto:{getRandomValues:a=>{a[0]=seeds.shift();return a;}}});
  vm.runInContext(html.match(/<script>([\s\S]*)<\/script>/)[1],runtime);
- return{elements,modes,storage,collection:()=>JSON.parse(storage.get('do-nothing-island-collection-v1')||'{"version":1,"entries":{}}'),frame:time=>{now=time;nextFrame(now);},advance:seconds=>{for(let end=now+seconds*1000;now<end;){now+=100;nextFrame(now);}},saved:()=>JSON.parse(storage.get('do-nothing-island-v1'))};
+ return{elements,body:document.body,modes,storage,collection:()=>JSON.parse(storage.get('do-nothing-island-collection-v1')||'{"version":1,"entries":{}}'),frame:time=>{now=time;nextFrame(now);},advance:seconds=>{for(let end=now+seconds*1000;now<end;){now+=100;nextFrame(now);}},saved:()=>JSON.parse(storage.get('do-nothing-island-v1'))};
 }
 test('the delivered game starts, creates fresh islands immediately and can undo a reset',async()=>{
  const old=new Civilization(31);for(let i=0;i<40;i++)old.tick();const a=await appHarness(old),e=a.elements;
@@ -56,6 +56,12 @@ test('the actual application shows a contextual recap, then permits explicit fre
  a.advance(5);assert.ok(e.get('year').textContent>sim.year);
  e.get('open-ending').handlers.click();assert.equal(e.get('ending-dialog').open,true);assert.equal(e.get('ending-stats').textContent,stats,'recap keeps the original ending rather than the free-play world');
  assert.equal(e.get('ending-score').textContent,score,'scores stay frozen after free play');
+});
+test('half a minute of stillness leaves only the island; a pause or an open book keeps the controls',async()=>{
+ const a=await appHarness(new Civilization(31)),seen=[];a.body.classList={toggle:(name,on)=>{if(name==='window-mode')seen.push(on);},add(){},remove(){}};
+ a.advance(29);assert.deepEqual(seen,[]);a.advance(2);assert.deepEqual(seen,[true]);
+ a.elements.get('pause').handlers.click();a.advance(40);assert.deepEqual(seen,[true,false]);
+ a.elements.get('pause').handlers.click();a.advance(29);assert.deepEqual(seen,[true,false]);a.advance(2);assert.deepEqual(seen,[true,false,true]);
 });
 test('first visit has one short greeting and begins at 1x when it is closed',async()=>{
  const sim=new Civilization(31);sim.config.speedMultiplier=10;const a=await appHarness(sim,{firstVisit:true}),e=a.elements;

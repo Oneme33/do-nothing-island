@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Civilization} from '../src/simulation.js';
-import {resumeSandbox,advanceEconomy,advanceEnvironment,eventPriority} from '../src/story.js';
+import {resumeSandbox,advanceEconomy,advanceEnvironment,eventPriority,islandReady} from '../src/story.js';
 const run=(seed=31,mode=null,count=0,config={})=>{
  const s=new Civilization(seed,config);
  while(!s.ending&&s.year<2600){if(s.year===500)for(let i=0;i<count;i++)s.interfere(1,-1,mode);s.tick();}
@@ -16,6 +16,16 @@ test('ordinary untouched islands tell a full story and finish by 2240 without re
   const year=s.year;s.tick();assert.equal(s.year,year);
   resumeSandbox(s);s.tick();assert.equal(s.year,year+1);assert.equal(s.ending,false);assert.ok(s.outcome,'recap survives free play');
  }
+});
+test('an untouched island does not wait for presents that only a helper gets, and each picks its own year',()=>{
+ const years=[1,7,31,42,99,123].map(seed=>{
+  const s=new Civilization(seed);const year=2085;
+  const ready=ISLAND_CHECKLIST.map(item=>[item,item.done]);
+  try{for(const [item] of ready)item.done=()=>!['commission','gifts','hand'].includes(item.id);for(s.year=year;!islandReady(s);)s.year+=5;}
+  finally{for(const [item,done] of ready)item.done=done;}
+  assert.ok(s.year<=2165);return s.year;
+ });
+ assert.ok(new Set(years).size>=4,years.join());
 });
 test('the same island remembers different intervention types and reaches different endings',()=>{
  const quiet=run(31),rain=run(31,'rain',12),quake=run(31,'rumble',8);

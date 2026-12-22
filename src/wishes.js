@@ -125,6 +125,12 @@ function wishCandidates(s){
  const spring=springWishPlot(s);if(spring)choices.push({kind:'spring',mode:'rumble',text:'Volgens de waterzoekers zit hier een bron. Zou een beving haar kunnen openen?',x:spring.x,y:spring.y});
  return choices;
 }
+// Left alone, the residents solve one of every two wishes themselves. Which one is a coin toss per pair, so no
+// island is luckier than another and the year a wish happens to end in plays no part.
+export function solvesOwnWish(seed,serial){
+ let h=Math.imul((seed>>>0)^Math.imul((serial+1)>>1,0x9e3779b1),0x85ebca6b);h=Math.imul(h^h>>>15,0xc2b2ae35);h^=h>>>16;
+ return (h&1)===(serial&1);
+}
 export function advanceWishes(s){
  const state=ensureWishes(s);if(s.ending)return;
  const active=state.active;
@@ -132,7 +138,7 @@ export function advanceWishes(s){
   const target=s.tile(active.x,active.y);
   if(active.kind==='extinguish'&&!target?.fire){closeWish(s,target?.building==='ruins'||target?.burntForest?'expired':'independent');return;}
   if(!target||target.kind!=='land'||active.kind==='rain'&&target.building!=='farm'||FUNNY_WISHES[active.kind]?.where==='farm'&&target.building!=='farm'||active.kind==='bonfire'&&(target.buildSite||target.building&&!['bonfire','campfire'].includes(target.building))){closeWish(s,'changed');return;}
-  if(s.year>active.deadline)closeWish(s,((s.seed>>>0)+s.year)%5<2?'independent':'expired');
+  if(s.year>active.deadline)closeWish(s,solvesOwnWish(s.seed,state.serial)?'independent':'expired');
   return;
  }
  if(s.year<state.nextAt)return;

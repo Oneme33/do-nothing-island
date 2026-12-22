@@ -312,3 +312,48 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 
 .mobile-language-setting{display:none}
 @media(max-width:1024px),(pointer:coarse){.header-actions>.language-switch{display:none}.mobile-language-setting{display:flex}.mobile-language-setting .language-switch{font-size:14px;max-width:none;min-height:44px;padding:8px 10px}}
+
+
+/* Window mode: nobody touched anything for a while, so only the island remains. */
+.site-header,.interference-tools,.island-story,.island-window>:not(canvas){transition:opacity .35s ease}
+.window-mode .site-header,.window-mode .interference-tools,.window-mode .island-story,.window-mode .toast,.window-mode .island-window>:not(canvas):not(.title-card):not(.age-card){opacity:0!important;pointer-events:none!important;transition:opacity 1.8s ease}
+.window-mode :is(.site-header,.interference-tools,.island-story,.toast,.island-window>:not(canvas)) *{pointer-events:none!important}
+.window-mode canvas{cursor:none!important}
+
+/* No letters under 11 pixels in the game view. */
+.population-card .eyebrow,.timeline,.tile-inspector,.language-switch{font-size:11px!important}
+.population-card .eyebrow{letter-spacing:.09em}
+.timeline{width:min(46%,540px)!important}
+
+/* Thumbs: every control is at least 44 pixels on a touch screen. The header icons keep their small look inside it. */
+@media(max-width:700px),(pointer:coarse){
+ .site-header{top:3px!important;right:5px!important}
+ .header-actions{gap:0!important}
+ .header-actions .icon-button{position:relative;width:44px!important;height:44px!important;background:none;border-color:transparent}
+ .header-actions .icon-button::before{content:'';position:absolute;inset:6px;z-index:-1;background:rgba(250,249,240,.88);border:1px solid #dfe4d4;border-radius:8px}
+ .interference-buttons button{width:44px!important;height:44px!important}
+ .interference-buttons .tool-icon{width:20px!important;height:20px!important}
+ .island-toolbar button,.island-toolbar .new-island-button,.island-toolbar .speed-buttons button,.map-controls button{height:44px!important;min-width:44px!important}
+ .card-close{min-width:44px;min-height:44px;top:0;right:0}
+ .wish-bubble{padding-right:44px}
+}
+@media(pointer:coarse) and (min-width:701px){.map-controls{bottom:72px!important}}
+@media(max-width:700px){
+ /* The year has its own line, so it can never cover the number of residents. */
+ .timeline{top:46px!important;left:10px!important;right:auto!important;width:auto!important;text-align:left}
+ .population-card{top:11px!important;pointer-events:auto}
+}
+/* Tools above the time bar: ten buttons of 44 pixels do not fit next to each other on a phone. */
+@media(max-width:560px){
+ .interference-tools{left:50%!important;bottom:78px!important;transform:translateX(-50%)!important}
+ .island-toolbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:calc(100% - 16px)!important}
+ .wish-bubble,.story-chip,.away-summary{bottom:140px!important}
+ .island-window>.story-moment{bottom:140px}
+}
+.project-overlay{transform:none!important}.project-overlay,.project-overlay :is(b,span,p),.island-toolbar .new-island-button{font-size:11px!important}
+@media(max-width:700px),(pointer:coarse){#toast-close{min-width:44px;min-height:44px}}
+@media(max-width:700px),(pointer:coarse){
+ .header-actions .sound-slash{left:50%;top:50%;right:auto;bottom:auto;margin:0;translate:-50% -50%}
+ .island-toolbar .new-island-button{justify-content:center}
+}
+#wish-speaker,#wish-text,#toast,#toast-text{font-size:11px!important}

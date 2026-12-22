@@ -222,9 +222,9 @@ export class IslandRenderer {
     drawDaylight(this,this.light);
     drawNightLife(this);
     drawFestivities(this);drawIdleEvent(this);
-    this.drawEffectLabels();
+    if(!this.quiet)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
-    if(!cinemaVisible(this.sim))this.drawLandmarkLabels(now);
+    if(!this.quiet&&!cinemaVisible(this.sim))this.drawLandmarkLabels(now);
     drawComicBubbles(this);
     this.drawWishResident();
   }

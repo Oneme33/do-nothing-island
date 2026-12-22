@@ -835,6 +835,7 @@ export const englishCatalog={
  "Nacht. De straatlantaarns doen het werk.": "Night. The streetlights do the work.",
  "Nacht. Een paar ramen houden de wacht.": "Night. A few windows keep watch.",
  "Neem de tijd.": "Take your time.",
+ "Na een halve minuut stilte verdwijnen de knoppen. Beweeg en ze zijn terug.": "After half a minute of stillness the buttons disappear. Move and they are back.",
  "Niek": "Niek",
  "Niet alles wat groeit, staat op de kaart.": "Not everything that grows stays on the map.",
  "Niet bijgehouden in deze oude save": "Not held in this old save",

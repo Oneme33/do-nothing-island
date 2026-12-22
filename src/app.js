@@ -289,6 +289,23 @@ for(const type of ['pointerdown','wheel','keydown'])window.addEventListener(type
 // On phones, dragging and pinching may briefly hide the small details. On desktop the island keeps its people and animals.
 const lowDetailWhileMoving=()=>typeof window!=='undefined'&&window.innerWidth<700;
 let lastCameraMove=-Infinity;
+// Window mode: after half a minute without a movement only the island remains. Any movement brings the controls back.
+const WINDOW_MODE_MS=30000;
+let windowSince=performance.now(),windowMode=false,windowPointer='';
+function setWindowMode(on){
+  if(windowMode===on)return;
+  windowMode=on;renderer.quiet=on;
+  document.body.classList.toggle('window-mode',on);
+}
+function wakeWindow(){windowSince=performance.now();setWindowMode(false);}
+for(const type of ['wheel','keydown'])window.addEventListener(type,wakeWindow,{capture:true,passive:true});
+// Browsers also report a resting mouse when the page changes below it; only a new position counts.
+window.addEventListener('pointermove',e=>{const at=`${e.screenX},${e.screenY}`;if(at!==windowPointer){windowPointer=at;wakeWindow();}},{capture:true,passive:true});
+// The tap that wakes the controls does nothing else: you cannot see which tool you are holding.
+let wakingTap=false;
+window.addEventListener('pointerdown',e=>{wakingTap=windowMode;wakeWindow();if(wakingTap)e.stopPropagation();},{capture:true});
+window.addEventListener('keydown',()=>{wakingTap=false;},{capture:true,passive:true});
+window.addEventListener('click',e=>{if(!wakingTap)return;wakingTap=false;e.stopPropagation();e.preventDefault();},{capture:true});
 window.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'){lastUserActivity=performance.now();idleSince=lastUserActivity;if(e.buttons&&Math.hypot(e.movementX||0,e.movementY||0)>1)lastCameraMove=lastUserActivity;}},{capture:true,passive:true});
 // Scrolling only changes the zoom; it does not hide the residents. Dragging and pinching still do.
 // Automatic camera dives are off by default on phones; the setting can switch them on.
@@ -514,6 +531,8 @@ function frame(now){
   if(cinemaActive()&&!touring()&&!paused&&!modal&&!document.hidden){if(advanceCinema(sim,dt))completeCinema();else updateCinemaUI();}
   if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type!=='gift'&&signal.moment)maybeDive(signal.x,signal.y,true);if(signal.moment){soundscape?.play(signal.moment.sound);showToast(signal.moment.text,5200);}}sim.signals=[];}
   presentMoment(now);
+  if(paused||modal||photoOn||commissionChoice||document.hidden||sim.ending||cinemaActive()){windowSince=now;setWindowMode(false);}
+  else if(now-windowSince>=WINDOW_MODE_MS)setWindowMode(true);
   if(!document.hidden)saveTimer+=dt;if(saveTimer>=10){saveTimer=0;save();}
   renderer.paused=paused||modal||sim.ending&&!tour||now<beatHoldUntil;
   // A paused island only needs half the frames, and so does a device that struggles to keep up.

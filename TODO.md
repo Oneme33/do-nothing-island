@@ -4,6 +4,63 @@ Werkwijze: **één onderdeel per wijziging**, controleren, apart committen en pu
 
 Een vinkje betekent: geïmplementeerd en gepusht. Het betekent niet dat Coens test al is afgerond.
 
+## Ronde 11 — Het eiland dat je niet wilt wegklikken (22-12-2026)
+
+Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden uit jaar 908 en 2260 op desktop en telefoon, en een snelheidsmeting. Grootte: **klein** = één wijziging, **middel** = een paar samenhangende wijzigingen, **groot** = in stappen, met een beoordeling tussendoor. ★ = grootste winst.
+
+**Gebouwd op 22-12-2026:** 11.1 tot en met 11.4 en 11.19. Acht onaangeraakte eilanden lossen nu elk ongeveer de helft van hun wensen op (keur 67 tot 77, was 51 tot 81) en eindigen in zeven verschillende jaren. Seed 1 houdt zijn zeldzame lange slot (jaar 2560, 43 minuten). Op telefoons staan de ingrepen in een eigen rij boven de tijdbalk en het jaar onder het aantal bewoners. De eerste tik in de raamstand haalt alleen de knoppen terug.
+
+### A. Eerst repareren
+
+- [x] **11.1 ★ Niets doen moet eerlijk beloond worden.** *(klein)* Of bewoners een wens zelf oplossen, hangt nu af van een rekensom met het jaartal (`wishes.js:135`). Op eiland 99 lukt dat daardoor nul keer en is de band 0 van 35; de keur zakt naar 51, terwijl vergelijkbare eilanden 75 tot 79 halen. Echte, per wens bepaalde kans maken.
+  *Klaar als:* acht onaangeraakte eilanden allemaal een deel van hun wensen zelf oplossen.
+- [x] **11.2 ★ Elk eiland zijn eigen einde.** *(klein)* Zeven van de acht eilanden eindigen in precies jaar 2270, na 36,3 minuten. Het slot start eerder bij 23 van de 26 onderdelen, maar drie daarvan (twee cadeaus en jouw standbeeld) krijg je alleen door te helpen. Die drie niet meetellen voor de start van het slot.
+  *Klaar als:* de eindjaren van acht onaangeraakte eilanden duidelijk uiteenlopen.
+- [x] **11.3 Bovenbalk op de telefoon.** *(klein)* In het laatste hoofdstuk schuift ‘Jaar 2260 · het laatste hoofdstuk’ over het aantal bewoners heen. Kortere tekst of een tweede regel.
+- [x] **11.4 Knoppen voor duimen.** *(klein)* Op de telefoon zijn de knoppen 25 tot 28 pixels hoog. Het raakvlak naar 44 brengen; het uiterlijk mag klein blijven. Op desktop de kleinste letters (8 tot 9 pixels) naar minstens 11.
+- [ ] **11.5 Groen rondje met streep.** *(klein)* Tussen de huizen staat een groot groen rond teken dat nergens bij lijkt te horen (jaar 908, rechts van het midden). Uitzoeken wat het is en herkenbaar maken.
+
+### B. Smoother
+
+- [ ] **11.6 ★ Vaste delen niet steeds opnieuw tekenen.** *(groot)* Elk beeld wordt nu het hele eiland opnieuw getekend. Grond, wegen, kust en rivier in een tussenbeeld bewaren en alleen verversen als er iets verandert; daarna hetzelfde voor gebouwen. Vervangt 10.5.
+  *Nu gemeten:* laat eiland op desktop ongeveer 50 beelden per seconde, op een nagebootste tragere telefoon ongeveer 14 (jaar 908: 27). *Doel:* 60 en minstens 30. Ook op een echte telefoon controleren.
+- [ ] **11.7 Geen hapering bij 10×.** *(middel)* Eén jaar doorrekenen kost laat in het spel soms 20 tot 28 milliseconden, meer dan een heel beeld. De zwaarste stappen opsporen en over meerdere beelden verdelen.
+- [ ] **11.8 Zachte camera.** *(klein)* Slepen met uitloop, zoomen naar de plek onder je vinger of muis, en een zachte rem aan de rand in plaats van een harde stop.
+
+### C. Mooier
+
+- [ ] **11.9 ★ Het late eiland laten ademen.** *(groot)* In 2260 staan er zo'n 210 huizen met bijna dezelfde vorm en 130 akkers; de stad wordt één patroon en de berg verdwijnt achter de daken. Vier stappen: (a) vijf of zes huisvormen, zoals een hoekhuis, hofje, trapgevel en laag huis; (b) blokken met een binnentuin of pleintje; (c) een vrije zichtlijn naar de berg en de oude boom; (d) akkers samenvoegen tot grotere velden met verschillende gewassen.
+- [ ] **11.10 Rafelige kust.** *(middel)* Nieuw land eindigt nu in kaarsrechte randen en punten. Afgeronde hoeken, riet, een zandplaat, een steigertje. Zelfde vlakke pastelkleuren, geen verlopen in het water.
+- [ ] **11.11 Mensen met karakter.** *(middel)* Een paar duidelijke silhouetten: hoed, mand, kind, stok, hondje. Klein blijven, wel herkenbaar bij normale zoom.
+- [ ] **11.12 Een dag die je voelt.** *(middel)* Ochtendnevel op het water, marktdrukte overdag, lange schaduwen, en 's avonds ramen die één voor één uitgaan, met altijd één iemand die nog wakker is.
+
+### D. Leuker
+
+- [ ] **11.13 ★ De stilte lokt.** *(middel)* Het hart van het spel: hoe langer je niets aanraakt, hoe meer het eiland durft. Na één minuut een hert aan de bosrand, na drie een vos op het plein, na vijf zeehonden op het strand, na tien het bestaande zeldzame moment. Eén aanraking en ze schieten weg. Wat je zag, komt in de verzameling.
+- [ ] **11.14 ★ Loop een dagje mee.** *(middel)* Tik op een bewoner: de camera loopt mee en een klein kaartje toont naam, beroep en een gedachte. Soms is het een nazaat van de eerste familie. Vervangt 10.2.
+- [ ] **11.15 Alles reageert een beetje.** *(middel)* Een boom ritselt en er vliegen vogels op, de kerkklok luidt en mensen kijken omhoog, een bootje deint, een koe kijkt je aan. Zonder gevolgen voor de keur. Vervangt 10.3.
+- [ ] **11.16 ★ Flessenpost van je vorige eiland.** *(middel)* Er spoelt een fles aan met een briefje van de laatste nazaat van je vorige eiland. Bij helder weer zie je dat eiland als silhouet aan de horizon. Zo worden losse potjes één archipel.
+- [ ] **11.17 Elke eeuw één ding om te onthouden.** *(groot)* Vooral het middenstuk kan het gebruiken: de winter waarin de zee bevriest, het jaar van de verdwaalde walvis, de grote kaasruzie, de nacht zonder lantaarns. Per eiland een andere greep, zodat opnieuw spelen loont.
+- [ ] **11.18 Kleine seizoensgrappen.** *(klein per stuk)* Schaatsers op de slotgracht, een zandkasteel dat door de vloed wordt opgegeten, een vlieger vast in de oude boom. Vervangt 10.7.
+
+### E. Sfeer en delen
+
+- [x] **11.19 ★ Raamstand.** *(klein)* Na een halve minuut stilte vervagen alle knoppen en kaartjes en blijft alleen het eiland over. Een beweging en alles is terug. Ideaal op een tweede scherm.
+- [ ] **11.20 Je eiland in twintig seconden.** *(middel)* Aan het eind een versnelde terugblik van eerste hut tot laatste jaar, te bewaren als filmpje.
+- [ ] **11.21 Warmer geluid.** *(middel)* Rondere klanken, een stillere nacht en geluid dat past bij waar je kijkt: strand, markt of bos. Vervangt 10.4.
+- [ ] **11.22 Ansichtkaarten met een stijl.** *(middel)* Polaroid, miniatuureffect en een oude zeekaart in sepia. Vervangt 10.6.
+- [ ] **11.23 Mooie voorvertoning bij delen.** *(klein)* Een gedeelde link heeft nu geen afbeelding of titelkaart. Eén goede eilandfoto met titel toevoegen.
+
+### Voorgestelde volgorde
+
+1. **Snel resultaat:** 11.1, 11.2, 11.3, 11.4 en 11.19.
+2. **De basis soepel:** 11.6. Dit gaat vóór nieuwe beweging en details, omdat die het tekenen zwaarder maken.
+3. **Het hart:** 11.13 en 11.14.
+4. **Het grote beeld:** 11.9, stap voor stap met beoordeling.
+5. **Reden om terug te komen:** 11.16 en 11.17. Daarna vrije keuze.
+
+**Bewust niet op de lijst:** een nieuwe oceaan met verlopen (teruggedraaid), minispelletjes (eerder overgeslagen), en meer knoppen, meters of menu's. Het eiland moet rijker worden, niet drukker.
+
 ## Ronde 2 — een reden om te blijven kijken
 
 - [x] **2.1 Familie en stamboom.** Volg de familie van de eerste hut door de eeuwen. Elke generatie krijgt een opgeslagen naam, beroep en eigenaardigheid. De stamboom en familieberichten vormen de rode draad. *(Verhalenlezer)*
@@ -128,9 +185,9 @@ Daarna volgt **2.8 (filmisch einde op het echte eiland)**. Ronde 3 blijft open.
 ## Ronde 10 — De Meester-Upgrade (Game Feel, Juice, Diepte & Sfeer)
 
 - [x] **10.1 Kustbranding en wolkenschaduwen.** Ritmisch ademende witte schuimranden en branding langs zandstranden, duinen en rotseinden met een zachte natte-zandglans; zachte wolkenschaduwen die qua vorm en snelheid exact passen bij de overdrijvende wolken en het eiland diepte geven.
-- [ ] **10.2 "Inspectie met liefde": Bewoners volgen & gedachten.** Klik op een wandelaar om mee te lopen: een subtiel kaartje toont hun naam, leeftijd, beroep en een eigenzinnige gedachte.
-- [ ] **10.3 Diorama micro-interacties.** Klikbare wereld: ritselende bomen met opvliegende vogels, luidbare kerkklok met dorpsreactie en deinende bootjes.
-- [ ] **10.4 Audio-verrijking & intieme soundscape.** Dynamische lagen per zoomniveau, zachte warme boventonen in de synthesizers en verstilde nachtdrones.
-- [ ] **10.5 Prestaties: Offscreen canvas caching.** Het statische landschap cachen naar een achtergrondbuffer voor vloeiende 60fps op mobiel.
-- [ ] **10.6 Fotomodus Deluxe & Ansichtkaart.** Tilt-shift miniatuureffect en polaroid-export in Vrij zicht.
-- [ ] **10.7 Emergente micro-situaties.** Seizoensverrassingen zoals schaatsers in de winter en zandkastelen in de zomer.
+- *(verder als 11.14)* **10.2 "Inspectie met liefde": Bewoners volgen & gedachten.** Klik op een wandelaar om mee te lopen: een subtiel kaartje toont hun naam, leeftijd, beroep en een eigenzinnige gedachte.
+- *(verder als 11.15)* **10.3 Diorama micro-interacties.** Klikbare wereld: ritselende bomen met opvliegende vogels, luidbare kerkklok met dorpsreactie en deinende bootjes.
+- *(verder als 11.21)* **10.4 Audio-verrijking & intieme soundscape.** Dynamische lagen per zoomniveau, zachte warme boventonen in de synthesizers en verstilde nachtdrones.
+- *(verder als 11.6)* **10.5 Prestaties: Offscreen canvas caching.** Het statische landschap cachen naar een achtergrondbuffer voor vloeiende 60fps op mobiel.
+- *(verder als 11.22)* **10.6 Fotomodus Deluxe & Ansichtkaart.** Tilt-shift miniatuureffect en polaroid-export in Vrij zicht.
+- *(verder als 11.18)* **10.7 Emergente micro-situaties.** Seizoensverrassingen zoals schaatsers in de winter en zandkastelen in de zomer.
