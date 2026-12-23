@@ -109,6 +109,12 @@ const GIFT_ART={
  }
 };
 export const isGiftArt=type=>type in GIFT_ART;
+// A small portrait of a present, for whoever has to choose one: look, do not read.
+export function giftPicture(r,type,canvas){
+ const c=canvas.getContext?.('2d');if(!c)return;const k=canvas.width/66,keep={ctx:r.ctx,scene:r.scene,windows:r.litWindows,lamps:r.litLamps,lava:r.litLava,blockers:r.lightBlockers,light:r.light,sized:r.sized,tile:r.currentTile};
+ try{Object.assign(r,{ctx:c,scene:null,litWindows:[],litLamps:[],litLava:[],lightBlockers:[],light:{},sized:false,currentTile:null});c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.setTransform(k,0,0,k,canvas.width/2,canvas.height*.72);const tile={x:0,y:0,kind:'land',building:type};if(GIFT_ART[type])drawGift(r,tile);else r.drawBuilding(tile);}
+ finally{Object.assign(r,{ctx:keep.ctx,scene:keep.scene,litWindows:keep.windows,litLamps:keep.lamps,litLava:keep.lava,lightBlockers:keep.blockers,light:keep.light,sized:keep.sized,currentTile:keep.tile});}
+}
 export function drawGift(r,tile){GIFT_ART[tile.building](r,tile);}
 // The boat itself follows the coast from its jetty, turns around at the end, and waits a while at home.
 function bookRoute(r,home){

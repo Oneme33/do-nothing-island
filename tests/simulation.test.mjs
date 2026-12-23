@@ -253,7 +253,7 @@ test('new terrain is connected, reserves relief from construction and preserves 
     shapes.add(JSON.stringify(sim.land.map(t=>[t.x,t.y,t.landform])));
     const seen=new Set(['0,0']),queue=[sim.tile(0,0)];
     for(let i=0;i<queue.length;i++)for(const [x,y]of neighbors(queue[i])){const t=sim.tile(x,y),id=`${x},${y}`;if(t?.kind==='land'&&!seen.has(id)){seen.add(id);queue.push(t);}}
-    assert.equal(seen.size,sim.land.length);assert.ok(sim.land.length>=340&&sim.land.length<=410);
+    assert.equal(seen.size,sim.land.length);assert.ok(sim.land.length>=400&&sim.land.length<=490);
     assert.equal(sim.population,6);assert.equal(sim.houses.length,1);assert.equal(sim.farms.length,1);
     assert.ok(sim.land.filter(t=>!t.building&&!t.landform).length>sim.land.length*.8,'most of the larger island starts unoccupied');
     assert.equal(sim.tile(0,0).building,'original-tree');assert.equal(sim.tile(-1,1).building,'hut');assert.equal(sim.tile(1,1).building,null);
@@ -352,7 +352,8 @@ test('historical blueprints do not overwrite a new civic use or the founding pal
   assert.equal(home.building,'manor');assert.equal(home.futureBuilding,undefined);assert.ok(sim.court,'the island builds its castle elsewhere');
 });
 test('new islands sit in a larger sea and the growing limit rises to 720 when things go well, never dropping again',()=>{
- const s=new Civilization(31);assert.equal(s.tiles.size,841);assert.equal(s.config.maxTiles,720);assert.ok(s.land.every(t=>Math.abs(t.x)<=12&&Math.abs(t.y)<=12),'the natural island keeps its old size');
+ const s=new Civilization(31);assert.equal(s.tiles.size,961);assert.equal(s.config.maxTiles,720);assert.ok(s.land.every(t=>Math.abs(t.x)<=12&&Math.abs(t.y)<=12),'the natural island stays well inside its sea');
+ const old=JSON.parse(s.serialize());old.tiles=old.tiles.filter(([,t])=>Math.abs(t.x)<=14&&Math.abs(t.y)<=14);const kept=Civilization.restore(JSON.stringify(old));assert.equal(kept.tiles.size,841,'an island from before keeps its own sea');for(let i=0;i<20;i++)kept.tick();assert.equal(kept.year,21);
  assert.equal(s.growthLimit,560);s.year=2010;s.prosperity=70;s.freshwater=80;assert.equal(s.growthLimit,720);s.prosperity=10;assert.equal(s.growthLimit,720,'an earned limit stays');
  const fixed=new Civilization(31,{maxTiles:480});fixed.year=2100;fixed.prosperity=90;assert.equal(fixed.growthLimit,480);
 });

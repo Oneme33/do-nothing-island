@@ -1,11 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Civilization} from '../src/simulation.js';
-import {COMMISSIONS,ensureCommissions,earnCommission,placeCommission,giftSpot,wantedGift,giftOffer,chooseGift,declineGift} from '../src/commissions.js';
+import {COMMISSIONS,ensureCommissions,earnCommission,placeCommission,giftSpot,wantedGift,giftOffer,chooseGift,declineGift,aimGift,settleGoal,helpsToGo} from '../src/commissions.js';
 import {justRight,tasteOf,needsOf,NEEDS,helpWorth} from '../src/balance.js';
 import {ensureWishes,helpActiveWish,canHelpWish,helpWeighed} from '../src/wishes.js';
 import {islandScores,islandMood,currentScores,explainScore,SCORE_MAX,SCORE_RECIPE} from '../src/finale.js';
-import {drawGift,isGiftArt,drawBookBoats} from '../src/gifts.js';
+import {drawGift,giftPicture,isGiftArt,drawBookBoats} from '../src/gifts.js';
 import {daylightAt,DAY_SECONDS} from '../src/daylight.js';
 import {PLACE_NAMES} from '../src/inspection.js';
 
@@ -30,6 +30,21 @@ test('you pick one of three different ideas, they find the spot, and no is an an
  s.tick();assert.equal(c.offer,null,'one thing at a time');for(let i=0;i<8;i++)s.tick();assert.ok(c.offer&&!c.offer.types.includes(first.types[1]));
  assert.equal(declineGift(s),true);assert.equal(c.available,1);assert.equal(c.declined,1);assert.equal(c.built.length,1);assert.equal(declineGift(s),false,'nothing left to decline right now');
  c.byHand=true;for(let i=0;i<90;i++){s.tick();calm(s);}assert.equal(c.built.length,1,'whoever points out the spot is never rushed');assert.equal(c.available,1);
+});
+test('first you pick a present, then you help, and the last bit of help starts the building',()=>{
+ const s=fresh(),c=ensureCommissions(s);Object.assign(c,{available:0,earned:0,built:[],points:0,offer:null,goal:null,nextAt:0});
+ const offer=giftOffer(s);assert.equal(offer.types.length,3,'you can choose before anything is earned');assert.equal(offer.until,null,'and nothing rushes you');
+ assert.equal(aimGift(s,'bestaat-niet'),false);assert.equal(aimGift(s,offer.types[2]),true);assert.equal(c.goal,offer.types[2]);assert.equal(settleGoal(s),null,'no help, no present');
+ const first=helpsToGo(s);assert.ok(first>=1&&first<=3);let n=0;while(!c.available){earnCommission(s);n++;assert.ok(n<9);if(!c.available)assert.ok(helpsToGo(s)<=first);}
+ const again=Civilization.restore(s.serialize());assert.equal(again.commissions.goal,c.goal,'the choice is kept');
+ const spot=settleGoal(s);assert.equal(spot.buildSite.type,offer.types[2]);assert.equal(c.goal,null);assert.equal(c.available,0);assert.equal(c.built.length,1);
+ assert.ok(giftOffer(s).types.every(t=>t!==offer.types[2]),'and then you choose again');
+ // No present is an answer as well: the help stays, and the residents understand.
+ assert.equal(aimGift(s,'none'),true);while(!c.available)earnCommission(s);const refused=c.declined||0;assert.equal(settleGoal(s),null);assert.equal(c.declined,refused+1);assert.equal(c.available,0);assert.equal(c.built.length,1);assert.equal(c.goal,null);
+ // Whoever points out the spot keeps the choice until then.
+ c.byHand=true;const pick=giftOffer(s).types[0];aimGift(s,pick);while(!c.available)earnCommission(s);assert.equal(settleGoal(s),null);assert.equal(c.goal,pick);
+ // And who never picks anything gets a present anyway, in the end.
+ const idle=fresh(),d=ensureCommissions(idle);Object.assign(d,{available:1,earned:1,built:[],points:0,offer:null,goal:null,nextAt:0});for(let i=0;i<90;i++){idle.tick();calm(idle);}assert.equal(d.built.length,1);
 });
 test('presents get slower after the tenth and stop at sixteen; old saves simply go on',()=>{
  const s=fresh();s.commissions={available:0,earned:0,built:[]};let n=0;while(earnCommission(s)||n<20){n++;if(n>200)break;}

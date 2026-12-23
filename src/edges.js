@@ -6,6 +6,7 @@ export function newsOf(r){
  if(r.moment&&r.moment.going==null)list.push({kind:'moment',x:r.moment.a.x,y:r.moment.a.y});
  if(r.fair&&r.fair.leave==null)list.push({kind:'moment',x:r.fair.a.x,y:r.fair.a.y});
  if(s.festival&&Number.isFinite(s.festival.x))list.push({kind:'party',x:s.festival.x,y:s.festival.y});
+ const gift=(r.visibleTiles||[]).find(t=>t.commissioned&&(t.buildSite||r.giftNews&&r.giftNews.x===t.x&&r.giftNews.y===t.y));if(gift)list.push({kind:'gift',x:gift.x,y:gift.y});
  const fire=(r.visibleTiles||[]).find(t=>t.fire);if(fire)list.push({kind:'fire',x:fire.x,y:fire.y});
  return list;
 }
@@ -27,6 +28,7 @@ export function drawEdges(r){
   const beat=r.reduced?1:1+Math.sin(r.time*3.2)*.05,dx=Math.cos(e.angle),dy=Math.sin(e.angle);c.save();c.translate(e.x,e.y);c.scale(beat,beat);
   r.poly([[dx*22,dy*22],[dx*14-dy*5,dy*14+dx*5],[dx*14+dy*5,dy*14-dx*5]],'#6f855c');r.ellipse(0,1.4,15.4,15.4,'#3d4a3a22');r.ellipse(0,0,15,15,'#fbf9ec');
   if(e.kind==='fire'){r.poly([[0,-9],[5,-1.6],[5.4,3.6],[2.6,7.4],[-2.6,7.4],[-5.4,3.6],[-4,-1.4],[-1.6,-2.8]],'#d9633f');r.poly([[.2,-1.6],[2.8,3],[1.6,6.6],[-1.8,6.6],[-2.6,3]],'#f0c35a');}
+  else if(e.kind==='gift'){r.rect(-6,-2.6,12,9,'#d4644f');r.rect(-7,-5.4,14,3.4,'#c64a42');r.rect(-1.2,-5.4,2.4,11.8,'#f2d36b');r.ellipse(-2.8,-7,2.8,1.7,'#f2d36b');r.ellipse(2.8,-7,2.8,1.7,'#f2d36b');}
   else if(e.kind==='party'){for(const [i,x] of [-6,0,6].entries())r.poly([[x-3,-4],[x+3,-4],[x,3.6]],['#c9604c','#e2b955','#5f8a99'][i]);r.line([[-10,-4.4],[10,-4.4]],'#8a7a5c',1);}
   else{const pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?3.6:8.6;pts.push([Math.cos(a)*q,Math.sin(a)*q]);}r.poly(pts,'#d9a441');}
   c.restore();

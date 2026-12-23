@@ -8,7 +8,10 @@ globalThis.matchMedia=()=>({matches:false});
 globalThis.window={devicePixelRatio:2};
 globalThis.ResizeObserver=class{observe(){} disconnect(){}};
 function canvasHarness(){
- const fills=[],context=new Proxy({globalAlpha:1,createRadialGradient:()=>({addColorStop(){}}),measureText:text=>({width:text.length*5}),getTransform:()=>({a:1,b:0,c:0,d:1,e:0,f:0})},{get:(t,k)=>k in t?t[k]:k==='fill'?()=>fills.push(t.fillStyle):()=>{},set:(t,k,v)=>{if(typeof v==='number')assert.ok(Number.isFinite(v));t[k]=v;return true;}});
+ // This sheet keeps track of where things are drawn, so a mountain only hides what is really behind it.
+ let m=[1,0,0,1,0,0];const kept=[],mul=(a,b,c,d,e,f)=>{const [A,B,C,D,E,F]=m;m=[A*a+C*b,B*a+D*b,A*c+C*d,B*c+D*d,A*e+C*f+E,B*e+D*f+F];};
+ const moves={save(){kept.push(m);},restore(){m=kept.pop()||m;},translate(x,y){mul(1,0,0,1,x,y);},scale(x,y){mul(x,0,0,y,0,0);},rotate(a){mul(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0);},setTransform(...v){m=v;},getTransform:()=>({a:m[0],b:m[1],c:m[2],d:m[3],e:m[4],f:m[5]})};
+ const fills=[],context=new Proxy({globalAlpha:1,createRadialGradient:()=>({addColorStop(){}}),measureText:text=>({width:text.length*5}),...moves},{get:(t,k)=>k in t?t[k]:k==='fill'?()=>fills.push(t.fillStyle):()=>{},set:(t,k,v)=>{if(typeof v==='number')assert.ok(Number.isFinite(v));t[k]=v;return true;}});
  return{canvas:{getContext:()=>context,getBoundingClientRect:()=>({width:1200,height:575})},context,fills};
 }
 test('a day turns from midnight to noon and back; seasons follow each other softly',()=>{
@@ -79,4 +82,10 @@ test('lighthouse beam stays centered on its drawn lantern while growing, panning
   assert.ok(lantern);assert.ok(beam);
   assert.ok(Math.abs(lantern[0]-beam[0])<1e-8&&Math.abs(lantern[1]-beam[1])<1e-8,`age ${age}, zoom ${zoom}: beam originates at lantern`);
  }
+});
+test('a mountain hides the lit windows behind it, not the ones in front',()=>{
+ globalThis.matchMedia??=()=>({matches:false});globalThis.window??={devicePixelRatio:1};globalThis.ResizeObserver??=class{observe(){}disconnect(){}};
+ const r=Object.create(IslandRenderer.prototype);r.ctx={getTransform:()=>({a:1,b:0,c:0,d:1,e:0,f:0})};r.screenPoint=(x,y)=>[x+200,y+300];r.lightBlockers=[];r.recordPeak(80);assert.equal(r.lightBlockers.length,3);
+ const at=(x,y,baseY)=>({baseY,points:[[x-2,y-2],[x+2,y-2],[x+2,y+2],[x-2,y+2]]});
+ assert.equal(lightBlocked(r,at(197,262,290)),true);assert.equal(lightBlocked(r,at(197,262,330)),false);assert.equal(lightBlocked(r,at(250,262,290)),false);
 });

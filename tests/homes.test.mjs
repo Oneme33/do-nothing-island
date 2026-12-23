@@ -5,7 +5,7 @@ import { homeShape, keepsView } from '../src/homes.js';
 import { dwellingShape, drawCottage, OLD_SHAPES } from '../src/cottages.js';
 import { tradeOf, familyRoom, HOME_TRADES, ODD_HOMES, ODD_CATALOG, advanceOddHomes, oddHomeAt, drawTrade, drawFamilyRoom, drawOddHome } from '../src/dwellers.js';
 import { COLLECTION_CATALOG } from '../src/collection.js';
-import { openPeek, roomOf, drawPeek, ROOMS, PEEK_SECONDS } from '../src/peek.js';
+import { openPeek, closePeek, roomOf, drawPeek, ROOMS, PEEK_SECONDS } from '../src/peek.js';
 import { nl } from '../src/language.js';
 import { setLanguage, translate } from '../src/localization.js';
 import { describePlot } from '../src/inspection.js';
@@ -44,9 +44,9 @@ test('old villages have their own shapes, and neighbours differ',()=>{
   assert.ok(Object.keys(count).length>=(year<200?3:year<500?4:7),`${year} ${JSON.stringify(count)}`);assert.ok(same<=pairs*.3,`${same}/${pairs}`);
  }
 });
-test('a good part of the homes shows who lives there, and it stays that way for a lifetime',()=>{
+test('some homes show who lives there, never all of them, and it stays that way for a lifetime',()=>{
  const s=new Civilization(31);while(s.year<800)s.tick();const homes=s.houses,seen=homes.map(t=>tradeOf(s,t)),shown=seen.filter(Boolean);
- assert.ok(shown.length>homes.length*.3&&shown.length<homes.length*.75,`${shown.length}/${homes.length}`);assert.ok(new Set(shown).size>=5);
+ assert.ok(shown.length>homes.length*.12&&shown.length<homes.length*.45,`${shown.length}/${homes.length}`);assert.ok(new Set(shown).size>=5);
  s.year++;assert.ok(homes.filter((t,i)=>tradeOf(s,t)===seen[i]).length>homes.length*.95);s.year--;
  const home=homes.find(t=>tradeOf(s,t));assert.ok(describePlot(s,home).includes(nl(HOME_TRADES[tradeOf(s,home)].line)));
  assert.ok(homes.some(t=>familyRoom(s,t,'plain').kids));assert.ok(homes.some(t=>familyRoom(s,t,'plain').annex));
@@ -71,6 +71,9 @@ test('a tap lifts the roof: at least ten rooms, never the same next door, and it
  let same=0,pairs=0;for(const t of homes){const n=s.tile(t.x+1,t.y);if(!homes.includes(n))continue;pairs++;if(roomOf(s,t)===roomOf(s,n))same++;}assert.ok(same<=pairs*.06,`${same}/${pairs}`);
  const before=s.serialize(),r=new IslandRenderer(canvas(),s),bad=[];r.draw(1000);const poly=r.poly.bind(r);r.poly=(p,...rest)=>{if(!p.flat().every(Number.isFinite))bad.push(p);poly(p,...rest);};
  const home=homes.find(t=>!t.fire&&!t.quakeDamage);for(const id of Object.keys(ROOMS)){r.peek=null;assert.ok(ROOMS[openPeek(r,home)]);r.peek.room=id;r.peek.since=r.lastFrame/1000-3;r.draw(r.lastFrame+16);assert.ok(r.peek,id);}
+ // A tap beside it closes the roof within a second, and the house simply stands there again.
+ assert.equal(closePeek(r),true);let frames=0;while(r.peek&&frames<90){r.draw(r.lastFrame+16);frames++;}assert.ok(frames>10&&frames<60,`closed after ${frames} frames`);assert.equal(closePeek(r),false);assert.equal(s.tile(home.x,home.y).building,home.building);
+ assert.ok(openPeek(r,home));
  r.peek.since-=PEEK_SECONDS;r.draw(r.lastFrame+16);assert.equal(r.peek,null);assert.equal(bad.length,0);assert.equal(openPeek(r,s.land.find(t=>t.building==='farm')),null);assert.equal(s.serialize(),before,'looking inside changes nothing');
  setLanguage('en');for(const line of Object.values(ROOMS))assert.notEqual(translate(line),line,line);setLanguage('nl');
 });

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Civilization } from '../src/simulation.js';
 import { recordFilm, filmReady, FILM_STEP, FILM_SECONDS } from '../src/filmlog.js';
 import { IslandFilm, filmPosition, filmRecorder } from '../src/timelapse.js';
+import { drawMedal, medalOn } from '../src/medal.js';
 
 globalThis.matchMedia=()=>({matches:false});globalThis.window={devicePixelRatio:1};globalThis.ResizeObserver=class{observe(){} disconnect(){}};
 const canvas=()=>{const context=new Proxy({createRadialGradient:()=>({addColorStop(){}}),measureText:text=>({width:text.length*5}),getTransform:()=>({a:1,b:0,c:0,d:1,e:0,f:0})},{get:(t,k)=>k in t?t[k]:()=>{},set:(t,k,v)=>{t[k]=v;return true;}});return{getContext:()=>context,getBoundingClientRect:()=>({width:1280,height:720})};};
@@ -26,4 +27,14 @@ test('the film grows from the first home to exactly today, without touching the 
 });
 test('time only runs forward, and a browser without a recorder still shows the film',()=>{
  let last=-1;for(let t=0;t<=FILM_SECONDS;t+=.5){const at=filmPosition(t,108);assert.ok(at>=last&&at<=107);last=at;}assert.equal(last,107);assert.equal(filmRecorder(canvas()),null);
+});
+test('the film is as sharp as the screen, and only gets softer where a device cannot keep up',()=>{
+ const sheet=canvas(),film=new IslandFilm(sheet,Civilization.restore(s.serialize()),{width:1200,height:700,dpr:2,adapt:true});assert.equal(sheet.width,2400);assert.equal(film.stage.width,2400);
+ film.at=undefined;for(let i=0;i<30;i++)film.keepUp(i*16);assert.equal(film.dpr,2,'smooth stays sharp');for(let i=0;i<30;i++)film.keepUp(1000+i*50);assert.equal(film.dpr,1.5);assert.equal(sheet.width,1800);assert.equal(film.renderer.dpr,1.5);
+ for(let i=0;i<200;i++)film.keepUp(4000+i*50);assert.equal(film.dpr,1,'never below one');assert.equal(film.renderer.width,1200,'the picture itself stays the same');film.close();
+});
+test('the medal shows the score in the colours of the island',()=>{
+ const said=[],fills=new Set(),c=new Proxy({},{get:(t,k)=>k==='fillText'?text=>said.push(text):k in t?t[k]:(...a)=>{for(const v of a)if(typeof v==='number')assert.ok(Number.isFinite(v),String(k));},set:(t,k,v)=>{t[k]=v;if(k==='fillStyle'){assert.ok(!String(v).includes('NaN'));fills.add(v);}return true;}});
+ for(const score of [0,74,100])drawMedal(c,{color:'#e2b84a',score,main:'#4f7f96',second:'#fbf7ec',top:score===100});assert.deepEqual([...new Set(said)],['0','74','100'],'only the score itself');assert.ok(fills.has('#4f7f96')&&fills.has('#e2b84a'));
+ const sheet=canvas();assert.equal(medalOn(sheet,{score:50}),true);assert.ok(sheet.width>=240);assert.equal(medalOn({},{score:50}),false);
 });

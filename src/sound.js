@@ -158,6 +158,7 @@ export class Soundscape{
   else if(type==='flutter'){for(let i=0;i<7;i++)this.hiss(.05,{volume:.022,delay:i*.07,filter:'bandpass',frequency:1300+i*90,attack:.01});}
   else if(type==='gulls'){for(let i=0;i<3;i++)this.tone(1250-i*60,.26,{type:'triangle',volume:.014,delay:i*.24,to:780});}
   else if(type==='knock'){for(const d of [0,.16])this.hiss(.05,{volume:.06,delay:d,filter:'bandpass',frequency:420,attack:.002});this.tone(660,.35,{volume:.012,delay:.5,to:740});}
+  else if(type==='shutter'){for(const [d,f] of [[0,2600],[.09,1500]])this.hiss(.045,{volume:.09,delay:d,filter:'bandpass',frequency:f,attack:.002});}
   else if(type==='chime-soft'){[1568,2093].forEach((f,i)=>this.tone(f,.8,{volume:.01,delay:i*.14}));}
   else if(type==='animal'){this.tone(196,.7,{type:'triangle',volume:.03,to:150});this.tone(392,.5,{volume:.008,to:300});}
   else if(type==='echo'){[0,.75,1.5].forEach((d,i)=>{this.tone(440,.22,{volume:.024/(1+i*1.4),delay:d});this.tone(349,.34,{volume:.024/(1+i*1.4),delay:d+.2});});}

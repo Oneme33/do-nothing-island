@@ -25,8 +25,8 @@ import {recordFilm} from './filmlog.js';
 import { ensureStory, eventPriority, rememberIntervention, advanceEconomy, advanceEnvironment, growEstate, advanceCivicStory, advanceFinale, finishStory, captureSnapshot, districtFor } from './story.js';
 export const SAVE_VERSION = 1;
 // New islands sit in a 29×29 sea; the natural island stays within the original 25×25, so the extra sea is room for polders.
-export const WORLD_RADIUS = 14;
-export const NATURAL_RADIUS = 12;
+export const WORLD_RADIUS = 15;
+export const NATURAL_RADIUS = 13;
 export const ERAS = [
   {name:'The early days', threshold:0, year:1, housing:4, title:'Early civilization'},
   {name:'The old world', threshold:1, year:120, housing:6, title:'Preindustrial civilization'},
@@ -87,7 +87,7 @@ export function landscapeForSeed(seed) {
   let state=(seed^0xa511e9b3)>>>0;
   const draw=()=>{let n=state+=0x6D2B79F5;n=Math.imul(n^n>>>15,n|1);n^=n+Math.imul(n^n>>>7,n|61);return((n^n>>>14)>>>0)/4294967296;};
   const roll=draw();
-  return{kind:roll<.28?'volcanic':roll<.72?'highlands':'rolling',name:roll<.28?'Volcanic island':roll<.72?'Highland island':'Rolling green island',radiusX:11.2+draw()*.65,radiusY:10+draw()*.6,angle:(draw()-.5)*1.4,phase:draw()*Math.PI*2,detailSeed:draw()*1000};
+  return{kind:roll<.28?'volcanic':roll<.72?'highlands':'rolling',name:roll<.28?'Volcanic island':roll<.72?'Highland island':'Rolling green island',radiusX:12.2+draw()*.7,radiusY:10.9+draw()*.65,angle:(draw()-.5)*1.4,phase:draw()*Math.PI*2,detailSeed:draw()*1000};
 }
 
 const HOME_KINDS=new Set(['hut','house','townhouse','tower','manor','palace']);
@@ -1042,7 +1042,7 @@ export class Civilization {
   static restore(data) {
     try {
       const parsed=JSON.parse(data);
-      if(parsed.version!==SAVE_VERSION || !Array.isArray(parsed.tiles) || ![625,841].includes(parsed.tiles.length) || !Number.isFinite(parsed.year) || !Array.isArray(parsed.history)) return null;
+      if(parsed.version!==SAVE_VERSION || !Array.isArray(parsed.tiles) || ![625,841,961].includes(parsed.tiles.length) || !Number.isFinite(parsed.year) || !Array.isArray(parsed.history)) return null;
       if(!parsed.tiles.every(pair=>Array.isArray(pair)&&typeof pair[0]==='string'&&Number.isFinite(pair[1]?.x)&&Number.isFinite(pair[1]?.y))) return null;
       const sim=new Civilization(parsed.seed);
       Object.assign(sim,parsed);

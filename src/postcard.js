@@ -1,4 +1,5 @@
 // Postcards from the island: a framed photo of the canvas in four styles, and a shareable card for the ending.
+import {drawMedal} from './medal.js';
 import {localizeCanvasContext} from './localization.js';
 function drawFlag(c,id,x,y,w){
  const h=w*2/3;c.fillStyle=id.main;c.fillRect(x,y,w,h);c.fillStyle=id.second;c.globalAlpha=.75;
@@ -65,8 +66,8 @@ function seaChart(source,{identity,year}){
  return canvas;
 }
 function cardMiniMap(c,land,x,y,size){
- c.fillStyle='#dbe7da';c.fillRect(x,y,size,size);c.fillStyle='#a8ba85';const cell=size/29;
- for(const id of land||[]){const [a,b]=id.split(',').map(Number);if(Math.abs(a)<=14&&Math.abs(b)<=14)c.fillRect(x+(a+14)*cell,y+(b+14)*cell,cell+.5,cell+.5);}
+ c.fillStyle='#dbe7da';c.fillRect(x,y,size,size);c.fillStyle='#a8ba85';const cell=size/31;
+ for(const id of land||[]){const [a,b]=id.split(',').map(Number);if(Math.abs(a)<=15&&Math.abs(b)<=15)c.fillRect(x+(a+15)*cell,y+(b+15)*cell,cell+.5,cell+.5);}
  c.fillStyle='#546f43';c.beginPath();c.arc(x+size/2,y+size/2,4,0,Math.PI*2);c.fill();
 }
 function wrap(c,text,x,y,width,lineHeight){
@@ -85,7 +86,7 @@ export function makeEndCard({identity,title,quote,familyName,generations,seed,ye
  c.fillStyle='#5c6c4e';c.font='italic 24px Georgia, serif';wrap(c,`“${quote}”`,950,260,500,32);
  cardMiniMap(c,before,950,360,150);cardMiniMap(c,after,1120,360,150);c.fillStyle='#7b866e';c.font='14px "DM Sans",sans-serif';c.fillText('toen',950,530);c.fillText('nu',1120,530);
  // The inspection medal, in the colour of its level.
- c.fillStyle=keur?.level?.color||'#e2c26a';c.beginPath();c.ellipse(1360,445,62,62,0,0,Math.PI*2);c.fill();c.fillStyle='#293d32';c.textAlign='center';c.font='bold 40px Georgia, serif';c.fillText(String(score),1360,452);c.font='13px "DM Sans",sans-serif';c.fillText('VAN 100',1360,475);if(keur){c.font='italic 18px Georgia, serif';c.fillText(keur.level.title,1360,535);c.font='13px "DM Sans",sans-serif';c.fillText(`${keur.done} van ${keur.items} dingen erop en eraan`,1360,558);}c.textAlign='left';
+ c.save();c.translate(1360-81,322);c.scale(1.35,1.35);drawMedal(c,{color:keur?.level?.color||'#e2c26a',score,main:identity.main,second:identity.second,top:keur?.level?.id==='perfect'});c.restore();c.fillStyle='#293d32';c.textAlign='center';if(keur){c.font='italic 18px Georgia, serif';c.fillText(keur.level.title,1360,535);c.font='13px "DM Sans",sans-serif';c.fillText(`${keur.done} van ${keur.items} dingen erop en eraan`,1360,558);}c.textAlign='left';
  c.fillStyle='#293d32';c.font='600 16px "DM Sans",sans-serif';c.fillText('PRIJZEN',60,660);
  awards.slice(0,3).forEach((a,i)=>{c.fillStyle='#8a7552';c.font='600 20px "DM Sans",sans-serif';c.fillText(`🏆 ${a.text}`,60,700+i*58);c.fillStyle='#5f6a5e';c.font='17px "DM Sans",sans-serif';wrap(c,a.sub,92,724+i*58,780,20);});
  c.fillStyle='#293d32';c.font='600 16px "DM Sans",sans-serif';c.fillText('IN CIJFERS',950,600);

@@ -3,11 +3,12 @@ import {nl} from './language.js';
 import { advanceCinema, startCinema } from './spectacle.js';
 import {FAREWELL_FILM,farewellAt,farewellSeconds,farewellWords,farewellWave,farewellShot,openFarewell,pickFarewellIsle,RELEASE} from './farewell.js';
 import {islePicture,islandPortrait} from './crossing.js';
+import {medalOn} from './medal.js';
 import { eventPriority, resumeSandbox, ENDINGS } from './story.js';
 import { Civilization, ERAS, PROJECT_STAGES, AGES } from './simulation.js';
 import { IslandRenderer } from './renderer.js';
 import {describePlot} from './inspection.js';
-import {openPeek,ROOMS} from './peek.js';
+import {openPeek,closePeek,ROOMS} from './peek.js';
 import {islandScores,islandMood,needLines,explainScore,SCORE_RECIPE,currentScores} from './finale.js';
 import {creditsFor} from './credits.js';
 import {ensureFamily,currentRelative,familyLore,sentenceCase} from './family.js';
@@ -30,7 +31,8 @@ import {awakeHome} from './daytime.js';
 import {residentOf,thoughtFor} from './resident.js';
 import {advanceQuiet,QUIET_CATALOG} from './quiet.js';
 import {WEATHER,weatherActive} from './weather.js';
-import {ensureCommissions,placeCommission,canCommission,COMMISSIONS,giftName,chooseGift,declineGift} from './commissions.js';
+import {ensureCommissions,placeCommission,canCommission,COMMISSIONS,giftName,giftOffer,giftPrice,giftsLeft,helpsToGo,aimGift,settleGoal} from './commissions.js';
+import {giftPicture} from './gifts.js';
 import {whisperStates,whisperNow,ensureWhispers} from './whispers.js';
 import {ensureWishes,dismissWish,WISH_OUTCOMES,canHelpWish,helpActiveWish} from './wishes.js';
 import {ensureChallenges,CHALLENGE_CATALOG,challengeProgress} from './challenges.js';
@@ -226,7 +228,7 @@ function updateWishBubble(){
   // The cloud shows a new wish for ten seconds, then only the question mark on the island stays.
   if(wish&&!wish.hidden&&wish.id!==wishHeard){clearTimeout(bubbleTimer);const id=wish.id;bubbleTimer=setTimeout(()=>{bubbleQuiet=id;$('wish-bubble').hidden=true;},10000);}
   // A soft ping when someone starts asking for something.
-  if(wish&&!wish.hidden&&wish.id!==wishHeard){if(wishHeard!==null)soundscape?.play('wish');wishHeard=wish.id;hintOnce('wish','Iemand heeft een vraag. Klik op het vraagteken of het wolkje als je wilt helpen; het mag ook niet.');}else if(!wish&&wishHeard===null)wishHeard='';
+  if(wish&&!wish.hidden&&wish.id!==wishHeard){if(wishHeard!==null)soundscape?.play('wish');wishHeard=wish.id;hintOnce('wish','Iemand heeft een vraag. Tik op het vraagteken als je wilt helpen; het mag ook niet.');}else if(!wish&&wishHeard===null)wishHeard='';
   $('book-tab-wishes').dataset.pending=String(!!wish&&!sim.ending);
   $('wish-bubble').hidden=!wish||wish.hidden||sim.config.wishBubbles!==true||!!sim.ending||bubbleQuiet===wish.id;
   if(wish){$('wish-speaker').textContent=wish.speaker;$('wish-text').textContent=wish.text;}
@@ -261,34 +263,69 @@ function openBook(name=bookPage){
   if(bookPage==='challenges')save();
   updatePause();
 }
-function openWishes(){openBook('wishes');}
-// Presents: you pick one of three ideas, the residents find a spot. Whoever unticks that in the book points at a spot as well.
-let commissionChoice=null,giftHidden='',giftWide=false,giftDrawn='';
-const giftKey=offer=>offer?`${offer.year}:${offer.types.join()}`:'';
-function giftButtons(offer,prefix){return offer.types.map(type=>{const button=document.createElement('button'),effect=document.createElement('small');button.id=`${prefix}-${type}`;button.textContent=giftName(type);effect.textContent=COMMISSIONS[type].effect;button.append(effect);button.addEventListener('click',()=>chooseCommission(type));return button;});}
-// A small card, never in the way: the island goes on, and after a while they decide for themselves.
+// A question mark leads straight to whoever asks.
+function openWishes(){if(canHelpWish(sim,ensureWishes(sim).active))openHelp();else openBook('wishes');}
+// Presents: first you pick one, then you help. When there is enough to thank you for, they build it on a spot of their own choice.
+let commissionChoice=null,giftHidden='';
+const giftKey=c=>`${c.goal||''}:${c.offer?.year||0}:${c.earned}`;
+// A small button, never a story: only when a present has been earned and nobody has picked one yet.
 function offerGift(){
-  const c=ensureCommissions(sim),offer=c.available>0?c.offer:null,key=giftKey(offer),show=!!offer&&key!==giftHidden&&!commissionChoice&&!sim.ending&&!farewell&&!photoOn&&!renderer.follow;
-  if($('gift-card').hidden===show)$('gift-card').hidden=!show;if(!show){giftDrawn='';return;}
-  if(giftDrawn===key+c.byHand)return;giftDrawn=key+c.byHand;giftWide=false;$('gift-card').classList.remove('is-open');
+  const c=ensureCommissions(sim),show=c.available>0&&(!!c.offer||!!c.goal&&c.byHand)&&giftKey(c)!==giftHidden&&!commissionChoice&&!sim.ending&&!farewell&&!photoOn&&!renderer.follow;
+  if($('gift-card').hidden===show){$('gift-card').hidden=!show;if(show){$('gift-note').textContent=c.goal?'Wijs een plek aan':'Kies je cadeau';drawGiftIcon($('gift-icon'));}}
   // A minute to think about it, however fast the years go by.
-  if(!offer.shown){offer.shown=true;offer.until=Math.max(offer.until,sim.year+60*speed);}
-  $('gift-note').textContent=c.byHand?'Kies wat het wordt en wijs daarna een plek aan.':'Kies jij wat het wordt? De plek zoeken ze zelf uit.';$('gift-choices').replaceChildren(...giftButtons(offer,'gift'));
+  if(show&&c.offer&&!c.offer.shown){c.offer.shown=true;c.offer.until=Math.max(c.offer.until||0,sim.year+60*speed);}
 }
-$('gift-later').addEventListener('click',()=>{giftHidden=giftKey(ensureCommissions(sim).offer);offerGift();});
-$('gift-open').addEventListener('click',()=>{giftWide=!giftWide;$('gift-card').classList.toggle('is-open',giftWide);});
-$('gift-decline').addEventListener('click',()=>{if(declineGift(sim)){showToast('Je slaat het cadeau vriendelijk af. Ze eten de taart zelf op.',3600);dirtyHistory=true;offerGift();updateUI();save();}});
-function chooseCommission(type){
-  const name=giftName(type).toLowerCase();
-  if(!ensureCommissions(sim).byHand){const spot=chooseGift(sim,type);$('book-dialog').close();if(spot){showToast(`Ze beginnen aan je ${name}. De plek hebben ze zelf uitgekozen.`,4200);renderer.addEffect({type:'nudge',x:spot.x,y:spot.y,label:''});dirtyHistory=true;}offerGift();updateUI();save();return;}
-  commissionChoice=type;$('book-dialog').close();chooseMode('nudge');$('interaction-hint').textContent=`Klik op een vrije plek voor je ${name}. ${COMMISSIONS[type].effect}`;showToast(`Kies een plek voor je ${name}.`,3600);
+function drawGiftIcon(target){
+  const c=target.getContext?.('2d');if(!c)return;const box=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);},loop=x=>{c.fillStyle='#e2b84a';c.beginPath();c.ellipse(x,10,7,4.4,0,0,Math.PI*2);c.fill();};
+  c.clearRect(0,0,52,52);box(8,22,36,24,'#d4644f');box(5,14,42,10,'#c64a42');box(23,14,6,32,'#f2d36b');loop(19);loop(33);
+}
+$('gift-later').addEventListener('click',()=>{giftHidden=giftKey(ensureCommissions(sim));offerGift();});
+$('gift-open').addEventListener('click',()=>{const c=ensureCommissions(sim);if(c.goal&&c.byHand)pointOutSpot(c.goal);else openHelp(false);});
+let helpFor=null;
+// One window for all help: what somebody asks, the present you help for, and only then the button.
+function openHelp(withWish=true){
+  const wish=withWish?ensureWishes(sim).active:null;if(sim.ending||withWish&&!wish)return;
+  helpFor=wish?.id||null;$('book-dialog').close();giftOffer(sim);renderHelp();if(!$('help-dialog').open)$('help-dialog').showModal();updatePause();
+}
+function renderHelp(){
+  const c=ensureCommissions(sim),wish=helpFor&&ensureWishes(sim).active?.id===helpFor?ensureWishes(sim).active:null,first=wish?wish.speaker.split(' ')[0]:'',choose=!c.goal&&!!c.offer?.types.length;
+  $('help-title').textContent=wish?wish.speaker:'';$('help-wish').textContent=wish?`“${wish.text}”`:'';
+  $('help-pick').hidden=!choose;$('help-pick').classList.remove('is-asking');$('help-step').textContent=wish?'Kies eerst een cadeau':'Kies je cadeau';
+  $('help-choices').replaceChildren(...(choose?c.offer.types.map(type=>{const button=document.createElement('button'),picture=document.createElement('canvas'),name=document.createElement('strong'),effect=document.createElement('small');picture.width=180;picture.height=150;button.id=`gift-${type}`;name.textContent=giftName(type);effect.textContent=COMMISSIONS[type].effect;button.append(picture,name,effect);button.addEventListener('click',()=>pickGift(type));giftPicture(renderer,type,picture);return button;}):[]));
+  const goal=c.goal&&c.goal!=='none'?c.goal:null,left=helpsToGo(sim);$('help-goal').hidden=!goal;
+  if(goal){$('help-goal-name').textContent=giftName(goal);$('help-goal-left').textContent=left===1?'Nog 1 keer helpen':`Nog ${left} keer helpen`;$('help-dots').textContent='●'.repeat(Math.max(0,Math.ceil(giftPrice(c))-left))+'○'.repeat(left);giftPicture(renderer,goal,$('help-picture'));}
+  $('help-go').hidden=!wish||!canHelpWish(sim,wish);$('help-go').textContent=wish?`Help ${first}`:'';$('help-go').classList.toggle('is-waiting',choose);
+}
+function pickGift(type){
+  const c=ensureCommissions(sim),ready=c.available>0;if(!aimGift(sim,type))return;save();
+  if(ready){const spot=settleGoal(sim);if(c.goal&&c.byHand){$('help-dialog').close();pointOutSpot(c.goal);return;}if(!helpFor){$('help-dialog').close();if(spot)showGift(spot,true);offerGift();updateUI();return;}if(spot)showGift(spot,false);giftOffer(sim);}
+  renderHelp();offerGift();
+}
+$('help-none').addEventListener('click',()=>pickGift('none'));
+$('help-go').addEventListener('click',()=>{
+  const c=ensureCommissions(sim),wish=ensureWishes(sim).active;
+  // No present chosen yet? Then that comes first.
+  if(!c.goal&&c.offer?.types.length){const pick=$('help-pick');pick.classList.remove('is-asking');void pick.offsetWidth;pick.classList.add('is-asking');return;}
+  if(!wish||wish.id!==helpFor||!helpActiveWish(sim,helpFor)){$('help-dialog').close();showToast('Deze wens is veranderd. Er is geen ingreep gedaan.');return;}
+  $('help-dialog').close();const point=renderer.point(wish.x,wish.y);showIntervention(point.x,point.y);
+  const spot=settleGoal(sim);if(spot)giftSoon={spot,at:performance.now()+3200};else if(c.goal&&c.byHand&&c.available)offerGift();save();
+});
+// Help first, and then the camera shows where they start building.
+let giftSoon=null;
+function showGift(spot,look){
+  renderer.giftNews={x:spot.x,y:spot.y,until:renderer.time+12};soundscape?.play('chime');dirtyHistory=true;
+  if(look&&!renderer.reduced&&!renderer.follow&&!photoOn&&!farewell){renderer.stopCamera?.();renderer.dive(spot.x,spot.y,7);}
+}
+function pointOutSpot(type){
+  const name=giftName(type).toLowerCase();commissionChoice=type;$('book-dialog').close();chooseMode('nudge');$('interaction-hint').textContent=`Klik op een vrije plek voor je ${name}. ${COMMISSIONS[type].effect}`;showToast(`Kies een plek voor je ${name}.`,3600);offerGift();
 }
 function renderCommissions(){
-  const c=ensureCommissions(sim),kinds=[...new Set(c.built.map(g=>g.type))];$('commission-auto').checked=!c.byHand;
-  $('commission-note').textContent=c.available&&c.offer?(c.byHand?'Kies wat het wordt en wijs daarna een plek aan.':'Kies jij wat het wordt? De plek zoeken ze zelf uit.'):c.built.length?'Dit bouwden ze tot nu toe voor je:':'Lossen ze samen iets op, of help je een handje, dan bouwen ze af en toe iets voor je. Er staat nog niets. Dat is geen verwijt.';
-  $('commission-list').replaceChildren(...kinds.map(type=>{const li=document.createElement('li'),times=c.built.filter(g=>g.type===type).length;li.textContent=times>1?`${giftName(type)} (${times}×)`:giftName(type);return li;}));
-  const choices=$('commission-choices');choices.hidden=!c.offer||c.available<1||!!sim.ending;choices.replaceChildren(...(choices.hidden?[]:giftButtons(c.offer,'commission')));
+  const c=ensureCommissions(sim);$('commission-auto').checked=!c.byHand;
+  $('commission-note').textContent=c.built.length?'Tik op een cadeau om te zien waar het staat.':'Kies een cadeau, help een bewoner, en ze bouwen het voor je. Er staat nog niets. Dat is geen verwijt.';
+  $('commission-list').replaceChildren(...c.built.map(gift=>{const li=document.createElement('li'),button=document.createElement('button');button.textContent=`${giftName(gift.type)} ↗`;button.addEventListener('click',()=>{$('book-dialog').close();renderer.giftNews={x:gift.x,y:gift.y,until:renderer.time+9};renderer.focusTile(sim.tile(gift.x,gift.y));});li.append(button);return li;}));
+  $('commission-choose').hidden=!!sim.ending||!!c.goal||!giftsLeft(sim)&&!c.available;
 }
+$('commission-choose').addEventListener('click',()=>openHelp(false));
 $('commission-auto').addEventListener('change',()=>{const c=ensureCommissions(sim);c.byHand=!$('commission-auto').checked;if(!c.byHand)commissionChoice=null;renderCommissions();save();});
 function updateAwayReport(){
   const report=sim.awayReport;$('away-summary').hidden=!report||report.dismissed;
@@ -526,7 +563,7 @@ function renderEnding(){
   $('ending-causes').textContent=(o.interferences??sim.interferences)?`Jouw invloed: ${influence.rain} regenbuien, ${influence.nudge+influence.rescues} keer hulp, ${influence.rumble} bevingen. ${Math.round(influence.dependence)}% afhankelijkheid; ${influence.fear} angst. ${nl(o.lastConsequence||sim.interventionLedger.at(-1)?.consequence||'')}.`:"Jij keek toe. Zij namen hun eigen beslissingen. De wegen, ruzies en prestaties zijn van hen.";
   $('ending-chronicle').replaceChildren(...(o.chronicle||sim.history.filter(e=>['palace','reform','flood','endgame','legacy'].includes(e.type)).slice(-5)).map(historyItem));
   const score=currentScores(sim,sim.outcome?.scores);$('ending-score').textContent=String(score.total);$('score-recipe').textContent=SCORE_RECIPE;
-  $('keur-title').textContent=score.level.title;$('keur-line').textContent=score.level.line+(score.patience?` Plus ${score.patience} punten voor je geduld.`:'');$('keur-medal').style.setProperty?.('--medal',score.level.color);
+  $('keur-title').textContent=score.level.title;$('keur-line').textContent=score.level.line+(score.patience?` Plus ${score.patience} punten voor je geduld.`:'');{const flag=islandIdentity(sim);medalOn($('ending-medal'),{color:score.level.color,score:score.total,main:flag.main,second:flag.second,top:score.level.id==='perfect'},renderer.dpr);}$('keur-medal').setAttribute('aria-label',`${score.total} van 100`);
   $('keur-count').textContent=`Alles erop en eraan: ${score.done} van ${score.items}`;
   $('keur-list').replaceChildren(...score.checklist.map(item=>{const li=document.createElement('li');li.textContent=item.label;li.dataset.done=String(item.done);return li;}));
   const secrets=score.secrets||[];$('whisper-count').parentElement&&($('whisper-count').parentElement.hidden=!secrets.length);$('whisper-count').textContent=`Geheimen van dit eiland: ${secrets.filter(w=>w.found).length} van ${secrets.length}`;
@@ -542,7 +579,7 @@ function freshIsland(seed){
   return new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles});
 }
 function prepareNext(seed){
-  const next=freshIsland(seed);let picture=null;try{picture=islePicture(next,renderer.width,renderer.height,Math.min(1.5,renderer.dpr));}catch{/* Without a second canvas the isle is a simple sandbank. */}
+  const next=freshIsland(seed);let picture=null;try{picture=islePicture(next,renderer.width,renderer.height,renderer.dpr);}catch{/* Without a second canvas the isle is a simple sandbank. */}
   return{next,picture,from:sim.seed};
 }
 function openScene(){
@@ -554,8 +591,9 @@ function startFarewell(){
   const movie=sim.cinematic;openScene();
   if(movie.film===undefined||movie.film&&renderer.reduced){const film=!renderer.reduced&&filmReady(sim);movie.film=film;movie.duration=farewellSeconds(film);movie.elapsed=Math.min(movie.elapsed,movie.duration-1);}
   if(!movie.film||movie.elapsed>=FAREWELL_FILM)return;
-  const stage=$('finale-canvas'),k=Math.min(1,1280/Math.max(renderer.width,renderer.height));
-  try{farewell.screening=new IslandFilm(stage,Civilization.restore(sim.serialize()),{width:Math.round(renderer.width*k),height:Math.round(renderer.height*k)});}catch{movie.film=false;movie.duration=farewellSeconds(false);movie.elapsed=0;}
+  // As sharp as the island itself; the film lowers that by itself where a device cannot keep up.
+  const stage=$('finale-canvas');
+  try{farewell.screening=new IslandFilm(stage,Civilization.restore(sim.serialize()),{width:Math.round(renderer.width),height:Math.round(renderer.height),dpr:renderer.dpr,adapt:true});}catch{movie.film=false;movie.duration=farewellSeconds(false);movie.elapsed=0;}
 }
 function endFarewell(){
   if(!farewell)return;farewell.screening?.close();const light=renderer.farewell?.dayClock;farewell=null;renderer.farewell=null;renderer.seaFlow=0;if(light)renderer.dayClock=light;renderer.recenter();
@@ -658,12 +696,13 @@ function frame(now){
     }
   }
   advanceFarewell(dt,modal);offerGift();
+  if(giftSoon&&now>=giftSoon.at&&!modal){const {spot}=giftSoon;giftSoon=null;showGift(spot,true);}
   if(!paused&&!modal&&!document.hidden&&!sim.ending&&!cinemaActive()){sim.watch??={total:0,slow:0};sim.watch.total+=dt;if(speed===1)sim.watch.slow+=dt;}
   watchQuiet(now,modal);advanceCompanion(now);if(renderer.follow&&!paused&&!modal&&!document.hidden&&!sim.ending)ensureWhispers(sim).walked+=dt;watchBottle();
   // Doing truly nothing for ten minutes is rewarded with something rare.
   if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
   if(soundscape?.enabled&&now-soundAt>400){soundAt=now;const middle=renderer.screenToTile(renderer.width/2,renderer.height/2),L=renderer.light||{};soundscape.update({place:soundPlaces((x,y)=>sim.tile(x,y),middle.x,middle.y,Math.max(2,Math.min(6,Math.round(4.5/renderer.zoom)))),winter:L.winter>.6,summer:L.summer>.5,era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
-  if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type!=='gift'&&signal.moment)maybeDive(signal.x,signal.y,true,18);if(signal.moment){soundscape?.play(signal.moment.sound);if(sim.config.storyCards===true)showToast(signal.moment.text,5200);}}sim.signals=[];}
+  if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type==='gift')showGift(signal,now-lastUserActivity>4000&&!paused&&!modal&&!sim.ending);else if(signal.moment)maybeDive(signal.x,signal.y,true,18);if(signal.moment){soundscape?.play(signal.moment.sound);if(sim.config.storyCards===true)showToast(signal.moment.text,5200);}}sim.signals=[];}
   presentMoment(now);
   if(paused||modal||photoOn||commissionChoice||document.hidden||sim.ending||cinemaActive()){windowSince=now;setWindowMode(false);}
   else if(now-windowSince>=WINDOW_MODE_MS)setWindowMode(true);
@@ -738,10 +777,11 @@ function setPhotoMode(on){
   photoOn=on;renderer.posing=on;
   $('island-window').classList.toggle('photo-mode',on);$('photo-bar').hidden=!on;$('photo-mode').setAttribute('aria-pressed',String(on));
   if(on){photoPaused=paused;paused=true;}else paused=photoPaused;updatePause();setCardStyle(cardStyle);
+  renderer.hover=null;$('tile-inspector').hidden=true;$('photo-print').hidden=true;$('photo-flash').hidden=true;renderer.needsDraw=true;
 }
 function setPhotoLight(night){const day=Math.floor(renderer.dayClock/DAY_SECONDS);renderer.dayClock=(day+(night?.02:.5))*DAY_SECONDS;renderer.draw(performance.now());}
 $('photo-mode').addEventListener('click',()=>setPhotoMode(!photoOn));
-$('photo-mode').setAttribute('title','Vrij zicht: verberg de knoppen, zoom vrij en maak een ansichtkaart (F)');
+$('photo-mode').setAttribute('title','Maak een foto van je eiland (F)');
 $('photo-done').addEventListener('click',()=>setPhotoMode(false));
 $('photo-day').addEventListener('click',()=>setPhotoLight(false));
 $('photo-night').addEventListener('click',()=>setPhotoLight(true));
@@ -749,7 +789,20 @@ $('photo-night').addEventListener('click',()=>setPhotoLight(true));
 let cardStyle=0;
 function setCardStyle(n){cardStyle=(n+CARD_STYLES.length)%CARD_STYLES.length;const style=CARD_STYLES[cardStyle];$('photo-style').textContent=`Stijl: ${style.label}`;const box=$('island-window');for(const s of CARD_STYLES)box.classList.toggle(`card-${s.id}`,photoOn&&s.id===style.id&&s.id!=='card');}
 $('photo-style').addEventListener('click',()=>setCardStyle(cardStyle+1));
-$('photo-save').addEventListener('click',()=>{try{const id=islandIdentity(sim),style=CARD_STYLES[cardStyle].id;downloadCanvas(makeStyledCard(style,canvas,{identity:id,year:sim.year,line:`${Math.floor(sim.population).toLocaleString('nl-NL')} inwoners · ${nl(sim.age.name)}`}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-jaar-${sim.year}${style==='card'?'':'-'+style}.png`);ensureWhispers(sim).portrait=true;save();showToast('Ansichtkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
+// Click: a flash, the picture slides into view, and it is saved.
+let printTimer;
+function takePhoto(){
+  try{
+    // Drawn once more on purpose, so nothing that talks or points is left on it.
+    renderer.hover=null;renderer.draw(renderer.lastFrame||performance.now());
+    const id=islandIdentity(sim),style=CARD_STYLES[cardStyle].id,card=makeStyledCard(style,canvas,{identity:id,year:sim.year,line:`${Math.floor(sim.population).toLocaleString('nl-NL')} inwoners · ${nl(sim.age.name)}`});
+    const print=$('photo-print'),k=420/Math.max(card.width||420,card.height||420);print.width=Math.round((card.width||420)*k);print.height=Math.round((card.height||420)*k);print.getContext('2d').drawImage(card,0,0,print.width,print.height);
+    for(const name of ['photo-flash','photo-print']){$(name).hidden=true;void $(name).offsetWidth;$(name).hidden=false;}clearTimeout(printTimer);printTimer=setTimeout(()=>{$('photo-print').hidden=true;$('photo-flash').hidden=true;},4600);
+    soundscape?.play('shutter');downloadCanvas(card,`${id.name.replace(/\s+/g,'-').toLowerCase()}-jaar-${sim.year}${style==='card'?'':'-'+style}.png`);
+    ensureWhispers(sim).portrait=true;save();
+  }catch{setPhotoMode(false);showToast('Bewaren lukt niet in deze browser.');}
+}
+$('photo-save').addEventListener('click',takePhoto);
 $('album-photo').addEventListener('click',()=>{for(const d of document.querySelectorAll('dialog'))if(d.open)d.close();setPhotoMode(true);});
 // The island in twenty seconds. The first showing is filmed, so it can be kept.
 let film=null,filmFile=null;
@@ -884,11 +937,7 @@ function showIntervention(x,y){
   clearTimeout(interventionTimer);interventionTimer=setTimeout(()=>$('intervention-result').hidden=true,3000);
   renderer.ripple(x,y);dirtyHistory=true;updateUI();save();
 }
-$('wish-help').addEventListener('click',()=>{
-  const wish=ensureWishes(sim).active;
-  if(!helpActiveWish(sim,wish?.id)){renderWishes();showToast('Deze wens is veranderd. Er is geen ingreep gedaan.');return;}
-  $('book-dialog').close();const point=renderer.point(wish.x,wish.y);showIntervention(point.x,point.y);
-});
+$('wish-help').addEventListener('click',()=>openHelp());
 let drag=null,keyCursor=null;
 // Looking around tickles a little: leaves rustle, a bell rings, a fish jumps. It never counts as an intervention.
 const AWAKE_LINES=['Hier is nog iemand wakker. Het boek is te spannend.','Hier brandt nog licht. Iemand bakt alvast het brood van morgen.','Hier is nog iemand wakker. Er moest nog één brief af.','Hier brandt nog licht. Er wordt geluisterd naar de zee.'];
@@ -898,8 +947,9 @@ function tickle(at,x,y){
   if(tile&&(renderer.light?.darkness||0)>.6&&awakeHome(renderer)===tile)showToast(AWAKE_LINES[Math.floor(renderer.dayClock/150)%AWAKE_LINES.length],4200);
   if(!sound)return;renderer.needsDraw=true;soundscape?.play(sound);if(sound==='splash')renderer.ripple(x,y);
 }
+function shutHouse(){if(!closePeek(renderer))return false;inspectionPinned=false;$('tile-inspector').hidden=true;$('toast').classList.remove('visible');return true;}
 function actOnTile(tile){
-  if(cinemaActive()||sim.ending)return;
+  if(cinemaActive()||sim.ending||shutHouse()&&['help','look'].includes(interferenceMode))return;
   if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{const at=renderer.point(tile.x,tile.y);inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));tickle(tile,at.x,at.y);}return;}
   sim.interfere(tile.x,tile.y,interferenceMode);const point=renderer.point(tile.x,tile.y);showIntervention(point.x,point.y);inspectTile(sim.tile(tile.x,tile.y));
 }
@@ -932,7 +982,7 @@ canvas.addEventListener('pointermove',e=>{
   const r=canvas.getBoundingClientRect();renderer.hover=renderer.pick(e.clientX-r.left,e.clientY-r.top);
   if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(pickBottle(renderer,e.clientX-r.left,e.clientY-r.top)||(interferenceMode==='help'||interferenceMode==='look')&&(renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null||pickNeighbour(renderer,e.clientX-r.left,e.clientY-r.top)))?'pointer':'';
   inspectionPinned=false;
-  {inspectTile(sim.tile(renderer.hover.x,renderer.hover.y));const panel=$('tile-inspector');panel.style.left=`${Math.min(r.width-230,e.clientX-r.left+16)}px`;panel.style.top=`${Math.min(r.height-60,e.clientY-r.top+18)}px`;}
+  if(photoOn)renderer.hover=null;else{inspectTile(sim.tile(renderer.hover.x,renderer.hover.y));const panel=$('tile-inspector');panel.style.left=`${Math.min(r.width-230,e.clientX-r.left+16)}px`;panel.style.top=`${Math.min(r.height-60,e.clientY-r.top+18)}px`;}
   if(!drag||touches.size>1)return;
   if(drag.id!==e.pointerId){drag={...drag,id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,vx:0,vy:0,moved:true};return;}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
@@ -948,6 +998,8 @@ canvas.addEventListener('pointerup',e=>{
     const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     const tile=renderer.pick(x,y);
     if(cinemaActive()){cheerCinema();renderer.ripple(x,y);drag=null;return;}
+    // A tap while posing only looks. A tap beside an open house puts its roof back on; whoever is just looking around does nothing else with it.
+    if(photoOn||shutHouse()&&['help','look'].includes(interferenceMode)){drag=null;return;}
     if(commissionChoice){const t=sim.tile(tile.x,tile.y);if(canCommission(sim,t)&&placeCommission(sim,commissionChoice,tile.x,tile.y)){showToast(`De bouwers beginnen aan je ${COMMISSIONS[commissionChoice].name.toLowerCase()}.`,3200);commissionChoice=null;chooseMode('nudge');dirtyHistory=true;updateUI();save();}else showToast('Daar kan het niet. Kies een vrije plek, of een boom, bos, park, tuin of akker.',2800);drag=null;return;}
     if(renderer.pickWishResident(x,y)){openWishes();drag=null;return;}
     const news=pickEdge(renderer,x,y,e.pointerType==='touch'?28:22);if(news){renderer.dive(news.tx,news.ty,14);drag=null;return;}
@@ -971,8 +1023,10 @@ canvas.addEventListener('wheel',e=>{
 },{passive:false});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,button') || otherDialogOpen())return;
+  if(e.key==='Escape'&&photoOn){setPhotoMode(false);return;}
+  if(e.key==='Escape'&&renderer.peek){shutHouse();return;}
   if(e.key==='Escape'&&renderer.follow)renderer.recenter();
-  if(e.code==='Space'){e.preventDefault();togglePause();}
+  if(e.code==='Space'){e.preventDefault();if(photoOn)takePhoto();else togglePause();}
   if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();setPhotoMode(!photoOn);}
   if(e.key==='+'||e.key==='=')zoomMiddle(1.15);
   if(e.key==='-')zoomMiddle(1/1.15);

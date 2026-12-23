@@ -13,14 +13,14 @@ export function offstage(sim,width,height,dpr=1){
 }
 // Plays inside a copy of the island, so the real one never notices.
 export class IslandFilm{
- constructor(canvas,copy,{width=1280,height=720}={}){
-  this.canvas=canvas;canvas.width=width;canvas.height=height;this.c=localizeCanvasContext(canvas.getContext('2d'));this.width=width;this.height=height;
+ constructor(canvas,copy,{width=1280,height=720,dpr=1,adapt=false}={}){
+  this.canvas=canvas;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);this.dpr=dpr;this.adapt=adapt;this.pace=[];this.c=localizeCanvasContext(canvas.getContext('2d'));this.width=width;this.height=height;
   this.identity=islandIdentity(copy);this.helped=copy.interferences||0;recordFilm(copy,true);this.film=copy.film;this.sim=copy;
   Object.assign(copy,{storm:0,weather:null,festival:null,ending:null,cinematic:null,protestUntil:0,project:null,neighbour:null,projectSites:[]});if(copy.wishes)copy.wishes.active=null;if(copy.hazards)copy.hazards.events=[];copy.centuries=null;
   for(const t of copy.tiles.values())for(const k of ['buildSite','fire','quakeDamage','treasure','wetUntil','crackUntil','scorchedUntil','burntForest','extensionLevel','builtYear','yardOf','plannedMarker','futureBuilding','abandonedYear','mudflowYear'])delete t[k];
   this.isles=copy.islets?JSON.parse(JSON.stringify(copy.islets)):null;
   this.original=new Map([...copy.tiles].map(([id,t])=>[id,{...t}]));
-  const {canvas:stage,renderer}=offstage(copy,width,height);this.stage=stage;this.renderer=renderer;
+  const {canvas:stage,renderer}=offstage(copy,width,height,dpr);this.stage=stage;this.renderer=renderer;
   this.rewind();
  }
  rewind(){this.page=-1;this.turnTo(0);const r=this.renderer;r.userZoom=1;r.pan={x:0,y:0};r.lastFrame=0;for(let i=0;i<3;i++)r.draw(i*16);r.zoom=r.fitZoom;const home=r.p(-1,1);r.center={x:home.x,y:home.y-10};}
@@ -37,13 +37,20 @@ export class IslandFilm{
   const isles=this.isles;if(isles&&s.islets){const y=s.year;s.islets.ferry=isles.ferry&&y>=isles.ferry?isles.ferry:null;s.islets.linked=isles.linked!=null&&y>=1965?isles.linked:null;isles.list.forEach((islet,i)=>{s.islets.list[i].houses=isles.ferry?Math.max(0,Math.min(islet.houses||0,Math.floor((y-isles.ferry-i*40)/45)+1)):0;});}
   if(changed)s.rebuildRoads();
  }
+ // A device that cannot keep up gets a slightly softer picture instead of a stuttering one.
+ keepUp(now){
+  const gap=now-(this.at??now);this.at=now;if(!this.adapt||this.dpr<=1||gap<=0||gap>400)return;this.pace.push(gap);if(this.pace.length<24)return;
+  const slow=[...this.pace].sort((a,b)=>a-b)[12]>30;this.pace=[];if(!slow)return;
+  this.dpr=Math.max(1,this.dpr*.75);const r=this.renderer;r.dpr=this.dpr;for(const canvas of [this.stage,this.canvas]){canvas.width=Math.round(this.width*this.dpr);canvas.height=Math.round(this.height*this.dpr);}
+ }
  // One picture of the film, at a given second. Inside the closing scene the page itself shows the year, and it ends at dusk.
  draw(seconds,{bare=false}={}){
+  this.keepUp(typeof performance==='undefined'?0:performance.now());
   const frames=this.film.frames,at=filmPosition(seconds,frames.length),index=Math.floor(at),next=frames[Math.min(frames.length-1,index+1)];this.turnTo(index);
   const s=this.sim,r=this.renderer,page=frames[index],year=Math.round(page[0]+(next[0]-page[0])*(at-index)),end=Math.max(0,Math.min(1,(seconds-(FILM_SECONDS-3.4))/2.6));
   // Two years of seasons pass by, always around noon; only at the very end the evening falls.
   const day=Math.floor(Math.min(.999,seconds/(FILM_SECONDS-3))*16);r.dayClock=150*((end>0?18:day)+.5+end*(bare?.235:.42));r.paused=true;r.draw(100+seconds*1000);
-  const c=this.c,w=this.width,h=this.height,k=h/720;c.drawImage(this.stage,0,0,w,h);if(bare)return{year,population:page[1]};
+  const c=this.c,w=this.canvas.width,h=this.canvas.height,k=h/720;c.drawImage(this.stage,0,0,w,h);if(bare)return{year,population:page[1]};
   c.save();c.scale(k,k);const W=w/k;c.textAlign='left';
   c.fillStyle='rgba(251,248,238,.92)';c.fillRect(40,588,344,92);c.fillStyle=this.identity.main;c.fillRect(40,588,7,92);
   c.fillStyle='#293d32';c.font='46px Georgia, serif';c.fillText(String(year),66,648);const wide=c.measureText('0000').width;c.font='17px "DM Sans",sans-serif';c.fillStyle='#5c6c4e';c.fillText(this.identity.name,82+wide,626);c.fillStyle='#7b866e';c.fillText(`${page[1].toLocaleString('nl-NL')} inwoners`,82+wide,651);

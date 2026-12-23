@@ -6,15 +6,14 @@ const englishText=Object.fromEntries(Object.entries(dutchText).map(([english,dut
 Object.assign(englishText,englishCatalog,{
  'Doe Niks Eiland':'Do Nothing Island','DOE NIKS':'DO NOTHING','EILAND':'ISLAND','Do Nothing Island':'Do Nothing Island',
  'Taal':'Language','Bouw':'Build','Regen':'Rain','Beving':'Earthquake','Vuur':'Fire','Help':'Look','Help {0}':'Help {0}',
- 'Vrij zicht':'Clear view','Eilandboek ↗':'Island book ↗','Kroniek':'Chronicle','Wensen':'Wishes','Stamboom':'Family tree',
+ 'Eilandboek ↗':'Island book ↗','Kroniek':'Chronicle','Wensen':'Wishes','Stamboom':'Family tree',
  'Volgende':'Next','Vorige':'Previous','Sluiten':'Close','Nieuw':'New','Instellingen':'Settings',
  'De eerste brug over de rivier! De bewoners kunnen nu naar de overkant.':'The first bridge across the river! The residents can now reach the other bank.',
  'Een nieuwe rivierbrug verbindt de oevers.':'A new river bridge connects the banks.',
  'Oude wereld':'Ancient world','oude wereld':'ancient world','Stoomtijd':'Steam age','Moderne tijd':'Modern age','Toekomst':'Future','Strand':'Beach','Verberg melding':'Dismiss message','vanaf ongeveer':'from around',
  'Regen · Een bui op die plek. Goed voor de oogst en blust brand. Te vaak, en ze gaan erop rekenen.':'Rain · A shower here. Helps the harvest and puts out fires. Too much, and they start relying on you.',
  'Help · Grijp nergens in: kijk rond, lees het hele verhaal van een plek en help bij een wens.':'Look · Explore without changing anything. Read the story of a place or help with a wish.',
- 'Er ligt een enorme kei midden op de akker. Kan de grond hem een stukje opschuiven?':'There is a huge boulder in the middle of the field. Could the ground move it aside?',
- 'Vrij zicht: verberg de knoppen, zoom vrij en maak een ansichtkaart (F)':'Clear view: hide the controls, zoom freely and save a postcard (F)'
+ 'Er ligt een enorme kei midden op de akker. Kan de grond hem een stukje opschuiven?':'There is a huge boulder in the middle of the field. Could the ground move it aside?'
 });
 for(const name of ['Noor','Sam','Bo','Mila','Daan','Lou','Iris','Mo','Tess','Finn','Ada','Jip','Bep','Bram','Fien','Otis','Lena','Ravi','Roos','Nora','Teun','Liv','Evi','Sem','Pip','Niek','Cato','Abel','Linde','Mika','Els','Jo','de Vries','van de Kust','van Dijk','de Boer','van de Berg'])englishText[name]=name;
 const englishLower=new Map(Object.entries(englishText).map(([key,value])=>[key.toLocaleLowerCase(),value]));

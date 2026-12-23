@@ -73,3 +73,12 @@
 - `regulars.js`: acht vaste figuren (index vanaf 400), plek van dit moment in `r.regularSeen`. `together.js`: wat mensen samen doen (`actsOf`, nooit twee keer hetzelfde tegelijk) en de scènes bij te veel of te weinig (`strainOf`, zelfde grenzen als `needLines` in `finale.js`). `antics.js`: dieren met een plan. `surf.js`: golfjes, netten, dolfijnen.
 - Al deze versiering laat de simulatie met rust; `tests/life.test.mjs` controleert dat en ook of er alleen echte getallen getekend worden.
 - Volgorde in `scripts/build.mjs`: een module waarvan een andere op het hoogste niveau een waarde gebruikt, staat ervoor (`regulars` vóór `collection`). De build leest het hele bestand na op dubbele namen. Draai de build vóór elke commit, want de losse modules werken ook als de bundel stuk is.
+
+## Ronde 14: rust (vanaf 23-12-2026)
+- Kijken, niet lezen: tekst die uit zichzelf verschijnt staat uit (`config.storyCards`, `config.wishBubbles`). Voeg geen tekstballonnen, uitroeptekens of meldingen toe.
+- Weinig mensen: `walkerCount` is hooguit 14. Bij iets groots tekent `drawCrowd` (`together.js`) het dorp op één plek; `whileQuiet` laat de rest dan wegvallen. `lifeScale` blijft tussen .95 en 1.2.
+- Cadeaus: `giftOffer` → `aimGift` (keuze of `'none'`) → helpen → `settleGoal`. Alle hulp loopt via `openHelp` in `app.js`. Kiest niemand, dan beslissen de bewoners na 60 jaar.
+- Boten: alleen `fleet.js` laat boten varen. Een boot begint en eindigt altijd bij de kust; `tests/sea.test.mjs` controleert dat er niets verspringt of over land vaart.
+- `r.posing` is aan in de fotostand: wat praat, vraagt of wijst tekent dan niet.
+- Maten: nieuwe eilanden hebben 961 tegels, oudere bewaarde 625 of 841. Reken nooit met een vaste maat.
+- De film in het slot gebruikt de schermscherpte en gaat in `keepUp` zelf omlaag als een toestel het niet bijhoudt. De medaille staat in `medal.js` (eindkaart én rapport).

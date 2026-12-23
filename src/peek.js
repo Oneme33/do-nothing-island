@@ -32,6 +32,11 @@ export function roomOf(s,t){
  return ROOM_IDS[(((t.x*5+t.y*3+turn+s.seed%17)%17)+17)%17];
 }
 export const canPeek=(s,t)=>!!t&&PEEK_HOMES.has(t.building)&&!t.buildSite&&!t.fire&&!t.quakeDamage&&t.kind==='land';
+// A tap anywhere puts the roof back on. True as long as a room was open, so that tap does nothing else.
+export function closePeek(r){
+ const k=r.peek;if(!k)return false;const now=r.lastFrame/1000;if(r.reduced){r.peek=null;r.needsDraw=true;return true;}
+ k.since=Math.min(k.since,now-PEEK_SECONDS+.6);r.needsDraw=true;return true;
+}
 export function openPeek(r,t){
  if(!canPeek(r.sim,t))return null;const now=r.lastFrame/1000,old=r.peek;
  if(old&&old.sim===r.sim&&old.x===t.x&&old.y===t.y&&now-old.since<PEEK_SECONDS-.6){old.since=Math.min(old.since,now-PEEK_SECONDS+.6);return null;}

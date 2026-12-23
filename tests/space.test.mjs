@@ -4,9 +4,9 @@ import {Civilization} from '../src/simulation.js';
 
 test('new islands have substantially more connected natural land, one hut and room along the sea',()=>{
  for(const seed of [8,12,31,79,201]){
-  const s=new Civilization(seed);assert.ok(s.originalArea>=340&&s.originalArea<=410,`${seed}: ${s.originalArea}`);assert.equal(s.geographyVersion,3);assert.equal(s.houses.length,1);assert.equal(s.land.some(t=>t.road),false);
+  const s=new Civilization(seed);assert.ok(s.originalArea>=400&&s.originalArea<=490,`${seed}: ${s.originalArea}`);assert.equal(s.geographyVersion,3);assert.equal(s.houses.length,1);assert.equal(s.land.some(t=>t.road),false);
   const reached=new Set(['0,0']),queue=[s.tile(0,0)];for(let i=0;i<queue.length;i++)for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const t=s.tile(queue[i].x+dx,queue[i].y+dy),id=t&&`${t.x},${t.y}`;if(t?.kind==='land'&&!reached.has(id)){reached.add(id);queue.push(t);}}
-  assert.equal(reached.size,s.originalArea);assert.equal([...s.tiles.values()].some(t=>t.natural&&(Math.abs(t.x)===12||Math.abs(t.y)===12)),false);assert.ok(s.config.maxTiles>s.originalArea);
+  assert.equal(reached.size,s.originalArea);assert.equal([...s.tiles.values()].some(t=>t.natural&&(Math.abs(t.x)===13||Math.abs(t.y)===13)),false);assert.ok(s.config.maxTiles>s.originalArea);
  }
 });
 test('housing placement counts completed homes and planned neighbors while still allowing crowded fallback',()=>{

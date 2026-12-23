@@ -4,6 +4,30 @@ Werkwijze: **één onderdeel per wijziging**, controleren, apart committen en pu
 
 Een vinkje betekent: geïmplementeerd en gepusht. Het betekent niet dat Coens test al is afgerond.
 
+## Ronde 14 — Weer een eiland (23-12-2026)
+
+Aanleiding, feedback van Coen: het werd “bijna New York”. Te veel mensen en te veel tekstballonnen, dus: kijken, niet lezen.
+
+- [x] **14.1 Rust op straat.** Veel minder mensen, en kleiner. Bij iets groots (toernooi, feest, eeuwmoment) staat het dorp dáár en is het elders stil.
+- [x] **14.2 Kijken, niet lezen.** Geen tekst die uit zichzelf verschijnt; alleen het vraagteken, “JE THEEHUIS” bij een nieuw cadeau en post in de fles.
+- [x] **14.3 Eerst een cadeau kiezen, dan helpen.** Eén venster met plaatjes. Zonder keuze helpt de knop niet, maar wijst naar de cadeaus. Daarna vliegt de camera naar de bouwplaats, met een zwevend cadeau, een kring op de grond en een rode strik op wat er staat.
+- [x] **14.4 Foto maken.** Knop “Foto” (ook op de telefoon), grote rode ontspanner, flits en een afdruk in beeld. Tijdens een foto staat er niets op het eiland dat praat, vraagt of wijst.
+- [x] **14.5 Huis bekijken.** Tik ernaast en het dak gaat weer dicht.
+- [x] **14.6 Bootjes met een thuishaven.** Ze gaan vanaf het strand het water in, varen uit, vissen en komen terug.
+- [x] **14.7 Groter eiland.** Nieuwe eilanden hebben ongeveer een vijfde meer grond, met evenveel bewoners. Bewaarde eilanden houden hun eigen maat.
+- [x] **14.8 Het slot.** De film is zo scherp als het scherm, en de medaille hangt aan een lint in de kleuren van het eiland.
+- [x] **14.9 Kleiner spul.** Schijnwerpers op beelden, geen waterval bij een vulkaan, zachtere wind, iets meer muziek, geen verlichte ramen dóór een berg heen.
+
+Balans na 14.3 en 14.7 (vier eilanden, seeds 31, 7, 42 en 2024, zonder de geheimen die je zelf moet vinden):
+
+| Speelwijze | Cadeaus | Keur |
+| --- | --- | --- |
+| Niets doen | 4 | 53 tot 61 |
+| De eerste 10 wensen helpen | 9 | 75 tot 90 |
+| Verspreid, ongeveer een op de drie | 8 of 9 | 78 tot 83 |
+| Pas vanaf 1300, 14 keer | 8 of 9 | 73 tot 77 |
+| Alles helpen | 16 | 50 tot 60 |
+
 ## Ronde 13 — In balans, en een einde dat blijft hangen (23-12-2026)
 
 Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard vanzelf laten neerzetten, meer cadeaugebouwen die elk iets doen voor de score, en niet te veel en niet te weinig in plaats van “meer is beter”. Het einde mag mooier en inspirerender: meteen zin in het volgende eiland, én zin om het nog een keer te zien, in de stijl van de rest van het spel.

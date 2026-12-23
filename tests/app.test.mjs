@@ -136,8 +136,13 @@ test('Help names the requesting resident and fulfils their wish through an expli
  const sim=new Civilization(31);sim.wishes.active={id:'help-ui',kind:'rain',mode:'rain',speaker:'Mo Visser',text:'De boeren hopen op regen.',x:1,y:-1,issuedAt:1,deadline:100,hidden:false};
  const a=await appHarness(sim),e=a.elements;a.frame(16);a.modes.find(b=>b.dataset.interference==='help').handlers.click();e.get('book-tab-wishes').handlers.click();
  assert.equal(e.get('wish-help').textContent,'Help Mo');assert.equal(e.get('wish-help').hidden,false);assert.equal(a.saved().interferences,0);
- e.get('wish-help').handlers.click();assert.equal(e.get('book-dialog').open,false);assert.equal(a.saved().interferences,1);assert.equal(a.saved().wishes.history.at(-1).status,'helped');assert.equal(a.saved().influence.rain,1);assert.equal(e.get('wish-bubble').hidden,true);
- e.get('wish-help').handlers.click();assert.equal(a.saved().interferences,1);
+ // The button opens one window: first a present, then the help itself.
+ e.get('wish-help').handlers.click();assert.equal(e.get('book-dialog').open,false);assert.equal(e.get('help-dialog').open,true);assert.equal(e.get('help-pick').hidden,false);assert.equal(e.get('help-choices').children.length,3);assert.equal(e.get('help-go').textContent,'Help Mo');
+ const year=e.get('year').textContent;a.advance(2);assert.equal(e.get('year').textContent,year,'the island waits while you choose');
+ e.get('help-go').handlers.click();assert.equal(e.get('help-dialog').open,true);assert.equal(a.saved().interferences,0,'no help before a present is chosen');
+ e.get('help-choices').children[1].handlers.click();assert.equal(e.get('help-pick').hidden,true);assert.equal(e.get('help-goal').hidden,false);assert.ok(a.saved().commissions.goal);
+ e.get('help-go').handlers.click();assert.equal(e.get('help-dialog').open,false);assert.equal(a.saved().interferences,1);assert.equal(a.saved().wishes.history.at(-1).status,'helped');assert.equal(a.saved().influence.rain,1);assert.equal(e.get('wish-bubble').hidden,true);
+ e.get('help-go').handlers.click();assert.equal(a.saved().interferences,1,'one wish, one time');
 });
 test('the collection is quiet, hides titles behind hints and survives new islands, undo and reload',async()=>{
  const s=new Civilization(31);s.year=120;s.tile(-1,1).building='manor';s.tile(-1,1).builtYear=120;const a=await appHarness(s),e=a.elements;
