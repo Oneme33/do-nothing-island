@@ -69,7 +69,7 @@ export function drawCoastExtras(r){
    // The rowing boat, tied up and in no hurry.
    const [bx,by]=at(1.25,.42);r.ellipse(bx,by+bob+1.5,9,3,'#d9e8e2');r.poly([[bx-8,by-2+bob],[bx-4.5,by+1.8+bob],[bx+5,by+1.8+bob],[bx+9,by-2.6+bob]],'#a9684f');r.poly([[bx-8,by-2+bob],[bx+9,by-2.6+bob],[bx+5,by-.6+bob],[bx-4.6,by-.2+bob]],'#7c4a38');r.line([[bx-1,by-1.8+bob],[bx+1.6,by-.6+bob]],'#c7a87c',1.4);r.line([at(1.2,.13,2),[bx-7,by-2+bob]],'#8c7a5c',.4);
    // Someone fishes there by day. Nothing has bitten so far.
-   if((L.darkness||0)<.5&&!r.sim.storm){const [x,y]=at(1.5,0,2),side=dx?1:-1;r.person(x,y,'#7a8d6b',2);r.ellipse(x,y-11.4,3.4,1.2,'#d9bf7d');r.ellipse(x,y-12.2,1.8,1.2,'#e5cf94');const tip=[x+side*13,y-13+Math.sin(t*.8)*.5];r.line([[x+side*2,y-5],tip],'#7a5f41',.7);r.line([tip,[tip[0]+side*2,y+6+bob]],'#ffffffaa',.4);r.ellipse(tip[0]+side*2,y+6+bob,1.1,.8,'#d4644f');}
+   if((L.darkness||0)<.5&&!r.sim.storm){const [x,y]=at(1.5,0,2),side=dx?1:-1;r.lifesize(x,y,()=>{r.person(x,y,'#7a8d6b',2);r.ellipse(x,y-11.4,3.4,1.2,'#d9bf7d');r.ellipse(x,y-12.2,1.8,1.2,'#e5cf94');const tip=[x+side*13,y-13+Math.sin(t*.8)*.5];r.line([[x+side*2,y-5],tip],'#7a5f41',.7);r.line([tip,[tip[0]+side*2,y+6+bob]],'#ffffffaa',.4);r.ellipse(tip[0]+side*2,y+6+bob,1.1,.8,'#d4644f');});}
   });
  }
 }

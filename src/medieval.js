@@ -55,7 +55,7 @@ export function drawMedieval(r){
    for(const [side,col] of [[-1,'#d4644f'],[1,'#5c8fc0']]){const x=p.x+side*(14-k*11),y=p.y+5+side*(-3+k*1.8)+ (side>0?3:0);c.save();c.translate(x,y);if(side>0)c.scale(-1,1);r.ellipse(0,-4,4.6,2.4,'#8a6a4c');r.poly([[3,-5],[6,-9],[7.4,-8],[4.4,-4]],'#8a6a4c');for(const lx of [-2.6,2.6])r.line([[lx,-2.6],[lx+Math.sin(t*9)*.8,1]],'#6c5038',.9);r.rect(-1.6,-10,3.2,5,col);r.ellipse(0,-11,1.6,1.6,'#b8bcc0');r.line([[1,-8],[11,-10]],'#d8cfb8',.9);c.restore();}
   });
  }else if(a.kind==='pilgrims'){
-  for(let i=0;i<5;i++){const u=((t*.03)+i*.12)%1,x=p.x-60+u*120,y=p.y+20-u*40+i*2;r.enqueueActor(y,()=>{r.person(x,y,'#8a7a62',i);r.line([[x+2.6,y-9],[x+3,y+1]],'#6e5a44',.6);});}
+  for(let i=0;i<5;i++){const u=((t*.03)+i*.12)%1,x=p.x-60+u*120,y=p.y+20-u*40+i*2;r.enqueueActor(y,()=>r.lifesize(x,y,()=>{r.person(x,y,'#8a7a62',i);r.line([[x+2.6,y-9],[x+3,y+1]],'#6e5a44',.6);}));}
  }else if(a.kind==='dragon'){
   // A red dragon kite on a long string, dancing above the mountain.
   const z=r.zoom,base=r.point(a.x,a.y),x=base.x+40*z+Math.sin(t*.6)*14*z,y=base.y-150*z+Math.cos(t*.8)*8*z;

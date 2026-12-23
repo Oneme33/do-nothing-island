@@ -3,7 +3,6 @@
 // is drawn live on top. When a picture is missing, the renderer simply draws the real thing, so nothing ever lacks.
 
 import {seaFrozen} from './centuries.js';
-import {shakeOf} from './react.js';
 import {awakeHome} from './daytime.js';
 // How far each kind of building reaches around its spot, in island units: left, top, right, bottom.
 // An annexe from the visitor (extensionLevel) sticks out further to the right.
@@ -96,7 +95,7 @@ export class LayerCache{
   if(!e||e.look!==look)return false;
   e.seen=this.frame;
   const c=r.ctx,scale=k/e.k,exact=Math.abs(scale-1)<=.0002,X=x-e.ax*scale,Y=y-e.ay*scale;
-  if(leaves!=null&&!r.reduced){const lean=-(Math.sin(r.time*.8+leaves)*.8+shakeOf(r,t))/40;c.setTransform(scale,0,lean*scale,scale,X-lean*e.ay*scale,Y);c.drawImage(e.canvas,0,0);}
+  if(leaves!=null&&!r.reduced){const lean=-r.bendAt(t)/40;c.setTransform(scale,0,lean*scale,scale,X-lean*e.ay*scale,Y);c.drawImage(e.canvas,0,0);}
   else if(exact){c.setTransform(1,0,0,1,0,0);c.drawImage(e.canvas,offGrid(X)?X:Math.round(X),offGrid(Y)?Y:Math.round(Y));}
   else{c.setTransform(scale,0,0,scale,X,Y);c.drawImage(e.canvas,0,0);}
   this.restore();this.replay(e.lists);

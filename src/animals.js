@@ -1,4 +1,5 @@
 import {isPasture} from './fields.js';
+import {inSight} from './wind.js';
 // Animals make the island feel lived in. They are drawn only and never change the simulation.
 const animalHash=(a,b)=>{const n=Math.sin(a*41.3+b*289.1)*24634.6;return n-Math.floor(n);};
 // Each animal faces right and is a little larger than life, so it reads at a glance.
@@ -64,6 +65,7 @@ export function drawAnimals(r){
  for(const tile of r.visibleTiles||[]){
   if(tile.kind!=='land')continue;const p=r.p(tile.x,tile.y),h=animalHash(tile.x,tile.y);
   if(tile.building==='farm'&&isPasture(tile)&&!tile.fire&&!winter&&!night){
+   if(r.origin&&!inSight(r,p))continue;
    const kind=grazerOn(tile,s.year),n=kind==='sheep'?3:kind==='cow'?2:1;
    // The pasture itself is part of the building pass, so the animals must come after it but before the front fence.
    for(let i=0;i<n;i++){const drift=still?0:Math.sin(t*.12+i*2+h*9)*5,x=p.x-10+i*9+drift,y=p.y+(i%2?3:-2),phase=still?0:Math.sin(t*2+i);

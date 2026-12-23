@@ -46,3 +46,9 @@
 - Wat in een bewaarde tekening verandert, moet in de sleutel staan: `season`/`groundSignature` in `layers.js`. Anders blijft het oude beeld staan.
 - Versiering gebruikt een eigen hash of `r.time`, nooit het toeval van de simulatie. Controle: zelfde seed voor en na geeft dezelfde bevolking en hetzelfde einde.
 - Eeuwmomenten veranderen tijdelijk het licht via `centuryLight`; het filmpje tekent een kopie van het eiland zonder latere gebeurtenissen.
+
+## Ronde 12 (vanaf 23-12-2026)
+- Meetlat: zichtbaar op het gewone zicht, zonder inzoomen, binnen tien minuten; voor/na-beeld van hetzelfde eiland met hetzelfde licht.
+- `lifesize(x,y,draw)` in `renderer.js` vergroot een persoon mét alles wat die vasthoudt. Teken je iets bij `r.person(...)`, zet het dan samen in `lifesize`, anders past het niet.
+- `wind.js` is de enige bron van wind: gebruik `windAt`/`gustAt`/`r.wind.push`, geen eigen `Math.sin`-gewiebel. `inSight` slaat over wat buiten beeld valt.
+- Grote momenten lopen op `r.time` (echte seconden), niet op speljaren; zie `guestStage` in `whale.js` als voorbeeld voor 12.2.

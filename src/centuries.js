@@ -1,6 +1,7 @@
 // Every century leaves one thing to remember, and every island remembers other things. Seeded, so the simulation's own luck stays untouched.
 import {MEDIEVAL,ensureMedieval} from './medieval.js';
 import {isPasture} from './fields.js';
+import {guestStage,drawPassing} from './whale.js';
 const ageHash=(seed,a,b=0)=>{let x=(seed^Math.imul(a+53,0x2545f491)^Math.imul(b+17,0x9e3779b1))>>>0;x=Math.imul(x^(x>>>15),0x85ebca6b);x^=x>>>13;return(x>>>0)/4294967296;};
 export const CENTURY_YEARS=18;
 export const CENTURY_MOMENTS=[
@@ -128,23 +129,30 @@ export function drawSeaIce(r){
  for(const t of near.values()){const v=ageHash(s.seed,t.x+90,t.y);if(v>.34)continue;const p=r.p(t.x,t.y);if(v<.16)r.line([[p.x-15,p.y+2],[p.x-5,p.y-1],[p.x+1,p.y+3],[p.x+13,p.y]],'#c2d6d9',.8);else r.ellipse(p.x+v*20-5,p.y,8,2.6,'#f1f6f4');}
 }
 const WEAR=['#6d8b96','#b9705a','#857599','#5f7f6c','#c79a4e','#a65f6d','#4f7f8b'];
-const waver=(r,x,y,i,side=1)=>{const up=r.reduced?0:Math.sin(r.time*5+i*1.7)*1.6;r.person(x,y,WEAR[i%WEAR.length],i);r.line([[x+side*1.9,y-7],[x+side*5,y-11.5+up]],WEAR[i%WEAR.length],1.1);};
+const waver=(r,x,y,i,side=1)=>{const up=r.reduced?0:Math.sin(r.time*5+i*1.7)*1.6;r.lifesize(x,y,()=>{r.person(x,y,WEAR[i%WEAR.length],i);r.line([[x+side*1.9,y-7],[x+side*5,y-11.5+up]],WEAR[i%WEAR.length],1.1);});};
 // The onlookers on the shore, looking at whatever is out there.
 function onlookers(r,a,count){
  if(!a.shore)return;const p=r.p(a.shore[0]+a.dir[0]*.34,a.shore[1]+a.dir[1]*.34),sx=a.dir[0]?-1:1;
  for(let i=0;i<count;i++){const u=(i-(count-1)/2)*8,x=p.x+u,y=p.y+u*.5*sx;r.enqueueActor(y+9,()=>waver(r,x,y,i,i%2?1:-1));}
 }
 const along=(r,a,u,side=0)=>r.p(a.x+a.dir[0]*u-a.dir[1]*side,a.y+a.dir[1]*u-a.dir[0]*side);
+const ARRIVAL=9;
 const SCENES={
  'frozen-sea'(r,a,p,t){
   if(!seaFrozen(r))return;
   // A stall with something hot, two fishers at their holes, and skaters around them.
   r.enqueueActor(p.y+2,()=>{r.ellipse(p.x-14,p.y+1,13,4.6,'#b9ced1');r.rect(p.x-22,p.y-11,16,10,'#c0885a');r.rect(p.x-22,p.y-11,16,3,'#e8d9b8');r.poly([[p.x-25,p.y-11],[p.x-14,p.y-19],[p.x-3,p.y-11]],'#c9604c');for(let k=0;k<3;k++){const f=(t*.3+k/3)%1;r.ellipse(p.x-9+Math.sin(f*5)*2,p.y-19-f*13,1.4+f*2.4,1.1+f*1.6,`rgba(255,255,255,${((1-f)*.7).toFixed(3)})`);}r.person(p.x-14,p.y-1,'#8a5f76',1);});
-  for(const [i,dx,dy] of [[0,15,-5],[1,24,3]])r.enqueueActor(p.y+dy+3,()=>{const x=p.x+dx,y=p.y+dy;r.ellipse(x+8,y+1.5,3.4,1.5,'#5f8791');r.rect(x-2.4,y-3,5,1.4,'#8a6a4c');r.line([[x-2,y-2],[x-2,y+1]],'#8a6a4c',.8);r.line([[x+2,y-2],[x+2,y+1]],'#8a6a4c',.8);r.person(x,y-1.4,WEAR[i+3],i+2);r.line([[x+2,y-7],[x+8,y-10],[x+8,y+1]],'#6e5a44',.6);});
-  for(let i=0;i<5;i++){const w=(r.reduced?i:t*(.5+i*.05))+i*1.26,x=p.x+4+Math.cos(w)*(26+i*3),y=p.y+10+Math.sin(w)*(9+i);r.enqueueActor(y+4,()=>{const c=r.ctx,right=-Math.sin(w)>0;c.save();c.translate(x,y);c.rotate((right?1:-1)*.18);r.person(0,0,WEAR[i],i);r.line([[right?-1.4:1.4,-7.6],[right?-6:6,-8.6+Math.sin(t*6+i)*.8]],['#c9604c','#d8a94e','#5f8a99'][i%3],1.2);r.line([[-2.6,1.7],[2.2,1.7]],'#8fa4ad',.7);c.restore();});}
+  for(const [i,dx,dy] of [[0,15,-5],[1,24,3]])r.enqueueActor(p.y+dy+3,()=>{const x=p.x+dx,y=p.y+dy;r.ellipse(x+8,y+1.5,3.4,1.5,'#5f8791');r.rect(x-2.4,y-3,5,1.4,'#8a6a4c');r.line([[x-2,y-2],[x-2,y+1]],'#8a6a4c',.8);r.line([[x+2,y-2],[x+2,y+1]],'#8a6a4c',.8);r.lifesize(x,y+1,()=>{r.person(x,y-1.4,WEAR[i+3],i+2);r.line([[x+2,y-7],[x+8,y-10],[x+8,y+1]],'#6e5a44',.6);});});
+  for(let i=0;i<5;i++){const w=(r.reduced?i:t*(.5+i*.05))+i*1.26,x=p.x+4+Math.cos(w)*(26+i*3),y=p.y+10+Math.sin(w)*(9+i);r.enqueueActor(y+4,()=>{const c=r.ctx,right=-Math.sin(w)>0;c.save();c.translate(x,y);c.rotate((right?1:-1)*.18);r.lifesize(0,0,()=>{r.person(0,0,WEAR[i],i);r.line([[right?-1.4:1.4,-7.6],[right?-6:6,-8.6+Math.sin(t*6+i)*.8]],['#c9604c','#d8a94e','#5f8a99'][i%3],1.2);r.line([[-2.6,1.7],[2.2,1.7]],'#8fa4ad',.7);});c.restore();});}
  },
- 'lost-whale'(r,a,p,t){
-  onlookers(r,a,4);
+ 'lost-whale'(r,a,p,t,stage=null){
+  // First it swims in from the sea; the coast fills up while it asks around, and waves when it leaves.
+  const out=a.dir?r.p(a.dir[0],a.dir[1]):{x:23,y:11.5};
+  if(stage){
+   const far=stage.going!=null?stage.going*stage.going*.055:Math.pow(Math.max(0,1-stage.age/ARRIVAL),1.6)*6;
+   if(stage.age>3)onlookers(r,a,Math.min(6,1+Math.floor((stage.age-3)/2.2)));
+   if(stage.age<ARRIVAL||stage.going!=null){r.enqueueActor(p.y+6,()=>drawPassing(r,p.x,p.y,out,far,stage.going??stage.age,stage.going!=null));return;}
+  }else onlookers(r,a,4);
   r.enqueueActor(p.y+6,()=>{
    const c=r.ctx,bob=Math.sin(t*.9)*1.3,turn=Math.sin(t*.16)>=0?1:-1;c.save();c.translate(p.x,p.y+bob);
    r.ellipse(0,3,34,9,'#a9cfca');c.scale(turn,1);
@@ -222,7 +230,7 @@ const SCENES={
  },
  'no-screens'(r,a,p,t){
   const peak=r.sim.land.filter(l=>l.landform).sort((x,y)=>(y.relief||0)-(x.relief||0))[0];if(!peak)return;const q=r.p(peak.x,peak.y),side=q.x>=p.x?1:-1;
-  for(let i=0;i<9;i++){const x=p.x+(i%3-1)*13+(i/3|0)*4-4,y=p.y+(i/3|0)*6-5+(i%3-1)*2;r.enqueueActor(y+4,()=>{r.person(x,y,WEAR[i%7],i);const lift=r.reduced?0:Math.sin(t*2+i)*.6;if(i%2)r.line([[x+side*1.9,y-7],[x+side*6.4,y-12+lift]],WEAR[i%7],1.1);else r.rect(x-side*2.8-1,y-3.8,2,3,'#3c464c');});}
+  for(let i=0;i<9;i++){const x=p.x+(i%3-1)*13+(i/3|0)*4-4,y=p.y+(i/3|0)*6-5+(i%3-1)*2;r.enqueueActor(y+4,()=>r.lifesize(x,y,()=>{r.person(x,y,WEAR[i%7],i);const lift=r.reduced?0:Math.sin(t*2+i)*.6;if(i%2)r.line([[x+side*1.9,y-7],[x+side*6.4,y-12+lift]],WEAR[i%7],1.1);else r.rect(x-side*2.8-1,y-3.8,2,3,'#3c464c');}));}
   if((t*.25)%1<.7)r.enqueueActor(p.y+20,()=>{const c=r.ctx,x=p.x+side*4,y=p.y-27+Math.sin(t*2)*.8;r.ellipse(x,y,9,6.4,'#f7f4e8');r.poly([[x-3,y+4.6],[x,y+11],[x+3,y+4.6]],'#f7f4e8');r.poly([[x-6,y+3],[x-1.4,y-4],[x+1,y-.6],[x+2.6,y-2.4],[x+6,y+3]],'#8a9b86');});
  },
  'nothing-day'(r,a,p,t){
@@ -234,12 +242,15 @@ const SCENES={
   const steps=a.length*7,span=a.length-.6,grown=r.reduced?1:Math.min(1,.4+(r.sim.year-a.year)*.05),wave=u=>Math.sin(u*2.3+1)*.15,colors=['#c8503f','#f6eedb','#4a7f96','#e6b23f'];
   for(let i=0;i<steps*grown;i++){const u0=-.3+span*i/steps,u1=-.3+span*(i+1)/steps,A=along(r,a,u0,wave(u0)+.11),B=along(r,a,u1,wave(u1)+.11),C=along(r,a,u1,wave(u1)-.11),D=along(r,a,u0,wave(u0)-.11);r.enqueueActor(Math.min(A.y,D.y)-8,()=>{r.poly([[A.x,A.y+1.2],[B.x,B.y+1.2],[C.x,C.y+1.2],[D.x,D.y+1.2]],'rgba(60,60,40,.2)');r.poly([[A.x,A.y],[B.x,B.y],[C.x,C.y],[D.x,D.y]],colors[(i>>1)%4]);});}
   const end=-.3+span*grown,q=along(r,a,end+.16,wave(end));
-  r.enqueueActor(q.y+5,()=>{const k=r.reduced?0:Math.sin(t*9);r.rect(q.x-3.4,q.y-4,7,1.4,'#8a6a4c');r.line([[q.x-2.8,q.y-3],[q.x-2.8,q.y+1]],'#8a6a4c',.9);r.line([[q.x+2.8,q.y-3],[q.x+2.8,q.y+1]],'#8a6a4c',.9);r.person(q.x,q.y-1.6,'#857599',4);r.ellipse(q.x,q.y-12.4,2,1.2,'#d9d6cc');r.line([[q.x-3.4,q.y-6+k*.7],[q.x+2,q.y-8-k*.7]],'#e9e4d2',.7);r.line([[q.x+3.4,q.y-6-k*.7],[q.x-2,q.y-8+k*.7]],'#e9e4d2',.7);r.ellipse(q.x+7,q.y+.4,2.4,2,colors[(r.sim.year>>1)%4]);});
+  r.enqueueActor(q.y+5,()=>r.lifesize(q.x,q.y+1,()=>{const k=r.reduced?0:Math.sin(t*9);r.rect(q.x-3.4,q.y-4,7,1.4,'#8a6a4c');r.line([[q.x-2.8,q.y-3],[q.x-2.8,q.y+1]],'#8a6a4c',.9);r.line([[q.x+2.8,q.y-3],[q.x+2.8,q.y+1]],'#8a6a4c',.9);r.person(q.x,q.y-1.6,'#857599',4);r.ellipse(q.x,q.y-12.4,2,1.2,'#d9d6cc');r.line([[q.x-3.4,q.y-6+k*.7],[q.x+2,q.y-8-k*.7]],'#e9e4d2',.7);r.line([[q.x+3.4,q.y-6-k*.7],[q.x-2,q.y-8+k*.7]],'#e9e4d2',.7);r.ellipse(q.x+7,q.y+.4,2.4,2,colors[(r.sim.year>>1)%4]);}));
   const m=along(r,a,span*.3,.3);r.enqueueActor(m.y+4,()=>r.person(m.x,m.y,WEAR[3],2));
  }
 };
 export function drawCenturies(r){
- const a=r.sim.centuries?.active;if(!a||r.sim.ending||!SCENES[a.id])return;
+ const a=r.sim.centuries?.active,guest=seaFrozen(r)?r.guest=null:guestStage(r,a);
+ if(guest){SCENES['lost-whale'](r,guest.a,r.p(guest.a.x,guest.a.y),r.time,guest);if(a?.id==='lost-whale')return;}
+ else if(a?.id==='lost-whale'&&!r.reduced)return;
+ if(!a||r.sim.ending||!SCENES[a.id])return;
  if(momentOf(a.id)?.where==='sea'&&r.sim.tile(a.x,a.y)?.kind!=='water')return;
  SCENES[a.id](r,a,r.p(a.x,a.y),r.reduced?2:r.time);
 }

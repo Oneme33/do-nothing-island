@@ -1,4 +1,5 @@
 // Life on the water is drawn only: boats follow the day, fish jump, and sometimes a whale says hello.
+import {drawWhale,swellAt} from './whale.js';
 const seaClamp=n=>Math.max(0,Math.min(1,n));
 const seaSmooth=(a,b,x)=>{const t=seaClamp((x-a)/(b-a));return t*t*(3-2*t);};
 const seaHash=(a,b=0)=>{const n=Math.sin(a*12.9898+b*78.233)*43758.5453;return n-Math.floor(n);};
@@ -33,6 +34,7 @@ export function drawSeaLife(r){
  const fog=s.weather&&s.year<=s.weather.until&&['fog','snowstorm','thunder'].includes(s.weather.kind);
  const out=fog?0:seaSmooth(.27,.36,light.phase)*(1-seaSmooth(.64,.73,light.phase));
  const boats=Math.min(6,layout.docks.length*2+(s.era>=1?1:0));
+ layout.boats=[];
  for(let i=0;i<boats;i++){
   const dock=layout.docks[i%Math.max(1,layout.docks.length)];
   const home=dock?r.p(dock.x,dock.y):{x:layout.center.x+layout.radius*.6,y:layout.center.y+layout.radius*.2};
@@ -41,8 +43,8 @@ export function drawSeaLife(r){
   const distance=layout.radius+60+seaHash(i,5)*110;
   const sea={x:layout.center.x+Math.cos(angle)*distance,y:layout.center.y+Math.sin(angle)*distance*.5};
   const moor={x:home.x+12+(i>=layout.docks.length?14:0),y:home.y+10};
-  const x=moor.x+(sea.x-moor.x)*out,y=moor.y+(sea.y-moor.y)*out+Math.sin(time*1.1+i)*.7;
-  c.save();c.translate(x,y);if(sea.x<moor.x&&out>.05)c.scale(-1,1);fishingBoat(r,HULLS[i%HULLS.length],out>.9);c.restore();
+  const x=moor.x+(sea.x-moor.x)*out,y=moor.y+(sea.y-moor.y)*out+Math.sin(time*1.1+i)*.7+swellAt(r,x,moor.y+(sea.y-moor.y)*out);
+  layout.boats.push({x,y});c.save();c.translate(x,y);if(!r.reduced)c.rotate(Math.sin(time*1.3+i*2)*.05+swellAt(r,x+9,y)*.035);if(sea.x<moor.x&&out>.05)c.scale(-1,1);fishingBoat(r,HULLS[i%HULLS.length],out>.9);c.restore();
   if(out>.6){c.strokeStyle='#7d9785aa';c.lineWidth=.8;for(let g=0;g<2;g++){const a=time*.9+g*Math.PI+i;gull(c,x+Math.cos(a)*14,y-26+Math.sin(a)*4,1.5+Math.sin(time*6+g)*1);}}
  }
  if(r.reduced||!layout.coast.length)return;
@@ -54,11 +56,5 @@ export function drawSeaLife(r){
   if(phase<.12){const f=phase/.12;c.save();c.translate(ox-8+f*16,oy-Math.sin(f*Math.PI)*12);c.rotate((f-.5)*1.6);r.ellipse(0,0,3.2,1.3,'#c9d3cf');r.poly([[-3,0],[-5.5,-1.6],[-5.5,1.6]],'#b4c0bc');c.restore();}
   else if(phase<.24){const f=(phase-.12)/.12;c.strokeStyle=`rgba(244,248,240,${(1-f)*.8})`;c.lineWidth=.8;c.beginPath();c.ellipse(ox+8,oy,2+f*7,1+f*3,0,0,Math.PI*2);c.stroke();}
  }
- // Now and then a whale surfaces far out and blows a fountain.
- const whaleCycle=Math.floor(time/80),wf=(time%80)/80;
- if(seaHash(whaleCycle,41)<.45&&wf<.1){
-  const a=seaHash(whaleCycle,7)*Math.PI*2,d=layout.radius+150,x=layout.center.x+Math.cos(a)*d,y=layout.center.y+Math.sin(a)*d*.5,f=wf/.1;
-  c.save();c.globalAlpha=Math.sin(f*Math.PI);r.ellipse(x,y,18,4,'#6f8a87');r.ellipse(x-3,y-2,10,2.5,'#7f9996');r.poly([[16,0],[24,-6],[22,1]].map(([px,py])=>[x+px,y+py]),'#6f8a87');
-  for(let j=0;j<5;j++)r.ellipse(x-6+(j-2)*2.2,y-8-f*10-Math.abs(j-2)*-1.5,1.6,2.4,'rgba(240,246,244,.8)');c.restore();
- }
+ drawWhale(r,layout);
 }

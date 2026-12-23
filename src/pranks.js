@@ -17,7 +17,7 @@ function skaters(r){
   const fallen=i===1&&!r.reduced&&(time*.07)%1>.84,glide=Math.sin(time*2.6+i*2),lean=(right?1:-1)*(.2+glide*.06),scarf=SCARVES[i%5],c=r.ctx;
   r.enqueueActor(y+6,()=>{c.save();c.translate(x+(fallen?0:glide*.8),y);
    if(fallen){c.translate(0,-1);c.rotate(right?-1.25:1.25);}else c.rotate(lean);
-   r.person(0,0,['#6d8b96','#b9705a','#857599','#5f7f6c','#c79a4e'][i%5],i);r.ellipse(0,-11.6,2.1,1.4,scarf);r.line([[-1.6,-7.6],[1.6,-7.6]],scarf,1.3);if(!fallen)r.line([[right?-1.5:1.5,-7.6],[right?-5.6:5.6,-8.4+Math.sin(time*6+i)]],scarf,1.1);
+   r.lifesize(0,0,()=>{r.person(0,0,['#6d8b96','#b9705a','#857599','#5f7f6c','#c79a4e'][i%5],i);r.ellipse(0,-11.6,2.1,1.4,scarf);r.line([[-1.6,-7.6],[1.6,-7.6]],scarf,1.3);if(!fallen)r.line([[right?-1.5:1.5,-7.6],[right?-5.6:5.6,-8.4+Math.sin(time*6+i)]],scarf,1.1);});
    r.line([[-2.6,1.7],[1.6,1.7]],'#8fa4ad',.7);c.restore();
    if(fallen)for(let k=0;k<3;k++){const w=time*4+k*2.1;r.ellipse(x+Math.cos(w)*4,y-9+Math.sin(w)*1.4,.8,.8,'#f0cf72');}
   });
@@ -44,7 +44,7 @@ function sandcastle(r){
  // One flat tongue of water, up and back again.
  if(wave>0&&back<1)r.enqueueActor(y+2,()=>{const reach=wave*(1-back),q=r.p(dx*.5,dy*.5),fx=x+q.x*(1-reach)*.9,fy=y+q.y*(1-reach)*.9;r.ellipse(fx,fy+1,15*Math.max(.25,reach),6*Math.max(.25,reach),'#b9d9d2cc');r.ellipse(fx-2,fy,9*reach,3.2*reach,'#eef6f0aa');});
  const kidX=x+(dx?-13:13),kidY=y+1,sad=gone&&time<58;
- r.enqueueActor(kidY+2,()=>{const c=r.ctx;c.save();c.translate(kidX,kidY);c.scale(.74,.74);r.person(0,0,'#d4644f',sad?0:3);if(sad){r.line([[-1.9,-7],[-4.2,-11]],'#d4644f',1);r.line([[1.9,-7],[4.2,-11]],'#d4644f',1);}else if(built<1){const dig=r.reduced?0:Math.sin(r.time*5)*1.6;r.line([[dx?2:-2,-5],[dx?6:-6,-1+dig]],'#5f8a99',1.2);}c.restore();
+ r.enqueueActor(kidY+2,()=>{const c=r.ctx;c.save();c.translate(kidX,kidY);c.scale(.74,.74);r.lifesize(0,0,()=>{r.person(0,0,'#d4644f',sad?0:3);if(sad){r.line([[-1.9,-7],[-4.2,-11]],'#d4644f',1);r.line([[1.9,-7],[4.2,-11]],'#d4644f',1);}else if(built<1){const dig=r.reduced?0:Math.sin(r.time*5)*1.6;r.line([[dx?2:-2,-5],[dx?6:-6,-1+dig]],'#5f8a99',1.2);}});c.restore();
   if(sad)r.ellipse(kidX,kidY-14,.1,.1,'#fff');});
 }
 export function kiteDay(r){return r.sim.year>=737&&((r.light?.autumn||0)>.5||(r.light?.spring||0)>.5)&&!r.sim.storm;}
@@ -60,6 +60,6 @@ function kite(r){
   let tx=x,ty=y+8;const tail=[[tx,ty]];for(let i=1;i<7;i++){tx=x-i*2.4+Math.sin(now*4+i)*1.6*(r.reduced?0:1);ty=y+8+i*3.4;tail.push([tx,ty]);}r.line(tail,'#8a7a5c',.7);for(const i of [2,4,6])r.poly([[tail[i][0]-2.2,tail[i][1]-1.2],[tail[i][0]+2.2,tail[i][1]+1.2],[tail[i][0]+2.2,tail[i][1]-1.2],[tail[i][0]-2.2,tail[i][1]+1.2]],i===4?'#e2c26a':'#5f8a99');
   c.translate(x,y);c.rotate(turn);r.poly([[0,-11],[7,-1],[0,10],[-7,-1]],'#d4644f');r.poly([[0,-11],[7,-1],[0,-1]],'#e2c26a');r.poly([[0,-1],[0,10],[-7,-1]],'#e2c26a');r.line([[0,-11],[0,10]],'#8a4f42',.6);r.line([[-7,-1],[7,-1]],'#8a4f42',.6);c.restore();});
  // The owner waits below, with a neighbour who has advice.
- const px=p.x+20,py=p.y+15;r.enqueueActor(py+3,()=>{const c=r.ctx,jump=free&&a<5&&!r.reduced?Math.abs(Math.sin(a*6))*3:0;c.save();c.translate(px,py-jump);c.scale(.74,.74);r.person(0,0,'#5f8a99',2);r.line([[1.9,-7],[4,-12]],'#5f8a99',1);c.restore();if(!free){r.person(px+8,py+1,'#c79a4e',5);r.line([[px+6.2,py-6.4],[px+3.6,py-11]],'#c79a4e',1);}});
+ const px=p.x+20,py=p.y+15;r.enqueueActor(py+3,()=>{const c=r.ctx,jump=free&&a<5&&!r.reduced?Math.abs(Math.sin(a*6))*3:0;c.save();c.translate(px,py-jump);c.scale(.74,.74);r.lifesize(0,0,()=>{r.person(0,0,'#5f8a99',2);r.line([[1.9,-7],[4,-12]],'#5f8a99',1);});c.restore();if(!free)r.lifesize(px+8,py+1,()=>{r.person(px+8,py+1,'#c79a4e',5);r.line([[px+6.2,py-6.4],[px+3.6,py-11]],'#c79a4e',1);});});
 }
 export function drawPranks(r){if(r.sim.ending)return;skaters(r);sandcastle(r);kite(r);}

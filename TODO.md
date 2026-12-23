@@ -4,13 +4,67 @@ Werkwijze: **één onderdeel per wijziging**, controleren, apart committen en pu
 
 Een vinkje betekent: geïmplementeerd en gepusht. Het betekent niet dat Coens test al is afgerond.
 
+## Ronde 12 — Je moet het kunnen zien (23-12-2026)
+
+Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algemeen meer bewegen, de karakters lijken te veel op elkaar, en het verschil met de oude versie valt nauwelijks op.
+
+**Dat klopt, en dit is waarom** (gemeten, oude en nieuwe versie met dezelfde opgeslagen eilanden naast elkaar):
+
+- **Het verschil zit te laat.** De nieuwe huisvormen beginnen pas in jaar 1250, na ongeveer 16 minuten. Rond jaar 900 (11 minuten) zijn oud en nieuw bijna hetzelfde beeld.
+- **De mensen zijn te klein.** Op het gewone zicht is iemand ongeveer 12 pixels hoog op desktop en 10 op de telefoon. Een hoed of mand is dan een paar pixels. Iedereen heeft hetzelfde lijf en hetzelfde loopritme.
+- **Er beweegt weinig.** Rond jaar 900 verandert in een halve seconde ongeveer 1% van het beeld, bijna evenveel als in de oude versie. Boomkruinen wiegen minder dan één pixel.
+- **Grote momenten zijn kort.** De walvis in de verte is 8 seconden een stilstaande vlek die in- en uitvaagt. De verdwaalde walvis duurt 18 speljaren: 11 tot 19 seconden op 1× en 1 à 2 seconden op 10×, zonder aankomst of vertrek.
+
+**Meetlat voor elk punt:** je ziet het op het gewone zicht, zonder inzoomen, binnen de eerste tien minuten. Bij elk punt hoort een voor/na-beeld van hetzelfde eiland. De nagebootste trage telefoon blijft boven 30 beelden per seconde (nu ongeveer 54). Grootte en ★ zoals in ronde 11.
+
+### A. De walvis en andere grote momenten
+
+- [x] **12.1 ★ De walvis neemt de tijd.** *(middel)* Eerst een donkere schaduw onder water, dan een rug die langzaam bovenkomt en een fontein. Hij zwemt een stuk langs de kust, ademt een paar keer, en duikt met zijn staart omhoog weg in een kring van schuim. Bootjes deinen mee. Soms zwemt er een kalf naast. → *Klaar: `src/whale.js`. De walvis is ruim 40 seconden te volgen, op echte tijd en dus op elke snelheid gelijk. Hij zoekt open water dat in beeld is; soms zwemt er een kalf mee. Overdag, de eerste keer na zo'n veertig seconden kijken. De verdwaalde walvis zwemt nu eerst vanaf zee aan, blijft minstens 34 seconden en duikt daarna weg, ook op 10×.*
+  *Klaar als:* hij van schaduw tot staart minstens 30 seconden te volgen is, op elke snelheid.
+- [ ] **12.2 ★ Elk groot moment krijgt een begin, een midden en een eind.** *(groot)* Eeuwmomenten duren voortaan echte seconden in plaats van speljaren. De olifant loopt van het schip af, de pompoen groeit in stappen en krijgt dan pas een deur, de ganzen komen van één kant en gaan aan de andere kant weg. Bewoners lopen erheen, kijken en gaan weer naar huis.
+  *Klaar als:* elk van de veertien momenten minstens 30 seconden duurt, met een zichtbare aankomst en vertrek.
+- [ ] **12.3 Niets missen.** *(klein)* Gebeurt er iets groots buiten beeld, dan verschijnt er een klein teken aan de rand. In de raamstand zweeft de camera er rustig naartoe en weer terug.
+
+### B. Karakters die je herkent
+
+- [x] **12.4 ★ Grotere mensen met een eigen vorm.** *(middel)* Mensen worden ongeveer de helft groter en krijgen echt verschillende lijven: lang en dun, klein en rond, breed, gebogen, kind. Hoeden, manden en jassen worden overdreven groot en krijgen duidelijkere kleuren. Huizen en deuren blijven kloppen. → *Klaar: `src/people.js` opnieuw getekend: zes lijven, tien jaskleuren, en gereedschap per beroep (hooivork, hengel, broodmand, zak, plank, boeken). Op het gewone zicht anderhalf keer zo groot, ongeveer 18 pixels; dichtbij krimpen ze terug, zodat deuren blijven kloppen.*
+  *Klaar als:* mensen op desktop minstens 18 pixels hoog zijn en je op een gewoon schermbeeld vijf types kunt aanwijzen.
+- [x] **12.5 ★ Iedereen een eigen loopje.** *(middel)* De oude man schuifelt, het kind huppelt, de bakker heeft haast, de boer slentert, de hond trekt zijn baas vooruit. Nu loopt iedereen in dezelfde maat. → *Klaar: zeven loopjes met een eigen tempo, dus de bakker haalt de boer in. Wie stilstaat, staat nu ook echt stil en zwaait soms.*
+- [ ] **12.6 ★ Acht bekende gezichten.** *(groot)* Vaste figuren die je elke eeuw terugziet, telkens als nazaat van de vorige: de postbode die altijd te laat is, de visser die nooit iets vangt, de vrouw met de gans, de burgemeester met de te grote ketting, de uitvinder met rook uit zijn hoed. Elk met een eigen vorm, kleur en gewoonte. Tik erop en je loopt mee. Ze komen in de verzameling.
+- [ ] **12.7 Mensen doen iets met elkaar.** *(middel)* Zwaaien, een praatje, samen een plank of piano dragen, achter een weggelopen hond aan, op een bankje zitten, schuilen onder een afdak als het regent. Nu staan er vooral wat praters bij de winkels.
+
+### C. Alles beweegt een beetje
+
+- [x] **12.8 ★ Wind die je ziet.** *(middel)* Een windvlaag trekt over het eiland: bomen buigen na elkaar, het graan golft, de was en de vlaggen klapperen, rook waait dezelfde kant op en er vliegt af en toe een hoed weg. Bij storm hard, op zomeravonden bijna stil. → *Klaar: `src/wind.js`. Vlagen trekken over het hele eiland: bomen, gras, graan, wasgoed, vlaggen, rook en ballonnen buigen mee, en af en toe vliegt er een hoed een rondje. Rond jaar 900 verandert 2,5 keer zoveel van het beeld als eerst; duidelijk zichtbare beweging is 3,7 keer zoveel.*
+  *Klaar als:* er rond jaar 900 op het gewone zicht minstens drie keer zoveel beweegt als nu.
+- [ ] **12.9 Bouwen om naar te kijken.** *(middel)* Nu staat er een steiger en is het huis er ineens. Voortaan zie je het groeien: eerst palen, dan muren, en het dak landt er met een klein veertje op. Daarna gaat de deur open en trekt er iemand in.
+- [ ] **12.10 Dieren met een plan.** *(middel)* Schapen lopen achter elkaar aan, een koe gaat midden op de weg staan, een kat springt van dak naar dak, een vlucht vogels strijkt neer en vliegt samen weer op.
+- [ ] **12.11 Een zee die leeft.** *(middel)* Golfjes rollen tot op het strand, boten trekken een spoor en halen netten op, dolfijnen zwemmen een stukje mee. Zelfde vlakke kleuren, geen verlopen.
+
+### D. Vanaf het begin anders
+
+- [ ] **12.12 ★ Oude dorpen met eigen huizen.** *(groot)* De eerste 16 minuten bestaat het dorp uit een paar huisvormen die overal terugkomen. Nieuw voor de vroege tijd: rieten hut, langhuis, vakwerkhuis, huis met buitentrap, schuur met ooievaarsnest, smidse met gloeiend vuur.
+  *Klaar als:* een schermbeeld van jaar 300 en van jaar 900 duidelijk anders oogt dan nu.
+- [ ] **12.13 ★ Elk eiland een eigen gezicht.** *(groot)* Het karakter van een eiland (zeevaarders, tuiniers, uitvinders of bouwers) verandert nu vooral de cijfers. Voortaan zie je het ook: het zeevarende eiland heeft witte huisjes, netten en scheve steigers, het tuineiland boomgaarden en bloemendaken, het uitvinderseiland rare molens en buizen, het bouwerseiland torens en steigers.
+  *Klaar als:* je bij vier eilanden naast elkaar in een oogopslag ziet dat ze verschillen.
+- [ ] **12.14 Elke tijd komt met een klein feest binnen.** *(middel)* Bij een nieuw tijdperk trekt de verandering als een golf over het eiland: lantaarns springen aan, daken wisselen, de eerste trein toetert. Nu zie je vooral een titel.
+
+### Voorgestelde volgorde
+
+1. **Waar je om vroeg:** 12.1, 12.4 en 12.5, en meteen daarna 12.8.
+2. **Het verschil vanaf minuut één:** 12.12 en 12.13, stap voor stap met beoordeling.
+3. **De momenten:** 12.2 en 12.3.
+4. **De rest:** 12.6 en 12.7, daarna vrije keuze.
+
+**Bewust niet op de lijst:** verlopen in het water, minispelletjes, en meer knoppen of meters.
+
 ## Ronde 11 — Het eiland dat je niet wilt wegklikken (22-12-2026)
 
 Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden uit jaar 908 en 2260 op desktop en telefoon, en een snelheidsmeting. Grootte: **klein** = één wijziging, **middel** = een paar samenhangende wijzigingen, **groot** = in stappen, met een beoordeling tussendoor. ★ = grootste winst.
 
 **Gebouwd op 22-12-2026:** 11.1 tot en met 11.4 en 11.19. Acht onaangeraakte eilanden lossen nu elk ongeveer de helft van hun wensen op (keur 67 tot 77, was 51 tot 81) en eindigen in zeven verschillende jaren. Seed 1 houdt zijn zeldzame lange slot (jaar 2560, 43 minuten). Op telefoons staan de ingrepen in een eigen rij boven de tijdbalk en het jaar onder het aantal bewoners. De eerste tik in de raamstand haalt alleen de knoppen terug.
 
-**Rest van de ronde, gebouwd op 22 en 23-12-2026:** 11.5 tot en met 11.18 en 11.20 tot en met 11.23. Gepusht, nog niet online. Nog door Coen te beoordelen: het geluid, en alles op een echte telefoon.
+**Rest van de ronde, gebouwd op 22 en 23-12-2026:** 11.5 tot en met 11.18 en 11.20 tot en met 11.23. Online sinds 23-12-2026. Nog door Coen te beoordelen: het geluid, en alles op een echte telefoon.
 
 ### A. Eerst repareren
 

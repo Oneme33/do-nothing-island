@@ -29,7 +29,7 @@ export function drawInterventionFx(r){
  // A bucket brigade walks to every burning plot until the fire is out.
  for(const t of r.visibleTiles||[]){
   if(!t.fire)continue;const p=r.p(t.x,t.y);
-  for(let i=0;i<3;i++){const sway=still?0:Math.sin(r.time*3+i*2)*2,x=p.x+20+i*9,y=p.y+12+i*4.5+sway*.3;r.enqueueActor(y,()=>{r.person(x,y,['#7f9481','#a37b5f','#899e78'][i],still?0:r.time*4+i);r.rect(x-5,y-8+sway,3,3,'#8a8f94');});}
+  for(let i=0;i<3;i++){const sway=still?0:Math.sin(r.time*3+i*2)*2,x=p.x+20+i*9,y=p.y+12+i*4.5+sway*.3;r.enqueueActor(y,()=>{r.lifesize(x,y,()=>{r.person(x,y,['#7f9481','#a37b5f','#899e78'][i],still?0:r.time*4+i);r.rect(x-5,y-8+sway,3,3,'#8a8f94');});});}
   if(!still){const f=(r.time*.8)%1;r.ellipse(p.x+18-f*14,p.y+4-Math.sin(f*Math.PI)*14,1.6,1.6,'rgba(170,205,220,.8)');}
  }
 }
