@@ -72,13 +72,19 @@ export function drawBottle(r){
  const shine=r.reduced?.6:Math.max(0,Math.sin(time*1.1)-.72)/.28;if(shine>0){c.globalAlpha=shine;const x=p.x+2.6,y=p.y-6;r.poly([[x,y-2.6],[x+.6,y-.6],[x+2.6,y],[x+.6,y+.6],[x,y+2.6],[x-.6,y+.6],[x-2.6,y],[x-.6,y-.6]],'#fffdf0');c.globalAlpha=1;}
 }
 const FAR={width:56};
-// Well out at sea, up on the left: open water between here and there, and still in the picture on a phone.
-function farPoint(r){
- const o=r.outline||{left:-300,right:300,top:-160,bottom:160},half=(o.right-o.left)/2,fit=Math.max(.3,r.fitZoom||r.zoom),room=r.width/2/fit-FAR.width*.8;
- const above=(r.height*.5-84)/fit-((o.bottom??-o.top)-o.top)/2,goal={x:(o.left+o.right)/2-Math.min(half*.62,Math.max(40,room)),y:o.top-Math.max(58,Math.min(150,above*.72))};
+// Well out at sea: open water between here and there, and still in the picture on a phone. The island that waits for you
+// lies up on the left, the one where people already live far to the right of it.
+export function farPoint(r,side=1,width=FAR.width,height=16){
+ const o=r.outline||{left:-300,right:300,top:-160,bottom:160},half=(o.right-o.left)/2,mid=(o.left+o.right)/2,fit=Math.max(.3,r.wide?.zoom||r.zoom),grown=r.wide?.grown??1,phone=r.width<600,home=r.p(-1,1),cx=home.x+(mid-home.x)*grown,cy=home.y-10+(((o.peak??o.top)+o.bottom)/2+25-home.y)*grown;
+ // What the window shows with the whole island in view, below the bar at the top. Following somebody changes nothing here.
+ const edge=side<0?cx-r.width*(phone?.54:.55)/fit+width*.6:cx+r.width*(phone?.46:.45)/fit-width*.6,bar=cy-(r.height*(phone?.54:.52)-(phone?96:62))/fit,above=o.top-bar;
+ // Plenty of sea behind the island? Then there. Otherwise beside its shoulder, where the coast bends away.
+ const tight=Math.max(0,Math.min(1,(height*2+34-above)/60)),share=(side<0?.62:.84)+tight*(side<0?.2:-.08),x=side<0?Math.max(edge,mid-half*share):Math.min(edge,mid+half*share);
+ const inner=Math.max(0,Math.min(1,(Math.abs(x-mid)-width/2)/half)),coast=(o.top+o.bottom)/2-(o.bottom-o.top)/2*Math.sqrt(1-inner*inner),open=o.top-Math.max(58,Math.min(150,above*.6));
+ const goal={x,y:open+(Math.min(coast-height-12,Math.max(open,bar+height+4))-open)*tight};
  // The coast grows in steps; the horizon follows slowly instead of jumping along.
- if(r.farAt?.seed!==r.sim.seed||r.reduced)r.farAt={seed:r.sim.seed,...goal};
- r.farAt.x+=(goal.x-r.farAt.x)*.01;r.farAt.y+=(goal.y-r.farAt.y)*.01;return r.farAt;
+ if(r.farAt?.seed!==r.sim.seed)r.farAt={seed:r.sim.seed};const at=r.farAt[side]&&!r.reduced?r.farAt[side]:r.farAt[side]={...goal};
+ at.x+=(goal.x-at.x)*.01;at.y+=(goal.y-at.y)*.01;return at;
 }
 export function pickNeighbour(r,sx,sy){
  if(!r.sim.neighbour?.readYear||(r.neighbourShown||0)<.3)return false;const p=farPoint(r),x=sx-(r.origin.x+p.x*r.zoom),y=sy-(r.origin.y+(p.y-4)*r.zoom);return Math.abs(x)<Math.max(24,(FAR.width/2+6)*r.zoom)&&Math.abs(y)<Math.max(20,14*r.zoom);

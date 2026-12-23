@@ -1,8 +1,8 @@
 import {initLocalization,setLanguage,refreshLocalization,translate} from './localization.js';
 import {nl} from './language.js';
 import { advanceCinema, startCinema } from './spectacle.js';
-import {FAREWELL_FILM,farewellAt,farewellSeconds,farewellWords,farewellWave,farewellShot,openFarewell,pickFarewellIsle,RELEASE} from './farewell.js';
-import {islePicture,islandPortrait} from './crossing.js';
+import {FAREWELL_FILM,farewellAt,farewellSeconds,farewellWords,farewellWave,farewellShot,openFarewell,pickFarewellIsle,pickFarIsle,RELEASE} from './farewell.js';
+import {islePicture,isleStamp,islandPortrait,nextSeed} from './crossing.js';
 import {medalOn} from './medal.js';
 import { eventPriority, resumeSandbox, ENDINGS } from './story.js';
 import { Civilization, ERAS, PROJECT_STAGES, AGES } from './simulation.js';
@@ -578,9 +578,17 @@ function freshIsland(seed){
   if(seed==null){try{seed=crypto.getRandomValues(new Uint32Array(1))[0];}catch{seed=(Date.now()^Math.floor(Math.random()*0xffffffff))>>>0;}if(!seed||seed===sim.seed)seed=(sim.seed+1)>>>0||1;}
   return new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles});
 }
-function prepareNext(seed){
+function prepareNext(seed=nextSeed(sim.seed)){
   const next=freshIsland(seed);let picture=null;try{picture=islePicture(next,renderer.width,renderer.height,renderer.dpr);}catch{/* Without a second canvas the isle is a simple sandbank. */}
   return{next,picture,from:sim.seed};
+}
+// All game long the next island already lies there, far away. Painted once, a moment after this one appeared.
+let horizonAt=null;
+function watchHorizon(now){
+  if(renderer.nextIsle?.from===sim.seed||farewell||renderer.interacting)return;
+  if(horizonAt?.seed!==sim.seed){horizonAt={seed:sim.seed,at:now+1100};return;}if(now<horizonAt.at)return;
+  const from=sim.seed;renderer.nextIsle={from,picture:null};renderer.isleShown=0;
+  try{renderer.nextIsle.picture=isleStamp(freshIsland(nextSeed(from)),renderer.width,renderer.height);}catch{/* No second canvas, no island in the distance. */}
 }
 function openScene(){
   farewell={sim,stage:'',screening:null,said:''};renderer.recenter();renderer.follow=null;renderer.farewell=openFarewell(sim);
@@ -695,7 +703,7 @@ function frame(now){
       updateUI();
     }
   }
-  advanceFarewell(dt,modal);offerGift();
+  advanceFarewell(dt,modal);offerGift();watchHorizon(now);
   if(giftSoon&&now>=giftSoon.at&&!modal){const {spot}=giftSoon;giftSoon=null;showGift(spot,true);}
   if(!paused&&!modal&&!document.hidden&&!sim.ending&&!cinemaActive()){sim.watch??={total:0,slow:0};sim.watch.total+=dt;if(speed===1)sim.watch.slow+=dt;}
   watchQuiet(now,modal);advanceCompanion(now);if(renderer.follow&&!paused&&!modal&&!document.hidden&&!sim.ending)ensureWhispers(sim).walked+=dt;watchBottle();
@@ -897,7 +905,7 @@ $('letter-wave').addEventListener('click',()=>{$('letter-dialog').close();render
 function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;}}
 function newIsland(next=null){
   archipelagoBefore=archipelago;keepArchipelago(addToArchipelago(archipelago,sim));
-  previousIsland=sim.serialize();endFarewell();next||=freshIsland();meetNeighbour(next,archipelago);
+  previousIsland=sim.serialize();endFarewell();next||=freshIsland(nextSeed(sim.seed));meetNeighbour(next,archipelago);
   switchIsland(next,"Een nieuwe kust. Nieuwe bergen. De bewoners weten van niets.");
   $('undo-reset').hidden=false;clearTimeout(undoTimer);
   undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},10000);
@@ -980,7 +988,7 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
   const r=canvas.getBoundingClientRect();renderer.hover=renderer.pick(e.clientX-r.left,e.clientY-r.top);
-  if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(pickBottle(renderer,e.clientX-r.left,e.clientY-r.top)||(interferenceMode==='help'||interferenceMode==='look')&&(renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null||pickNeighbour(renderer,e.clientX-r.left,e.clientY-r.top)))?'pointer':'';
+  if(e.pointerType!=='touch')canvas.style.cursor=!drag&&(pickBottle(renderer,e.clientX-r.left,e.clientY-r.top)||(interferenceMode==='help'||interferenceMode==='look')&&(renderer.pickWalker(e.clientX-r.left,e.clientY-r.top)!==null||pickNeighbour(renderer,e.clientX-r.left,e.clientY-r.top)||pickFarIsle(renderer,e.clientX-r.left,e.clientY-r.top)))?'pointer':'';
   inspectionPinned=false;
   if(photoOn)renderer.hover=null;else{inspectTile(sim.tile(renderer.hover.x,renderer.hover.y));const panel=$('tile-inspector');panel.style.left=`${Math.min(r.width-230,e.clientX-r.left+16)}px`;panel.style.top=`${Math.min(r.height-60,e.clientY-r.top+18)}px`;}
   if(!drag||touches.size>1)return;
@@ -1006,7 +1014,7 @@ canvas.addEventListener('pointerup',e=>{
     if(pickBottle(renderer,x,y,e.pointerType==='touch'?26:18)){readLetter();drag=null;return;}
     if(interferenceMode==='help'||interferenceMode==='look'){const known=pickRegular(renderer,x,y,e.pointerType==='touch'?20:13);if(known&&(known.index==null||known.index!==renderer.follow?.index)){meetRegular(known);drag=null;return;}}
     if(interferenceMode==='help'||interferenceMode==='look'){const walker=renderer.pickWalker(x,y,e.pointerType==='touch'?17:10);if(walker!==null&&walker!==renderer.follow?.index){walkAlong(walker);drag=null;return;}}
-    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));if(pickNeighbour(renderer,x,y))waveAcross();else tickle(tile,x,y);}drag=null;return;}
+    if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));if(pickNeighbour(renderer,x,y))waveAcross();else if(pickFarIsle(renderer,x,y))showToast('Daar woont nog niemand. Wie weet, ooit.',3600);else tickle(tile,x,y);}drag=null;return;}
     if(sim.ending){showToast("Hun verhaal is klaar. Open het naschrift om vrij verder te spelen.");drag=null;return;}
     sim.interfere(tile.x,tile.y,interferenceMode);
     showIntervention(x,y);

@@ -30,7 +30,7 @@ import {squareRole} from './square.js';
 import {islandIdentity} from './identity.js';
 import {drawQuiet} from './quiet.js';
 import {bottlePoint,drawBottle,drawNeighbour} from './bottle.js';
-import {farewellLight,steerFarewell,drawFarewellIsle,drawFarewellFolk,drawFarewellSky} from './farewell.js';
+import {farewellLight,steerFarewell,drawFarewellIsle,drawFarIsle,drawFarewellFolk,drawFarewellSky} from './farewell.js';
 import {drawHome} from './homes.js';
 import {dwellingShape,drawCottage,homePalette,OLD_SHAPES} from './cottages.js';
 import {drawPeek} from './peek.js';
@@ -193,6 +193,8 @@ export class IslandRenderer {
     const mobile=this.width<600;
     const availW=this.width*(mobile?.85:.66), availH=this.height*.65;
     let target=Math.max(mobile?.74:.86,Math.min(mobile?1.08:1.55,availW/(maxX-minX+80),availH/(maxY-minY+75)));
+    // The usual view, whatever the camera is following: the far islands take their place by it.
+    const grownUp=Math.min(1,Math.max(0,(this.sim.year-1)/350));this.wide={zoom:Math.max(target,mix(mobile?1.3:1.5,target,grownUp)),grown:grownUp};
     // The rare finale moves gently into the engineered city as the last basins disappear.
     if(this.sim.obsessed && this.sim.config.rareEndings && this.sim.config.maxTiles>=600 && this.sim.land.length>500){
       const close=Math.min(1,(this.sim.land.length-500)/95);
@@ -238,7 +240,7 @@ export class IslandRenderer {
     if(!this.cutout){this.drawWater();drawNightSky(this);}
     c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);
     let coastTop=Infinity,coastBottom=-Infinity;for(const t of land){const {y}=this.p(t.x,t.y);coastTop=Math.min(coastTop,y);coastBottom=Math.max(coastBottom,y);}
-    this.outline={left:minX,right:maxX,top:coastTop,bottom:coastBottom,peak:minY};if(this.farewell)drawFarewellIsle(this);else drawNeighbour(this);drawIslets(this);
+    this.outline={left:minX,right:maxX,top:coastTop,bottom:coastBottom,peak:minY};if(this.farewell)drawFarewellIsle(this);else{drawFarIsle(this);drawNeighbour(this);}drawIslets(this);
     const sorted=land.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
@@ -2008,10 +2010,11 @@ export class IslandRenderer {
     const c=this.ctx,k=this.lifeScale||1;c.save();c.translate(x,y);c.scale(k,k);c.translate(-x,-y);this.sized=true;
     try{draw();}finally{this.sized=false;c.restore();}
   }
-  person(x,y,color,phase=0){
-    if(!this.sized){this.lifesize(x,y,()=>this.person(x,y,color,phase));return;}
+  // Somebody at a table, on a boat or behind a stall keeps both feet on the floor; only who really goes somewhere walks.
+  person(x,y,color,phase=0,walks=false){
+    if(!this.sized){this.lifesize(x,y,()=>this.person(x,y,color,phase,walks));return;}
     // The phase says who this is, so it has to stay the same; the movement comes from the clock.
-    const n=Math.abs(Math.floor(phase*7.3+3))%6,step=this.reduced?0:Math.sin(this.activityTime*(3.4+n*.7)+phase),k=1.2;
+    const n=Math.abs(Math.floor(phase*7.3+3))%6,step=this.reduced||!walks?0:Math.sin(this.activityTime*(3.4+n*.7)+phase),arms=this.reduced||walks?step:Math.sin(this.activityTime*(.7+n*.12)+phase*3)*.35,k=1.2;
     const skin=['#e8c9a4','#d9ad84','#b98560','#8d5f40','#f1d6b8','#c99a72'][n],hair=['#3d2f26','#6b4a2f','#c9a15a','#8a8a86','#a5483c','#2b2b2b'][(n+2)%6],legs=['#5d6670','#6f5a44','#4f5a5e'][n%3];
     this.ellipse(x+1,y+1.2,3.2,1.2,'#3d4a3a2a');
     this.line([[x-.9,y-2.4*k],[x-.9-step*.8,y+1]],legs,1.3);
@@ -2019,7 +2022,7 @@ export class IslandRenderer {
     if(n===1||n===4){this.ellipse(x,y-7.4*k,2.1,2.9,hair);this.poly([[x-3,y-1.5],[x+3,y-1.5],[x+1.5,y-6.4*k],[x-1.5,y-6.4*k]],color);}
     else if(n===2){this.ellipse(x,y-4.1*k,3.1,3.2,color);this.poly([[x-1.9,y-4*k],[x+1.9,y-4*k],[x+1.6,y-6.4*k],[x-1.6,y-6.4*k]],color);}
     else this.poly([[x-1.9,y-2.4*k],[x+1.9,y-2.4*k],[x+(n===5?2.6:1.6),y-6.4*k],[x-(n===5?2.6:1.6),y-6.4*k]],color);
-    this.line([[x-1.9,y-6*k],[x-2.5+step*.6,y-3.4*k]],color,1);this.line([[x+1.9,y-6*k],[x+2.5-step*.6,y-3.4*k]],color,1);
+    this.line([[x-1.9,y-6*k],[x-2.5+arms*.6,y-3.4*k]],color,1);this.line([[x+1.9,y-6*k],[x+2.5-arms*.6,y-3.4*k]],color,1);
     this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);if(n===3||n===5)this.poly([[x-1.5,y-7.7*k],[x+1.5,y-7.7*k],[x,y-5.9*k]],hair);
   }
   // At night most people are home; whoever you walk along with simply keeps going.
@@ -2106,7 +2109,7 @@ export class IslandRenderer {
       this.car(i,away);return;
     }
     if(kind==='oldtimer'){this.car(i,away,{L:12,W:5.6,H:3.2,color:['#3d3a36','#6e2f2a','#2f4a3e','#c9b27a'][i%4],glass:'#d8dcc4'});return;}
-    if(kind==='handcart'){wheel(-2,2,2.2,'#7c6a4c');this.poly([[-7,-2],[1,1],[5,-1],[-3,-4]],'#b79c70');this.rect(-4,-5,4,2,'#cdb37a');this.line([[3,-1],[7,-3]],'#8a7552',1);this.person(9,1,'#a2926e',i);}
+    if(kind==='handcart'){wheel(-2,2,2.2,'#7c6a4c');this.poly([[-7,-2],[1,1],[5,-1],[-3,-4]],'#b79c70');this.rect(-4,-5,4,2,'#cdb37a');this.line([[3,-1],[7,-3]],'#8a7552',1);this.person(9,1,'#a2926e',i,true);}
     else if(kind==='horse'){wheel(-6,2,2.4,'#7c6a4c');wheel(1,3,2.4,'#7c6a4c');this.poly([[-10,-2],[2,2],[5,0],[-7,-4]],'#a88a5e');this.rect(-7,-6,8,3,'#c9a76c');this.line([[4,0],[8,-3]],'#7c6a4c',1);this.horse(11,1,step);}
     else if(kind==='coach'){wheel(-7,2);wheel(1,3);this.poly([[-10,-2],[2,3],[2,-8],[-10,-13]],'#3f5f4f');this.poly([[2,3],[5,1],[5,-10],[2,-8]],'#30483c');this.poly([[-10,-13],[2,-8],[5,-10],[-7,-15]],'#2b3d33');this.rect(-7,-10,4,3,'#e7d9a7');this.line([[5,-1],[9,-3]],'#5f5040',1);this.horse(13,1,step);}
     else if(kind==='oldtimer'){const color=['#3d3a36','#6e2f2a','#2f4a3e'][i%3];wheel(-5,2,2.3,'#2b2b2b');wheel(5,2,2.3,'#2b2b2b');this.poly([[-9,-2],[1,3],[10,-2],[0,-7]],color);this.poly([[-6,-4],[-1,-12],[5,-9],[0,-2]],color);this.poly([[-1,-11],[4,-8.5],[2,-5],[-3,-7]],'#d8dcc4');this.ellipse(9,-3,1.3,1.1,'#f0dda2');}
@@ -2256,7 +2259,7 @@ export class IslandRenderer {
         this.person(13,4,'#b7a37d',1);this.poly([[12,-1],[15,-2],[18,0],[15,1]],'#e2d9b6');
       }else if(type==='forest'){
         const walk=this.reduced?0:Math.sin(this.activityTime*.6+tile.x)*5;
-        this.lifesize(walk,5,()=>{this.person(walk,5,'#ac9a73',2);this.rect(walk-2,0,2,3,'#8d9b6f');});
+        this.lifesize(walk,5,()=>{this.person(walk,5,'#ac9a73',2,true);this.rect(walk-2,0,2,3,'#8d9b6f');});
       }else if(type==='playground'){
         const swing=this.reduced?0:Math.sin(this.activityTime*2)*3;
         this.ellipse(-2+swing,-9,1.4,1.6,'#dac398');this.line([[-2+swing,-7],[-2+swing,-5]],'#ab8970',2);

@@ -46,7 +46,7 @@ export function drawSeasonal(r){
     }
    }
    // Father Christmas does his rounds by day, sack and all.
-   if(L.winter>.5&&!dark){const w=r.sampleWalker?.(5);if(w&&w.stage!=='inside'&&Number.isFinite(w.x))r.enqueueActor(w.y+1,()=>r.lifesize(w.x,w.y,()=>{r.person(w.x,w.y,'#c64a42',5);r.ellipse(w.x,w.y-8.6,1.6,1.2,'#f6f2e6');r.poly([[w.x-1.8,w.y-11],[w.x+1.8,w.y-11],[w.x+.6,w.y-13.6]],'#c64a42');r.ellipse(w.x+.6,w.y-13.8,.7,.7,'#f6f2e6');r.ellipse(w.x-3.4,w.y-6,2.4,2.8,'#8a6a4c');}));}
+   if(L.winter>.5&&!dark){const w=r.sampleWalker?.(5);if(w&&w.stage!=='inside'&&Number.isFinite(w.x))r.enqueueActor(w.y+1,()=>r.lifesize(w.x,w.y,()=>{r.person(w.x,w.y,'#c64a42',5,true);r.ellipse(w.x,w.y-8.6,1.6,1.2,'#f6f2e6');r.poly([[w.x-1.8,w.y-11],[w.x+1.8,w.y-11],[w.x+.6,w.y-13.6]],'#c64a42');r.ellipse(w.x+.6,w.y-13.8,.7,.7,'#f6f2e6');r.ellipse(w.x-3.4,w.y-6,2.4,2.8,'#8a6a4c');}));}
    // And in the mountains a yeti peeks out from behind the rocks.
    if(L.winter>.5){const peak=r.sim.land.filter(t=>t.landform==='mountain').sort((a,b)=>(b.relief||0)-(a.relief||0))[0];if(peak){const p=r.p(peak.x,peak.y),peek=r.reduced?1:Math.max(0,Math.sin(t2*.25));if(peek>.05)r.enqueueActor(p.y+12,()=>{const x=p.x+20,y=p.y-4-peek*4;r.ellipse(x,y,3.4,4.4,'#f4f6f7');r.ellipse(x,y-5.4,2.6,2.6,'#f4f6f7');r.ellipse(x,y-5.2,1.6,1.3,'#9aa7b0');r.ellipse(x-.6,y-5.6,.35,.35,'#2b2b2b');r.ellipse(x+.6,y-5.6,.35,.35,'#2b2b2b');r.line([[x+3,y-2],[x+5.6,y-6+Math.sin(t2*3)*1.4]],'#f4f6f7',1.4);});}}
   }

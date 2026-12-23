@@ -29,7 +29,7 @@ export function drawLifeWorld(r){
  for(const tile of s.land.filter(t=>t.fire)){
   const p=r.p(tile.x,tile.y);r.enqueueActor(p.y+9,()=>{drawFlames(r,p.x,p.y-12,1.6);for(let i=0;i<3;i++){const f=(r.activityTime*.16+i*.31)%1;r.ellipse(p.x+f*14,p.y-44-f*28,6+f*7,4+f*4,'#8d8b7b55');}});
   const journey=s.journeys?.find(j=>j.to===`${tile.x},${tile.y}`);
-  if(journey){for(let i=0;i<3;i++){const distance=((r.activityTime*.8+i*1.7)%(journey.route.length-1)),n=Math.floor(distance),a=s.tiles.get(journey.route[n]),b=s.tiles.get(journey.route[n+1]);if(!a||!b)continue;const q=r.streetPosition(a,b,distance-n,i-1);r.enqueueActor(q.y,()=>{r.person(q.x,q.y,'#7c9da0',i);r.ellipse(q.x+4,q.y-1,2,1.8,'#98b9b4');});}}
+  if(journey){for(let i=0;i<3;i++){const distance=((r.activityTime*.8+i*1.7)%(journey.route.length-1)),n=Math.floor(distance),a=s.tiles.get(journey.route[n]),b=s.tiles.get(journey.route[n+1]);if(!a||!b)continue;const q=r.streetPosition(a,b,distance-n,i-1);r.enqueueActor(q.y,()=>{r.person(q.x,q.y,'#7c9da0',i,true);r.ellipse(q.x+4,q.y-1,2,1.8,'#98b9b4');});}}
  }
  const party=s.festival;if(party&&party.until>=s.year){
   const tile=s.tile(party.x,party.y);if(!tile||tile.kind!=='land')return;

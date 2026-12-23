@@ -1772,6 +1772,7 @@ export const englishCatalog={
  "Bij helder weer kunnen jullie ons zien liggen. Wij zwaaien op zondag.": "On a clear day you can see us from there. We wave on Sundays.",
  "Er spoelt een fles aan met een brief van {0} van {1}. Niemand wist dat daar iemand woonde.": "A bottle washes ashore with a letter from {0} of {1}. Nobody knew anyone lived there.",
  "Je zwaait. Op {0} knippert iemand met een lamp.": "You wave. On {0} someone blinks a lamp.",
+ "Daar woont nog niemand. Wie weet, ooit.": "Nobody lives there yet. Who knows, one day.",
  "Er spoelt een fles aan met post van je vorige eiland. Tik erop om de brief te lezen.": "A bottle washes ashore with mail from your previous island. Tap it to read the letter.",
  "POST VOOR JOU": "MAIL FOR YOU",
  "Post van het vorige eiland": "Mail from the previous island",

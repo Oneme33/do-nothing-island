@@ -3,6 +3,8 @@ import {companyOf,drawFolk,drawDancer} from './people.js';
 import {ensureFamily,currentRelative} from './family.js';
 import {wishTally} from './wishes.js';
 import {cinemaVisible} from './spectacle.js';
+import {weatherActive} from './weather.js';
+import {farPoint} from './bottle.js';
 // The last evening in one take: the island grows up once more, everybody walks to the beach with a lantern, they let
 // the lanterns go, and the lanterns lead the way to an island where nothing has happened yet.
 export const FAREWELL_FILM=20;
@@ -142,6 +144,16 @@ export function drawFarewellIsle(r){
  // Mail from the old island is already on its way.
  if(f.cross){const time=r.reduced?0:r.time,x=at.x-92*k-10,y=at.y+66*k+34*(1-cross);c.save();c.translate(x,y+Math.sin(time*1.4));c.rotate(-.5+Math.sin(time*.9)*.2);c.scale(.9,.9);
   r.poly([[-3,2],[3,2],[3,-6],[1.4,-9],[1.4,-12],[-1.4,-12],[-1.4,-9],[-3,-6]],'#8fbda2dd','#5f8f77',.6);r.poly([[-1.9,1],[1.6,1],[1.6,-5],[-1.9,-5]],'#fbf6e2');r.poly([[-1.5,-12],[1.5,-12],[1.2,-14.2],[-1.2,-14.2]],'#b58b58');c.restore();}
+}
+// The same island during the game: small and pale, far away, and always there. Bad weather takes it out of sight.
+const FAR_ISLE=.155;
+export function drawFarIsle(r){
+ const picture=r.nextIsle?.from===r.sim.seed?r.nextIsle.picture:null;if(!picture?.canvas)return;
+ const hidden=r.sim.storm||weatherActive(r.sim)?0:.94;r.isleShown=(r.isleShown||0)+(hidden-(r.isleShown||0))*(r.reduced?1:.02);if(r.isleShown<.02)return;
+ const p=farPoint(r,-1,128,32),k=FAR_ISLE/picture.arrive.zoom,c=r.ctx;c.save();c.globalAlpha*=r.isleShown;c.translate(p.x,p.y);c.scale(k,k);if('imageSmoothingQuality' in c)c.imageSmoothingQuality='high';c.drawImage(picture.canvas,-picture.anchor.x,-picture.anchor.y,picture.width,picture.height);c.restore();
+}
+export function pickFarIsle(r,sx,sy){
+ if(r.nextIsle?.from!==r.sim.seed||(r.isleShown||0)<.4||!r.farAt?.[-1])return false;const p=r.farAt[-1];return Math.abs(sx-r.origin.x-p.x*r.zoom)<Math.max(26,62*r.zoom)&&Math.abs(sy-r.origin.y-p.y*r.zoom)<Math.max(20,30*r.zoom);
 }
 // Is the little island on the horizon under this spot of the screen?
 export function pickFarewellIsle(r,sx,sy){const f=r.farewell;if(!f?.at||!r.origin)return false;return Math.abs(sx-r.origin.x-f.at.x*r.zoom)<75*r.zoom&&Math.abs(sy-r.origin.y-f.at.y*r.zoom)<45*r.zoom;}

@@ -32,7 +32,7 @@ const GIFT_ART={
   r.poly([[-20,-19],[-3,-13],[14,-19],[-3,-30]],'#c25b4c');r.poly([[-20,-19],[-3,-13],[-3,-30]],'#d9705d');r.poly([[-3,-13],[2.6,-15],[-3,-30]],'#f0e4cc');r.poly([[-14.4,-17],[-8.6,-15],[-3,-30]],'#f0e4cc');r.snow([[-20,-19],[-3,-13],[14,-19],[-3,-30]]);r.ellipse(-3,-30.6,1.3,1.3,'#e2b84a');
   if(r.light?.darkness>.2)for(let i=0;i<5;i++)r.lampLight(-17+i*7,-17+Math.sin(i/4*Math.PI)*3.6,t);
   if(night)return;
-  const turn=c*1.8,dx=Math.cos(turn)*2.4;r.person(13-dx,5.4,'#e2c26a',5);r.person(13+dx,6,'#8a6fa0',2);
+  const turn=c*1.8,dx=Math.cos(turn)*2.4;r.person(13-dx,5.4,'#e2c26a',5,true);r.person(13+dx,6,'#8a6fa0',2,true);
   const ctx=r.ctx;ctx.save();ctx.font='7px Georgia, serif';for(let i=0;i<3;i++){const f=(c*.28+i/3)%1;ctx.fillStyle=`rgba(80,66,52,${(Math.sin(f*Math.PI)*.85).toFixed(3)})`;ctx.fillText(i%2?'♪':'♫',-9+i*8+Math.sin(f*6+i)*3+(r.wind?.push||0)*f*12,-24-f*22);}ctx.restore();
  },
  // Where the boat comes home: a jetty on the shore, a rack of books and somebody who waits.
@@ -133,9 +133,10 @@ export function drawBookBoats(r){
   const back=u>=rest*2+trip,right=(b.x-a.x)*(back?-1:1)>=0,sails=u>=rest&&(u<rest+trip||back);
   r.enqueueActor(y+4,()=>{const c=r.ctx;c.save();c.translate(x,y);c.scale(right?1.25:-1.25,1.25);
    if(sails)for(let k=0;k<3;k++)r.line([[-13-k*5,1.4+k*.6],[-17-k*5,1.4+k*.6]],`rgba(255,255,250,${.6-k*.17})`,.8);
-   r.ellipse(0,3.4,14,3.4,'rgba(60,110,110,.18)');r.poly([[-13,-1],[13,-2.6],[8,4],[-9,4]],'#b5523f');r.poly([[-13,-1],[13,-2.6],[11.6,-.6],[-11.8,.9]],'#f0e4cc');
+   // She stands behind the gunwale, not on it.
+   r.ellipse(0,3.4,14,3.4,'rgba(60,110,110,.18)');r.line([[8,-2.4],[8,-20]],'#7a5c42',1);r.person(8.4,.2,'#4f6f86',1);r.poly([[-13,-1],[13,-2.6],[8,4],[-9,4]],'#b5523f');r.poly([[-13,-1],[13,-2.6],[11.6,-.6],[-11.8,.9]],'#f0e4cc');
    r.rect(-8,-9.4,13,8,'#e9ddc2');r.rect(-9.4,-11,15.6,1.9,'#6f8fa0');for(let row=0;row<2;row++)for(let k=0;k<7;k++)r.rect(-7.4+k*1.7,-8.6+row*3.6,1.3,2.9,['#d4644f','#e2c26a','#5c8fc0','#8cb07a','#c98fb0'][(k*2+row*3)%5]);
-   r.line([[8,-2.4],[8,-20]],'#7a5c42',1);const wave=(r.wind?.push||0)+Math.sin((r.reduced?0:r.time)*3)*.6;r.poly([[8,-20],[8,-14.6],[0+wave,-14.4],[1+wave,-18.6]],'#f7f1e0');r.poly([[2.4+wave,-17.6],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[2.4+wave,-15.8]],'#6f8fa0');r.poly([[7.4+wave*.2,-17.7],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[7.4+wave*.2,-15.9]],'#87a5b4');
-   r.person(10,-1.6,'#4f6f86',1);c.restore();});
+   const wave=(r.wind?.push||0)+Math.sin((r.reduced?0:r.time)*3)*.6;r.poly([[8,-20],[8,-14.6],[0+wave,-14.4],[1+wave,-18.6]],'#f7f1e0');r.poly([[2.4+wave,-17.6],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[2.4+wave,-15.8]],'#6f8fa0');r.poly([[7.4+wave*.2,-17.7],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[7.4+wave*.2,-15.9]],'#87a5b4');
+   c.restore();});
  }
 }

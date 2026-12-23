@@ -67,7 +67,7 @@ export function drawMedieval(r){
   for(const [i,dx,dy,side] of [[0,-38,12,1],[1,-20,21,1],[2,2,25,1],[3,23,24,-1],[4,40,14,-1],[5,-46,3,1]])comer(r,a,g,i,p.x+dx,p.y+dy,{from:2.5,each:.7,side:side>0});
  }else if(a.kind==='pilgrims'){
   // One procession: in on one side, out on the other.
-  for(let i=0;i<8;i++){const u=r.reduced?.25+i*.07:(g.age-1-i*1.5)/24;if(u<=0||u>=1)continue;const x=p.x-60+u*120,y=p.y+20-u*40+i%2*2,k=Math.min(1,u*9,(1-u)*9);r.enqueueActor(y,()=>{c.save();c.globalAlpha*=k;r.lifesize(x,y,()=>{r.person(x,y,['#8a7a62','#7d6a58','#978a70'][i%3],i);r.line([[x+2.6,y-9],[x+3,y+1]],'#6e5a44',.6);if(i===0){r.line([[x-2.6,y-6],[x-4,y-17]],'#6e5a44',.9);r.poly([[x-4,y-17],[x-9,y-15.6],[x-4,y-13.6]],'#d9b765');}});c.restore();});}
+  for(let i=0;i<8;i++){const u=r.reduced?.25+i*.07:(g.age-1-i*1.5)/24;if(u<=0||u>=1)continue;const x=p.x-60+u*120,y=p.y+20-u*40+i%2*2,k=Math.min(1,u*9,(1-u)*9);r.enqueueActor(y,()=>{c.save();c.globalAlpha*=k;r.lifesize(x,y,()=>{r.person(x,y,['#8a7a62','#7d6a58','#978a70'][i%3],i,true);r.line([[x+2.6,y-9],[x+3,y+1]],'#6e5a44',.6);if(i===0){r.line([[x-2.6,y-6],[x-4,y-17]],'#6e5a44',.9);r.poly([[x-4,y-17],[x-9,y-15.6],[x-4,y-13.6]],'#d9b765');}});c.restore();});}
  }else if(a.kind==='dragon'){
   // A red dragon kite on a long string: it is let up, dances above the mountain, and comes down again.
   const z=r.zoom,base=r.point(a.x,a.y),up=leaving?1-easing(0,8,g.going):easing(1,8,g.age),anchor={x:base.x+60*z,y:base.y-20*z},x=anchor.x+(base.x+40*z+Math.sin(t*.6)*14*z-anchor.x)*up,y=anchor.y+(base.y-150*z+Math.cos(t*.8)*8*z-anchor.y)*up;if(up<.02)return;

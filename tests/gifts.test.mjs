@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {IslandRenderer} from '../src/renderer.js';
 import {Civilization} from '../src/simulation.js';
 import {COMMISSIONS,ensureCommissions,earnCommission,placeCommission,giftSpot,wantedGift,giftOffer,chooseGift,declineGift,aimGift,settleGoal,helpsToGo} from '../src/commissions.js';
 import {justRight,tasteOf,needsOf,NEEDS,helpWorth} from '../src/balance.js';
@@ -93,4 +94,8 @@ test('the same help means more to a young village than to an old town',()=>{
 });
 test('a brand-new island has nothing to complain about yet',()=>{
  const s=new Civilization(31);assert.equal(islandMood(s).length,1);assert.match(islandMood(s)[0],/nog bijna niets/);
+});
+test('whoever sits or sails keeps both feet still, whoever walks does not',()=>{
+ const feet=(walks,time)=>{const legs=[],r={sized:true,reduced:false,activityTime:time,ellipse(){},poly(){},line:(points,color,width)=>{if(width===1.3)legs.push(points[1][0]);}};IslandRenderer.prototype.person.call(r,10,0,'#4f6f86',1,walks);return legs;};
+ assert.equal(feet(false,0).length,2);for(const time of [.2,.7,1.9,40])assert.deepEqual(feet(false,time),feet(false,0));assert.notDeepEqual(feet(true,.2),feet(true,.7));
 });

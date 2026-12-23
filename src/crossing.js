@@ -18,6 +18,16 @@ export function islePicture(next,width,height,dpr=1){
  const phone=width<600;r.kept?.clear();
  return{canvas,width:wide,height:high,anchor:{...r.origin},arrive:{x:width*(phone?.54:.55)-center.x*zoom,y:height*(phone?.54:.52)-center.y*zoom,zoom},center};
 }
+// Which island comes after this one? Always the same, so what lies on the horizon all game long is where you end up.
+export function nextSeed(seed){let h=Math.imul((seed>>>0)^0x5bd1e995,0x9e3779b1);h=Math.imul(h^h>>>15,0x85ebca6b);h=(h^h>>>13)>>>0;return h&&h!==seed?h:(seed+1)>>>0||1;}
+// The same picture in the size of a postage stamp, for the horizon. Halved step by step, so it stays crisp.
+export function isleStamp(next,width,height){
+ const picture=islePicture(next,width,height,1);let from=picture.canvas;
+ while(from.width>640){const half=document.createElement('canvas');half.width=Math.round(from.width/2);half.height=Math.round(from.height/2);const c=half.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(from,0,0,half.width,half.height);from.width=from.height=0;from=half;}
+ // Air lies between here and there.
+ const c=from.getContext('2d');c.globalCompositeOperation='source-atop';c.fillStyle='rgba(203,222,219,.34)';c.fillRect(0,0,from.width,from.height);c.globalCompositeOperation='source-over';
+ return{...picture,canvas:from};
+}
 // The finished island on a summer evening, as large as fits, on a canvas of the end card.
 export function islandPortrait(target,s){
  const width=target.width,height=target.height,copy=Civilization.restore(s.serialize());

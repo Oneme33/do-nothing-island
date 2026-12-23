@@ -111,7 +111,7 @@ export function drawFleet(r,swell=()=>0){
   r.enqueueActor(flat+(b.at<.1?9:3),()=>{
    const c=r.ctx,side=Math.abs(b.side)<.22?(b.side<0?-.22:.22):b.side;c.save();c.globalAlpha*=fleetEase(b.seen);if(!r.reduced)drawWake(r,{x,y,side:b.side>=0?1:-1,speed:b.pace||0});
    c.save();c.translate(x,y);if(!r.reduced)c.rotate((Math.sin(t*1.3+b.number*2)*.05+swell(r,x+9,y)*.035)*push);c.scale(side,1);boatHull(r,b,fishing);c.restore();
-   if(b.state==='launch'&&push<.97&&!r.reduced)r.lifesize(x-b.side*11,y+3,()=>r.person(x-b.side*11,y+3,'#c0714f',2));
+   if(b.state==='launch'&&push<.97&&!r.reduced)r.lifesize(x-b.side*11,y+3,()=>r.person(x-b.side*11,y+3,'#c0714f',2,true));
    if(fishing&&!b.sail&&!r.reduced){c.save();c.translate(x,y);c.scale(b.side<0?-1:1,1);drawNet(r,0,0,b.number);c.restore();}
    // Where fish come aboard, gulls are never far.
    if(fishing&&!b.sail){c.strokeStyle='#7d9785aa';c.lineWidth=.8;for(let g=0;g<2;g++){const a=t*.9+g*Math.PI+b.number,gx=x+Math.cos(a)*14,gy=y-26+Math.sin(a)*4,wing=1.5+Math.sin(t*6+g);c.beginPath();c.moveTo(gx-3.5,gy-wing);c.quadraticCurveTo(gx-1,gy-wing,gx,gy);c.quadraticCurveTo(gx+1,gy-wing,gx+3.5,gy-wing);c.stroke();}}

@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {Civilization} from '../src/simulation.js';
 import {nl} from '../src/language.js';
+import {nextSeed} from '../src/crossing.js';
 async function appHarness(initial,{firstVisit=false,persistentStorage=null,rejectCollectionWrites=false}={}){
  const html=await readFile('start.html','utf8'),elements=new Map(),storage=persistentStorage||new Map();
  class Element{
@@ -29,9 +30,9 @@ async function appHarness(initial,{firstVisit=false,persistentStorage=null,rejec
 test('the delivered game starts, creates fresh islands immediately and can undo a reset',async()=>{
  const old=new Civilization(31);for(let i=0;i<40;i++)old.tick();const a=await appHarness(old),e=a.elements;
  assert.equal(e.get('year').textContent,41);assert.equal(e.get('island').dataset.mode,'help');a.modes.find(b=>b.dataset.interference==='fire').handlers.click();e.get('new-island').handlers.click();assert.equal(e.get('island').dataset.mode,'help');
- assert.equal(a.saved().seed,8);assert.equal(a.saved().year,1);assert.equal(e.get('undo-reset').hidden,false);assert.doesNotThrow(()=>a.frame(16));
+ assert.equal(a.saved().seed,nextSeed(31));assert.equal(a.saved().year,1);assert.equal(e.get('undo-reset').hidden,false);assert.doesNotThrow(()=>a.frame(16));
  assert.equal(a.saved().tiles.filter(([,t])=>t.building==='hut').length,1);assert.equal(a.saved().tiles.some(([,t])=>t.road),false);
- e.get('new-island').handlers.click();assert.equal(a.saved().seed,12);e.get('undo-reset').handlers.click();assert.equal(a.saved().seed,8);assert.equal(e.get('undo-reset').hidden,true);
+ e.get('new-island').handlers.click();assert.equal(a.saved().seed,nextSeed(nextSeed(31)));e.get('undo-reset').handlers.click();assert.equal(a.saved().seed,nextSeed(31));assert.equal(e.get('undo-reset').hidden,true);
  const far=JSON.parse(a.storage.get('do-nothing-island-archipelago-v1'));assert.deepEqual(far.map(n=>n.seed),[31]);assert.equal(a.saved().neighbour.seed,31,'the new island has a neighbour');
 });
 test('Help allows looking around without interference; deliberately choosing rain changes the world',async()=>{
@@ -154,7 +155,7 @@ test('the collection is quiet, hides titles behind hints and survives new island
 test('a collection storage failure does not stop island saving or the playable in-memory collection',async()=>{
  const s=new Civilization(31);s.tile(-1,1).building='manor';const a=await appHarness(s,{rejectCollectionWrites:true}),e=a.elements;
  assert.doesNotThrow(()=>e.get('book-tab-collection').handlers.click());assert.match(e.get('collection-progress').textContent,/1 van/);assert.match(e.get('collection-storage').textContent,/tijdens dit bezoek/);
- e.get('book-close').handlers.click();e.get('new-island').handlers.click();assert.equal(a.saved().seed,8);assert.ok(a.saved().tiles.length);
+ e.get('book-close').handlers.click();e.get('new-island').handlers.click();assert.equal(a.saved().seed,nextSeed(31));assert.ok(a.saved().tiles.length);
 });
 test('a found secret stays in the collection after switching to another island',async()=>{
  const s=new Civilization(31);for(let i=0;i<3;i++)s.interfere(0,0,'rain');const a=await appHarness(s),e=a.elements;
@@ -196,7 +197,7 @@ test('one button leads from the end card to the next island, and the old one sta
  const sim=new Civilization(31);while(!sim.ending)sim.tick();const a=await appHarness(sim),e=a.elements;a.advance(1);
  assert.equal(e.get('ending-dialog').open,false);e.get('cinema-skip').handlers.click();assert.equal(e.get('ending-dialog').open,true);
  e.get('ending-new').handlers.click();assert.equal(e.get('ending-dialog').open,false);assert.equal(a.saved().seed,31,'you are still on the way');
- a.advance(9);assert.notEqual(a.saved().seed,31);assert.ok(a.saved().year<20);assert.equal(a.saved().neighbour.seed,31);assert.equal(e.get('undo-reset').hidden,false);
+ a.advance(9);assert.equal(a.saved().seed,nextSeed(31),'the island that lay there all along');assert.ok(a.saved().year<20);assert.equal(a.saved().neighbour.seed,31);assert.equal(e.get('undo-reset').hidden,false);
  const again=await appHarness(Civilization.restore(sim.serialize()));again.advance(1);again.elements.get('cinema-skip').handlers.click();again.elements.get('ending-same').handlers.click();again.advance(9);
  assert.equal(again.saved().seed,31,'the same coast');assert.ok(again.saved().year<20,'but a new life');
 });

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { Civilization } from '../src/simulation.js';
 import { IslandRenderer } from '../src/renderer.js';
 import { rememberIsland, readArchipelago, addToArchipelago, meetNeighbour, letterLines, bottleWaiting, bottlePoint, openBottle, pickBottle, pickNeighbour } from '../src/bottle.js';
+import { pickFarIsle } from '../src/farewell.js';
+import { nextSeed } from '../src/crossing.js';
 import { collectIsland, readCollection } from '../src/collection.js';
 import { islandIdentity } from '../src/identity.js';
 import { translate, setLanguage } from '../src/localization.js';
@@ -30,4 +32,17 @@ test('the next island finds a bottle, reads the letter once and sees its neighbo
 test('the letter knows how you behaved, in both languages',()=>{
  const n=rememberIsland(old);assert.match(letterLines({...n,helped:0}).join(' '),/deed nooit iets/);assert.match(letterLines({...n,helped:4}).join(' '),/af en toe hielp/);assert.match(letterLines({...n,helped:40}).join(' '),/bemoeide/);
  setLanguage('en');for(const helped of [0,4,40])for(const ending of [null,'x'])for(const seed of [1,2,3,4,5,6,7,8])for(const line of letterLines({...n,seed,helped,ending})){const english=translate(line);assert.notEqual(english,line);assert.doesNotMatch(english,/\b(een|het|niet|onze|jullie)\b/i,english);}setLanguage('nl');
+});
+test('the island that waits lies on the left all game long, the one where people live on the right',()=>{
+ for(const [w,h] of [[1200,700],[1269,728],[390,844]])for(const s of [grown(7,40),grown(7,300),old]){
+  s.storm=0;s.weather=null;s.neighbour={...rememberIsland(old),readYear:1};const r=new IslandRenderer(canvas(w,h),s);let now=0;r.nextIsle={from:s.seed,picture:{canvas:{},width:900,height:600,anchor:{x:450,y:300},arrive:{x:600,y:350,zoom:1}}};
+  for(let i=0;i<130;i++)r.draw(now+=80);const at=side=>{const p=r.farAt[side];return{x:r.origin.x+p.x*r.zoom,y:r.origin.y+p.y*r.zoom};},left=at(-1),right=at(1);
+  assert.ok(left.x>40&&right.x<w-22,`${w}: ${left.x} ${right.x}`);assert.ok(right.x-left.x>w*.35,'far apart');for(const p of [left,right])assert.ok(p.y>55&&p.y<h*.5,`${w} jaar ${s.year}: ${p.y}`);
+  assert.ok(pickFarIsle(r,left.x,left.y));assert.ok(!pickNeighbour(r,left.x,left.y));assert.ok(pickNeighbour(r,right.x,right.y));assert.ok(!pickFarIsle(r,right.x,right.y));
+  const before={...r.farAt[-1]};r.follow=null;r.focus={x:0,y:0,remaining:60};for(let i=0;i<60;i++)r.draw(now+=80);assert.ok(Math.hypot(before.x-r.farAt[-1].x,before.y-r.farAt[-1].y)<6,'coming closer does not move it');
+  s.storm=5;for(let i=0;i<170;i++){s.storm=5;r.draw(now+=80);}assert.ok(r.isleShown<.05,'bad weather hides it');
+ }
+});
+test('the island after this one is always the same, and never this one',()=>{
+ const seen=new Set();let seed=31;for(let i=0;i<400;i++){assert.equal(nextSeed(seed),nextSeed(seed));const next=nextSeed(seed);assert.ok(Number.isInteger(next)&&next>0&&next<=0xffffffff&&next!==seed);seen.add(next);seed=next;}assert.equal(seen.size,400);
 });
