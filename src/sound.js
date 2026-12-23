@@ -163,6 +163,8 @@ export class Soundscape{
   else if(type==='echo'){[0,.75,1.5].forEach((d,i)=>{this.tone(440,.22,{volume:.024/(1+i*1.4),delay:d});this.tone(349,.34,{volume:.024/(1+i*1.4),delay:d+.2});});}
   else if(type==='splash'){this.hiss(.35,{volume:.035,filter:'bandpass',frequency:1500,attack:.01});this.tone(620,.12,{volume:.014,delay:.05,to:980});this.hiss(.4,{volume:.03,filter:'bandpass',frequency:1100,attack:.01,delay:.85});}
   else if(type==='horn'){this.tone(98,2.2,{type:'triangle',volume:.03,to:92});this.tone(147,2,{type:'triangle',volume:.014,to:139});}
+  else if(type==='whistle'){for(const [d,l] of [[0,.5],[.7,1.3]])for(const f of [698,831,1047])this.tone(f,l,{type:'triangle',volume:.016,delay:d,to:f*.97});this.hiss(1.8,{volume:.03,filter:'highpass',frequency:2400,attack:.1});for(let i=0;i<6;i++)this.hiss(.12,{volume:.03,delay:2+i*.34,filter:'bandpass',frequency:520,attack:.02});}
+  else if(type==='toot'){for(const d of [0,.32]){this.tone(392,.2,{type:'triangle',volume:.03,delay:d});this.tone(494,.2,{type:'triangle',volume:.02,delay:d});}}
   else if(type==='whoosh'){this.hiss(2.4,{volume:.05,filter:'bandpass',frequency:600,attack:.8});}
   else if(type==='chime'){[1319,1568,1976].forEach((f,i)=>this.tone(f,1.4,{volume:.02,delay:i*.22}));}
   else if(type==='fanfare'){[[523,0],[659,.12],[784,.24],[1047,.4]].forEach(([f,d])=>this.tone(f,d===.4?.7:.18,{type:'triangle',volume:.03,delay:d}));}

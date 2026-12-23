@@ -14,6 +14,8 @@ import {drawOverseas} from './visitors.js';
 import {drawIslets,drawCauseway} from './islets.js';
 import {drawFamous} from './famous.js';
 import {drawEdges} from './edges.js';
+import {drawFlair,flairTaken} from './flair.js';
+import {advanceRisings,drawSite,drawRisen,drawWaveFront,drawWave} from './risings.js';
 import {centuryLight,momentOn,seaFrozen,drawSeaIce,drawCenturies,drawCenturySky} from './centuries.js';
 import {drawMedieval,tulipTime,CATHEDRAL_YEARS} from './medieval.js';
 import {drawHazards} from './hazards.js';
@@ -233,7 +235,8 @@ export class IslandRenderer {
     const sorted=land.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
-    this.drawTerrain(sorted,{minX,maxX,minY,maxY});drawWindyGrass(this);
+    advanceRisings(this);
+    this.drawTerrain(sorted,{minX,maxX,minY,maxY});drawWindyGrass(this);drawWaveFront(this);
     if(!this.interacting||this.width>=700)drawLongShadows(this);
     if(this.focus){const p=this.p(this.focus.x,this.focus.y);this.diamond(p.x,p.y-2,31,15,'#ead98c25','#c2ac6b');}
     this.scene=[];
@@ -242,20 +245,21 @@ export class IslandRenderer {
       if(kept.on&&!kept.inView(t))continue;
       const p=this.p(t.x,t.y),depth=p.y+(t.landform?10:['tree','original-tree'].includes(t.building)?0:5);
       if(t.yardOf&&!t.building&&this.sim.tile(t.yardOf.x,t.yardOf.y)?.building===t.yardOf.type)this.scene.push({depth:depth-1,draw:()=>{if(!kept.yard(t))this.delightYard(t);}});
-      else if(t.kind==='land'&&!t.building&&!t.buildSite&&!t.landform&&!t.road&&t.reservedFor!=='square'&&t.reservedFor!=='bridge-approach'&&!t.foundingHome&&hash(t.x*5+1,t.y*3-2)<.24)this.scene.push({depth:depth-2,draw:()=>{if(!kept.meadow(t,hash(t.y*3,t.x*7)))this.meadowTree(t);}});
+      else if(t.kind==='land'&&!t.building&&!t.buildSite&&!t.landform&&!t.road&&t.reservedFor!=='square'&&t.reservedFor!=='bridge-approach'&&!t.foundingHome&&hash(t.x*5+1,t.y*3-2)<.24&&!flairTaken(this,t))this.scene.push({depth:depth-2,draw:()=>{if(!kept.meadow(t,hash(t.y*3,t.x*7)))this.meadowTree(t);}});
       if(t.treasure&&this.sim.year-t.treasure.year<40)this.scene.push({depth:depth+1,draw:()=>this.treasureChest(t)});
       if(t.building==='farm'&&isPasture(t)&&!t.fire&&!t.buildSite)this.scene.push({depth:depth+6,draw:()=>this.pastureFront(t)});
       else if(t.building==='farm'&&!t.fire&&!t.buildSite)this.scene.push({depth:p.y-11.9,draw:()=>drawWindyField(this,t)});
       // A field lies flat: whoever walks along its far side stays in front of it.
-      if(t.landform||t.building||t.buildSite)this.scene.push({depth:t.building==='farm'&&!t.buildSite?p.y-12:depth,draw:()=>{if(t.landform)this.drawLandform(t);if(t.building&&!kept.building(t))this.drawBuilding(t);if(t.buildSite)this.drawBuildingSite(t);}});
+      if(t.landform||t.building||t.buildSite)this.scene.push({depth:t.building==='farm'&&!t.buildSite?p.y-12:depth,draw:()=>{if(t.landform)this.drawLandform(t);if(t.building&&!drawRisen(this,t,p,()=>this.drawBuilding(t))&&!kept.building(t))this.drawBuilding(t);if(t.buildSite)this.drawBuildingSite(t);}});
     }
     // Only the land itself, on a see-through sheet: the island as it looks from the next one over.
     if(this.cutout){this.scene.sort((a,b)=>a.depth-b.depth);for(const item of this.scene)item.draw();this.scene=null;c.restore();return;}
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
+    if(!this.interacting)drawFlair(this);
     drawInterventionFx(this);
     drawAnimals(this);drawBookBoats(this);if(!this.interacting)drawSeasonal(this);drawFestive(this);
-    drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
+    drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawWave(this);drawHazards(this);this.giftMarkers();
     if(!this.interacting)this.drawVisitors();drawLifeWorld(this);if(this.farewell)drawFarewellFolk(this);
     drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
@@ -795,22 +799,7 @@ export class IslandRenderer {
       }
     }
   }
-  drawBuildingSite(t){
-    const p=this.p(t.x,t.y),s=t.buildSite,progress=s.progress/s.duration;
-    this.diamond(p.x,p.y-2,16,8,'#c1b189');
-    for(const [dx,dy]of [[-12,-3],[0,3],[12,-3],[0,-9]]){
-      this.line([[p.x+dx,p.y+dy],[p.x+dx,p.y+dy-9-progress*12]],'#af986b',1.5);
-    }
-    this.line([[p.x-12,p.y-12-progress*12],[p.x,p.y-6-progress*12],[p.x+12,p.y-12-progress*12]],'#d0b887',2);
-    this.line([[p.x-12,p.y-4],[p.x+12,p.y-18-progress*8]],'#b29a71',1);
-    this.lifesize(p.x-14,p.y+2,()=>{
-      this.person(p.x-14,p.y+2,'#bd996c',2);
-      const hammer=Math.sin(this.activityTime*5)*4;
-      this.line([[p.x-13,p.y-3],[p.x-8,p.y-8+hammer]],'#887953',1.3);
-      this.line([[p.x-10,p.y-9+hammer],[p.x-6,p.y-8+hammer]],'#8b8e74',2);
-    });
-    if(progress>.4)this.poly([[p.x-11,p.y-3],[p.x,p.y+2],[p.x,p.y-6],[p.x-11,p.y-11]],'#d4c5a3');
-  }
+  drawBuildingSite(t){drawSite(this,t);}
   drawConstruction(t,p){
     const c=this.ctx, project=this.sim.project;
     if(!project)return;

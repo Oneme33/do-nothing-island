@@ -383,7 +383,7 @@ function announceAge(){
   const age=sim.age;if(shownAge===null||sim.ending){shownAge=age.id;return;}
   if(age.id===shownAge)return;shownAge=age.id;if(!AGE_LINES[age.id])return;
   $('age-card-year').textContent=`JAAR ${age.year}`;$('age-card-title').textContent=nl(age.name);$('age-card-line').textContent=AGE_LINES[age.id];
-  $('age-card').hidden=false;$('island-window').classList.add('age-shift');soundscape?.play('age');
+  $('age-card').hidden=false;$('island-window').classList.add('age-shift');soundscape?.play('age');if(['industrial','modern'].includes(age.id))setTimeout(()=>soundscape?.play(age.id==='modern'?'toot':'whistle'),2400);
   maybeDive(1,1,true);
   clearTimeout(ageTimer);ageTimer=setTimeout(()=>{$('age-card').hidden=true;$('island-window').classList.remove('age-shift');},4800);
 }

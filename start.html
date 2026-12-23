@@ -557,7 +557,7 @@ body.in-film:has(.at-rest) :is(.brand,.sound-toggle){opacity:0!important;pointer
   <dialog id="book-dialog" class="book-dialog" aria-label="Het eilandboek"><div class="book-bar"><div class="book-tabs" role="tablist" aria-label="Hoofdstukken van het eilandboek"><button id="book-tab-journal" role="tab" aria-controls="book-journal" aria-selected="true" tabindex="0"><span aria-hidden="true">✳</span> Kroniek</button><button id="book-tab-family" role="tab" aria-controls="book-family" aria-selected="false" tabindex="-1"><span aria-hidden="true">♧</span> Familie</button><button id="book-tab-wishes" role="tab" aria-controls="book-wishes" aria-selected="false" tabindex="-1"><span aria-hidden="true">♡</span> Wensen</button><button id="book-tab-challenges" role="tab" aria-controls="book-challenges" aria-selected="false" tabindex="-1"><span aria-hidden="true">✧</span> Uitdagingen</button><button id="book-tab-museum" role="tab" aria-controls="book-museum" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌂</span> Museum</button><button id="book-tab-album" role="tab" aria-controls="book-album" aria-selected="false" tabindex="-1"><span aria-hidden="true">▣</span> Album</button><button id="book-tab-collection" role="tab" aria-controls="book-collection" aria-selected="false" tabindex="-1"><span aria-hidden="true">▧</span> Verzameling</button></div><button id="book-close" class="dialog-close book-close" aria-label="Sluit het eilandboek">×</button></div><section id="book-journal" class="book-page journal-page" role="tabpanel" aria-labelledby="book-tab-journal"><span class="eyebrow">HET EILANDARCHIEF</span><h2>De kroniek van jouw eiland.</h2><p>Hoofdstukken vol familie, eigen ideeën en jouw ingrepen. Laat zien brengt je naar de plek zoals die er nu bij ligt.</p><div class="chronicle-legend"><span>♧ Familie</span><span>✳ Jouw ingreep</span></div><nav id="journal-chapters" class="journal-chapters" aria-label="Hoofdstukken van de kroniek"></nav><p class="dialog-note">De kroniek bewaart maximaal 350 berichten. Grote momenten en familie krijgen voorrang op dagelijkse nieuwtjes.</p><div id="journal-entries"></div></section><section id="book-family" class="book-page family-page" role="tabpanel" aria-labelledby="book-tab-family" hidden><span class="eyebrow">DE FAMILIE VAN HET EERSTE HUIS</span><h2 id="family-title"></h2><p>Het huis blijft. Iedere generatie geeft de sleutel door.</p><section id="family-current" class="family-current"></section><p id="family-note" class="dialog-note"></p><div class="family-navigation"><button id="family-oldest">Naar de eerste generatie ↑</button><button id="family-latest">Naar de huidige generatie ↓</button><button id="family-find-home">Bekijk hun huis ↗</button></div><ol id="family-generations" class="family-generations" aria-label="Generaties van de eerste familie"></ol></section><section id="book-wishes" class="book-page wishes-page" role="tabpanel" aria-labelledby="book-tab-wishes" hidden><span class="eyebrow">EEN VRAAG VAN HET EILAND</span><h2 id="wishes-title">Wensen van inwoners</h2><p>Je mag helpen of gewoon blijven kijken. Hulp vergroot hun vertrouwen én de verwachting dat je terugkomt. Zonder ingreep zoeken ze hun eigen weg.</p><section id="commission-box" class="commission-box"><h3>Cadeaus van de bewoners</h3><p id="commission-note"></p><ul id="commission-list" class="commission-list"></ul><label class="setting-row commission-auto"><span>De bewoners zoeken zelf een mooie plek uit</span><input id="commission-auto" type="checkbox" checked></label><div id="commission-choices" class="commission-choices" hidden></div></section><section id="wish-current" class="family-current"></section><div class="wish-actions"><button id="wish-help" class="primary-button" hidden>Help deze inwoner</button><button id="wish-find" class="secondary-button" hidden>Bekijk inwoner ↗</button></div><label class="setting-row"><span>Toon kleine wenswolkjes</span><input id="wish-bubbles" type="checkbox"></label><h3>Eerdere wensen</h3><ol id="wish-history" class="wish-history"></ol></section><section id="book-challenges" class="book-page challenges-page" role="tabpanel" aria-labelledby="book-tab-challenges" hidden><span class="eyebrow">ALLEEN ALS JE ZIN HEBT</span><h2 id="challenges-title">Kleine uitdagingen</h2><p>Dit eiland heeft een paar vrijblijvende ideeën. Er hangt geen beloning of straf aan. Gewoon kijken blijft genoeg.</p><p id="challenge-note" class="dialog-note"></p><ol id="challenge-list" class="challenge-list"></ol><h3>Wat ze er zelf van vinden</h3><div id="keur-now" class="keur-mood"></div><h3>Er wordt gefluisterd</h3><p id="whisper-dots" class="whisper-dots"></p><div class="keur-mood"><p id="whisper-now"></p></div><p id="keur-found" class="dialog-note"></p><ul id="keur-now-list" class="keur-list"></ul></section><section id="book-museum" class="book-page museum-page" role="tabpanel" aria-labelledby="book-tab-museum" hidden><span class="eyebrow">EEN TIJDCAPSULE</span><h2>Het eilandmuseum</h2><p id="museum-note"></p><ol id="museum-list" class="challenge-list"></ol></section><section id="book-album" class="book-page album-page" role="tabpanel" aria-labelledby="book-tab-album" hidden><span class="eyebrow">VANZELF GEKIEKT</span><h2>Het fotoalbum</h2><p id="album-note"></p><button id="album-photo" class="album-photo">Maak een ansichtkaart</button> <button id="album-film" class="album-photo">Bekijk je eiland in 20 seconden</button><div id="album-grid" class="album-grid"></div></section><section id="book-collection" class="book-page collection-page" role="tabpanel" aria-labelledby="book-tab-collection" hidden><span class="eyebrow">SPOREN VAN AL JE EILANDEN</span><h2 id="collection-title">De verzameling</h2><p id="collection-progress"></p><p id="collection-storage" class="dialog-note"></p><div id="collection-groups"></div></section></dialog>
   <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">FLESSENPOST</span><h2 id="letter-title"></h2><div id="letter-body"></div><p class="letter-sign" id="letter-sign"></p><button id="letter-wave" class="letter-wave">Zwaai terug</button></dialog>
   <dialog id="film-dialog" class="film-dialog" aria-label="Je eiland in twintig seconden"><button class="dialog-close" data-close aria-label="Sluiten">×</button><canvas id="film-canvas" width="1280" height="720"></canvas><div class="film-actions"><button id="film-save" class="letter-wave" disabled>Bewaar filmpje ↓</button><button id="film-again" class="letter-wave">Nog een keer</button></div></dialog>
-  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 12:43</span></p></dialog>
+  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 12:50</span></p></dialog>
 
   <dialog id="ending-dialog" class="ending-dialog" aria-labelledby="ending-title"><button id="ending-close" class="dialog-close" aria-label="Sluit het naschrift">×</button>
     <canvas id="ending-photo" class="ending-photo" width="1000" height="560" role="img" aria-label="Het eiland op de laatste avond"></canvas>
@@ -8931,6 +8931,8 @@ class Soundscape{
   else if(type==='echo'){[0,.75,1.5].forEach((d,i)=>{this.tone(440,.22,{volume:.024/(1+i*1.4),delay:d});this.tone(349,.34,{volume:.024/(1+i*1.4),delay:d+.2});});}
   else if(type==='splash'){this.hiss(.35,{volume:.035,filter:'bandpass',frequency:1500,attack:.01});this.tone(620,.12,{volume:.014,delay:.05,to:980});this.hiss(.4,{volume:.03,filter:'bandpass',frequency:1100,attack:.01,delay:.85});}
   else if(type==='horn'){this.tone(98,2.2,{type:'triangle',volume:.03,to:92});this.tone(147,2,{type:'triangle',volume:.014,to:139});}
+  else if(type==='whistle'){for(const [d,l] of [[0,.5],[.7,1.3]])for(const f of [698,831,1047])this.tone(f,l,{type:'triangle',volume:.016,delay:d,to:f*.97});this.hiss(1.8,{volume:.03,filter:'highpass',frequency:2400,attack:.1});for(let i=0;i<6;i++)this.hiss(.12,{volume:.03,delay:2+i*.34,filter:'bandpass',frequency:520,attack:.02});}
+  else if(type==='toot'){for(const d of [0,.32]){this.tone(392,.2,{type:'triangle',volume:.03,delay:d});this.tone(494,.2,{type:'triangle',volume:.02,delay:d});}}
   else if(type==='whoosh'){this.hiss(2.4,{volume:.05,filter:'bandpass',frequency:600,attack:.8});}
   else if(type==='chime'){[1319,1568,1976].forEach((f,i)=>this.tone(f,1.4,{volume:.02,delay:i*.22}));}
   else if(type==='fanfare'){[[523,0],[659,.12],[784,.24],[1047,.4]].forEach(([f,d])=>this.tone(f,d===.4?.7:.18,{type:'triangle',volume:.03,delay:d}));}
@@ -9394,6 +9396,191 @@ function drawEdges(r){
   c.restore();
  }
 }
+
+// Building that is worth watching: posts, walls, rafters, and then the roof comes down with a small bounce.
+// And every new age runs over the island like a wave: the houses hop, something goes up, and the first of its kind drives by.
+const WAVE_SECONDS=7;
+const riseHash=(a,b=0)=>{const n=Math.sin(a*57.3+b*131.1)*18143.7;return n-Math.floor(n);};
+// What lies flat gets stakes and a rope; nobody puts a roof on a field.
+const LOW_WORK=new Set(['farm','garden','park','forest','tree','flowers','beach','playground','solar','campfire','bonfire','town-square','campus-square','palace-square','castle-garden','royal-garden','pool','airfield','allotment','fairground','festival-ground','quarry','well']);
+const ROOF_LINE={hut:9,house:15,townhouse:28,tower:40,manor:22,palace:30,factory:18,warehouse:14,church:18,school:16,library:16,museum:18};
+const siteId=t=>`${t.x},${t.y}`;
+const clipBox=(c,x,y,w,h)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();c.clip?.();};
+// Once per frame: which sites are growing and which ones have just been finished.
+function advanceRisings(r){
+ const s=r.sim,now=r.time;if(r.rising?.sim!==s)r.rising={sim:s,at:now,sites:new Map(),landed:new Map(),age:s.age.id,wave:null,first:true};
+ const w=r.rising,dt=Math.max(0,Math.min(.3,now-w.at));w.at=now;
+ for(const t of s.land){
+  const id=siteId(t),known=w.sites.get(id);
+  if(t.buildSite){const goal=Math.min(1,(t.buildSite.progress+.7)/t.buildSite.duration);if(known)known.shown+=(goal-known.shown)*Math.min(1,dt*1.3);else w.sites.set(id,{shown:w.first?goal:0,type:t.buildSite.type});}
+  else if(known){w.sites.delete(id);if(t.building===known.type&&!LOW_WORK.has(t.building)&&!r.reduced&&!r.posing&&w.landed.size<12)w.landed.set(id,now);}
+ }
+ for(const [id,from] of w.landed)if(now-from>5.4||now<from)w.landed.delete(id);
+ if(w.age!==s.age.id){w.age=s.age.id;if(!w.first&&!r.reduced&&!r.posing&&!s.ending)w.wave={id:s.age.id,at:now,road:centuryPlace(s,'road'),far:Math.max(6,...s.land.map(t=>Math.hypot(t.x,t.y-1)))};}
+ if(w.wave&&(now-w.wave.at>WAVE_SECONDS+10||s.ending))w.wave=null;
+ w.first=false;
+}
+function drawSite(r,t){
+ const p=r.p(t.x,t.y),s=t.buildSite,k=r.rising?.sites.get(siteId(t))?.shown??s.progress/s.duration,x=p.x,y=p.y,wood='#a8885c',light='#d8c193',dark='#bfa273';
+ r.diamond(x,y-2,17,8.5,'#c1b189');
+ if(LOW_WORK.has(s.type)){
+  for(const [i,[dx,dy]] of [[-14,-2],[0,5],[14,-2],[0,-9]].entries()){const up=landing(i*.12,i*.12+.2,k)*8;if(up>.3)r.line([[x+dx,y+dy],[x+dx,y+dy-up]],wood,1.5);}
+  if(k>.55)r.line([[x-14,y-8],[x,y-1],[x+14,y-8],[x,y-15],[x-14,y-8]],'#e8dfc4',.7);
+  for(let i=0;i<Math.floor(k*5);i++)r.line([[x-11+i*4.4,y-3-i*1.1],[x-3+i*4,y+1.4-i*1.6]],'#9c835a',1.6);
+ }else{
+  const H=Math.min(24,ROOF_LINE[s.type]||15),wall=easing(.26,.72,k)*H,L=[x-14,y-3],F=[x,y+4],R=[x+14,y-3],B=[x,y-10],post=(q,i)=>{const up=landing(i*.055,i*.055+.14,k)*H;if(up>.4)r.line([q,[q[0],q[1]-up]],wood,1.7);};
+  post(B,0);post(L,1);post(R,3);
+  if(wall>.5){
+   r.poly([L,F,[F[0],F[1]-wall],[L[0],L[1]-wall]],light);r.poly([F,R,[R[0],R[1]-wall],[F[0],F[1]-wall]],dark);
+   for(let h=3.4;h<wall;h+=3.4){r.line([[L[0],L[1]-h],[F[0],F[1]-h],[R[0],R[1]-h]],'#a88f6266',.7);}
+   if(wall>7){r.poly([[x-8.6,y-.2],[x-4.6,y+1.8],[x-4.6,y-6],[x-8.6,y-8]],'#6d5640');if(wall>10)r.poly([[x+5,y-6],[x+9,y-8],[x+9,y-12],[x+5,y-10]],'#7d684e');}
+  }
+  post(F,2);
+  // Rafters: the shape of a roof, with the sky still in it.
+  const beam=between(.72,.96,k);if(beam>0){const top=H+8*beam;for(const u of [0,.33,.66,1]){const a=[L[0]+(F[0]-L[0])*u,L[1]+(F[1]-L[1])*u-H],b=[B[0]+(R[0]-B[0])*u,B[1]+(R[1]-B[1])*u-H],m=[(a[0]+b[0])/2,(a[1]+b[1])/2+H-top];if(beam>=u*.8)r.line([a,m,b],wood,1.1);}if(beam>=1)r.line([[x-7,y-6.5-top],[x+7,y+.5-top]],wood,1.3);}
+ }
+ // The pile gets smaller; one hammers, the other fetches.
+ const left=Math.ceil((1-k)*5);for(let i=0;i<left;i++)r.line([[x+15,y+5.4-i*1.5],[x+25,y+.4-i*1.5]],i%2?'#d0ac70':'#b98f56',1.5);
+ r.lifesize(x-16,y+3,()=>{r.person(x-16,y+3,'#bd996c',2);const hammer=r.reduced?0:Math.sin(r.activityTime*7)*4;r.line([[x-15,y-2],[x-10,y-7+hammer]],'#887953',1.3);r.line([[x-12,y-8+hammer],[x-8,y-7+hammer]],'#8b8e74',2);});
+ if(!r.reduced&&k<.92){const u=(r.activityTime*.22+riseHash(t.x,t.y))%1,back=u>.5,v=back?2-u*2:u*2,X=x+22-v*18,Y=y+7+v*1.2,who=companyOf(r.sim,900+(t.x*7+t.y&31),10)[1];r.enqueueActor(Y+3,()=>drawFolk(r,X,Y,90+(t.x+t.y&7),{...who,kind:'plain',build:'broad',gait:'stride',skirt:false,head:'cap',tool:back?'':'plank'},back,true));}
+}
+// Around everything that stands: a finished roof that lands, or a hop when the wave of a new age passes.
+function drawRisen(r,t,p,draw){
+ const w=r.rising;if(!w)return false;const from=w.landed.get(siteId(t)),c=r.ctx;
+ if(from!=null){
+  const age=r.time-from,H=ROOF_LINE[t.building]||15,k=between(0,.75,age);
+  if(k<1){
+   c.save();clipBox(c,p.x-50,p.y-H,100,H+40);draw();c.restore();
+   c.save();c.globalAlpha*=Math.min(1,k*3);c.translate(0,-(1-k*k)*40);clipBox(c,p.x-60,p.y-H-130,120,130);draw();c.restore();
+  }else{const give=age<1.6?Math.sin((age-.75)*15)*Math.exp(-(age-.75)*5)*.1:0;c.save();c.translate(p.x,p.y);c.scale(1+give*.6,1-give);c.translate(-p.x,-p.y);draw();c.restore();}
+  // Dust, and then somebody with a bag who gets the key.
+  if(age>.7&&age<1.7){const u=age-.7;for(let i=0;i<8;i++){const a=i/8*Math.PI*2;r.ellipse(p.x+Math.cos(a)*(13+u*15),p.y+Math.sin(a)*(6+u*7)-u*3,(3.4-u*1.4),(2.2-u),`rgba(236,226,196,${(1-u).toFixed(3)})`);}}
+  if(age>1.9&&age<5.2&&['hut','house','townhouse','manor'].includes(t.building)){const u=between(1.9,4.9,age),x=p.x+26-u*31,y=p.y+16-u*14,who=companyOf(r.sim,t.x*31+t.y+(t.builtYear||0),10)[2];r.enqueueActor(p.y+9,()=>{c.save();c.globalAlpha*=1-between(.88,1,u);drawFolk(r,x,y,97,{...who,kind:'basket',tool:'sack'},false,true);c.restore();});}
+  return true;
+ }
+ const wave=w.wave;if(!wave||LOW_WORK.has(t.building)||t.building==='original-tree')return false;
+ const u=waveAt(r,wave,t);if(u<=0||u>=.9)return false;
+ const hop=Math.sin(u/.9*Math.PI),give=Math.sin(u/.9*Math.PI*2)*.07;c.save();c.translate(p.x,p.y-hop*5);c.scale(1-give,1+give);c.translate(-p.x,-p.y);draw();c.restore();return true;
+}
+const waveAt=(r,wave,t)=>r.time-wave.at-.6-Math.hypot(t.x,t.y-1)/wave.far*WAVE_SECONDS;
+// The front of the wave, on the ground.
+function drawWaveFront(r){
+ const wave=r.rising?.wave;if(!wave)return;const c=r.ctx,[light]=AGE_COLOURS[wave.id]||AGE_COLOURS.classical;c.save();c.fillStyle=light;
+ for(const t of r.visibleTiles||[]){if(t.kind!=='land'||t.landform)continue;const u=waveAt(r,wave,t);if(u<-.2||u>.95)continue;const p=r.p(t.x,t.y);c.globalAlpha=.78*Math.sin(between(-.2,.95,u)*Math.PI);c.beginPath();c.moveTo(p.x,p.y-11.5);c.lineTo(p.x+23,p.y);c.lineTo(p.x,p.y+11.5);c.lineTo(p.x-23,p.y);c.closePath();c.fill();}
+ c.restore();
+}
+const AGE_COLOURS={classical:['#f4e3b4','#c96f4a','#e8d9b8','#7d9a5e'],medieval:['#f0d58a','#b8433a','#e2b955','#3f6a8f'],renaissance:['#fff0c2','#5a78b2','#e2b955','#8a5b95'],industrial:['#fbe9cf','#6c5f58','#c98d4c','#a9493e'],modern:['#fff0b8','#e2674c','#f0be4b','#5aa0b4'],contemporary:['#dff0e2','#e58aa0','#6fb0cf','#f0be4b'],future:['#d3f0ee','#5aa0b4','#9fd8cf','#f6f4ea']};
+// What goes up from the roofs as the wave passes: something that belongs to the new age.
+const AGE_GIFTS={
+ classical(r,x,y,u,i,k){r.line([[x-7,y],[x,y-3],[x+7,y]],k[3],1);for(let j=-3;j<=3;j++)r.ellipse(x+j*2.2,y-2.6+Math.abs(j)*.8,1.5,.9,j%2?k[3]:'#97b277');},
+ medieval(r,x,y,u,i,k){const w=Math.sin(r.time*5+i)*1;r.line([[x,y+7],[x,y-8]],'#6e5a44',.9);r.poly([[x,y-8],[x+9,y-6+w],[x+6.4,y-4+w],[x+9,y-1.6+w],[x,y-1]],k[1+i%3]);},
+ renaissance(r,x,y,u,i,k){for(let j=0;j<7;j++){const a=j/7*Math.PI*2,q=3+Math.min(1,u*1.3)*8;r.ellipse(x+Math.cos(a)*q,y-4+Math.sin(a)*q*.8,1.1,1.1,k[1+(i+j)%3]);}},
+ industrial(r,x,y,u,i){for(let j=0;j<3;j++){const f=(u*.6+j/3)%1;r.ellipse(x+Math.sin(f*6+i)*2,y-f*15,2+f*3.4,1.6+f*2.4,`rgba(250,249,244,${((1-f)*.8).toFixed(3)})`);}},
+ modern(r,x,y,u){const on=u>.45&&Math.sin(u*26)>-.6;if(on)r.ellipse(x,y-4,7,7,'#ffe48f55');r.ellipse(x,y-4,2.8,3.2,on?'#ffe07a':'#d9d6c8');r.rect(x-1.3,y-1.4,2.6,2,'#8a8f94');},
+ contemporary(r,x,y,u,i,k){const h=u*8;r.line([[x,y+3-h],[x+1,y-4-h]],'#8b8577',.5);r.ellipse(x+1,y-8-h,3.4,4.1,k[1+i%3]);r.ellipse(x,y-9.4-h,1,1.4,'#ffffff99');},
+ future(r,x,y,u,i,k){const w=Math.sin(r.time*2+i)*2,s=Math.sin(r.time*30)*3.4;r.rect(x-2.6+w,y-7,5.2,2.4,k[3]);r.ellipse(x+w,y-4.2,1.2,.9,k[1]);for(const d of [-4.6,4.6]){r.line([[x+w,y-6.4],[x+w+d,y-7.6]],'#7f8f96',.8);r.line([[x+w+d-Math.abs(s),y-8.2],[x+w+d+Math.abs(s),y-8.2]],'#b8c6c9',.8);}}
+};
+// The very first one drives down the longest road, and everybody comes out to see it.
+const AGE_FIRSTS={
+ classical(r,t){r.ellipse(-5,-3,3.4,3.4,'#8a6a45');r.ellipse(5,-3,3.4,3.4,'#8a6a45');r.rect(-9,-8,18,3.4,'#b98f56');for(const x of [-6,-1,4]){r.ellipse(x,-11,2.2,3.2,'#c96f4a');r.rect(x-1,-15.4,2,2,'#a9583a');}r.horse(17,0,Math.sin(t*9));},
+ medieval(r,t){r.horse(0,0,Math.sin(t*10));r.rect(-2.4,-13,4.6,6,'#b8433a');r.ellipse(0,-14.6,2.2,2.2,'#b8bcc0');r.line([[3,-9],[3,-25]],'#6e5a44',1);r.poly([[3,-25],[-8,-23+Math.sin(t*6)],[-5,-20],[-8,-17+Math.sin(t*6)],[3,-17]],'#e2b955');},
+ renaissance(r,t){r.ellipse(-6,-3,3.6,3.6,'#5b4a3c');r.ellipse(6,-3,3.6,3.6,'#5b4a3c');r.poly([[-9,-5],[9,-5],[10,-14],[-10,-14]],'#5a78b2');r.rect(-4,-12,8,5,'#d9e4f2');r.poly([[-11,-14],[11,-14],[7,-18],[-7,-18]],'#e2b955');r.horse(19,0,Math.sin(t*9));},
+ industrial(r,t){r.rect(-14,-9,10,7,'#a9493e');r.rect(-15,-16,8,8,'#8a3a32');r.rect(-13.4,-14,4.6,4,'#f3dfae');r.poly([[-16.4,-16],[-5.4,-16],[-6.4,-18.4],[-15.4,-18.4]],'#4a4542');r.rect(-6,-10,18,7,'#4f5f58');r.ellipse(12,-6.5,2.4,3.5,'#3c4a44');r.rect(6,-17,3.4,7,'#3c4a44');r.rect(5,-18.4,5.4,1.8,'#c98d4c');r.ellipse(-1,-10.4,2.6,2,'#c98d4c');for(const x of [-11,-4,3,9]){r.ellipse(x,-1.8,2.8,2.8,'#3b3733');r.ellipse(x,-1.8,1.2,1.2,'#c98d4c');}const rod=Math.sin(t*10)*1.6;r.line([[-4+rod,-1.8],[9+rod,-1.8]],'#b8bcc0',1);for(let k=0;k<5;k++){const f=(t*.7+k/5)%1;r.ellipse(7.6-f*26,-20-f*13,2.4+f*5,1.9+f*3.6,`rgba(250,249,244,${((1-f)*.85).toFixed(3)})`);}},
+ modern(r,t){r.poly([[-11,-3],[11,-3],[11,-7],[5,-8],[2,-13],[-6,-13],[-8,-8],[-11,-7]],'#e2674c');r.poly([[-5.4,-8],[1.6,-8],[.8,-11.8],[-4.8,-11.8]],'#dff0f2');for(const x of [-6.4,6.4]){r.ellipse(x,-2,2.9,2.9,'#3b3733');r.ellipse(x,-2,1.2,1.2,'#d9d6c8');}r.ellipse(10.6,-5.6,1.2,1.2,'#ffe07a');for(let k=0;k<3;k++){const f=(t*1.1+k/3)%1;r.ellipse(-12-f*9,-3-f*5,1+f*2.6,.8+f*2,`rgba(120,114,106,${((1-f)*.5).toFixed(3)})`);}},
+ contemporary(r,t){r.poly([[-13,-3],[13,-3],[13,-9],[9,-15],[-13,-15]],'#f6f4ea');r.rect(-13,-7,26,2,'#e58aa0');r.rect(-9,-13.4,11,5,'#bfe0e6');r.poly([[5,-9],[11,-9],[8.4,-13.4],[5,-13.4]],'#bfe0e6');for(const x of [-7.4,7.4]){r.ellipse(x,-2,2.8,2.8,'#3b3733');r.ellipse(x,-2,1.1,1.1,'#d9d6c8');}r.poly([[-6,-20],[-1,-20],[-3.5,-14.6]],'#dba86a');r.ellipse(-3.5,-21,3,2.6,'#e58aa0');r.ellipse(-3.5,-23.4+Math.sin(t*4)*.3,2.2,1.9,'#fff6dc');},
+ future(r,t){const h=3+Math.sin(t*3);r.ellipse(0,1,13,2.6,'#3d4a3a22');r.poly([[-13,-5-h],[-9,-1-h],[9,-1-h],[14,-5-h],[8,-9-h],[-9,-9-h]],'#f6f4ea');r.poly([[-6,-9-h],[6,-9-h],[3,-13.4-h],[-4,-13.4-h]],'#9fd8cf');r.line([[-10,-3-h],[10,-3-h]],'#5aa0b4',1.2);for(const x of [-7,7])r.ellipse(x,-.2-h*.4,3,1,'#9fd8cf88');}
+};
+function drawWave(r){
+ const wave=r.rising?.wave;if(!wave)return;const t=r.time,age=t-wave.at,k=AGE_COLOURS[wave.id]||AGE_COLOURS.classical,gift=AGE_GIFTS[wave.id],first=AGE_FIRSTS[wave.id],c=r.ctx;
+ if(gift)for(const [i,h] of r.sim.houses.entries()){
+  if(riseHash(h.x,h.y)>.62||h.fire||h.buildSite)continue;const u=waveAt(r,wave,h);if(u<=.1||u>=6)continue;
+  const p=r.p(h.x,h.y),roof=(ROOF_LINE[h.building]||15)+13,up=landing(.1,.9,u),show=Math.min(1,up*1.4,(6-u)*1.2);
+  r.enqueueActor(p.y+7,()=>{c.save();c.globalAlpha*=Math.max(0,show);c.translate(p.x,p.y-roof-5+(1-up)*12);c.scale(1.35,1.35);gift(r,0,0,u/6,i,k);c.restore();});
+ }
+ const road=wave.road;if(!first||!road||age<1.5)return;
+ const n=road.length-1,u=(age-1.5)/12,at=v=>r.p(road.x+road.dir[0]*v,road.y+road.dir[1]*v),right=road.dir[0]>0;
+ if(u<1){const q=at(-1+u*(n+2));r.enqueueActor(q.y+5,()=>{c.save();c.globalAlpha*=Math.min(1,u*8,(1-u)*8);c.translate(q.x,q.y);if(!right)c.scale(-1,1);c.scale(1.5,1.5);r.ellipse(0,0,15,3,'#3d4a3a22');first(r,t);c.restore();});}
+ for(let i=0;i<Math.min(9,n*2+2);i++){const v=(i+.5)/(Math.min(9,n*2+2))*n,side=i%2?.44:-.44,q=r.p(road.x+road.dir[0]*v-road.dir[1]*side,road.y+road.dir[1]*v-road.dir[0]*side),there=between(1.5+i*.3,3.5+i*.3,age)*(1-between(14,16.5,age));if(there<=0)continue;const who=companyOf(r.sim,Math.floor(r.sim.age.year)+i,10)[i%10];r.enqueueActor(q.y+4,()=>{c.save();c.globalAlpha*=there;drawDancer(r,q.x,q.y,i,who,i%2>0);c.restore();});}
+}
+
+// Every island has a character, and you should be able to see which one from the other side of the water:
+// nets and crooked jetties, orchards, odd windmills, or scaffolding on everything.
+const flairHash=(a,b=0)=>{const n=Math.sin(a*37.7+b*211.3)*30113.9;return n-Math.floor(n);};
+const SEAWARD=[[1,0],[0,1]];
+const plainMeadow=t=>t.kind==='land'&&!t.building&&!t.buildSite&&!t.landform&&!t.road&&!t.river&&!t.reservedFor&&!t.foundingHome&&!t.yardOf&&!t.treasure;
+const LIVED=new Set(['hut','house','townhouse']);
+// Who stands where only depends on the spot itself, so nothing jumps about when the island grows.
+function flairOf(r){
+ const s=r.sim,key=`${s.character}|${s.land.length}|${s.year>>2}`;if(r.flair?.sim===s&&r.flair.key===key)return r.flair;
+ const list=[],open=n=>!n||n.kind==='water'&&!n.building,far=new Map();
+ if(s.character&&s.year>=20)for(const t of s.land){
+  const h=flairHash(t.x+s.seed%53,t.y);
+  if(plainMeadow(t)){if(h<.42)list.push({t,kind:'field',pick:Math.floor(flairHash(t.y+3,t.x)*3)});}
+  else if(LIVED.has(t.building)&&!t.foundingHome&&!t.fire){if(h<(s.character==='garden'?.55:s.character==='builder'?.2:.24))list.push({t,kind:'home',pick:Math.floor(flairHash(t.y+9,t.x)*2)});}
+  if(s.character==='harbor'&&!t.landform&&!['harbor','dock','warehouse','lighthouse','airfield','spaceport'].includes(t.building)&&h>.45)for(const [dx,dy] of SEAWARD)if(open(s.tile(t.x+dx,t.y+dy))&&open(s.tile(t.x+dx*2,t.y+dy*2))&&[...far.values()].every(q=>Math.hypot(q.x-t.x,q.y-t.y)>2.4)){far.set(`${t.x},${t.y}`,t);list.push({t,kind:'quay',dx,dy,pick:Math.floor(h*97)%3});break;}
+ }
+ // The most striking ones first, and never so many that the island turns into a shop.
+ const cap={field:16,home:26,quay:9},count={};const kept=list.sort((a,b)=>flairHash(a.t.x,a.t.y+5)-flairHash(b.t.x,b.t.y+5)).filter(e=>(count[e.kind]=(count[e.kind]||0)+1)<=cap[e.kind]);
+ return r.flair={sim:s,key,list:kept};
+}
+const blockOf=(r,x,y,w,h,top,left,right)=>{r.poly([[x-w,y],[x,y+w/2],[x,y+w/2-h],[x-w,y-h]],left);r.poly([[x,y+w/2],[x+w,y],[x+w,y-h],[x,y+w/2-h]],right);r.poly([[x-w,y-h],[x,y+w/2-h],[x+w,y-h],[x,y-w/2-h]],top);};
+const FIELD_FLAIR={
+ harbor:[
+  // Nets hung out to dry, a boat upside down, and a rack of fish.
+  (r,t,w)=>{for(const x of [-13,0,13])r.line([[x,x*.3+3],[x,x*.3-13]],'#8a6a4c',1.5);const sway=w*2;for(const i of [0,1]){const a=-13+i*13;r.poly([[a,a*.3-12],[a+13,(a+13)*.3-12],[a+11+sway,(a+13)*.3-1],[a+2+sway,a*.3-2]],'#5f8a9966');for(let k=1;k<4;k++){r.line([[a+k*3.2,(a+k*3.2)*.3-12],[a+k*2.7+1+sway,(a+k*3)*.3-1.6]],'#e9e4d2',.6);r.line([[a+sway*k/4,a*.3-12+k*2.6],[a+13+sway*k/4,(a+13)*.3-12+k*2.6]],'#e9e4d2',.6);}}for(const x of [-9,-2,6])r.ellipse(x+sway,x*.3-1,1.4,1.4,'#e07a4a');},
+  r=>{r.ellipse(1,2,16,5,'#3d4a3a22');r.poly([[-15,1],[-9,-7],[7,-9],[15,-2],[9,4],[-8,6]],'#c9584a');r.poly([[-15,1],[-9,-7],[7,-9],[15,-2]],'#dc7a63');r.line([[-14,0],[14,-3]],'#f6f1e2',1.4);r.line([[-2,8],[14,2]],'#b38f63',1.5);},
+  (r,t,w)=>{r.line([[-12,0],[-12,-14]],'#8a6a4c',1.5);r.line([[12,4],[12,-10]],'#8a6a4c',1.5);r.line([[-13,-14],[13,-10]],'#8a6a4c',1.2);for(let i=0;i<6;i++){const x=-9+i*3.7,y=-13.2+i*.6;r.poly([[x-1.3,y],[x+1.3,y],[x+1+w,y+6],[x+2+w,y+8],[x-1+w,y+8],[x-.4+w,y+6]],i%2?'#b9ccd0':'#9db4ba');}}
+ ],
+ garden:[
+  // Three fruit trees in a row with a ladder, tulips in stripes, and an arch of roses.
+  (r,t,w,L)=>{const bare=L.winter>.6,leaf=bare?'#b9ad98':L.autumn>.5?'#d99a4a':L.spring>.5?'#f3c6cf':'#86ab5e',fruit=L.spring>.5?'#fff3f2':'#d9503f';for(const [x,y] of [[-13,-3],[0,1],[13,5]]){r.ellipse(x+1,y+1,6,2,'#3d4a3a22');r.line([[x,y+1],[x,y-7]],'#8a6a4c',1.8);r.ellipse(x+w,y-11,7,6.4,leaf);r.ellipse(x-2+w,y-12.6,3.4,2.6,'#ffffff40');if(!bare)for(const [a,b] of [[-3,-9],[2,-12],[4,-8.6],[-1,-14]])r.ellipse(x+a+w,y+b,1.2,1.2,fruit);}r.line([[4,3],[2,-10]],'#c9a566',1);r.line([[7,4],[4.4,-10]],'#c9a566',1);for(let k=0;k<4;k++)r.line([[3.6-k*.4,.6-k*3],[6.4-k*.5,1.4-k*3]],'#c9a566',.8);},
+  (r,t,w,L)=>{const cold=L.winter>.6||L.autumn>.6;['#d9503f','#f0be4b','#e58aa0','#f6f1e2','#8a5b95'].forEach((color,i)=>{const o=(i-2)*5;for(let k=0;k<5;k++){const x=-8+k*4+o,y=4+k*-2+o*.5-2;r.line([[x,y+2],[x+w*.6,y-1.6]],'#7d9a5e',.9);if(!cold)r.ellipse(x+w*.6,y-2.6,1.7,1.9,color);}});},
+  (r,t,w,L)=>{const cold=L.winter>.6;for(const x of [-8,8])r.line([[x,x*.4+4],[x,x*.4-10]],'#8a6a4c',1.6);const pts=[];for(let k=0;k<=10;k++){const a=Math.PI-k/10*Math.PI;pts.push([Math.cos(a)*8,Math.cos(a)*3.2-10-Math.sin(a)*8]);}r.line(pts,'#7d9a5e',2.8);for(const [i,[x,y]] of pts.entries())if(!cold)r.ellipse(x,y+(i%2)*1.4,2,1.8,i%3?'#e58aa0':'#fff3f2');for(const x of [-8,8])for(let k=0;k<4;k++)r.ellipse(x+(k%2?1:-1),x*.4+2-k*3.4,1.9,1.7,cold?'#b9ad98':k%2?'#e58aa0':'#86ab5e');}
+ ],
+ inventor:[
+  // A windmill with whatever was left over for blades, a bubbling machine, and a telescope that points at the neighbours.
+  (r,t,w)=>{const a=r.reduced?.4:r.time*(1.1+flairHash(t.x,t.y));r.line([[-5,3],[0,-26]],'#7d6a50',1.4);r.line([[5,3],[0,-26]],'#7d6a50',1.4);for(const k of [.3,.6])r.line([[-5+5*k,3-29*k],[5-5*k,3-29*k]],'#7d6a50',1);const c=r.ctx;c.save();c.translate(0,-27);for(const [i,color] of ['#e2674c','#f0be4b','#5aa0b4','#f6f4ea','#86b35c'].entries()){c.save();c.rotate(a+i*Math.PI*.4);r.poly([[-.8,0],[.8,0],[2.6+i*.3,-9-i*1.3],[-2.6,-10-i%2*3]],color);c.restore();}r.ellipse(0,0,1.8,1.8,'#c98d4c');c.restore();},
+  r=>{const t=r.reduced?1:r.time;blockOf(r,0,2,9,8,'#c98d4c','#a9713a','#8f5c2c');r.ellipse(-3,-10,4.4,5.6,'#bfe0dc');r.ellipse(-3,-8.4,3.8,3.4,'#6fbfa8');for(let k=0;k<3;k++){const f=(t*.5+k/3)%1;r.ellipse(-3+Math.sin(k*3)*2,-7-f*6,.9,.9,'#e9fbf4');}r.line([[2,-7],[8,-10],[8,-17]],'#c98d4c',2);for(let k=0;k<3;k++){const f=(t*.4+k/3)%1;r.ellipse(8+Math.sin(f*6)*2,-18-f*12,1.6+f*3,1.3+f*2,`rgba(250,249,244,${((1-f)*.75).toFixed(3)})`);}const c=r.ctx;c.save();c.translate(5,-1);c.rotate(t*1.4);for(let k=0;k<6;k++){c.rotate(Math.PI/3);r.rect(-1,-5,2,3,'#6f7f86');}r.ellipse(0,0,3.4,3.4,'#8b9aa0');r.ellipse(0,0,1.2,1.2,'#c98d4c');c.restore();},
+  r=>{const turn=r.reduced?0:Math.sin(r.time*.2)*3;for(const x of [-7,0,7])r.line([[x,x===0?5:1],[0,-9]],'#7d6a50',1.5);r.line([[-8,-4],[11,-16+turn]],'#5f7a8a',5);r.line([[-8,-4],[11,-16+turn]],'#86a0ad',2);r.line([[9,-14.6+turn],[12,-16.6+turn]],'#c98d4c',6);r.ellipse(-9,-3.4,1.8,1.8,'#c98d4c');}
+ ],
+ builder:[
+  // A treadwheel crane, a tower of poles with nothing in it yet, and neat piles of everything.
+  r=>{const t=r.reduced?0:r.time,lift=5+Math.sin(t*.5)*5;r.line([[0,4],[0,-22]],'#8a6a4c',2.4);r.line([[-7,5],[0,-8]],'#8a6a4c',1.5);r.line([[7,5],[0,-8]],'#8a6a4c',1.5);r.line([[-9,-17],[15,-26]],'#a9824f',2);r.line([[14,-25.6],[14,-14+lift]],'#5a4a3a',.7);blockOf(r,14,-9+lift,4,5,'#e3dcc8','#cfc6ae','#b3a98f');const c=r.ctx;c.beginPath();c.ellipse(-9,-13,5,5.6,0,0,Math.PI*2);c.strokeStyle='#a9824f';c.lineWidth=1.6;c.stroke();for(let k=0;k<3;k++){const a=t*.5+k*Math.PI/3;r.line([[-9-Math.cos(a)*5,-13-Math.sin(a)*5.6],[-9+Math.cos(a)*5,-13+Math.sin(a)*5.6]],'#a9824f',.8);}},
+  r=>{const P=[[-9,-1],[0,4],[9,-1],[0,-6]];for(const [x,y] of P)r.line([[x,y],[x,y-30]],'#a9824f',1.5);for(const h of [9,19,29]){r.poly(P.map(([x,y])=>[x*1.08,y*1.08-h]),'#d3b27c','#a9824f',.6);}r.line([[-9,-1],[0,-6]],'#a9824f',1);r.line([[-9,-10],[0,-15]],'#a9824f',1);r.line([[0,4],[9,-20]],'#a9824f',1);r.person(-1,-28.6,'#5a78b2',3);r.line([[0,-30],[0,-41]],'#6e5a44',.9);r.poly([[0,-41],[8,-39+(r.reduced?0:Math.sin(r.time*4))],[0,-36]],'#f0be4b');},
+  r=>{blockOf(r,-8,1,7,6,'#e3dcc8','#cfc6ae','#b3a98f');blockOf(r,-7,-5,5,5,'#ece5d3','#d6cdb6','#bbb198');for(let i=0;i<5;i++)r.line([[4,7-i*2.2],[17,.6-i*2.2]],i%2?'#d0ac70':'#b98f56',2.1);for(const [x,y] of [[1,-4],[5,-6],[3,-9]]){r.ellipse(x,y,2.4,2.4,'#a5663f');r.ellipse(x,y,1,1,'#5f3d29');}}
+ ]
+};
+// What people put against their own house.
+const HOME_FLAIR={
+ harbor:[(r,p,t,w)=>{r.ellipse(p.x+15,p.y+4.6,3.4,3.4,'#f6f1e2');r.ellipse(p.x+15,p.y+4.6,1.6,1.6,'#c9584a');r.line([[p.x+11,p.y+9],[p.x+17,p.y-6]],'#b38f63',1.4);},(r,p)=>{r.ellipse(p.x-13,p.y+7,4.4,2.6,'#5f8a99');for(let k=-1;k<2;k++)r.line([[p.x-16,p.y+7+k],[p.x-10,p.y+7+k]],'#e9e4d2',.5);r.ellipse(p.x-9,p.y+9,1.4,1.4,'#e07a4a');}],
+ garden:[(r,p,t,w,L)=>{const cold=L.winter>.6;for(let k=0;k<7;k++){const u=k/6,x=p.x+1+u*17,y=p.y+11-u*8.5;r.ellipse(x,y,2.4,2,cold?'#dfe5dc':'#86ab5e');if(!cold)r.ellipse(x,y-1.6,1.4,1.3,['#e58aa0','#f0be4b','#fff3f2'][(k+t.x)%3]);}},(r,p,t,w,L)=>{const cold=L.winter>.6;for(let k=0;k<7;k++){const u=k/6,x=p.x-1-u*17,y=p.y+11-u*8.5;r.ellipse(x,y,2.4,2,cold?'#dfe5dc':'#7fa35c');if(!cold)r.ellipse(x,y-1.6,1.4,1.3,['#c9584a','#e58aa0','#f6f1e2'][(k+t.y)%3]);}}],
+ inventor:[(r,p,t)=>{const s=r.reduced?.3:r.time;r.line([[p.x+17,p.y+4],[p.x+17,p.y-8],[p.x+20,p.y-9.6],[p.x+20,p.y-16]],'#c98d4c',2);for(let k=0;k<2;k++){const f=(s*.4+k/2+flairHash(t.x,t.y))%1;r.ellipse(p.x+20+Math.sin(f*6)*2,p.y-17-f*11,1.3+f*2.4,1+f*1.8,`rgba(250,249,244,${((1-f)*.7).toFixed(3)})`);}},(r,p,t,w)=>{const a=r.reduced?0:r.time*2+t.x;r.line([[p.x-17,p.y+4],[p.x-17,p.y-15]],'#7d6a50',1.2);for(let k=0;k<3;k++){const q=a+k*Math.PI*2/3;r.line([[p.x-17,p.y-15],[p.x-17+Math.cos(q)*5.4,p.y-15+Math.sin(q)*2.2]],'#5f7a8a',1);r.ellipse(p.x-17+Math.cos(q)*5.4,p.y-15+Math.sin(q)*2.2,1.7,1.7,'#e2674c');}}],
+ builder:[(r,p)=>{for(const u of [0,.5,1]){const x=p.x+2+u*19,y=p.y+12-u*9.5;r.line([[x,y],[x,y-22]],'#a9824f',1.3);}for(const h of [9,18])r.poly([[p.x+1,p.y+12.6-h],[p.x+22,p.y+2-h],[p.x+20,p.y+.6-h],[p.x-1,p.y+11.2-h]],'#d3b27c');r.line([[p.x+2,p.y+12],[p.x+11.6,p.y-12]],'#a9824f',1);},(r,p)=>{for(let i=0;i<4;i++)r.line([[p.x-20,p.y+3-i*1.8],[p.x-9,p.y+8.6-i*1.8]],i%2?'#d0ac70':'#b98f56',1.7);}]
+};
+// A jetty laid by somebody with a good eye for a bargain and no spirit level.
+function quay(r,e){
+ const {t,dx,dy}=e,at=(u,v,h=0)=>{const p=r.p(t.x+dx*u+dy*v,t.y+dy*u+dx*v,h);return[p.x,p.y];},time=r.reduced?0:r.time,h=k=>flairHash(t.x*7+k,t.y),bob=Math.sin(time*1.2+t.x)*.8,colors=['#c9584a','#5f8a99','#e2b955'];
+ const [px,py]=at(.9,0);r.enqueueActor(py+5,()=>{
+  let v=(h(1)-.5)*.2;const mid=[];for(let k=0;k<=5;k++){mid.push([.44+k*.24,v]);v+=(h(k+2)-.5)*.24;}
+  for(const [k,[u,w]] of mid.entries()){if(k%2===0)for(const s of [-.14,.14]){const [x,y]=at(u,w+s);r.line([[x,y+3.4],[x+(h(k+9)-.5)*2,y-4-h(k)*3]],'#7d6a50',1.5);}}
+  for(let k=0;k<mid.length-1;k++){const [u,a]=mid[k],[w,b]=mid[k+1],lift=1.6+h(k+20)*1.6;r.poly([at(u,a-.13,lift),at(w-.02,b-.13,lift),at(w-.02,b+.13,lift),at(u,a+.13,lift)],k%2?'#c9ab7e':'#b89a70','#91775388',.5);}
+  // A boat in a cheerful colour, some pots, and a ring of rope.
+  const [bx,by]=at(1.15,mid[3][1]+.42);r.ellipse(bx,by+1.6+bob,10,3.2,'#d9e8e2');r.poly([[bx-10,by-2.4+bob],[bx-5.6,by+2+bob],[bx+6,by+2+bob],[bx+11,by-3+bob]],colors[e.pick]);r.poly([[bx-10,by-2.4+bob],[bx+11,by-3+bob],[bx+6,by-.6+bob],[bx-5.6,by-.2+bob]],'#8a6a4c');r.line([[bx,by-1+bob],[bx,by-15+bob]],'#7d6a50',1);r.poly([[bx+.8,by-14+bob],[bx+.8,by-3+bob],[bx+8,by-4.6+bob]],'#f6f1e2');
+  const [x,y]=at(.62,mid[1][1],2);r.poly([[x-3,y],[x+2.4,y],[x+2.8,y-4],[x-3.4,y-4]],'#a9824f');for(const k of [-1.6,.4])r.line([[x+k,y],[x+k,y-4]],'#7d6a50',.6);
+ });
+}
+function drawFlair(r){
+ const s=r.sim;if(!FIELD_FLAIR[s.character]||s.ending&&!r.farewell)return;const L=r.light||{},c=r.ctx;
+ for(const e of flairOf(r).list){
+  const p=r.p(e.t.x,e.t.y);if(r.origin&&!inSight(r,p))continue;
+  if(e.kind==='quay'){quay(r,e);continue;}
+  const sway=r.reduced?0:Math.sin(r.time*1.6+e.t.x)*.7+(r.wind?.push||0)*2;
+  if(e.kind==='field'){if(!plainMeadow(e.t))continue;r.enqueueActor(p.y+3,()=>{c.save();c.translate(p.x,p.y);c.scale(1.12,1.12);FIELD_FLAIR[s.character][e.pick](r,e.t,sway,L);c.restore();});}
+  else if(!e.t.fire&&!e.t.buildSite&&LIVED.has(e.t.building))r.enqueueActor(p.y+6.5,()=>HOME_FLAIR[s.character][e.pick](r,p,e.t,sway,L));
+ }
+}
+// A meadow that carries something of its own has no room for a tree.
+const flairTaken=(r,t)=>!!r.flair&&r.flair.sim===r.sim&&(r.flair.taken??=new Set(r.flair.list.filter(e=>e.kind==='field').map(e=>`${e.t.x},${e.t.y}`))).has(`${t.x},${t.y}`);
 
 // Small seasonal jokes: skaters on the moat, a sandcastle that the tide takes back, and a kite in the oldest tree.
 const prankHash=(a,b)=>{const n=Math.sin(a*83.1+b*47.7)*21973.3;return n-Math.floor(n);};
@@ -10042,7 +10229,8 @@ class IslandRenderer {
     const sorted=land.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
-    this.drawTerrain(sorted,{minX,maxX,minY,maxY});drawWindyGrass(this);
+    advanceRisings(this);
+    this.drawTerrain(sorted,{minX,maxX,minY,maxY});drawWindyGrass(this);drawWaveFront(this);
     if(!this.interacting||this.width>=700)drawLongShadows(this);
     if(this.focus){const p=this.p(this.focus.x,this.focus.y);this.diamond(p.x,p.y-2,31,15,'#ead98c25','#c2ac6b');}
     this.scene=[];
@@ -10051,20 +10239,21 @@ class IslandRenderer {
       if(kept.on&&!kept.inView(t))continue;
       const p=this.p(t.x,t.y),depth=p.y+(t.landform?10:['tree','original-tree'].includes(t.building)?0:5);
       if(t.yardOf&&!t.building&&this.sim.tile(t.yardOf.x,t.yardOf.y)?.building===t.yardOf.type)this.scene.push({depth:depth-1,draw:()=>{if(!kept.yard(t))this.delightYard(t);}});
-      else if(t.kind==='land'&&!t.building&&!t.buildSite&&!t.landform&&!t.road&&t.reservedFor!=='square'&&t.reservedFor!=='bridge-approach'&&!t.foundingHome&&hash(t.x*5+1,t.y*3-2)<.24)this.scene.push({depth:depth-2,draw:()=>{if(!kept.meadow(t,hash(t.y*3,t.x*7)))this.meadowTree(t);}});
+      else if(t.kind==='land'&&!t.building&&!t.buildSite&&!t.landform&&!t.road&&t.reservedFor!=='square'&&t.reservedFor!=='bridge-approach'&&!t.foundingHome&&hash(t.x*5+1,t.y*3-2)<.24&&!flairTaken(this,t))this.scene.push({depth:depth-2,draw:()=>{if(!kept.meadow(t,hash(t.y*3,t.x*7)))this.meadowTree(t);}});
       if(t.treasure&&this.sim.year-t.treasure.year<40)this.scene.push({depth:depth+1,draw:()=>this.treasureChest(t)});
       if(t.building==='farm'&&isPasture(t)&&!t.fire&&!t.buildSite)this.scene.push({depth:depth+6,draw:()=>this.pastureFront(t)});
       else if(t.building==='farm'&&!t.fire&&!t.buildSite)this.scene.push({depth:p.y-11.9,draw:()=>drawWindyField(this,t)});
       // A field lies flat: whoever walks along its far side stays in front of it.
-      if(t.landform||t.building||t.buildSite)this.scene.push({depth:t.building==='farm'&&!t.buildSite?p.y-12:depth,draw:()=>{if(t.landform)this.drawLandform(t);if(t.building&&!kept.building(t))this.drawBuilding(t);if(t.buildSite)this.drawBuildingSite(t);}});
+      if(t.landform||t.building||t.buildSite)this.scene.push({depth:t.building==='farm'&&!t.buildSite?p.y-12:depth,draw:()=>{if(t.landform)this.drawLandform(t);if(t.building&&!drawRisen(this,t,p,()=>this.drawBuilding(t))&&!kept.building(t))this.drawBuilding(t);if(t.buildSite)this.drawBuildingSite(t);}});
     }
     // Only the land itself, on a see-through sheet: the island as it looks from the next one over.
     if(this.cutout){this.scene.sort((a,b)=>a.depth-b.depth);for(const item of this.scene)item.draw();this.scene=null;c.restore();return;}
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
+    if(!this.interacting)drawFlair(this);
     drawInterventionFx(this);
     drawAnimals(this);drawBookBoats(this);if(!this.interacting)drawSeasonal(this);drawFestive(this);
-    drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
+    drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawWave(this);drawHazards(this);this.giftMarkers();
     if(!this.interacting)this.drawVisitors();drawLifeWorld(this);if(this.farewell)drawFarewellFolk(this);
     drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
@@ -10604,22 +10793,7 @@ class IslandRenderer {
       }
     }
   }
-  drawBuildingSite(t){
-    const p=this.p(t.x,t.y),s=t.buildSite,progress=s.progress/s.duration;
-    this.diamond(p.x,p.y-2,16,8,'#c1b189');
-    for(const [dx,dy]of [[-12,-3],[0,3],[12,-3],[0,-9]]){
-      this.line([[p.x+dx,p.y+dy],[p.x+dx,p.y+dy-9-progress*12]],'#af986b',1.5);
-    }
-    this.line([[p.x-12,p.y-12-progress*12],[p.x,p.y-6-progress*12],[p.x+12,p.y-12-progress*12]],'#d0b887',2);
-    this.line([[p.x-12,p.y-4],[p.x+12,p.y-18-progress*8]],'#b29a71',1);
-    this.lifesize(p.x-14,p.y+2,()=>{
-      this.person(p.x-14,p.y+2,'#bd996c',2);
-      const hammer=Math.sin(this.activityTime*5)*4;
-      this.line([[p.x-13,p.y-3],[p.x-8,p.y-8+hammer]],'#887953',1.3);
-      this.line([[p.x-10,p.y-9+hammer],[p.x-6,p.y-8+hammer]],'#8b8e74',2);
-    });
-    if(progress>.4)this.poly([[p.x-11,p.y-3],[p.x,p.y+2],[p.x,p.y-6],[p.x-11,p.y-11]],'#d4c5a3');
-  }
+  drawBuildingSite(t){drawSite(this,t);}
   drawConstruction(t,p){
     const c=this.ctx, project=this.sim.project;
     if(!project)return;
@@ -12624,7 +12798,7 @@ function announceAge(){
   const age=sim.age;if(shownAge===null||sim.ending){shownAge=age.id;return;}
   if(age.id===shownAge)return;shownAge=age.id;if(!AGE_LINES[age.id])return;
   $('age-card-year').textContent=`JAAR ${age.year}`;$('age-card-title').textContent=nl(age.name);$('age-card-line').textContent=AGE_LINES[age.id];
-  $('age-card').hidden=false;$('island-window').classList.add('age-shift');soundscape?.play('age');
+  $('age-card').hidden=false;$('island-window').classList.add('age-shift');soundscape?.play('age');if(['industrial','modern'].includes(age.id))setTimeout(()=>soundscape?.play(age.id==='modern'?'toot':'whistle'),2400);
   maybeDive(1,1,true);
   clearTimeout(ageTimer);ageTimer=setTimeout(()=>{$('age-card').hidden=true;$('island-window').classList.remove('age-shift');},4800);
 }

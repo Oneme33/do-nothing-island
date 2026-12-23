@@ -139,7 +139,8 @@ Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algem
 
 - [x] **12.8 ★ Wind die je ziet.** *(middel)* Een windvlaag trekt over het eiland: bomen buigen na elkaar, het graan golft, de was en de vlaggen klapperen, rook waait dezelfde kant op en er vliegt af en toe een hoed weg. Bij storm hard, op zomeravonden bijna stil. → *Klaar: `src/wind.js`. Vlagen trekken over het hele eiland: bomen, gras, graan, wasgoed, vlaggen, rook en ballonnen buigen mee, en af en toe vliegt er een hoed een rondje. Rond jaar 900 verandert 2,5 keer zoveel van het beeld als eerst; duidelijk zichtbare beweging is 3,7 keer zoveel.*
   *Klaar als:* er rond jaar 900 op het gewone zicht minstens drie keer zoveel beweegt als nu.
-- [ ] **12.9 Bouwen om naar te kijken.** *(middel)* Nu staat er een steiger en is het huis er ineens. Voortaan zie je het groeien: eerst palen, dan muren, en het dak landt er met een klein veertje op. Daarna gaat de deur open en trekt er iemand in.
+- [x] **12.9 Bouwen om naar te kijken.** *(middel)* Nu staat er een steiger en is het huis er ineens. Voortaan zie je het groeien: eerst palen, dan muren, en het dak landt er met een klein veertje op. Daarna gaat de deur open en trekt er iemand in.
+  *Gemaakt:* eerst palen, dan muren, dan een open dakstoel. Het dak landt met een klein veertje, en daarna trekt er iemand in.
 - [ ] **12.10 Dieren met een plan.** *(middel)* Schapen lopen achter elkaar aan, een koe gaat midden op de weg staan, een kat springt van dak naar dak, een vlucht vogels strijkt neer en vliegt samen weer op.
 - [ ] **12.11 Een zee die leeft.** *(middel)* Golfjes rollen tot op het strand, boten trekken een spoor en halen netten op, dolfijnen zwemmen een stukje mee. Zelfde vlakke kleuren, geen verlopen.
 
@@ -148,9 +149,11 @@ Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algem
 - [x] **12.12 ★ Oude dorpen met eigen huizen.** *(groot)* De eerste 16 minuten bestaat het dorp uit een paar huisvormen die overal terugkomen. Nieuw voor de vroege tijd: rieten hut, langhuis, vakwerkhuis, huis met buitentrap, schuur met ooievaarsnest, smidse met gloeiend vuur.
   *Klaar als:* een schermbeeld van jaar 300 en van jaar 900 duidelijk anders oogt dan nu.
   *Gemaakt:* zestien nieuwe vormen in `cottages.js`: vijf voor de eerste eeuw, vijf voor de oudheid en zes voor de middeleeuwen. Buren krijgen niet dezelfde.
-- [ ] **12.13 ★ Elk eiland een eigen gezicht.** *(groot)* Het karakter van een eiland (zeevaarders, tuiniers, uitvinders of bouwers) verandert nu vooral de cijfers. Voortaan zie je het ook: het zeevarende eiland heeft witte huisjes, netten en scheve steigers, het tuineiland boomgaarden en bloemendaken, het uitvinderseiland rare molens en buizen, het bouwerseiland torens en steigers.
+- [x] **12.13 ★ Elk eiland een eigen gezicht.** *(groot)* Het karakter van een eiland (zeevaarders, tuiniers, uitvinders of bouwers) verandert nu vooral de cijfers. Voortaan zie je het ook: het zeevarende eiland heeft witte huisjes, netten en scheve steigers, het tuineiland boomgaarden en bloemendaken, het uitvinderseiland rare molens en buizen, het bouwerseiland torens en steigers.
   *Klaar als:* je bij vier eilanden naast elkaar in een oogopslag ziet dat ze verschillen.
-- [ ] **12.14 Elke tijd komt met een klein feest binnen.** *(middel)* Bij een nieuw tijdperk trekt de verandering als een golf over het eiland: lantaarns springen aan, daken wisselen, de eerste trein toetert. Nu zie je vooral een titel.
+  *Gemaakt:* `flair.js`: zeevaarders krijgen scheve steigers, netten en omgekeerde boten, tuiniers fruitbomen, tulpen en rozenbogen, uitvinders rare molens, buizen en telescopen, bouwers kranen, steigers en stapels. De kleuren van de huizen passen erbij.
+- [x] **12.14 Elke tijd komt met een klein feest binnen.** *(middel)* Bij een nieuw tijdperk trekt de verandering als een golf over het eiland: lantaarns springen aan, daken wisselen, de eerste trein toetert. Nu zie je vooral een titel.
+  *Gemaakt:* `risings.js`: een lichtgolf loopt over het eiland, huizen springen even op, uit de daken komt iets van de nieuwe tijd en het eerste voertuig rijdt over de langste weg. De trein fluit, de auto toetert.
 
 ### Voorgestelde volgorde
 
