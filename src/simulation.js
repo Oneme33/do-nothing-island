@@ -11,6 +11,7 @@ import {planDelight,reserveDelightGrounds,DELIGHT_LABELS,DELIGHT_OPENINGS} from 
 import {advanceMonuments,buildCastle,claimMonumentSpace} from './monuments.js';
 import {advanceWeather} from './weather.js';
 import {advanceCommissions,COMMISSIONS} from './commissions.js';
+import {advanceWhispers,ensureWhispers} from './whispers.js';
 import {advanceVisitors} from './visitors.js';
 import {advanceIslets} from './islets.js';
 import {advanceFamous,advanceDigs} from './famous.js';
@@ -432,7 +433,7 @@ export class Civilization {
     // Delights do not wait for a housing lull: they claim a fitting free plot when their time comes.
     if(this.year%9===4&&!this.storm)planDelight(this);
     if(this.year>=200&&this.year%10===7)reserveDelightGrounds(this);
-    advanceMonuments(this);advanceWeather(this);advanceCommissions(this);
+    advanceMonuments(this);advanceWeather(this);advanceCommissions(this);advanceWhispers(this);
     advanceVisitors(this);advanceIslets(this);advanceFamous(this);advanceDigs(this);advanceCenturies(this);advanceMedieval(this);advanceHazards(this);
     if(this.pendingHit){registerHit(this,this.pendingHit.mode,this.tile(this.pendingHit.x,this.pendingHit.y));this.pendingHit=null;}
     if(this.year>=1955&&this.year%10===3)this.placeAirfield();
@@ -969,6 +970,7 @@ export class Civilization {
     if(mode==='nudge'&&t?.rift&&t.kind==='water'&&!t.building){t.building='bridge';t.builtYear=this.year;this.wood=Math.max(0,this.wood-12);this.rebuildRoads();return finish('nudge','Een brug over de kloof','De bouwers verbinden de twee kanten. De breuklijn blijft zichtbaar onder de brug.',12);}
     if(mode==='rain' || mode==='nudge' && (!t||t.kind==='water')){
       const quenched=extinguish(this,spot);
+      if(quenched)ensureWhispers(this).quenched=true;
       rainOnOldTree(this,spot);
       for(const tile of this.land.filter(t=>Math.hypot(t.x-spot.x,t.y-spot.y)<=3))tile.wetUntil=this.year+12;
       const amount=Math.min(4000-this.food,18+this.farms.length*3);

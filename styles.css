@@ -138,8 +138,6 @@ canvas[data-mode=help]{cursor:help}.wish-actions{display:flex;gap:18px;align-ite
 
 .commission-box{background:#f1efe0;border:1px solid #d9d2b8;border-radius:8px;padding:12px 14px;margin:12px 0;text-align:left}
 .commission-box h3{margin:0 0 4px;font-size:13px}
-.commission-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.commission-choices button{font-size:11px;padding:7px 11px;border-radius:16px;border:1px solid #cdd8b4;background:#e2ead0;color:#3f5536;cursor:pointer}
 
 /* Status lines on the island get a soft backing so they stay readable over busy streets. */
 .civic-overview span,.island-heading,.weather{background:rgba(250,248,238,.78);padding:2px 7px;border-radius:10px;width:fit-content;margin-left:auto}
@@ -312,7 +310,7 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 .ending-maps{position:relative;display:block!important}.ending-maps figure:last-child{max-width:420px;margin:0 auto}.ending-maps figure:last-child svg{max-height:none!important;aspect-ratio:1;border-radius:10px;box-shadow:0 6px 22px #2f3d2b22}
 .ending-maps figure:first-child{position:absolute;left:8px;top:8px;width:110px;z-index:2;background:#fbf8ee;padding:5px;border-radius:8px;box-shadow:0 3px 10px #2f3d2b22}.ending-maps figure:first-child svg{max-height:none!important}
 .ending-maps figcaption{text-align:center}.ending-maps svg{stroke:none}.ending-dialog .primary-button{text-align:center}
-.commission-auto{margin:6px 0 10px}.commission-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.commission-list:empty{display:none}.commission-list li{font-size:11px;line-height:1.5;padding:4px 10px;border-radius:14px;background:#fbf8ee;border:1px solid #ddd6bd;color:#5b5f45}.commission-choices button small{display:block;font-size:10px;color:#6b7a58;margin-top:2px}.commission-choices button{text-align:left;border-radius:10px!important}
+.commission-auto{margin:6px 0 10px}.commission-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.commission-list:empty{display:none}.commission-list li{font-size:11px;line-height:1.5;padding:4px 10px;border-radius:14px;background:#fbf8ee;border:1px solid #ddd6bd;color:#5b5f45}.commission-choices button{text-align:left;border-radius:10px!important}
 
 .version-line{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#8a846e;}
 .version-line strong{font-weight:600;color:#6f7a5d;}
@@ -406,3 +404,33 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 .film-dialog canvas{display:block;width:100%;height:auto;border-radius:6px;background:#cbdedb}
 .film-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .film-actions button:disabled{opacity:.5;cursor:default}
+/* A present to choose: beside the island on a wide screen, one line on a phone until you tap it. */
+.gift-card{position:absolute;right:18px;bottom:78px;z-index:4;width:262px;padding:12px 14px 10px;text-align:left;color:#34422f;background:rgba(250,249,240,.96);border:1px solid #ddd3b4;border-radius:12px;box-shadow:0 6px 22px rgba(60,80,50,.12);animation:resident-in .5s ease}
+.gift-card[hidden]{display:none}
+.gift-open{display:block;width:100%;padding:0 34px 0 0;text-align:left;cursor:default}
+.gift-open strong{display:block;font-family:var(--serif);font-size:18px;font-weight:400;line-height:1.25}
+.gift-open small{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:#66765a}
+.gift-choices{display:grid;gap:6px;margin:10px 0 4px}
+.gift-choices button,.commission-choices button{text-align:left;font-size:13px;line-height:1.3;padding:8px 11px;border-radius:9px;border:1px solid #cdd8b4;background:#e9efd9;color:#34422f;cursor:pointer}
+.gift-choices button:hover,.commission-choices button:hover{background:#dbe6c4}
+.gift-choices button small,.commission-choices button small{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:#5f6f52}
+.gift-decline{display:block;margin:2px auto 0;padding:7px 12px;font-size:12px;color:#66765a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gift-card .card-close{position:absolute;top:0;right:0;width:44px;height:44px}
+.commission-choices{display:grid;gap:6px;margin-top:8px}
+.commission-choices[hidden]{display:none}
+.island-window:has(.tile-inspector:not([hidden])) .gift-card,.island-window:has(.story-moment:not([hidden])) .gift-card:not(.is-open),.island-window:is(.touring,.photo-mode,.cinema-playing) .gift-card{display:none}
+@media(max-width:700px){
+ .gift-card{left:50%;right:auto;bottom:140px;width:min(340px,calc(100% - 24px));transform:translateX(-50%);animation:none}
+ .gift-card:not(.is-open) :is(.gift-choices,.gift-decline){display:none}
+ .gift-open{cursor:pointer;min-height:44px}
+ .gift-choices button{min-height:44px}.gift-decline{min-height:44px}
+ .island-window:has(.gift-card:not([hidden])) :is(.wish-bubble,.story-chip,.away-summary){display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.gift-card{animation:none}}
+.whisper-dots{margin:0 0 6px;font-size:17px;letter-spacing:5px;color:#8aa06a}
+.whisper-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;text-align:left}
+.whisper-list li{padding:9px 13px;border-radius:9px;background:#f3f1e6;border:1px solid #e1dcc8}
+.whisper-list li[data-done=true]{background:#e6eed6;border-color:#c5d4a9}
+.whisper-list strong{display:block;font-size:13px;font-weight:600;color:#3f5036}
+.whisper-list li[data-done=false] strong{color:#8a8a74;font-weight:500}
+.whisper-list span{display:block;margin-top:2px;font-family:var(--serif);font-size:14px;line-height:1.45;color:#5b6650}

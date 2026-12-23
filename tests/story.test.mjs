@@ -105,9 +105,9 @@ test('the island inspection rewards the middle: helping with everything ends bel
  const quiet=islandScores(watched),all=islandScores(helpful),middle=islandScores(balanced);
  assert.ok(quiet.total>=50&&quiet.total<82,`watching alone: ${quiet.total}`);assert.ok(quiet.values.band>0&&quiet.values.band<20,'wishes they solve themselves count too');
  assert.ok(all.total<78&&all.values.band<quiet.values.band,`helping with everything is too much: ${JSON.stringify(all.values)}`);assert.equal(all.tilt.band,1);assert.equal(all.tilt.balans,1);
- assert.ok(middle.total>=88,`middle ground: ${JSON.stringify(middle.values)}`);assert.ok(middle.total>all.total+15&&middle.total>quiet.total+15);
+ assert.ok(middle.total>=74&&middle.total<96,`middle ground: ${JSON.stringify(middle.values)}`);assert.ok(middle.total>all.total+10&&middle.total>quiet.total+10);
  assert.equal(watched.commissions.available,0);assert.ok(watched.commissions.built.length>=1&&watched.commissions.built.length<=4,'a quiet island gets a few presents too');
- assert.ok(balanced.commissions.built.length>=8&&balanced.commissions.built.length<=12,`${balanced.commissions.built.length} presents`);assert.ok(helpful.commissions.built.length>13&&helpful.commissions.built.length<=16);
+ assert.ok(balanced.commissions.built.length>=6&&balanced.commissions.built.length<=11,`${balanced.commissions.built.length} presents`);assert.ok(helpful.commissions.built.length>13&&helpful.commissions.built.length<=16);
  assert.ok(helpful.hasBuilding('spaceport'),'helping a lot does not end the story before the spaceport');
  assert.equal(scoreInputs(balanced).tests,3);assert.equal(scoreInputs(helpful).unrequested,0,'asked-for help never counts as meddling');
  assert.ok(scoreInputs(helpful).helped>24,'help is counted beyond the short wish history');

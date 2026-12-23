@@ -38,9 +38,10 @@ export function helpWeighed(s){
 function closeWish(s,status){
  const state=ensureWishes(s),wish=state.active;if(!wish)return;
  const weighed=helpWeighed(s),worth=helpWorth(s.year);if(status!=='changed'){weighed.asked+=worth;if(status==='helped')weighed.helped+=worth;}
+ if(status!=='changed'&&state.first===undefined&&!wishTally(s,'helped')&&!wishTally(s,'independent')&&!wishTally(s,'expired'))state.first=status==='helped';
  wish.status=status;wish.closedAt=s.year;wishTally(s,status);state.tally[status]=(state.tally[status]||0)+1;
- if(status==='independent')earnCommission(s,.5);
- if(status==='helped'){earnCommission(s,worth);const lasting=rewardWish(s,wish);if(lasting)wish.thanks=`${wish.thanks||'Het is gelukt.'} ${lasting}`;startParty(s,s.tile(wish.x,wish.y),'Een feestje als dank');}
+ if(status==='independent')earnCommission(s,.7);
+ if(status==='helped'){earnCommission(s,.65+.35*worth);const lasting=rewardWish(s,wish);if(lasting)wish.thanks=`${wish.thanks||'Het is gelukt.'} ${lasting}`;startParty(s,s.tile(wish.x,wish.y),'Een feestje als dank');}
  if(status==='helped'){s.influence.trust=wishClamp(s.influence.trust+3);s.influence.dependence=wishClamp(s.influence.dependence+1.5);}
  // Wishes come about twice as often as before, so each unanswered one weighs half as much.
  if(status==='independent'){s.influence.trust=wishClamp(s.influence.trust+.5);s.influence.dependence=wishClamp(s.influence.dependence-.15);}

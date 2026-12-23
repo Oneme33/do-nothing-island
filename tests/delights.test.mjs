@@ -37,7 +37,7 @@ test('each island builds one castle, on a site of its own',()=>{
  assert.ok(sites.size>=3,'castles stand in different places');
 });
 import {ensureCommissions,placeCommission} from '../src/commissions.js';
-test('whoever likes to choose places the presents by hand',()=>{
+test('whoever likes to point out the spot places the presents by hand',()=>{
  const s=new Civilization(31);while(s.year<300)s.tick();
  const c=ensureCommissions(s);c.byHand=true;c.available=0;c.earned=0;c.points=0;
  for(let i=0;i<2;i++){s.wishes.active={id:`w${i}`,kind:'pumpkin',mode:'rain',speaker:'Mo',text:'?',x:s.farms[0].x,y:s.farms[0].y,issuedAt:s.year,deadline:s.year+30,status:'active',hidden:false,thing:'regen',noun:'de regen'};s.interfere(s.farms[0].x,s.farms[0].y,'rain');s.year+=40;}

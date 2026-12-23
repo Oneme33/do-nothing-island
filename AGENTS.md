@@ -57,5 +57,7 @@
 
 ## Ronde 13 (vanaf 23-12-2026)
 - `balance.js` bepaalt wat genoeg is: `tasteOf(s)` (eigen smaak per eiland), `needsOf(s,cadeaus)` (rust, plezier, kennis, werk) en `helpWorth(jaar)` (vroeg helpen telt zwaarder). De keur in `finale.js` gebruikt alleen die functies. Het spel legt de rekensom bewust niet uit; geef hooguit hints.
-- Cadeaus: regels in `commissions.js`, tekeningen in `gifts.js`. Bewoners kiezen en plaatsen zelf, tenzij `commissions.byHand` aan staat.
+- Cadeaus: regels in `commissions.js`, tekeningen in `gifts.js`. De speler kiest uit `offer.types` (`chooseGift`/`declineGift`), de bewoners zoeken de plek; met `commissions.byHand` wijst de speler die ook aan.
+- Geheimen: `whispers.js`. Een nieuw geheim heeft een `hint` zonder getallen, een `told` voor achteraf en een `done(s)` op opgeslagen gegevens. `live:true` als het pas aan het eind te beoordelen is.
+- Mensen: nooit de tijd in `phase` van `r.person(...)` stoppen, want dat getal kiest huid, haar en broek. Een groep bij een gebeurtenis komt uit `companyOf(s,sinds)`; dansen met `drawDancer`, anders `drawFolk`.
 - Verander je iets aan de keur, speel dan minstens vier eilanden uit met niets, vroeg, laat en alles helpen. Het midden moet winnen; de tabel staat bij 13.8 in `TODO.md`.

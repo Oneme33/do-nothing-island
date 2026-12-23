@@ -19,7 +19,7 @@ import {drawHazards} from './hazards.js';
 import {squareRole} from './square.js';
 import {islandIdentity} from './identity.js';
 import {drawQuiet} from './quiet.js';
-import {drawBottle,drawNeighbour} from './bottle.js';
+import {bottlePoint,drawBottle,drawNeighbour} from './bottle.js';
 import {homeShape,drawHome} from './homes.js';
 import {figureOf,drawFolk,drawLooseHat,paceOf,companyOf} from './people.js';
 import {advanceWind,windAt,TREE_BEND,drawWindyGrass,drawWindyField,drawWashing,drawGusts,hatTour,inSight} from './wind.js';
@@ -273,7 +273,7 @@ export class IslandRenderer {
     drawFestivities(this);drawIdleEvent(this);
     if(!this.quiet)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
-    if(!this.quiet&&!cinemaVisible(this.sim))this.drawLandmarkLabels(now);
+    if(!this.quiet&&!cinemaVisible(this.sim)){this.drawLandmarkLabels(now);const mail=!this.posing&&bottlePoint(this);if(mail)this.landmarkLabel('POST VOOR JOU',this.origin.x+mail.x*this.zoom,this.origin.y+(mail.y-13)*this.zoom-14);}
     drawComicBubbles(this);
     this.drawWishResident();
   }

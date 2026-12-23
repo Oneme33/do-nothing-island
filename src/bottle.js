@@ -56,16 +56,20 @@ export function bottlePoint(r){
  if(!bottleWaiting(r.sim))return null;const t=bottleSpot(r);if(!t)return null;const p=r.p(t.x,t.y),time=r.reduced?0:r.time;
  return{x:p.x+Math.sin(time*.35)*5,y:p.y-3+Math.sin(time*1.4)*1.2,tilt:Math.sin(time*.9)*.22};
 }
-export function pickBottle(r,sx,sy,reach=20){const p=bottlePoint(r);return !!p&&Math.hypot(r.origin.x+p.x*r.zoom-sx,r.origin.y+(p.y-6)*r.zoom-sy)<Math.max(reach,14*r.zoom);}
+// Small on the water, so the card above it can be tapped as well.
+export function pickBottle(r,sx,sy,reach=20){
+ const p=bottlePoint(r);if(!p)return false;const dx=sx-(r.origin.x+p.x*r.zoom),dy=sy-(r.origin.y+(p.y-3)*r.zoom);
+ return Math.hypot(dx,dy)<Math.max(reach,9*r.zoom)||Math.abs(dx)<48&&dy<0&&dy>-14*r.zoom-36;
+}
 export function drawBottle(r){
  const p=bottlePoint(r);if(!p)return;const c=r.ctx,time=r.reduced?0:r.time;
- r.ellipse(p.x,p.y+3,13+Math.sin(time*1.4)*1.5,4,'rgba(255,255,255,.35)');
- c.save();c.translate(p.x,p.y);c.rotate(-.5+p.tilt);c.scale(1.5,1.5);
+ r.ellipse(p.x,p.y+1.2,5+Math.sin(time*1.4)*.6,1.7,'rgba(255,255,255,.4)');
+ c.save();c.translate(p.x,p.y);c.rotate(-.5+p.tilt);c.scale(.8,.8);
  r.poly([[-3,2],[3,2],[3,-6],[1.4,-9],[1.4,-12],[-1.4,-12],[-1.4,-9],[-3,-6]],'#8fbda2dd','#5f8f77',.6);
  r.poly([[-1.9,1],[1.6,1],[1.6,-5],[-1.9,-5]],'#fbf6e2');r.line([[-1.2,-3.6],[1,-3.6]],'#a99b74',.5);r.line([[-1.2,-2],[.6,-2]],'#a99b74',.5);r.line([[-2.2,-5.4],[-2.2,.6]],'#e4f3e8',.7);
  r.poly([[-1.5,-12],[1.5,-12],[1.2,-14.2],[-1.2,-14.2]],'#b58b58');c.restore();
  // A glint now and then, so it catches the eye without shouting.
- const shine=r.reduced?.6:Math.max(0,Math.sin(time*1.1)-.72)/.28;if(shine>0){c.globalAlpha=shine;const x=p.x+7,y=p.y-17;r.poly([[x,y-5],[x+1.1,y-1.1],[x+5,y],[x+1.1,y+1.1],[x,y+5],[x-1.1,y+1.1],[x-5,y],[x-1.1,y-1.1]],'#fffdf0');c.globalAlpha=1;}
+ const shine=r.reduced?.6:Math.max(0,Math.sin(time*1.1)-.72)/.28;if(shine>0){c.globalAlpha=shine;const x=p.x+2.6,y=p.y-6;r.poly([[x,y-2.6],[x+.6,y-.6],[x+2.6,y],[x+.6,y+.6],[x,y+2.6],[x-.6,y+.6],[x-2.6,y],[x-.6,y-.6]],'#fffdf0');c.globalAlpha=1;}
 }
 const FAR={width:132};
 // In the open water up on the left: beside the top of the coast, and on a phone close enough to stay in the picture.

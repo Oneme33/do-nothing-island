@@ -37,6 +37,7 @@ Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard
 
 - [x] **13.6 ★ Cadeaus komen vanzelf.** *(klein)* De bewoners kiezen zelf wat het eiland mist en zetten het op een mooie plek. Je ziet het pakje zweven en krijgt één regel tekst; het boek springt niet meer open. Zelf kiezen blijft mogelijk, met een vinkje in het boek. Ook wensen die ze zelf oplossen tellen mee, dus wie niets doet krijgt ook cadeaus, alleen minder. Hooguit zes per eiland, nooit twee dezelfde.
   *Gemaakt, na feedback van Coen:* niet zes maar ongeveer tien is het beste aantal (9, 10 of 11, per eiland anders); er kunnen er zestien komen en dat is te veel. Dezelfde komt pas terug als alle twaalf soorten er staan.
+  *Bijgesteld:* de speler kiest uit drie ideeën (of zegt “nee, dank je”), de bewoners zoeken de plek. Wie zestig jaar niet kiest, laat het aan hen over. Zelf de plek aanwijzen kan met een vinkje in het boek.
   *Klaar als:* een onaangeraakt eiland aan het eind twee of drie cadeaus heeft en je nergens op hoeft te klikken.
 - [x] **13.7 ★ Acht nieuwe cadeaus.** *(groot)* Elk cadeau is goed voor één ding, kost een beetje van iets anders, en beweegt zichtbaar.
 
@@ -54,20 +55,22 @@ Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard
   De vier van nu krijgen ook een keerzijde: de klokkentoren kost rust, de fontein water, de rozentuin ruimte, en de uitkijktoren trekt drukte.
 - [x] **13.8 ★ Niet te veel, niet te weinig.** *(groot)* Elk gebouw hoort bij een behoefte: rust, plezier, kennis of werk. Hoeveel er nodig is, groeit mee met het aantal bewoners. Precies goed geeft alle punten, te weinig minder, en te veel kost ook: drie pretparken naast een klooster is geen feest. De lijst van 26 dingen blijft als verzameling, maar telt nauwelijks meer voor de keur. Eerst uitrekenen op acht eilanden, dan pas inbouwen.
   *Klaar als:* niets doen 65 tot 80 oplevert, de helft helpen 85 tot 100, en alles volbouwen of alles helpen duidelijk lager uitkomt dan het midden. Bewaarde eindscores van oude eilanden veranderen niet.
-  *Gemaakt, na feedback van Coen:* vroeg helpen telt vier keer zo zwaar als laat, en elk eiland heeft een eigen idee van genoeg. Het spel zegt dat nergens letterlijk; bewoners en het boek geven alleen hints. Gemeten op vier uitgespeelde eilanden:
+  *Gemaakt, na feedback van Coen:* vroeg helpen telt vier keer zo zwaar als laat, en elk eiland heeft een eigen idee van genoeg (7, 8 of 9 cadeaus). Goed samenleven levert hooguit 80 punten op; de laatste 20 zijn geheimen (13.14). Gemeten op uitgespeelde eilanden:
 
   | Speelwijze | Cadeaus | Keur |
   | --- | --- | --- |
-  | Niets doen | 2 of 3 | 57 tot 70 |
-  | 6 keer helpen, meteen in het begin | 7 | 89 tot 95 |
-  | 10 keer helpen, meteen in het begin | 9 of 10 | 93 tot 96 |
-  | 12 keer, verspreid over de hele tijd | 7 of 8 | 93 tot 97 |
-  | 10 keer helpen, pas na jaar 1300 | 4 of 5 | 85 tot 89 |
-  | Alles helpen (50 keer) | 16 | 58 tot 66 |
+  | Niets doen | 3 of 4 | 55 tot 60 |
+  | Af en toe helpen, willekeurige cadeaus | 6 of 7 | 72 tot 80 |
+  | Alles helpen (50 keer) | 16 | 47 tot 63 |
+  | 8 tot 11 keer op het goede moment, passende cadeaus, alle vijf de geheimen | 6 tot 9 | 95 tot 100 |
 
 - [ ] **13.9 Je ziet de balans aan het eiland.** *(middel)* Geen extra meters. Te weinig plezier: mensen zitten verveeld op een muurtje. Te veel: slingers op de grond en iemand met watten in de oren. In het boek staat er één zin per behoefte: “Er is genoeg te doen. Meer hoeft echt niet.”
   *Deels gemaakt:* de zinnen in het boek zijn er; de beelden op het eiland nog niet.
 - [x] **13.10 De ruimtehaven voor iedereen.** *(klein)* Wie veel helpt, haalt nu het einde vóór de ruimtehaven. Het einde wacht daar voortaan op.
+
+- [x] **13.14 ★ Geheimen voor de topscore.** *(middel)* Elk eiland kiest er vijf uit elf: twee keer kijken, twee keer doen en één keer weten wanneer. Vier punten per geheim. In het boek fluistert steeds één bewoner een hint; het eindscherm vertelt wat je vond en wat je miste. Regels in `src/whispers.js`.
+- [x] **13.15 Feestvierders die zichzelf blijven.** *(klein)* Dansers, toeschouwers, betogers, vluchters en de emmerbrigade flikkerden doordat de tijd meetelde in hun uiterlijk. Nu zijn het verschillende mensen met een eigen dans, en het feest blijft staan tijdens het slepen.
+- [x] **13.16 De flessenpost is een fles.** *(klein)* Kleiner dan een mens, met een kaartje “Post voor jou” tot je de brief leest.
 
 ### C. Huizen
 

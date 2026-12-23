@@ -158,8 +158,6 @@ canvas[data-mode=help]{cursor:help}.wish-actions{display:flex;gap:18px;align-ite
 
 .commission-box{background:#f1efe0;border:1px solid #d9d2b8;border-radius:8px;padding:12px 14px;margin:12px 0;text-align:left}
 .commission-box h3{margin:0 0 4px;font-size:13px}
-.commission-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.commission-choices button{font-size:11px;padding:7px 11px;border-radius:16px;border:1px solid #cdd8b4;background:#e2ead0;color:#3f5536;cursor:pointer}
 
 /* Status lines on the island get a soft backing so they stay readable over busy streets. */
 .civic-overview span,.island-heading,.weather{background:rgba(250,248,238,.78);padding:2px 7px;border-radius:10px;width:fit-content;margin-left:auto}
@@ -332,7 +330,7 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 .ending-maps{position:relative;display:block!important}.ending-maps figure:last-child{max-width:420px;margin:0 auto}.ending-maps figure:last-child svg{max-height:none!important;aspect-ratio:1;border-radius:10px;box-shadow:0 6px 22px #2f3d2b22}
 .ending-maps figure:first-child{position:absolute;left:8px;top:8px;width:110px;z-index:2;background:#fbf8ee;padding:5px;border-radius:8px;box-shadow:0 3px 10px #2f3d2b22}.ending-maps figure:first-child svg{max-height:none!important}
 .ending-maps figcaption{text-align:center}.ending-maps svg{stroke:none}.ending-dialog .primary-button{text-align:center}
-.commission-auto{margin:6px 0 10px}.commission-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.commission-list:empty{display:none}.commission-list li{font-size:11px;line-height:1.5;padding:4px 10px;border-radius:14px;background:#fbf8ee;border:1px solid #ddd6bd;color:#5b5f45}.commission-choices button small{display:block;font-size:10px;color:#6b7a58;margin-top:2px}.commission-choices button{text-align:left;border-radius:10px!important}
+.commission-auto{margin:6px 0 10px}.commission-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.commission-list:empty{display:none}.commission-list li{font-size:11px;line-height:1.5;padding:4px 10px;border-radius:14px;background:#fbf8ee;border:1px solid #ddd6bd;color:#5b5f45}.commission-choices button{text-align:left;border-radius:10px!important}
 
 .version-line{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#8a846e;}
 .version-line strong{font-weight:600;color:#6f7a5d;}
@@ -426,6 +424,36 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 .film-dialog canvas{display:block;width:100%;height:auto;border-radius:6px;background:#cbdedb}
 .film-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .film-actions button:disabled{opacity:.5;cursor:default}
+/* A present to choose: beside the island on a wide screen, one line on a phone until you tap it. */
+.gift-card{position:absolute;right:18px;bottom:78px;z-index:4;width:262px;padding:12px 14px 10px;text-align:left;color:#34422f;background:rgba(250,249,240,.96);border:1px solid #ddd3b4;border-radius:12px;box-shadow:0 6px 22px rgba(60,80,50,.12);animation:resident-in .5s ease}
+.gift-card[hidden]{display:none}
+.gift-open{display:block;width:100%;padding:0 34px 0 0;text-align:left;cursor:default}
+.gift-open strong{display:block;font-family:var(--serif);font-size:18px;font-weight:400;line-height:1.25}
+.gift-open small{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:#66765a}
+.gift-choices{display:grid;gap:6px;margin:10px 0 4px}
+.gift-choices button,.commission-choices button{text-align:left;font-size:13px;line-height:1.3;padding:8px 11px;border-radius:9px;border:1px solid #cdd8b4;background:#e9efd9;color:#34422f;cursor:pointer}
+.gift-choices button:hover,.commission-choices button:hover{background:#dbe6c4}
+.gift-choices button small,.commission-choices button small{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:#5f6f52}
+.gift-decline{display:block;margin:2px auto 0;padding:7px 12px;font-size:12px;color:#66765a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gift-card .card-close{position:absolute;top:0;right:0;width:44px;height:44px}
+.commission-choices{display:grid;gap:6px;margin-top:8px}
+.commission-choices[hidden]{display:none}
+.island-window:has(.tile-inspector:not([hidden])) .gift-card,.island-window:has(.story-moment:not([hidden])) .gift-card:not(.is-open),.island-window:is(.touring,.photo-mode,.cinema-playing) .gift-card{display:none}
+@media(max-width:700px){
+ .gift-card{left:50%;right:auto;bottom:140px;width:min(340px,calc(100% - 24px));transform:translateX(-50%);animation:none}
+ .gift-card:not(.is-open) :is(.gift-choices,.gift-decline){display:none}
+ .gift-open{cursor:pointer;min-height:44px}
+ .gift-choices button{min-height:44px}.gift-decline{min-height:44px}
+ .island-window:has(.gift-card:not([hidden])) :is(.wish-bubble,.story-chip,.away-summary){display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.gift-card{animation:none}}
+.whisper-dots{margin:0 0 6px;font-size:17px;letter-spacing:5px;color:#8aa06a}
+.whisper-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;text-align:left}
+.whisper-list li{padding:9px 13px;border-radius:9px;background:#f3f1e6;border:1px solid #e1dcc8}
+.whisper-list li[data-done=true]{background:#e6eed6;border-color:#c5d4a9}
+.whisper-list strong{display:block;font-size:13px;font-weight:600;color:#3f5036}
+.whisper-list li[data-done=false] strong{color:#8a8a74;font-weight:500}
+.whisper-list span{display:block;margin-top:2px;font-family:var(--serif);font-size:14px;line-height:1.45;color:#5b6650}
 </style>
   <script src="/stats/visits.js" defer></script>
 </head>
@@ -470,6 +498,7 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
       <button id="moment-close" class="card-close" aria-label="Verberg verhaalkaart">×</button><div class="moment-actions"><button id="moment-focus">Laat zien ↗</button><button id="moment-continue">Sluiten</button></div>
     </aside>
       <aside id="wish-bubble" class="wish-bubble" hidden><button id="wish-dismiss" class="card-close" aria-label="Verberg dit wenswolkje">×</button><button id="wish-open" aria-haspopup="dialog"><small id="wish-speaker"></small><span id="wish-text"></span></button></aside>
+      <aside id="gift-card" class="gift-card" aria-live="polite" hidden><button id="gift-later" class="card-close" aria-label="Verberg dit kaartje">×</button><button id="gift-open" class="gift-open"><strong>Ze willen iets voor je bouwen</strong><small id="gift-note"></small></button><div id="gift-choices" class="gift-choices"></div><button id="gift-decline" class="gift-decline">Nee, dank je</button></aside>
       <aside id="resident-card" class="resident-card" aria-live="polite" hidden><button id="resident-close" class="card-close" aria-label="Stop met meelopen">×</button><strong id="resident-name"></strong><small id="resident-trade"></small><p id="resident-thought"></p><small id="resident-bond"></small></aside>
       <div class="photo-bar" id="photo-bar" hidden><button id="photo-day">Dag</button><button id="photo-night">Nacht</button><button id="photo-style" title="Kies hoe de kaart eruitziet">Stijl: Ansichtkaart</button><button id="photo-save" class="primary-photo">Bewaar ansichtkaart ↓</button><button id="photo-done">Klaar</button></div><button id="story-chip" class="story-chip" hidden><span aria-hidden="true">♧</span><span id="story-chip-text"></span></button><div class="age-card" id="age-card" role="status" aria-live="polite" hidden><span class="eyebrow" id="age-card-year"></span><strong id="age-card-title"></strong><p id="age-card-line"></p></div><div class="tour-caption" id="tour-caption" role="status" aria-live="polite" hidden><span class="eyebrow" id="tour-year"></span><p id="tour-text"></p><div class="tour-actions"><span id="tour-step"></span><button id="tour-skip">Naar de eindscène →</button></div></div><div class="toast" id="toast" role="status"><span id="toast-text"></span><button id="toast-close" aria-label="Verberg melding">×</button></div>
       <div class="intervention-result" id="intervention-result" role="status" aria-live="polite" hidden><button id="intervention-close" class="card-close" aria-label="Verberg je ingreep">×</button><span class="eyebrow">JOUW INGREEP</span><strong id="intervention-title"></strong><p id="intervention-detail"></p></div>
@@ -501,12 +530,12 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
   <dialog id="cinema-dialog" class="cinema-dialog" aria-labelledby="cinema-title"><button id="cinema-close" class="dialog-close" aria-label="Sluit de eindscène">×</button><span class="eyebrow">HUN GROTE FINALE</span><canvas id="finale-canvas" width="800" height="380" aria-label="Geanimeerde finale van het eiland"></canvas>      <div class="cinema-caption" id="cinema-caption" aria-live="polite" hidden><span class="eyebrow">HET LAATSTE GROTE IDEE</span><strong id="cinema-title"></strong><p id="cinema-line"></p><div><button id="cinema-cheer">Vier mee met de bewoners</button><button id="cinema-skip" hidden>Naar het naschrift →</button></div></div><progress id="cinema-progress" max="100" value="0" aria-label="Voortgang van de eindscène"></progress><button id="cinema-pause" class="secondary-button">Pauze</button><p class="dialog-note">Na de scène zie je de eilandscore en wat zij achterlaten.</p></dialog>
   <dialog id="guide-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN KLEINE HANDLEIDING</span><h2>Welkom bij het nietsdoen.</h2><p>Eén huisje, een kleine akker en zes mensen. De beschaving groeit vanzelf. Jij kiest of je toekijkt of ingrijpt.</p><div class="guide-steps"><div><span>01</span><p><strong>Neem de tijd.</strong> Het eiland begint op 1×. Met de balk op het eiland kies je de snelheid of pauzeer je. Een open eilandboek, handleiding of instellingenvenster zet het leven even stil.<br>Na een halve minuut stilte verdwijnen de knoppen. Beweeg en ze zijn terug. Tik op een bewoner om een eindje mee te lopen.</p></div><div><span>02</span><p><strong>Alles laat sporen achter.</strong> Bouw helpt de bewoners. Regen voedt de akkers. Vuur en bevingen kunnen blijvende veranderingen veroorzaken. Probeer dingen uit en kijk wat de bewoners ermee doen.</p></div><div><span>03</span><p><strong>Help een inwoner.</strong> Zie je een vraagteken op het eiland? Klik erop, lees de wens en kies of je helpt. Een klik op andere gebouwen toont bewoners, bouwjaar en herinneringen. Versleep de kaart of zoom om de rest te zien. Rond 2100 begint het laatste hoofdstuk, met een eigen eindscène en eilandscore.</p></div></div><p class="dialog-note">Spatie: pauze · F: vrij zicht · Scroll of +/−: zoom · Slepen: verkennen<br>Na acht ingrepen tekent de nacht je eerste sterrenbeeld. Je eiland wordt automatisch bewaard.</p><button class="primary-button" data-close>Ik laat ze even hun gang gaan ↗</button></dialog>
 
-  <dialog id="book-dialog" class="book-dialog" aria-label="Het eilandboek"><div class="book-bar"><div class="book-tabs" role="tablist" aria-label="Hoofdstukken van het eilandboek"><button id="book-tab-journal" role="tab" aria-controls="book-journal" aria-selected="true" tabindex="0"><span aria-hidden="true">✳</span> Kroniek</button><button id="book-tab-family" role="tab" aria-controls="book-family" aria-selected="false" tabindex="-1"><span aria-hidden="true">♧</span> Familie</button><button id="book-tab-wishes" role="tab" aria-controls="book-wishes" aria-selected="false" tabindex="-1"><span aria-hidden="true">♡</span> Wensen</button><button id="book-tab-challenges" role="tab" aria-controls="book-challenges" aria-selected="false" tabindex="-1"><span aria-hidden="true">✧</span> Uitdagingen</button><button id="book-tab-museum" role="tab" aria-controls="book-museum" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌂</span> Museum</button><button id="book-tab-album" role="tab" aria-controls="book-album" aria-selected="false" tabindex="-1"><span aria-hidden="true">▣</span> Album</button><button id="book-tab-collection" role="tab" aria-controls="book-collection" aria-selected="false" tabindex="-1"><span aria-hidden="true">▧</span> Verzameling</button></div><button id="book-close" class="dialog-close book-close" aria-label="Sluit het eilandboek">×</button></div><section id="book-journal" class="book-page journal-page" role="tabpanel" aria-labelledby="book-tab-journal"><span class="eyebrow">HET EILANDARCHIEF</span><h2>De kroniek van jouw eiland.</h2><p>Hoofdstukken vol familie, eigen ideeën en jouw ingrepen. Laat zien brengt je naar de plek zoals die er nu bij ligt.</p><div class="chronicle-legend"><span>♧ Familie</span><span>✳ Jouw ingreep</span></div><nav id="journal-chapters" class="journal-chapters" aria-label="Hoofdstukken van de kroniek"></nav><p class="dialog-note">De kroniek bewaart maximaal 350 berichten. Grote momenten en familie krijgen voorrang op dagelijkse nieuwtjes.</p><div id="journal-entries"></div></section><section id="book-family" class="book-page family-page" role="tabpanel" aria-labelledby="book-tab-family" hidden><span class="eyebrow">DE FAMILIE VAN HET EERSTE HUIS</span><h2 id="family-title"></h2><p>Het huis blijft. Iedere generatie geeft de sleutel door.</p><section id="family-current" class="family-current"></section><p id="family-note" class="dialog-note"></p><div class="family-navigation"><button id="family-oldest">Naar de eerste generatie ↑</button><button id="family-latest">Naar de huidige generatie ↓</button><button id="family-find-home">Bekijk hun huis ↗</button></div><ol id="family-generations" class="family-generations" aria-label="Generaties van de eerste familie"></ol></section><section id="book-wishes" class="book-page wishes-page" role="tabpanel" aria-labelledby="book-tab-wishes" hidden><span class="eyebrow">EEN VRAAG VAN HET EILAND</span><h2 id="wishes-title">Wensen van inwoners</h2><p>Je mag helpen of gewoon blijven kijken. Hulp vergroot hun vertrouwen én de verwachting dat je terugkomt. Zonder ingreep zoeken ze hun eigen weg.</p><section id="commission-box" class="commission-box"><h3>Cadeaus van de bewoners</h3><p id="commission-note"></p><ul id="commission-list" class="commission-list"></ul><label class="setting-row commission-auto"><span>De bewoners kiezen zelf wat het wordt en waar het komt</span><input id="commission-auto" type="checkbox" checked></label><div id="commission-choices" class="commission-choices" hidden></div></section><section id="wish-current" class="family-current"></section><div class="wish-actions"><button id="wish-help" class="primary-button" hidden>Help deze inwoner</button><button id="wish-find" class="secondary-button" hidden>Bekijk inwoner ↗</button></div><label class="setting-row"><span>Toon kleine wenswolkjes</span><input id="wish-bubbles" type="checkbox"></label><h3>Eerdere wensen</h3><ol id="wish-history" class="wish-history"></ol></section><section id="book-challenges" class="book-page challenges-page" role="tabpanel" aria-labelledby="book-tab-challenges" hidden><span class="eyebrow">ALLEEN ALS JE ZIN HEBT</span><h2 id="challenges-title">Kleine uitdagingen</h2><p>Dit eiland heeft een paar vrijblijvende ideeën. Er hangt geen beloning of straf aan. Gewoon kijken blijft genoeg.</p><p id="challenge-note" class="dialog-note"></p><ol id="challenge-list" class="challenge-list"></ol><h3>Wat ze er zelf van vinden</h3><div id="keur-now" class="keur-mood"></div><p id="keur-found" class="dialog-note"></p><ul id="keur-now-list" class="keur-list"></ul></section><section id="book-museum" class="book-page museum-page" role="tabpanel" aria-labelledby="book-tab-museum" hidden><span class="eyebrow">EEN TIJDCAPSULE</span><h2>Het eilandmuseum</h2><p id="museum-note"></p><ol id="museum-list" class="challenge-list"></ol></section><section id="book-album" class="book-page album-page" role="tabpanel" aria-labelledby="book-tab-album" hidden><span class="eyebrow">VANZELF GEKIEKT</span><h2>Het fotoalbum</h2><p id="album-note"></p><button id="album-photo" class="album-photo">Maak een ansichtkaart</button> <button id="album-film" class="album-photo">Bekijk je eiland in 20 seconden</button><div id="album-grid" class="album-grid"></div></section><section id="book-collection" class="book-page collection-page" role="tabpanel" aria-labelledby="book-tab-collection" hidden><span class="eyebrow">SPOREN VAN AL JE EILANDEN</span><h2 id="collection-title">De verzameling</h2><p id="collection-progress"></p><p id="collection-storage" class="dialog-note"></p><div id="collection-groups"></div></section></dialog>
+  <dialog id="book-dialog" class="book-dialog" aria-label="Het eilandboek"><div class="book-bar"><div class="book-tabs" role="tablist" aria-label="Hoofdstukken van het eilandboek"><button id="book-tab-journal" role="tab" aria-controls="book-journal" aria-selected="true" tabindex="0"><span aria-hidden="true">✳</span> Kroniek</button><button id="book-tab-family" role="tab" aria-controls="book-family" aria-selected="false" tabindex="-1"><span aria-hidden="true">♧</span> Familie</button><button id="book-tab-wishes" role="tab" aria-controls="book-wishes" aria-selected="false" tabindex="-1"><span aria-hidden="true">♡</span> Wensen</button><button id="book-tab-challenges" role="tab" aria-controls="book-challenges" aria-selected="false" tabindex="-1"><span aria-hidden="true">✧</span> Uitdagingen</button><button id="book-tab-museum" role="tab" aria-controls="book-museum" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌂</span> Museum</button><button id="book-tab-album" role="tab" aria-controls="book-album" aria-selected="false" tabindex="-1"><span aria-hidden="true">▣</span> Album</button><button id="book-tab-collection" role="tab" aria-controls="book-collection" aria-selected="false" tabindex="-1"><span aria-hidden="true">▧</span> Verzameling</button></div><button id="book-close" class="dialog-close book-close" aria-label="Sluit het eilandboek">×</button></div><section id="book-journal" class="book-page journal-page" role="tabpanel" aria-labelledby="book-tab-journal"><span class="eyebrow">HET EILANDARCHIEF</span><h2>De kroniek van jouw eiland.</h2><p>Hoofdstukken vol familie, eigen ideeën en jouw ingrepen. Laat zien brengt je naar de plek zoals die er nu bij ligt.</p><div class="chronicle-legend"><span>♧ Familie</span><span>✳ Jouw ingreep</span></div><nav id="journal-chapters" class="journal-chapters" aria-label="Hoofdstukken van de kroniek"></nav><p class="dialog-note">De kroniek bewaart maximaal 350 berichten. Grote momenten en familie krijgen voorrang op dagelijkse nieuwtjes.</p><div id="journal-entries"></div></section><section id="book-family" class="book-page family-page" role="tabpanel" aria-labelledby="book-tab-family" hidden><span class="eyebrow">DE FAMILIE VAN HET EERSTE HUIS</span><h2 id="family-title"></h2><p>Het huis blijft. Iedere generatie geeft de sleutel door.</p><section id="family-current" class="family-current"></section><p id="family-note" class="dialog-note"></p><div class="family-navigation"><button id="family-oldest">Naar de eerste generatie ↑</button><button id="family-latest">Naar de huidige generatie ↓</button><button id="family-find-home">Bekijk hun huis ↗</button></div><ol id="family-generations" class="family-generations" aria-label="Generaties van de eerste familie"></ol></section><section id="book-wishes" class="book-page wishes-page" role="tabpanel" aria-labelledby="book-tab-wishes" hidden><span class="eyebrow">EEN VRAAG VAN HET EILAND</span><h2 id="wishes-title">Wensen van inwoners</h2><p>Je mag helpen of gewoon blijven kijken. Hulp vergroot hun vertrouwen én de verwachting dat je terugkomt. Zonder ingreep zoeken ze hun eigen weg.</p><section id="commission-box" class="commission-box"><h3>Cadeaus van de bewoners</h3><p id="commission-note"></p><ul id="commission-list" class="commission-list"></ul><label class="setting-row commission-auto"><span>De bewoners zoeken zelf een mooie plek uit</span><input id="commission-auto" type="checkbox" checked></label><div id="commission-choices" class="commission-choices" hidden></div></section><section id="wish-current" class="family-current"></section><div class="wish-actions"><button id="wish-help" class="primary-button" hidden>Help deze inwoner</button><button id="wish-find" class="secondary-button" hidden>Bekijk inwoner ↗</button></div><label class="setting-row"><span>Toon kleine wenswolkjes</span><input id="wish-bubbles" type="checkbox"></label><h3>Eerdere wensen</h3><ol id="wish-history" class="wish-history"></ol></section><section id="book-challenges" class="book-page challenges-page" role="tabpanel" aria-labelledby="book-tab-challenges" hidden><span class="eyebrow">ALLEEN ALS JE ZIN HEBT</span><h2 id="challenges-title">Kleine uitdagingen</h2><p>Dit eiland heeft een paar vrijblijvende ideeën. Er hangt geen beloning of straf aan. Gewoon kijken blijft genoeg.</p><p id="challenge-note" class="dialog-note"></p><ol id="challenge-list" class="challenge-list"></ol><h3>Wat ze er zelf van vinden</h3><div id="keur-now" class="keur-mood"></div><h3>Er wordt gefluisterd</h3><p id="whisper-dots" class="whisper-dots"></p><div class="keur-mood"><p id="whisper-now"></p></div><p id="keur-found" class="dialog-note"></p><ul id="keur-now-list" class="keur-list"></ul></section><section id="book-museum" class="book-page museum-page" role="tabpanel" aria-labelledby="book-tab-museum" hidden><span class="eyebrow">EEN TIJDCAPSULE</span><h2>Het eilandmuseum</h2><p id="museum-note"></p><ol id="museum-list" class="challenge-list"></ol></section><section id="book-album" class="book-page album-page" role="tabpanel" aria-labelledby="book-tab-album" hidden><span class="eyebrow">VANZELF GEKIEKT</span><h2>Het fotoalbum</h2><p id="album-note"></p><button id="album-photo" class="album-photo">Maak een ansichtkaart</button> <button id="album-film" class="album-photo">Bekijk je eiland in 20 seconden</button><div id="album-grid" class="album-grid"></div></section><section id="book-collection" class="book-page collection-page" role="tabpanel" aria-labelledby="book-tab-collection" hidden><span class="eyebrow">SPOREN VAN AL JE EILANDEN</span><h2 id="collection-title">De verzameling</h2><p id="collection-progress"></p><p id="collection-storage" class="dialog-note"></p><div id="collection-groups"></div></section></dialog>
   <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">FLESSENPOST</span><h2 id="letter-title"></h2><div id="letter-body"></div><p class="letter-sign" id="letter-sign"></p><button id="letter-wave" class="letter-wave">Zwaai terug</button></dialog>
   <dialog id="film-dialog" class="film-dialog" aria-label="Je eiland in twintig seconden"><button class="dialog-close" data-close aria-label="Sluiten">×</button><canvas id="film-canvas" width="1280" height="720"></canvas><div class="film-actions"><button id="film-save" class="letter-wave" disabled>Bewaar filmpje ↓</button><button id="film-again" class="letter-wave">Nog een keer</button></div></dialog>
-  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 11:00</span></p></dialog>
+  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 11:08</span></p></dialog>
 
-  <dialog id="ending-dialog" class="ending-dialog"><button id="ending-close" class="dialog-close" aria-label="Sluit het naschrift">×</button><span class="eyebrow">HET EILAND HEEFT EEN VERHAAL</span><div class="ending-symbol">◉</div><h2 id="ending-title">De erfenis van het eiland.</h2><p class="ending-quote" id="ending-quote"></p><p id="ending-description"></p><div class="ending-shortage"><span>WAT ZE ACHTERLATEN</span><strong id="ending-consequence"></strong><p id="ending-detail"></p></div><section class="island-scores" aria-label="De eilandkeur"><span class="eyebrow">DE EILANDKEUR</span><div class="keur-head"><div id="keur-medal" class="keur-medal"><strong id="ending-score"></strong><small>van 100</small></div><div><h3 id="keur-title"></h3><p id="keur-line"></p></div></div><div id="score-breakdown"></div><details class="keur-fold"><summary id="keur-count" class="keur-count"></summary><ul id="keur-list" class="keur-list"></ul></details><details class="keur-fold"><summary class="keur-count">Hoe werkt de keur?</summary><p>De keur kijkt naar zes dingen: balans, band, welzijn, natuur, veerkracht en verzameling. Bijna overal bestaat een te weinig én een te veel. Waar het midden ligt, verschilt per eiland, en niemand vertelt het je.</p><p id="score-recipe" class="dialog-note"></p></details></section><p id="ending-stats"></p><div class="ending-maps"><figure><svg id="ending-before" viewBox="0 0 250 250" role="img" aria-label="Het oorspronkelijke eiland"></svg><figcaption>Het begin</figcaption></figure><figure><svg id="ending-after" viewBox="0 0 250 250" role="img" aria-label="Het uiteindelijke eiland"></svg><figcaption>Het eiland dat zij maakten</figcaption></figure></div><details class="keur-fold ending-more"><summary class="keur-count">Meer over dit eiland</summary><p id="ending-causes"></p><div id="ending-chronicle"></div></details><button id="ending-continue" class="primary-button">Bekijk het uiteindelijke eiland ↗</button><button id="ending-replay" class="secondary-button">Speel de eindscène opnieuw ↻</button><button id="ending-sandbox" class="secondary-button">Speel vrij verder →</button><button id="ending-new" class="secondary-button">Begin een nieuw eiland ↻</button><button id="ending-film" class="secondary-button">Bekijk je eiland in 20 seconden</button><button id="ending-card" class="secondary-button">Bewaar eindkaart ↓</button><button id="ending-link" class="secondary-button">Kopieer link naar dit eiland</button></dialog>
+  <dialog id="ending-dialog" class="ending-dialog"><button id="ending-close" class="dialog-close" aria-label="Sluit het naschrift">×</button><span class="eyebrow">HET EILAND HEEFT EEN VERHAAL</span><div class="ending-symbol">◉</div><h2 id="ending-title">De erfenis van het eiland.</h2><p class="ending-quote" id="ending-quote"></p><p id="ending-description"></p><div class="ending-shortage"><span>WAT ZE ACHTERLATEN</span><strong id="ending-consequence"></strong><p id="ending-detail"></p></div><section class="island-scores" aria-label="De eilandkeur"><span class="eyebrow">DE EILANDKEUR</span><div class="keur-head"><div id="keur-medal" class="keur-medal"><strong id="ending-score"></strong><small>van 100</small></div><div><h3 id="keur-title"></h3><p id="keur-line"></p></div></div><div id="score-breakdown"></div><details class="keur-fold"><summary id="keur-count" class="keur-count"></summary><ul id="keur-list" class="keur-list"></ul></details><details class="keur-fold" open><summary id="whisper-count" class="keur-count"></summary><ul id="whisper-list" class="whisper-list"></ul></details><details class="keur-fold"><summary class="keur-count">Hoe werkt de keur?</summary><p>De keur kijkt naar zeven dingen: balans, band, welzijn, natuur, veerkracht, verzameling en geheimen. Bijna overal bestaat een te weinig én een te veel. Waar het midden ligt, verschilt per eiland, en niemand vertelt het je.</p><p id="score-recipe" class="dialog-note"></p></details></section><p id="ending-stats"></p><div class="ending-maps"><figure><svg id="ending-before" viewBox="0 0 250 250" role="img" aria-label="Het oorspronkelijke eiland"></svg><figcaption>Het begin</figcaption></figure><figure><svg id="ending-after" viewBox="0 0 250 250" role="img" aria-label="Het uiteindelijke eiland"></svg><figcaption>Het eiland dat zij maakten</figcaption></figure></div><details class="keur-fold ending-more"><summary class="keur-count">Meer over dit eiland</summary><p id="ending-causes"></p><div id="ending-chronicle"></div></details><button id="ending-continue" class="primary-button">Bekijk het uiteindelijke eiland ↗</button><button id="ending-replay" class="secondary-button">Speel de eindscène opnieuw ↻</button><button id="ending-sandbox" class="secondary-button">Speel vrij verder →</button><button id="ending-new" class="secondary-button">Begin een nieuw eiland ↻</button><button id="ending-film" class="secondary-button">Bekijk je eiland in 20 seconden</button><button id="ending-card" class="secondary-button">Bewaar eindkaart ↓</button><button id="ending-link" class="secondary-button">Kopieer link naar dit eiland</button></dialog>
   <script>(()=>{
 // Dutch presentation also translates narrative text in older saved islands.
 const dutchText={
@@ -1104,6 +1133,58 @@ function nl(value){if(value==null)return "";return String(value).replace(dutchPa
 
 // Fixed Dutch-to-English game text; prepared locally, no translation service is used while playing.
 const englishCatalog={
+ "De bewoners zoeken zelf een mooie plek uit": "The residents find a nice spot themselves",
+ "Ze willen iets voor je bouwen": "They want to build you something",
+ "Verberg dit kaartje": "Hide this card",
+ "Kies wat het wordt en wijs daarna een plek aan.": "Choose what it will be, then point out a spot.",
+ "Kies jij wat het wordt? De plek zoeken ze zelf uit.": "Will you choose what it will be? They will find the spot themselves.",
+ "Nee, dank je": "No, thank you",
+ "De bewoners willen iets voor je bouwen. Jij mag kiezen wat het wordt.": "The residents want to build something for you. You may choose what it will be.",
+ "Je slaat het cadeau vriendelijk af. De bewoners knikken begripvol en eten de taart dan maar zelf op.": "You kindly decline the present. The residents nod understandingly and eat the cake themselves.",
+ "Je slaat het cadeau vriendelijk af. Ze eten de taart zelf op.": "You kindly decline the present. They eat the cake themselves.",
+ "Ze beginnen aan je {0}. De plek hebben ze zelf uitgekozen.": "They are starting on your {0}. They picked the spot themselves.",
+ "Er wordt gefluisterd": "There are whispers",
+ "{0} van {1} geheimen gevonden": "{0} of {1} secrets found",
+ "Geheimen van dit eiland: {0} van {1}": "Secrets of this island: {0} of {1}",
+ "Niet gevonden": "Not found",
+ "geheimen": "secrets",
+ "Niemand fluistert meer. Je weet alles al.": "Nobody whispers any more. You know everything already.",
+ "Een geheim van het eiland: {0}. {1}": "A secret of the island: {0}. {1}",
+ "Op het tempo van het eiland": "At the island’s own pace",
+ "Je keek bijna altijd op 1×, zoals zij het zelf ook beleefden.": "You nearly always watched at 1×, just as they lived it themselves.",
+ "De klok op het plein loopt het mooist op zijn eigen tempo.": "The clock on the square runs best at its own pace.",
+ "Twee stille gasten": "Two quiet guests",
+ "Je bleef zo lang stil dat er twee schuwe dieren tevoorschijn kwamen.": "You kept still for so long that two shy animals came out.",
+ "Er wonen hier meer gasten dan op de lijst staan. Ze houden niet van klikken.": "More guests live here than the list says. They do not care for clicking.",
+ "Een eindje mee": "Along for a while",
+ "Je liep met iemand mee, zonder haast en zonder reden.": "You walked along with somebody, without hurry and without a reason.",
+ "Iemand zou best een eindje willen lopen. Samen is gezelliger.": "Somebody would not mind a little walk. It is nicer together.",
+ "Voor op de schoorsteen": "For the mantelpiece",
+ "Je maakte een ansichtkaart van het eiland.": "You made a postcard of the island.",
+ "Er hangt een leeg lijstje in het raadhuis. Niemand weet wat erin moet.": "There is an empty frame in the town hall. Nobody knows what belongs in it.",
+ "De oude boom bloeit": "The old tree in bloom",
+ "Drie buien, en de oude boom wist weer hoe het moest.": "Three showers, and the old tree remembered how it was done.",
+ "De oude boom heeft dorst. Eén bui is niet genoeg.": "The old tree is thirsty. One shower is not enough.",
+ "Je blies een bestaand kampvuur aan, en nu vieren ze het elk jaar.": "You stirred up an existing campfire, and now they celebrate it every year.",
+ "Wie een kampvuur aanwakkert, krijgt er misschien een feest voor terug.": "Whoever stirs up a campfire may get a party in return.",
+ "Net op tijd": "Just in time",
+ "Er brandde iets, en jij liet het regenen.": "Something was on fire, and you made it rain.",
+ "Wie “brand” roept, kijkt daarna naar de lucht.": "Whoever shouts “fire” looks at the sky next.",
+ "Alle vijf de vingers": "All five fingers",
+ "Vuur, regen, een duwtje, een beving en een redding: ze kennen je hele hand.": "Fire, rain, a nudge, a quake and a rescue: they know your whole hand.",
+ "Een hand heeft vijf vingers, en ze kunnen allemaal iets anders.": "A hand has five fingers, and each of them can do something else.",
+ "Het allereerste vraagteken": "The very first question mark",
+ "De eerste die iets vroeg, kreeg meteen antwoord.": "The first one who asked something got an answer right away.",
+ "De eerste die iets durft te vragen, vergeet het antwoord nooit.": "The first one who dares to ask never forgets the answer.",
+ "Loslaten": "Letting go",
+ "Je was er toen het nodig was, en de laatste drie eeuwen liet je ze hun gang gaan.": "You were there when they needed you, and for the last three centuries you let them be.",
+ "Ooit redden ze zich zelf. Merk jij wanneer?": "One day they will manage by themselves. Will you notice when?",
+ "Je sloeg een cadeau af. Ze begrepen het, na enig overleg.": "You declined a present. They understood, after some discussion.",
+ "Wie nooit nee zegt, krijgt vanzelf een derde klokkentoren.": "Whoever never says no ends up with a third bell tower.",
+ "Dingen die op geen enkele lijst staan": "Things that are on no list at all",
+ "Er werd veel gefluisterd dat je niet hoorde.": "There was a lot of whispering you did not hear.",
+ "Je hoorde meer dan de meesten.": "You heard more than most.",
+ "Je kent dit eiland beter dan de burgemeester.": "You know this island better than the mayor does.",
  "Er is nog bijna niets. Niemand heeft dus iets te klagen.": "There is hardly anything here yet. So nobody has anything to complain about.",
  "De oudsten vertellen het nog jaren door: toen het dorp klein was, was er iemand.": "The elders keep telling the story for years: when the village was small, somebody was there.",
  "Ze zijn je dankbaar. De ladder stond er wel al.": "They are grateful. The ladder was already out, though.",
@@ -1164,15 +1245,12 @@ const englishCatalog={
  "De buurtmoestuin is klaar. Er is meteen ruzie over de slakken, maar gezellige ruzie.": "The community garden is ready. There is an instant quarrel about the snails, but a friendly one.",
  "De vliegerweide is open. De eerste vlieger zit in de eerste boom.": "The kite field is open. The first kite is in the first tree.",
  "Cadeaus van de bewoners": "Presents from the residents",
- "De bewoners kiezen zelf wat het wordt en waar het komt": "The residents choose what it will be and where it goes",
- "Je mag één cadeau kiezen. Daarna klik je op een vrije plek op het eiland.": "You may choose one present. Then click an open spot on the island.",
- "Je mag {0} cadeaus kiezen. Daarna klik je op een vrije plek op het eiland.": "You may choose {0} presents. Then click an open spot on the island.",
  "Dit bouwden ze tot nu toe voor je:": "This is what they have built for you so far:",
  "Lossen ze samen iets op, of help je een handje, dan bouwen ze af en toe iets voor je. Er staat nog niets. Dat is geen verwijt.": "When they solve something together, or you lend a hand, they sometimes build you something. There is nothing yet. That is not a reproach.",
  "Een cadeau van de bewoners": "A present from the residents",
  "Zes verschillende cadeaus": "Six different presents",
  "De keurmeester legt niet uit hoe er gerekend wordt. Wel zuchtte die een keer: “Alles met mate. Ook het met mate.” En elk eiland denkt daar anders over.": "The inspector does not explain the arithmetic, but did once sigh: “Everything in moderation. Including the moderation.” And every island sees that differently.",
- "De keur kijkt naar zes dingen: balans, band, welzijn, natuur, veerkracht en verzameling. Bijna overal bestaat een te weinig én een te veel. Waar het midden ligt, verschilt per eiland, en niemand vertelt het je.": "The inspection looks at six things: balance, bond, wellbeing, nature, resilience and collection. Nearly everything has a too little and a too much. Where the middle lies differs per island, and nobody will tell you.",
+ "De keur kijkt naar zeven dingen: balans, band, welzijn, natuur, veerkracht, verzameling en geheimen. Bijna overal bestaat een te weinig én een te veel. Waar het midden ligt, verschilt per eiland, en niemand vertelt het je.": "The inspection looks at seven things: balance, bond, wellbeing, nature, resilience, collection and secrets. Nearly everything has a too little and a too much. Where the middle lies differs per island, and nobody will tell you.",
  "Een goed leven, met hier en daar iets te veel of te weinig.": "A good life, with a little too much or too little here and there.",
  "Rust, plezier, kennis en werk die bij het eiland passen, en cadeaus die nog een cadeau zijn": "Quiet, fun, knowledge and work that suit the island, and presents that still feel like presents",
  "De verhoudingen zijn zoek.": "The proportions got lost.",
@@ -1357,8 +1435,6 @@ const englishCatalog={
  "De beving maakt een lawine los. Sneeuw en stenen rollen de berg af en raken de huizen aan de voet.": "The earthquake causes a landslide. Snow and stones roll down the mountain and hit the houses at the foot.",
  "De beving wekt de vulkaan. As daalt neer op het land; de boeren kijken minder boos dan verwacht.": "The earthquake wakes up the volcano. Ash falls on the land; the farmers look less angry than expected.",
  "De bewoners bouwen je {0} op een mooie plek. Kijk maar waar het cadeautje zweeft.": "The inhabitants build your {0} in a beautiful place. Look where the gift is floating.",
- "De bewoners willen iets voor je bouwen, als dank voor alle hulp. Kies meteen wat het wordt en waar het komt.": "The residents want to build something for you, to thank you for all your help. Choose what it will be and where it goes.",
- "De bewoners willen iets voor je bouwen. Kies wat het wordt en klik daarna op een plek.": "The residents want to build something for you. Choose what it will be, then click a spot.",
  "De bibliotheek is open.": "The library is open.",
  "De bibliotheek is zo stoffig dat de boeken niezen. Een frisse bui erover?": "The library is so dusty that the books sneeze. A fresh breeze over it?",
  "De bibliotheek moet nog gebouwd worden.": "The library must still be built.",
@@ -2723,7 +2799,8 @@ const englishCatalog={
  "Bij helder weer kunnen jullie ons zien liggen. Wij zwaaien op zondag.": "On a clear day you can see us from there. We wave on Sundays.",
  "Er spoelt een fles aan met een brief van {0} van {1}. Niemand wist dat daar iemand woonde.": "A bottle washes ashore with a letter from {0} of {1}. Nobody knew anyone lived there.",
  "Je zwaait. Op {0} knippert iemand met een lamp.": "You wave. On {0} someone blinks a lamp.",
- "Er drijft een fles langs de kust. Er zit een brief in.": "A bottle is drifting along the coast. There is a letter inside.",
+ "Er spoelt een fles aan met post van je vorige eiland. Tik erop om de brief te lezen.": "A bottle washes ashore with mail from your previous island. Tap it to read the letter.",
+ "POST VOOR JOU": "MAIL FOR YOU",
  "Post van het vorige eiland": "Mail from the previous island",
  "Een fles met een brief van een eiland dat je al kende. Bij helder weer ligt het aan de horizon.": "A bottle with a letter from an island you already knew. On a clear day it lies on the horizon.",
  "Wie ooit ergens anders keek, krijgt soms nog post.": "Those who once watched elsewhere sometimes still get mail.",
@@ -3136,9 +3213,10 @@ function helpWeighed(s){
 function closeWish(s,status){
  const state=ensureWishes(s),wish=state.active;if(!wish)return;
  const weighed=helpWeighed(s),worth=helpWorth(s.year);if(status!=='changed'){weighed.asked+=worth;if(status==='helped')weighed.helped+=worth;}
+ if(status!=='changed'&&state.first===undefined&&!wishTally(s,'helped')&&!wishTally(s,'independent')&&!wishTally(s,'expired'))state.first=status==='helped';
  wish.status=status;wish.closedAt=s.year;wishTally(s,status);state.tally[status]=(state.tally[status]||0)+1;
- if(status==='independent')earnCommission(s,.5);
- if(status==='helped'){earnCommission(s,worth);const lasting=rewardWish(s,wish);if(lasting)wish.thanks=`${wish.thanks||'Het is gelukt.'} ${lasting}`;startParty(s,s.tile(wish.x,wish.y),'Een feestje als dank');}
+ if(status==='independent')earnCommission(s,.7);
+ if(status==='helped'){earnCommission(s,.65+.35*worth);const lasting=rewardWish(s,wish);if(lasting)wish.thanks=`${wish.thanks||'Het is gelukt.'} ${lasting}`;startParty(s,s.tile(wish.x,wish.y),'Een feestje als dank');}
  if(status==='helped'){s.influence.trust=wishClamp(s.influence.trust+3);s.influence.dependence=wishClamp(s.influence.dependence+1.5);}
  // Wishes come about twice as often as before, so each unanswered one weighs half as much.
  if(status==='independent'){s.influence.trust=wishClamp(s.influence.trust+.5);s.influence.dependence=wishClamp(s.influence.dependence-.15);}
@@ -3343,7 +3421,7 @@ const LEANINGS={
 function tasteOf(s){
  const lean=LEANINGS[s.character]||{help:.4,rust:1,plezier:1,kennis:1,werk:1},own=k=>tasteHash(s.seed,k)-.5,needs={};
  NEEDS.forEach((need,i)=>{needs[need]=lean[need]*(1+own(i+3)*.16);});
- return{help:lean.help+own(1)*.06,gifts:9+Math.floor(tasteHash(s.seed,2)*3),needs};
+ return{help:lean.help+own(1)*.06,gifts:7+Math.floor(tasteHash(s.seed,2)*3),needs};
 }
 // What each kind of place gives. The gifts bring their own list, with something taken away as well.
 const GIVES={
@@ -3364,9 +3442,40 @@ function needsOf(s,gifts={}){
  return Object.fromEntries(NEEDS.map(need=>{const wanted=ASKED[need][0]*Math.pow(crowd,ASKED[need][1])*taste[need];return[need,{have:have[need],wanted,ratio:Math.max(0,have[need])/wanted}];}));
 }
 
+// What makes an island truly perfect is not on any list. Every island keeps five secrets out of eleven: two that ask you
+// to look, two that ask you to do something, and one about knowing when. The residents only whisper about them.
+const SECRET_WORTH=4;
+const WHISPERS=[
+ {id:'patience',kind:'look',title:'Op het tempo van het eiland',told:'Je keek bijna altijd op 1×, zoals zij het zelf ook beleefden.',hint:'De klok op het plein loopt het mooist op zijn eigen tempo.',live:true,done:s=>(s.watch?.total||0)>=600&&s.watch.slow/s.watch.total>=.75},
+ {id:'guests',kind:'look',title:'Twee stille gasten',told:'Je bleef zo lang stil dat er twee schuwe dieren tevoorschijn kwamen.',hint:'Er wonen hier meer gasten dan op de lijst staan. Ze houden niet van klikken.',done:s=>Object.keys(s.collectionRecords||{}).filter(id=>id.startsWith('quiet:')).length>=2},
+ {id:'company',kind:'look',title:'Een eindje mee',told:'Je liep met iemand mee, zonder haast en zonder reden.',hint:'Iemand zou best een eindje willen lopen. Samen is gezelliger.',done:s=>(s.whispers?.walked||0)>=40},
+ {id:'portrait',kind:'look',title:'Voor op de schoorsteen',told:'Je maakte een ansichtkaart van het eiland.',hint:'Er hangt een leeg lijstje in het raadhuis. Niemand weet wat erin moet.',done:s=>!!s.whispers?.portrait},
+ {id:'blossom',kind:'do',title:'De oude boom bloeit',told:'Drie buien, en de oude boom wist weer hoe het moest.',hint:'De oude boom heeft dorst. Eén bui is niet genoeg.',done:s=>!!s.discoveries?.includes('old-tree-bloom')},
+ {id:'lights',kind:'do',title:'Het jaarlijkse lichtfeest',told:'Je blies een bestaand kampvuur aan, en nu vieren ze het elk jaar.',hint:'Wie een kampvuur aanwakkert, krijgt er misschien een feest voor terug.',done:s=>!!s.discoveries?.includes('fire-tradition')},
+ {id:'rescue',kind:'do',title:'Net op tijd',told:'Er brandde iets, en jij liet het regenen.',hint:'Wie “brand” roept, kijkt daarna naar de lucht.',done:s=>(s.influence?.rescues||0)>0||!!s.whispers?.quenched},
+ {id:'hands',kind:'do',title:'Alle vijf de vingers',told:'Vuur, regen, een duwtje, een beving en een redding: ze kennen je hele hand.',hint:'Een hand heeft vijf vingers, en ze kunnen allemaal iets anders.',done:s=>['fire','rain','nudge','rumble'].every(kind=>(s.influence?.[kind]||0)>0)&&((s.influence?.rescues||0)>0||!!s.whispers?.quenched)},
+ {id:'first',kind:'when',title:'Het allereerste vraagteken',told:'De eerste die iets vroeg, kreeg meteen antwoord.',hint:'De eerste die iets durft te vragen, vergeet het antwoord nooit.',done:s=>s.wishes?.first??(wishTally(s,'helped')>=3)},
+ {id:'letgo',kind:'when',title:'Loslaten',told:'Je was er toen het nodig was, en de laatste drie eeuwen liet je ze hun gang gaan.',hint:'Ooit redden ze zich zelf. Merk jij wanneer?',live:true,done:s=>wishTally(s,'helped')>=5&&s.year-(s.interventionLedger?.at(-1)?.year||0)>=300},
+ {id:'modest',kind:'when',title:'Nee, dank je',told:'Je sloeg een cadeau af. Ze begrepen het, na enig overleg.',hint:'Wie nooit nee zegt, krijgt vanzelf een derde klokkentoren.',done:s=>(s.commissions?.declined||0)>0}
+];
+const whisperHash=(seed,k)=>{let h=Math.imul((seed>>>0)^Math.imul(k+31,0x9e3779b1),0x85ebca6b);h=Math.imul(h^h>>>13,0xc2b2ae35);return((h^h>>>16)>>>0)/4294967296;};
+function whispersOf(s){
+ const pick=(kind,n,salt)=>WHISPERS.filter(w=>w.kind===kind).map((w,i)=>({w,rank:whisperHash(s.seed,salt+i)})).sort((a,b)=>a.rank-b.rank).slice(0,n).map(p=>p.w);
+ return[...pick('look',2,0),...pick('do',2,10),...pick('when',1,20)];
+}
+function ensureWhispers(s){return s.whispers??={found:{},walked:0};}
+// Once found, a secret stays found. Two of them can only be judged at the very end.
+function whisperStates(s){const found=s.whispers?.found||{};return whispersOf(s).map(w=>({...w,found:w.live?!!w.done(s):!!found[w.id]||!!w.done(s)}));}
+function advanceWhispers(s){
+ if(s.ending)return;const state=ensureWhispers(s);
+ for(const w of whispersOf(s))if(!w.live&&!state.found[w.id]&&w.done(s)){state.found[w.id]=s.year;s.log(`Een geheim van het eiland: ${w.title}. ${w.told}`,'delight');}
+}
+// One whisper at a time, and somebody else's turn every century or so.
+function whisperNow(s){const open=whisperStates(s).filter(w=>!w.found);return open.length?open[Math.floor(s.year/110)%open.length].hint:'Niemand fluistert meer. Je weet alles al.';}
+
 const score100=n=>Math.round(Math.max(0,Math.min(100,n)));
 const scoreCap=v=>Math.min(1,Math.max(0,v));
-// The island inspection ('de eilandkeur'): six parts, 100 points. Nearly everything has a middle: too little help
+// The island inspection ('de eilandkeur'): seven parts, 100 points. Living well together is worth 80; the last 20 are secrets. Nearly everything has a middle: too little help
 // costs, too much help costs more, and a town can have one bandstand too many. Where the middle lies differs per island.
 const has=(s,type)=>s.land.some(t=>t.building===type);
 const ISLAND_CHECKLIST=[
@@ -3405,7 +3514,7 @@ function scoreInputs(s){
   tests:ledger.filter(e=>!e.asked&&(e.type==='fire'||e.type==='rumble')).length,
   hungry:s.hungryYears||0,lost:s.lostBuildings||0,rescued:s.rescuedFires||0,rebuilt:s.rebuiltFires||0,abandoned:s.storyStats?.abandoned||0,ruins:s.land.filter(t=>t.building==='ruins').length,green:greenShare(s)};
 }
-const SCORE_MAX={balans:30,band:20,welzijn:15,natuur:15,veerkracht:15,verzameling:5};
+const SCORE_MAX={balans:25,band:20,welzijn:10,natuur:12,veerkracht:8,verzameling:5,geheimen:20};
 const SCORE_RECIPE='De keurmeester legt niet uit hoe er gerekend wordt. Wel zuchtte die een keer: “Alles met mate. Ook het met mate.” En elk eiland denkt daar anders over.';
 const SCORE_LEVELS=[
  {min:100,id:'perfect',title:'Het Perfecte Eiland',line:'Alles erop en eraan, en iedereen tevreden. Dit eiland wordt in verre landen op ansichtkaarten gezet.',color:'#c98fb0'},
@@ -3420,17 +3529,17 @@ function islandScores(s){
  const done=checklist.filter(i=>i.done).length,taste=tasteOf(s),tilt={};
  // Balance: four needs that grow along with the town, and a number of presents that still feels like presents.
  const needs=needsOf(s,COMMISSIONS),presents=s.commissions?.built?.length||0;
- const fits=NEEDS.reduce((sum,need)=>sum+justRight(needs[need].ratio,1,.12,.8,.55),0)/NEEDS.length;
+ const fits=NEEDS.reduce((sum,need)=>sum+justRight(needs[need].ratio,1,.15,.8,.55),0)/NEEDS.length;
  const modest=presents<taste.gifts?.15+.85*justRight(presents,taste.gifts,1,taste.gifts-1,1):justRight(presents,taste.gifts,1,1,6);
- const balance=17*fits+13*modest,over=NEEDS.filter(need=>needs[need].ratio>1.12).length-NEEDS.filter(need=>needs[need].ratio<.88).length;
+ const balance=14*fits+11*modest,over=NEEDS.filter(need=>needs[need].ratio>1.12).length-NEEDS.filter(need=>needs[need].ratio<.88).length;
  tilt.balans=presents>taste.gifts+1?1:presents<taste.gifts-1?-1:Math.sign(over);
  const collected=5*done/checklist.length;
  // Wellbeing is mostly about hard times: years with too little food weigh heaviest.
- const wellbeing=15*(.3*scoreCap(s.prosperity/62)+.2*scoreCap(s.freshwater/75)+.5*scoreCap(1-k.hungry/18)-.1*scoreCap((s.unrest||0)/50));
- const nature=15*(.5*scoreCap((s.environment-55)/30)+.25*scoreCap((100-s.pollution)/72)+.25*scoreCap(k.green/.12));
- // Recovering well is ten points; being put to the test by you a few times is five more, too often costs them again.
- const recovery=10*scoreCap(1-Math.max(0,k.lost-k.rebuilt*.75-4)*.03-Math.min(.3,k.abandoned*.012)-(k.ruins?.15:0));
- const trial=k.tests<1?0:k.tests<=6?5:Math.max(-5,5-(k.tests-6)*1.2);
+ const wellbeing=10*(.3*scoreCap(s.prosperity/62)+.2*scoreCap(s.freshwater/75)+.5*scoreCap(1-k.hungry/18)-.1*scoreCap((s.unrest||0)/50));
+ const nature=12*(.5*scoreCap((s.environment-55)/25)+.25*scoreCap((100-s.pollution)/66)+.25*scoreCap(k.green/.1));
+ // Recovering well is five points; being put to the test by you a few times is three more, too often costs them again.
+ const recovery=5*scoreCap(1-Math.max(0,k.lost-k.rebuilt*.75-4)*.03-Math.min(.3,k.abandoned*.012)-(k.ruins?.15:0));
+ const trial=k.tests<1?0:k.tests<=6?3:Math.max(-4,3-(k.tests-6)*.8);
  const resilience=Math.max(0,recovery+trial);tilt.veerkracht=k.tests>6?1:-1;
  // The bond: enough wishes come right, and the residents still know how to tie their own shoelaces.
  // Help is weighed by when it came: early on it means the world, later they had the ladder out already.
@@ -3438,12 +3547,11 @@ function islandScores(s){
  const together=share<taste.help?.5+.5*justRight(share,taste.help,.04,taste.help-.04,1)**2:justRight(share,taste.help,.07,1,.42);
  const excess=Math.max(0,k.unrequested-Math.max(12,k.tests));
  const bond=Math.max(0,20*(.7*together+.3*solved)-Math.min(12,excess));tilt.band=excess>0||share>taste.help?1:-1;
- // A small reward for patience: mostly watching at the slowest speed.
- const watch=s.watch||{total:0,slow:0},patience=watch.total>=600&&watch.slow/watch.total>=.75?3:0;
- const values={balans:Math.round(balance),band:Math.round(bond),welzijn:Math.round(wellbeing),natuur:Math.round(nature),veerkracht:Math.round(resilience),verzameling:Math.round(collected)};
- const total=score100(balance+bond+wellbeing+nature+resilience+collected+patience);
+ const secrets=whisperStates(s).map(({id,title,told,hint,found})=>({id,title,told,hint,found})),whispered=SECRET_WORTH*secrets.filter(w=>w.found).length;
+ const values={balans:Math.round(balance),band:Math.round(bond),welzijn:Math.round(wellbeing),natuur:Math.round(nature),veerkracht:Math.round(resilience),verzameling:Math.round(collected),geheimen:whispered};
+ const total=score100(balance+bond+wellbeing+nature+resilience+collected+whispered);
  const level=scoreLevel(total);
- return {values,maxes:SCORE_MAX,tilt,max:20,total,patience,level:{id:level.id,title:level.title,line:level.line,color:level.color},checklist,done,items:checklist.length};
+ return {values,maxes:SCORE_MAX,tilt,max:20,total,secrets,level:{id:level.id,title:level.title,line:level.line,color:level.color},checklist,done,items:checklist.length};
 }
 // While the island lives there are no numbers, only what people say about it. At most two complaints at a time.
 const MUMBLES={
@@ -3468,6 +3576,7 @@ const SCORE_MEANING={
  welzijn:['Genoeg eten in alle jaren, welvaart en schoon water',['Het was vaak krap of onrustig.','De meeste mensen kwamen goed rond.','Iedereen had het goed.']],
  natuur:['Schone lucht, een levend landschap en genoeg groen tussen de huizen',['Er bleef weinig natuur over.','Een redelijk groen eiland.','Een levend, schoon en groen eiland.']],
  veerkracht:['Hoe ze opstaan na een tegenslag',['Rampen lieten diepe sporen na, of ze werden nooit echt op de proef gesteld.','Ze herstelden op eigen tempo.','Beproefd en sterker opgestaan.']],
+ geheimen:['Dingen die op geen enkele lijst staan',['Er werd veel gefluisterd dat je niet hoorde.','Je hoorde meer dan de meesten.','Je kent dit eiland beter dan de burgemeester.']],
  band:['Er zijn als het nodig is, en wegkijken als het niet nodig is',['Jullie vonden het midden niet.','Een fijne band, met hier en daar een misverstand.','Samen kwamen jullie overal uit.'],'Ze zijn het zelf een beetje verleerd.','Ze hadden je wel wat vaker willen zien.']
 };
 // `tilt` tells on which side it went wrong: too much (1) or too little (-1). Which way, but never how far.
@@ -4349,16 +4458,20 @@ function bottlePoint(r){
  if(!bottleWaiting(r.sim))return null;const t=bottleSpot(r);if(!t)return null;const p=r.p(t.x,t.y),time=r.reduced?0:r.time;
  return{x:p.x+Math.sin(time*.35)*5,y:p.y-3+Math.sin(time*1.4)*1.2,tilt:Math.sin(time*.9)*.22};
 }
-function pickBottle(r,sx,sy,reach=20){const p=bottlePoint(r);return !!p&&Math.hypot(r.origin.x+p.x*r.zoom-sx,r.origin.y+(p.y-6)*r.zoom-sy)<Math.max(reach,14*r.zoom);}
+// Small on the water, so the card above it can be tapped as well.
+function pickBottle(r,sx,sy,reach=20){
+ const p=bottlePoint(r);if(!p)return false;const dx=sx-(r.origin.x+p.x*r.zoom),dy=sy-(r.origin.y+(p.y-3)*r.zoom);
+ return Math.hypot(dx,dy)<Math.max(reach,9*r.zoom)||Math.abs(dx)<48&&dy<0&&dy>-14*r.zoom-36;
+}
 function drawBottle(r){
  const p=bottlePoint(r);if(!p)return;const c=r.ctx,time=r.reduced?0:r.time;
- r.ellipse(p.x,p.y+3,13+Math.sin(time*1.4)*1.5,4,'rgba(255,255,255,.35)');
- c.save();c.translate(p.x,p.y);c.rotate(-.5+p.tilt);c.scale(1.5,1.5);
+ r.ellipse(p.x,p.y+1.2,5+Math.sin(time*1.4)*.6,1.7,'rgba(255,255,255,.4)');
+ c.save();c.translate(p.x,p.y);c.rotate(-.5+p.tilt);c.scale(.8,.8);
  r.poly([[-3,2],[3,2],[3,-6],[1.4,-9],[1.4,-12],[-1.4,-12],[-1.4,-9],[-3,-6]],'#8fbda2dd','#5f8f77',.6);
  r.poly([[-1.9,1],[1.6,1],[1.6,-5],[-1.9,-5]],'#fbf6e2');r.line([[-1.2,-3.6],[1,-3.6]],'#a99b74',.5);r.line([[-1.2,-2],[.6,-2]],'#a99b74',.5);r.line([[-2.2,-5.4],[-2.2,.6]],'#e4f3e8',.7);
  r.poly([[-1.5,-12],[1.5,-12],[1.2,-14.2],[-1.2,-14.2]],'#b58b58');c.restore();
  // A glint now and then, so it catches the eye without shouting.
- const shine=r.reduced?.6:Math.max(0,Math.sin(time*1.1)-.72)/.28;if(shine>0){c.globalAlpha=shine;const x=p.x+7,y=p.y-17;r.poly([[x,y-5],[x+1.1,y-1.1],[x+5,y],[x+1.1,y+1.1],[x,y+5],[x-1.1,y+1.1],[x-5,y],[x-1.1,y-1.1]],'#fffdf0');c.globalAlpha=1;}
+ const shine=r.reduced?.6:Math.max(0,Math.sin(time*1.1)-.72)/.28;if(shine>0){c.globalAlpha=shine;const x=p.x+2.6,y=p.y-6;r.poly([[x,y-2.6],[x+.6,y-.6],[x+2.6,y],[x+.6,y+.6],[x,y+2.6],[x-.6,y+.6],[x-2.6,y],[x-.6,y-.6]],'#fffdf0');c.globalAlpha=1;}
 }
 const FAR={width:132};
 // In the open water up on the left: beside the top of the coast, and on a phone close enough to stay in the picture.
@@ -5218,7 +5331,8 @@ function ensureOrigin(s,{restoring=false}={}){
  return s.origin;
 }
 
-// Thank-you presents. The residents pick what the island lacks and where it goes; whoever likes can do that by hand.
+// Thank-you presents. The residents come up with three ideas and you pick one; where it goes, they work out among themselves.
+// Whoever likes can point at the spot as well.
 // `gives` is what a present adds to (and takes from) the needs of the island, `yearly` what it quietly does every year.
 const COMMISSIONS={
  watchtower:{name:'Uitkijktoren',gives:{kennis:2.5,werk:1,rust:-1},yearly:{prosperity:.05},effect:'Je ziet er ver, en er komt altijd iemand kijken.',log:'De bewoners bouwen je een uitkijktoren. Bovenaan zie je het hele eiland, en op heldere dagen zelfs een beetje van morgen.'},
@@ -5241,9 +5355,7 @@ const giftName=type=>COMMISSIONS[type]?.name||'Bouwwerk';
 function earnCommission(s,weight=1){
  const c=ensureCommissions(s);c.points+=weight;
  const price=c.earned<EASY_GIFTS?2:3;if(c.points<price||c.earned>=MOST_GIFTS)return false;
- c.points-=price;c.available++;c.earned++;
- if(c.byHand)s.log('De bewoners willen iets voor je bouwen, als dank voor alle hulp. Kies meteen wat het wordt en waar het komt.','wish');
- return true;
+ c.points-=price;c.available++;c.earned++;return true;
 }
 // A gift may go almost anywhere: on open ground, a park or field, or on a home whose residents happily move a street over.
 const GIFT_GROUND=['tree','forest','park','garden','farm','hut','house','townhouse'];
@@ -5253,7 +5365,7 @@ function placeCommission(s,type,x,y){
  if(!def||c.available<1||s.ending||s.year<(def.since||0)||!canCommission(s,tile))return false;
  const before=tile.building,moved=['hut','house','townhouse'].includes(before),again=c.built.some(g=>g.type===type);if(GIFT_GROUND.includes(before))tile.building=null;
  if(!s.planBuilding(tile,type,true)){tile.building=before;return false;}
- tile.commissioned=true;tile.buildSite.commissioned=true;c.available--;c.built.push({type,x,y,year:s.year});
+ tile.commissioned=true;tile.buildSite.commissioned=true;c.available--;c.offer=null;c.nextAt=s.year+6;c.built.push({type,x,y,year:s.year});
  const text=again?`Er komt nog een ${def.name.toLowerCase()} bij. Niemand durfde te zeggen dat er al een stond.`:def.log;
  s.log(moved?`${text} De bewoners van het huisje dat er stond verhuizen graag een straatje verder.`:text,'delight',{x,y});s.signal('celebrate',tile,`${def.name}, voor jou`);
  return true;
@@ -5284,9 +5396,25 @@ function wantedGift(s){
  });
  return list.sort((a,b)=>a.rank-b.rank).map(g=>g.type);
 }
-function placeOwnGift(s,c){
- for(const type of wantedGift(s)){const spot=giftSpot(s,type);if(spot&&placeCommission(s,type,spot.x,spot.y))return true;}
- return false;
+// Three ideas: one that would really help, and two that simply sounded nice. Which is which, nobody says.
+const OFFER_YEARS=60;
+function giftOffer(s){
+ const c=ensureCommissions(s);if(c.available<1||s.ending){c.offer=null;return null;}if(c.offer)return c.offer;
+ const wanted=wantedGift(s).filter(type=>giftSpot(s,type)),n=c.built.length+(c.declined||0)*5,fresh=wanted.filter(type=>!c.built.some(g=>g.type===type)),pool=fresh.length>=3?fresh:wanted;
+ if(!pool.length)return null;
+ const useful=pool[giftHash(s,n,3)<.6?0:Math.min(1,pool.length-1)],others=pool.filter(type=>type!==useful).map((type,i)=>({type,rank:giftHash(s,n*13+i,5)})).sort((a,b)=>a.rank-b.rank).slice(0,2).map(o=>o.type);
+ const types=[useful,...others].map((type,i)=>({type,rank:giftHash(s,n*7+i,9)})).sort((a,b)=>a.rank-b.rank).map(o=>o.type);
+ c.offer={types,year:s.year,until:s.year+OFFER_YEARS};s.log('De bewoners willen iets voor je bouwen. Jij mag kiezen wat het wordt.','wish');return c.offer;
+}
+// Your choice, their spot.
+function chooseGift(s,type){
+ const c=ensureCommissions(s);if(!c.offer?.types.includes(type))return null;const spot=giftSpot(s,type);
+ return spot&&placeCommission(s,type,spot.x,spot.y)?spot:null;
+}
+function declineGift(s){
+ const c=ensureCommissions(s);if(!c.offer||c.available<1||s.ending)return false;
+ c.available--;c.declined=(c.declined||0)+1;c.offer=null;c.nextAt=s.year+6;
+ s.log('Je slaat het cadeau vriendelijk af. De bewoners knikken begripvol en eten de taart dan maar zelf op.','life');return true;
 }
 const GIFT_REMARKS={
  gifts:'De bewoners hebben weer iets voor je gebouwd. Ze weten alleen niet meer waar ze hun eigen fiets moeten neerzetten.',
@@ -5297,7 +5425,11 @@ const GIFT_REMARKS={
 // Once a year: put up what is waiting, and let every present that stands do its quiet work.
 function advanceCommissions(s){
  const c=ensureCommissions(s);
- if(c.available&&!c.byHand&&!s.ending&&s.year>=(c.nextAt||0)){c.nextAt=s.year+(placeOwnGift(s,c)?6:3);}
+ if(c.available&&!s.ending&&s.year>=(c.nextAt||0)){
+  const offer=giftOffer(s);
+  // Whoever does nothing gets a present all the same: after a while they settle it among themselves.
+  if(offer&&!c.byHand&&s.year>=offer.until){const order=wantedGift(s).filter(type=>offer.types.includes(type));if(!order.some(type=>chooseGift(s,type))){c.offer=null;c.nextAt=s.year+3;}}
+ }
  for(const t of s.land){
   const gift=COMMISSIONS[t.building];if(!gift)continue;const y=gift.yearly;
   if(y.prosperity)s.prosperity=Math.min(94,s.prosperity+y.prosperity);
@@ -6611,7 +6743,7 @@ class Civilization {
     // Delights do not wait for a housing lull: they claim a fitting free plot when their time comes.
     if(this.year%9===4&&!this.storm)planDelight(this);
     if(this.year>=200&&this.year%10===7)reserveDelightGrounds(this);
-    advanceMonuments(this);advanceWeather(this);advanceCommissions(this);
+    advanceMonuments(this);advanceWeather(this);advanceCommissions(this);advanceWhispers(this);
     advanceVisitors(this);advanceIslets(this);advanceFamous(this);advanceDigs(this);advanceCenturies(this);advanceMedieval(this);advanceHazards(this);
     if(this.pendingHit){registerHit(this,this.pendingHit.mode,this.tile(this.pendingHit.x,this.pendingHit.y));this.pendingHit=null;}
     if(this.year>=1955&&this.year%10===3)this.placeAirfield();
@@ -7148,6 +7280,7 @@ class Civilization {
     if(mode==='nudge'&&t?.rift&&t.kind==='water'&&!t.building){t.building='bridge';t.builtYear=this.year;this.wood=Math.max(0,this.wood-12);this.rebuildRoads();return finish('nudge','Een brug over de kloof','De bouwers verbinden de twee kanten. De breuklijn blijft zichtbaar onder de brug.',12);}
     if(mode==='rain' || mode==='nudge' && (!t||t.kind==='water')){
       const quenched=extinguish(this,spot);
+      if(quenched)ensureWhispers(this).quenched=true;
       rainOnOldTree(this,spot);
       for(const tile of this.land.filter(t=>Math.hypot(t.x-spot.x,t.y-spot.y)<=3))tile.wetUntil=this.year+12;
       const amount=Math.min(4000-this.food,18+this.farms.length*3);
@@ -9298,7 +9431,7 @@ class IslandRenderer {
     drawFestivities(this);drawIdleEvent(this);
     if(!this.quiet)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
-    if(!this.quiet&&!cinemaVisible(this.sim))this.drawLandmarkLabels(now);
+    if(!this.quiet&&!cinemaVisible(this.sim)){this.drawLandmarkLabels(now);const mail=!this.posing&&bottlePoint(this);if(mail)this.landmarkLabel('POST VOOR JOU',this.origin.x+mail.x*this.zoom,this.origin.y+(mail.y-13)*this.zoom-14);}
     drawComicBubbles(this);
     this.drawWishResident();
   }
@@ -11620,6 +11753,7 @@ function renderChallenges(){
   // No numbers while they are still busy living: only what the neighbours say.
   $('keur-now').replaceChildren(...islandMood(sim).map(line=>{const p=document.createElement('p');p.textContent=line;return p;}));$('keur-found').textContent=`Al gezien op dit eiland: ${keur.done} van ${keur.items}`;
   $('keur-now-list').replaceChildren(...keur.checklist.map(item=>{const li=document.createElement('li');li.textContent=item.label;li.dataset.done=String(item.done);return li;}));
+  const secrets=whisperStates(sim).filter(w=>!w.live),known=secrets.filter(w=>w.found).length,total=whisperStates(sim).length;$('whisper-dots').textContent='●'.repeat(known)+'○'.repeat(total-known);$('whisper-dots').setAttribute('aria-label',`${known} van ${total} geheimen gevonden`);$('whisper-now').textContent=whisperNow(sim);
   $('challenge-note').textContent=state.trackingSince>1?`Bijhouden begonnen in jaar ${state.trackingSince}. Voorbijgegane doelen zijn niet achteraf beoordeeld.`:'Deze ideeën horen bij de seed van je eiland. Je hoeft ze niet te volgen.';
   $('challenge-list').replaceChildren(...state.goals.map(goal=>{
     const definition=CHALLENGE_CATALOG.find(d=>d.id===goal.id),item=document.createElement('li'),title=document.createElement('strong'),description=document.createElement('p'),status=document.createElement('span'),progress=document.createElement('small');
@@ -11672,26 +11806,32 @@ function openBook(name=bookPage){
   updatePause();
 }
 function openWishes(){openBook('wishes');}
-// Presents: the residents see to them by themselves. Whoever unticks that chooses in the book and then points at a free plot.
-let commissionChoice=null,giftsOffered=null;
-// Only for whoever likes to choose: the moment there is something to choose, the book opens by itself.
+// Presents: you pick one of three ideas, the residents find a spot. Whoever unticks that in the book points at a spot as well.
+let commissionChoice=null,giftHidden='',giftWide=false,giftDrawn='';
+const giftKey=offer=>offer?`${offer.year}:${offer.types.join()}`:'';
+function giftButtons(offer,prefix){return offer.types.map(type=>{const button=document.createElement('button'),effect=document.createElement('small');button.id=`${prefix}-${type}`;button.textContent=giftName(type);effect.textContent=COMMISSIONS[type].effect;button.append(effect);button.addEventListener('click',()=>chooseCommission(type));return button;});}
+// A small card, never in the way: the island goes on, and after a while they decide for themselves.
 function offerGift(){
-  const c=ensureCommissions(sim);if(giftsOffered===null||giftsOffered>c.earned){giftsOffered=c.earned;return;}
-  if(c.earned<=giftsOffered)return;
-  if(!c.byHand){giftsOffered=c.earned;return;}
-  if(c.available<1||sim.ending||tour)return;
-  const book=$('book-dialog').open;if(!book&&otherDialogOpen())return;
-  giftsOffered=c.earned;openBook('wishes');showToast('De bewoners willen iets voor je bouwen. Kies wat het wordt en klik daarna op een plek.',5200);
+  const c=ensureCommissions(sim),offer=c.available>0?c.offer:null,key=giftKey(offer),show=!!offer&&key!==giftHidden&&!commissionChoice&&!sim.ending&&!tour&&!photoOn&&!renderer.follow;
+  if($('gift-card').hidden===show)$('gift-card').hidden=!show;if(!show){giftDrawn='';return;}
+  if(giftDrawn===key+c.byHand)return;giftDrawn=key+c.byHand;giftWide=false;$('gift-card').classList.remove('is-open');
+  // A minute to think about it, however fast the years go by.
+  if(!offer.shown){offer.shown=true;offer.until=Math.max(offer.until,sim.year+60*speed);}
+  $('gift-note').textContent=c.byHand?'Kies wat het wordt en wijs daarna een plek aan.':'Kies jij wat het wordt? De plek zoeken ze zelf uit.';$('gift-choices').replaceChildren(...giftButtons(offer,'gift'));
 }
+$('gift-later').addEventListener('click',()=>{giftHidden=giftKey(ensureCommissions(sim).offer);offerGift();});
+$('gift-open').addEventListener('click',()=>{giftWide=!giftWide;$('gift-card').classList.toggle('is-open',giftWide);});
+$('gift-decline').addEventListener('click',()=>{if(declineGift(sim)){showToast('Je slaat het cadeau vriendelijk af. Ze eten de taart zelf op.',3600);dirtyHistory=true;offerGift();updateUI();save();}});
 function chooseCommission(type){
-  const name=giftName(type).toLowerCase();commissionChoice=type;$('book-dialog').close();chooseMode('nudge');$('interaction-hint').textContent=`Klik op een vrije plek voor je ${name}. ${COMMISSIONS[type].effect}`;showToast(`Kies een plek voor je ${name}.`,3600);
+  const name=giftName(type).toLowerCase();
+  if(!ensureCommissions(sim).byHand){const spot=chooseGift(sim,type);$('book-dialog').close();if(spot){showToast(`Ze beginnen aan je ${name}. De plek hebben ze zelf uitgekozen.`,4200);renderer.addEffect({type:'nudge',x:spot.x,y:spot.y,label:''});dirtyHistory=true;}offerGift();updateUI();save();return;}
+  commissionChoice=type;$('book-dialog').close();chooseMode('nudge');$('interaction-hint').textContent=`Klik op een vrije plek voor je ${name}. ${COMMISSIONS[type].effect}`;showToast(`Kies een plek voor je ${name}.`,3600);
 }
 function renderCommissions(){
   const c=ensureCommissions(sim),kinds=[...new Set(c.built.map(g=>g.type))];$('commission-auto').checked=!c.byHand;
-  $('commission-note').textContent=c.byHand&&c.available?(c.available===1?'Je mag één cadeau kiezen. Daarna klik je op een vrije plek op het eiland.':`Je mag ${c.available} cadeaus kiezen. Daarna klik je op een vrije plek op het eiland.`):c.built.length?'Dit bouwden ze tot nu toe voor je:':'Lossen ze samen iets op, of help je een handje, dan bouwen ze af en toe iets voor je. Er staat nog niets. Dat is geen verwijt.';
+  $('commission-note').textContent=c.available&&c.offer?(c.byHand?'Kies wat het wordt en wijs daarna een plek aan.':'Kies jij wat het wordt? De plek zoeken ze zelf uit.'):c.built.length?'Dit bouwden ze tot nu toe voor je:':'Lossen ze samen iets op, of help je een handje, dan bouwen ze af en toe iets voor je. Er staat nog niets. Dat is geen verwijt.';
   $('commission-list').replaceChildren(...kinds.map(type=>{const li=document.createElement('li'),times=c.built.filter(g=>g.type===type).length;li.textContent=times>1?`${giftName(type)} (${times}×)`:giftName(type);return li;}));
-  const choices=$('commission-choices');choices.hidden=!c.byHand||c.available<1||!!sim.ending;
-  choices.replaceChildren(...(choices.hidden?[]:Object.entries(COMMISSIONS).filter(([,def])=>sim.year>=(def.since||0)).map(([type,def])=>{const button=document.createElement('button'),effect=document.createElement('small');button.id=`commission-${type}`;button.textContent=def.name;effect.textContent=def.effect;button.append(effect);button.addEventListener('click',()=>chooseCommission(type));return button;})));
+  const choices=$('commission-choices');choices.hidden=!c.offer||c.available<1||!!sim.ending;choices.replaceChildren(...(choices.hidden?[]:giftButtons(c.offer,'commission')));
 }
 $('commission-auto').addEventListener('change',()=>{const c=ensureCommissions(sim);c.byHand=!$('commission-auto').checked;if(!c.byHand)commissionChoice=null;renderCommissions();save();});
 function updateAwayReport(){
@@ -11931,6 +12071,8 @@ function renderEnding(){
   $('keur-title').textContent=score.level.title;$('keur-line').textContent=score.level.line+(score.patience?` Plus ${score.patience} punten voor je geduld.`:'');$('keur-medal').style.setProperty?.('--medal',score.level.color);
   $('keur-count').textContent=`Alles erop en eraan: ${score.done} van ${score.items}`;
   $('keur-list').replaceChildren(...score.checklist.map(item=>{const li=document.createElement('li');li.textContent=item.label;li.dataset.done=String(item.done);return li;}));
+  const secrets=score.secrets||[];$('whisper-count').parentElement&&($('whisper-count').parentElement.hidden=!secrets.length);$('whisper-count').textContent=`Geheimen van dit eiland: ${secrets.filter(w=>w.found).length} van ${secrets.length}`;
+  $('whisper-list').replaceChildren(...secrets.map(w=>{const li=document.createElement('li'),title=document.createElement('strong'),line=document.createElement('span');title.textContent=w.found?w.title:'Niet gevonden';line.textContent=w.found?w.told:w.hint;li.dataset.done=String(w.found);li.append(title,line);return li;}));
   $('score-breakdown').replaceChildren(...Object.entries(score.values).map(([name,value])=>{const item=document.createElement('details');item.className='score-row';const label=document.createElement('span'),number=document.createElement('strong'),bar=document.createElement('progress'),note=document.createElement('small'),info=explainScore(name,value,score.maxes?.[name]||score.max||100,score.tilt?.[name]);label.textContent=name;number.textContent=value;const max=score.maxes?.[name]||score.max||100;bar.max=max;bar.value=value;bar.setAttribute('aria-label',`${name}: ${value} van ${max}. ${info.what}. ${info.verdict}`);note.className='score-note';note.textContent=`${info.what}. ${info.verdict}`;const head=document.createElement('summary');head.append(label,bar,number);item.append(head,note);return item;}));
 }
 function cinemaActive(){return !!sim.cinematic&&!sim.cinematic.completed;}
@@ -11995,7 +12137,7 @@ function frame(now){
   }
   advanceTour(now);offerGift();
   if(!paused&&!modal&&!document.hidden&&!sim.ending&&!cinemaActive()){sim.watch??={total:0,slow:0};sim.watch.total+=dt;if(speed===1)sim.watch.slow+=dt;}
-  watchQuiet(now,modal);advanceCompanion(now);watchBottle();
+  watchQuiet(now,modal);advanceCompanion(now);if(renderer.follow&&!paused&&!modal&&!document.hidden&&!sim.ending)ensureWhispers(sim).walked+=dt;watchBottle();
   // Doing truly nothing for ten minutes is rewarded with something rare.
   if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
   if(soundscape?.enabled&&now-soundAt>400){soundAt=now;const middle=renderer.screenToTile(renderer.width/2,renderer.height/2),L=renderer.light||{};soundscape.update({place:soundPlaces((x,y)=>sim.tile(x,y),middle.x,middle.y,Math.max(2,Math.min(6,Math.round(4.5/renderer.zoom)))),winter:L.winter>.6,summer:L.summer>.5,era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
@@ -12094,7 +12236,7 @@ $('photo-night').addEventListener('click',()=>setPhotoLight(true));
 let cardStyle=0;
 function setCardStyle(n){cardStyle=(n+CARD_STYLES.length)%CARD_STYLES.length;const style=CARD_STYLES[cardStyle];$('photo-style').textContent=`Stijl: ${style.label}`;const box=$('island-window');for(const s of CARD_STYLES)box.classList.toggle(`card-${s.id}`,photoOn&&s.id===style.id&&s.id!=='card');}
 $('photo-style').addEventListener('click',()=>setCardStyle(cardStyle+1));
-$('photo-save').addEventListener('click',()=>{try{const id=islandIdentity(sim),style=CARD_STYLES[cardStyle].id;downloadCanvas(makeStyledCard(style,canvas,{identity:id,year:sim.year,line:`${Math.floor(sim.population).toLocaleString('nl-NL')} inwoners · ${nl(sim.age.name)}`}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-jaar-${sim.year}${style==='card'?'':'-'+style}.png`);showToast('Ansichtkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
+$('photo-save').addEventListener('click',()=>{try{const id=islandIdentity(sim),style=CARD_STYLES[cardStyle].id;downloadCanvas(makeStyledCard(style,canvas,{identity:id,year:sim.year,line:`${Math.floor(sim.population).toLocaleString('nl-NL')} inwoners · ${nl(sim.age.name)}`}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-jaar-${sim.year}${style==='card'?'':'-'+style}.png`);ensureWhispers(sim).portrait=true;save();showToast('Ansichtkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
 $('album-photo').addEventListener('click',()=>{for(const d of document.querySelectorAll('dialog'))if(d.open)d.close();setPhotoMode(true);});
 // The island in twenty seconds. The first showing is filmed, so it can be kept.
 let film=null,filmFile=null;
@@ -12184,7 +12326,7 @@ function readLetter(){
 function waveAcross(){renderer.waveAt=renderer.time;soundscape?.play('chime-soft');showToast(`Je zwaait. Op ${sim.neighbour.name} knippert iemand met een lamp.`,4200);}
 $('letter-wave').addEventListener('click',()=>{$('letter-dialog').close();renderer.recenter();waveAcross();});
 // Once a bottle is bobbing along the coast, mention it a single time.
-function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;showToast('Er drijft een fles langs de kust. Er zit een brief in.',5200);}}
+function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;showToast('Er spoelt een fles aan met post van je vorige eiland. Tik erop om de brief te lezen.',5200);}}
 function newIsland(){
   archipelagoBefore=archipelago;keepArchipelago(addToArchipelago(archipelago,sim));
   previousIsland=sim.serialize();

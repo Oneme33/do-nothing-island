@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Civilization} from '../src/simulation.js';
-import {COMMISSIONS,ensureCommissions,earnCommission,placeCommission,giftSpot,wantedGift} from '../src/commissions.js';
+import {COMMISSIONS,ensureCommissions,earnCommission,placeCommission,giftSpot,wantedGift,giftOffer,chooseGift,declineGift} from '../src/commissions.js';
 import {justRight,tasteOf,needsOf,NEEDS,helpWorth} from '../src/balance.js';
 import {ensureWishes,helpActiveWish,canHelpWish,helpWeighed} from '../src/wishes.js';
 import {islandScores,islandMood,currentScores,explainScore,SCORE_MAX,SCORE_RECIPE} from '../src/finale.js';
@@ -11,14 +11,25 @@ import {PLACE_NAMES} from '../src/inspection.js';
 
 const grown=new Civilization(31);while(grown.year<620){grown.tick();grown.events=[];grown.signals=[];}
 const saved=grown.serialize(),fresh=()=>Civilization.restore(saved);
-test('left to themselves the residents choose what is missing and build it, one kind at a time',()=>{
- const s=fresh(),c=ensureCommissions(s);Object.assign(c,{available:0,earned:0,built:[],points:0});
+const calm=s=>{if(s.wishes.active)s.wishes.active.deadline=s.year+50;};
+test('left to themselves the residents choose in the end, and build one kind at a time',()=>{
+ const s=fresh(),c=ensureCommissions(s);Object.assign(c,{available:0,earned:0,built:[],points:0,offer:null,nextAt:0});
  for(let i=0;i<20;i++)earnCommission(s);assert.equal(c.available,10);
- for(let i=0;i<160&&c.available;i++){s.tick();if(s.wishes.active)s.wishes.active.deadline=s.year+50;}
- assert.equal(c.available,0,'nothing waits for a click');assert.equal(new Set(c.built.map(g=>g.type)).size,c.built.length,'no doubles as long as there is something new');
+ for(let i=0;i<40;i++){s.tick();calm(s);}assert.equal(c.built.length,0,'first they ask you');assert.equal(c.offer.types.length,3);
+ for(let i=0;i<900&&c.available;i++){s.tick();calm(s);if(c.offer)c.offer.until=s.year;}
+ assert.equal(c.available,0,'nothing waits for a click forever');assert.equal(new Set(c.built.map(g=>g.type)).size,c.built.length,'no doubles as long as there is something new');
  for(let i=0;i<60;i++)s.tick();for(const g of c.built.slice(0,8))assert.equal(s.tile(g.x,g.y).building,g.type);
  const boat=c.built.find(g=>g.type==='book-boat');if(boat)assert.ok([[1,0],[-1,0],[0,1],[0,-1]].some(([x,y])=>s.tile(boat.x+x,boat.y+y)?.kind==='water'));
  const again=Civilization.restore(s.serialize());assert.deepEqual(again.commissions,s.commissions);
+});
+test('you pick one of three different ideas, they find the spot, and no is an answer too',()=>{
+ const s=fresh(),c=ensureCommissions(s);Object.assign(c,{available:3,earned:3,built:[],points:0,offer:null,nextAt:0});
+ s.tick();const first=c.offer;assert.equal(new Set(first.types).size,3);assert.ok(first.until>=s.year+55);assert.equal(giftOffer(s),first,'the ideas stay the same while you think');
+ assert.equal(chooseGift(s,Object.keys(COMMISSIONS).find(t=>!first.types.includes(t))),null,'only what is on offer');
+ const spot=chooseGift(s,first.types[1]);assert.equal(spot.buildSite.type,first.types[1]);assert.equal(c.offer,null);assert.equal(c.available,2);
+ s.tick();assert.equal(c.offer,null,'one thing at a time');for(let i=0;i<8;i++)s.tick();assert.ok(c.offer&&!c.offer.types.includes(first.types[1]));
+ assert.equal(declineGift(s),true);assert.equal(c.available,1);assert.equal(c.declined,1);assert.equal(c.built.length,1);assert.equal(declineGift(s),false,'nothing left to decline right now');
+ c.byHand=true;for(let i=0;i<90;i++){s.tick();calm(s);}assert.equal(c.built.length,1,'whoever points out the spot is never rushed');assert.equal(c.available,1);
 });
 test('presents get slower after the tenth and stop at sixteen; old saves simply go on',()=>{
  const s=fresh();s.commissions={available:0,earned:0,built:[]};let n=0;while(earnCommission(s)||n<20){n++;if(n>200)break;}
@@ -32,7 +43,7 @@ test('the residents look at what the island lacks',()=>{
 });
 test('every island has its own quiet idea of enough, and a present always takes something as well',()=>{
  const tastes=Array.from({length:60},(_,i)=>{const s={seed:i*977+5,character:['harbor','garden','inventor','builder'][i%4]};assert.deepEqual(tasteOf(s),tasteOf(s));return tasteOf(s);});
- assert.deepEqual([...new Set(tastes.map(t=>t.gifts))].sort((a,b)=>a-b),[9,10,11]);assert.ok(Math.max(...tastes.map(t=>t.help))-Math.min(...tastes.map(t=>t.help))>.12);
+ assert.deepEqual([...new Set(tastes.map(t=>t.gifts))].sort((a,b)=>a-b),[7,8,9]);assert.ok(Math.max(...tastes.map(t=>t.help))-Math.min(...tastes.map(t=>t.help))>.12);
  assert.equal(justRight(1,1,.1,.5,.5),1);assert.ok(justRight(1.4,1,.1,.5,.5)<.5&&justRight(.6,1,.1,.5,.5)<.5);
  for(const [type,def] of Object.entries(COMMISSIONS)){assert.ok(NEEDS.some(n=>def.gives[n]>0),type);assert.ok(def.effect&&def.log.includes('voor je')||def.log.includes('bouwen je'),type);assert.ok(PLACE_NAMES[type]===def.name);}
 });

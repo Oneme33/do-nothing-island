@@ -1,6 +1,7 @@
 import {wishTally,helpWeighed} from './wishes.js';
 import {needsOf,NEEDS,tasteOf} from './balance.js';
-// Thank-you presents. The residents pick what the island lacks and where it goes; whoever likes can do that by hand.
+// Thank-you presents. The residents come up with three ideas and you pick one; where it goes, they work out among themselves.
+// Whoever likes can point at the spot as well.
 // `gives` is what a present adds to (and takes from) the needs of the island, `yearly` what it quietly does every year.
 export const COMMISSIONS={
  watchtower:{name:'Uitkijktoren',gives:{kennis:2.5,werk:1,rust:-1},yearly:{prosperity:.05},effect:'Je ziet er ver, en er komt altijd iemand kijken.',log:'De bewoners bouwen je een uitkijktoren. Bovenaan zie je het hele eiland, en op heldere dagen zelfs een beetje van morgen.'},
@@ -23,9 +24,7 @@ export const giftName=type=>COMMISSIONS[type]?.name||'Bouwwerk';
 export function earnCommission(s,weight=1){
  const c=ensureCommissions(s);c.points+=weight;
  const price=c.earned<EASY_GIFTS?2:3;if(c.points<price||c.earned>=MOST_GIFTS)return false;
- c.points-=price;c.available++;c.earned++;
- if(c.byHand)s.log('De bewoners willen iets voor je bouwen, als dank voor alle hulp. Kies meteen wat het wordt en waar het komt.','wish');
- return true;
+ c.points-=price;c.available++;c.earned++;return true;
 }
 // A gift may go almost anywhere: on open ground, a park or field, or on a home whose residents happily move a street over.
 const GIFT_GROUND=['tree','forest','park','garden','farm','hut','house','townhouse'];
@@ -35,7 +34,7 @@ export function placeCommission(s,type,x,y){
  if(!def||c.available<1||s.ending||s.year<(def.since||0)||!canCommission(s,tile))return false;
  const before=tile.building,moved=['hut','house','townhouse'].includes(before),again=c.built.some(g=>g.type===type);if(GIFT_GROUND.includes(before))tile.building=null;
  if(!s.planBuilding(tile,type,true)){tile.building=before;return false;}
- tile.commissioned=true;tile.buildSite.commissioned=true;c.available--;c.built.push({type,x,y,year:s.year});
+ tile.commissioned=true;tile.buildSite.commissioned=true;c.available--;c.offer=null;c.nextAt=s.year+6;c.built.push({type,x,y,year:s.year});
  const text=again?`Er komt nog een ${def.name.toLowerCase()} bij. Niemand durfde te zeggen dat er al een stond.`:def.log;
  s.log(moved?`${text} De bewoners van het huisje dat er stond verhuizen graag een straatje verder.`:text,'delight',{x,y});s.signal('celebrate',tile,`${def.name}, voor jou`);
  return true;
@@ -66,9 +65,25 @@ export function wantedGift(s){
  });
  return list.sort((a,b)=>a.rank-b.rank).map(g=>g.type);
 }
-function placeOwnGift(s,c){
- for(const type of wantedGift(s)){const spot=giftSpot(s,type);if(spot&&placeCommission(s,type,spot.x,spot.y))return true;}
- return false;
+// Three ideas: one that would really help, and two that simply sounded nice. Which is which, nobody says.
+const OFFER_YEARS=60;
+export function giftOffer(s){
+ const c=ensureCommissions(s);if(c.available<1||s.ending){c.offer=null;return null;}if(c.offer)return c.offer;
+ const wanted=wantedGift(s).filter(type=>giftSpot(s,type)),n=c.built.length+(c.declined||0)*5,fresh=wanted.filter(type=>!c.built.some(g=>g.type===type)),pool=fresh.length>=3?fresh:wanted;
+ if(!pool.length)return null;
+ const useful=pool[giftHash(s,n,3)<.6?0:Math.min(1,pool.length-1)],others=pool.filter(type=>type!==useful).map((type,i)=>({type,rank:giftHash(s,n*13+i,5)})).sort((a,b)=>a.rank-b.rank).slice(0,2).map(o=>o.type);
+ const types=[useful,...others].map((type,i)=>({type,rank:giftHash(s,n*7+i,9)})).sort((a,b)=>a.rank-b.rank).map(o=>o.type);
+ c.offer={types,year:s.year,until:s.year+OFFER_YEARS};s.log('De bewoners willen iets voor je bouwen. Jij mag kiezen wat het wordt.','wish');return c.offer;
+}
+// Your choice, their spot.
+export function chooseGift(s,type){
+ const c=ensureCommissions(s);if(!c.offer?.types.includes(type))return null;const spot=giftSpot(s,type);
+ return spot&&placeCommission(s,type,spot.x,spot.y)?spot:null;
+}
+export function declineGift(s){
+ const c=ensureCommissions(s);if(!c.offer||c.available<1||s.ending)return false;
+ c.available--;c.declined=(c.declined||0)+1;c.offer=null;c.nextAt=s.year+6;
+ s.log('Je slaat het cadeau vriendelijk af. De bewoners knikken begripvol en eten de taart dan maar zelf op.','life');return true;
 }
 const GIFT_REMARKS={
  gifts:'De bewoners hebben weer iets voor je gebouwd. Ze weten alleen niet meer waar ze hun eigen fiets moeten neerzetten.',
@@ -79,7 +94,11 @@ const GIFT_REMARKS={
 // Once a year: put up what is waiting, and let every present that stands do its quiet work.
 export function advanceCommissions(s){
  const c=ensureCommissions(s);
- if(c.available&&!c.byHand&&!s.ending&&s.year>=(c.nextAt||0)){c.nextAt=s.year+(placeOwnGift(s,c)?6:3);}
+ if(c.available&&!s.ending&&s.year>=(c.nextAt||0)){
+  const offer=giftOffer(s);
+  // Whoever does nothing gets a present all the same: after a while they settle it among themselves.
+  if(offer&&!c.byHand&&s.year>=offer.until){const order=wantedGift(s).filter(type=>offer.types.includes(type));if(!order.some(type=>chooseGift(s,type))){c.offer=null;c.nextAt=s.year+3;}}
+ }
  for(const t of s.land){
   const gift=COMMISSIONS[t.building];if(!gift)continue;const y=gift.yearly;
   if(y.prosperity)s.prosperity=Math.min(94,s.prosperity+y.prosperity);

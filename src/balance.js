@@ -15,7 +15,7 @@ const LEANINGS={
 export function tasteOf(s){
  const lean=LEANINGS[s.character]||{help:.4,rust:1,plezier:1,kennis:1,werk:1},own=k=>tasteHash(s.seed,k)-.5,needs={};
  NEEDS.forEach((need,i)=>{needs[need]=lean[need]*(1+own(i+3)*.16);});
- return{help:lean.help+own(1)*.06,gifts:9+Math.floor(tasteHash(s.seed,2)*3),needs};
+ return{help:lean.help+own(1)*.06,gifts:7+Math.floor(tasteHash(s.seed,2)*3),needs};
 }
 // What each kind of place gives. The gifts bring their own list, with something taken away as well.
 const GIVES={
