@@ -71,30 +71,46 @@ export function drawBottle(r){
  // A glint now and then, so it catches the eye without shouting.
  const shine=r.reduced?.6:Math.max(0,Math.sin(time*1.1)-.72)/.28;if(shine>0){c.globalAlpha=shine;const x=p.x+2.6,y=p.y-6;r.poly([[x,y-2.6],[x+.6,y-.6],[x+2.6,y],[x+.6,y+.6],[x,y+2.6],[x-.6,y+.6],[x-2.6,y],[x-.6,y-.6]],'#fffdf0');c.globalAlpha=1;}
 }
-const FAR={width:132};
-// In the open water up on the left: beside the top of the coast, and on a phone close enough to stay in the picture.
+const FAR={width:56};
+// Well out at sea, up on the left: open water between here and there, and still in the picture on a phone.
 function farPoint(r){
- const o=r.outline||{left:-300,right:300,top:-160},half=(o.right-o.left)/2,room=r.width/2/Math.max(.3,r.fitZoom||r.zoom)-FAR.width*.62,x=Math.min(half*.56,Math.max(40,room));
- return{x:(o.left+o.right)/2-x,y:o.top-26-Math.max(0,.45-x/Math.max(1,half))*70};
+ const o=r.outline||{left:-300,right:300,top:-160,bottom:160},half=(o.right-o.left)/2,fit=Math.max(.3,r.fitZoom||r.zoom),room=r.width/2/fit-FAR.width*.8;
+ const above=(r.height*.5-84)/fit-((o.bottom??-o.top)-o.top)/2,goal={x:(o.left+o.right)/2-Math.min(half*.62,Math.max(40,room)),y:o.top-Math.max(58,Math.min(150,above*.72))};
+ // The coast grows in steps; the horizon follows slowly instead of jumping along.
+ if(r.farAt?.seed!==r.sim.seed||r.reduced)r.farAt={seed:r.sim.seed,...goal};
+ r.farAt.x+=(goal.x-r.farAt.x)*.01;r.farAt.y+=(goal.y-r.farAt.y)*.01;return r.farAt;
 }
 export function pickNeighbour(r,sx,sy){
- if(!r.sim.neighbour?.readYear||(r.neighbourShown||0)<.3)return false;const p=farPoint(r),x=(sx-r.origin.x)/r.zoom-p.x,y=(sy-r.origin.y)/r.zoom-p.y;return Math.abs(x)<FAR.width/2+8&&y>-46&&y<14;
+ if(!r.sim.neighbour?.readYear||(r.neighbourShown||0)<.3)return false;const p=farPoint(r),x=sx-(r.origin.x+p.x*r.zoom),y=sy-(r.origin.y+(p.y-4)*r.zoom);return Math.abs(x)<Math.max(24,(FAR.width/2+6)*r.zoom)&&Math.abs(y)<Math.max(20,14*r.zoom);
 }
-// Far away and pale: one flat shape in the colour of the haze. Rain and fog take it away.
+// Seen from above like everything else, only tiny and pale with distance. Rain and fog take it away.
 export function drawNeighbour(r){
  const n=r.sim.neighbour;if(!n?.readYear)return;
  const clear=r.sim.storm||weatherActive(r.sim)?0:1;r.neighbourShown=r.neighbourShown==null||r.reduced?clear:r.neighbourShown+(clear-r.neighbourShown)*.02;
  if(r.neighbourShown<.02)return;
- const c=r.ctx,p=farPoint(r),w=FAR.width,step=w/PROFILE,L=r.light||{},x0=p.x-w/2,edge=i=>Math.min(1,Math.min(i,PROFILE-1-i)/3.2);
- c.save();c.globalAlpha=r.neighbourShown;
- r.ellipse(p.x,p.y+3,w*.6,6,'#d9e8e2');
- const points=[[x0-7,p.y+2]];n.profile.slice(0,PROFILE).forEach((h,i)=>{const y=p.y-3-h*.3*edge(i);points.push([x0+i*step,y+(h>60?3:1)],[x0+(i+.5)*step,y],[x0+(i+1)*step,y+(h>60?3:1)]);});points.push([x0+w+7,p.y+2],[p.x+w*.3,p.y+5],[p.x-w*.3,p.y+5]);
- r.poly(points,'#b3ccc6');r.poly([[x0-7,p.y+2],[x0+w+7,p.y+2],[p.x+w*.3,p.y+5],[p.x-w*.3,p.y+5]],'#c6d9d0');
- const flag=x0+w*.62,top=p.y-34;r.line([[flag,p.y-8],[flag,top]],'#9fb7b0',.9);const wave=r.reduced?0:Math.sin(r.time*2)*1.2;r.poly([[flag,top],[flag+10,top+1.5+wave],[flag,top+5.5]],n.main);
+ const c=r.ctx,p=farPoint(r),w=FAR.width,step=(w-10)/PROFILE,L=r.light||{},x0=p.x-w/2+5,winter=(L.winter||0)>.6,lift=i=>Math.sin((i+.5)/PROFILE*Math.PI);
+ c.save();c.globalAlpha=r.neighbourShown*.92;
+ r.ellipse(p.x,p.y+1.2,w*.62,7.4,'#d6e6e0');r.ellipse(p.x,p.y+.8,w*.52,5.6,'#cfd2bb');r.ellipse(p.x,p.y,w*.49,4.9,winter?'#dde5df':'#b7c9ad');
+ const items=[];
+ for(let i=0;i<PROFILE;i++){
+  const h=n.profile[i]||0,x=x0+(i+.5)*step,y=p.y+(postHash(n.seed,i+40)-.5)*6.4*lift(i);
+  if(h>96)items.push({x,y:p.y-2.6*lift(i),h:h*.13,kind:'hill'});
+  else if(h>=24)items.push({x,y,h:Math.max(2.4,h*.055),kind:postHash(n.seed,i+80)<.26?'tree':'house',i});
+ }
+ items.sort((a,b)=>(b.kind==='hill')-(a.kind==='hill')||a.y-b.y);
+ for(const it of items){
+  const {x,y,h}=it;
+  if(it.kind==='hill'){r.poly([[x-8,y],[x-.6,y-h],[x+8,y]],'#a3b7ae');r.poly([[x-2.2,y-h*.72],[x-.6,y-h],[x+1.4,y-h*.74],[x,y-h*.62]],'#e4ebe4');}
+  else if(it.kind==='tree')r.poly([[x-1.3,y],[x,y-3.6],[x+1.3,y]],winter?'#b3c1b8':'#93ae95');
+  else{r.poly([[x-1.2,y],[x+1.2,y],[x+1.2,y-h],[x-1.2,y-h]],'#dcd8c8');r.poly([[x-1.7,y-h],[x,y-h-1.7],[x+1.7,y-h]],it.i%5===0?n.main:['#b8948a','#93a3ae','#ab9f86'][it.i%3]);}
+ }
+ const flag=p.x+w*.3,top=p.y-9;r.line([[flag,p.y-1],[flag,top]],'#8fa79f',.5);const wave=r.reduced?0:Math.sin(r.time*2)*.4;r.poly([[flag,top],[flag+3.6,top+.6+wave],[flag,top+2]],n.main);
+ // A thin band of haze over the water in front.
+ r.ellipse(p.x-4,p.y+5.4,w*.5,1.1,'rgba(240,247,243,.55)');
  // By night a few of their windows are lit, and someone who waves gets an answer.
  const answer=r.waveAt!=null?r.time-r.waveAt:99,blink=answer<4.5&&Math.sin(answer*5)>0;
- for(let i=2;i<PROFILE-2;i++){const h=n.profile[i]||0;if(h<24||postHash(n.seed,i)>.55)continue;const x=x0+(i+.5)*step,y=p.y-4-h*.14;if((L.darkness||0)>.3)r.litLamps?.push(...farLamp(r,x,y));}
- if(blink){r.ellipse(flag-14,p.y-15,7,5,'rgba(255,240,190,.55)');r.ellipse(flag-14,p.y-15,2.6,2.2,'#fff3c4');}
+ if((L.darkness||0)>.3)for(const it of items)if(it.kind==='house'&&postHash(n.seed,it.i)<.5)r.litLamps?.push(...farLamp(r,it.x,it.y-it.h*.5));
+ if(blink){r.ellipse(flag-6,p.y-5,4.6,3.4,'rgba(255,240,190,.6)');r.ellipse(flag-6,p.y-5,1.5,1.3,'#fff3c4');}
  c.restore();
 }
-function farLamp(r,x,y){const p=r.screenPoint(x,y);return p?[{x:p[0],y:p[1],baseY:1e9,scale:r.zoom*r.dpr*.55}]:[];}
+function farLamp(r,x,y){const p=r.screenPoint(x,y);return p?[{x:p[0],y:p[1],baseY:1e9,scale:r.zoom*r.dpr*.24}]:[];}
