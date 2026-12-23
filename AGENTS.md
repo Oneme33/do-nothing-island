@@ -85,3 +85,4 @@
 - De film in het slot gebruikt de schermscherpte en gaat in `keepUp` zelf omlaag als een toestel het niet bijhoudt. De medaille staat in `medal.js` (eindkaart én rapport).
 - Volgende eiland: `nextSeed(seed)` in `crossing.js` legt vast welk eiland hierna komt; het slot, de knop Nieuw en het verre eiland (`drawFarIsle` in `farewell.js`) gebruiken dat alle drie. `farPoint` in `bottle.js` bepaalt de plek: links het lege, rechts het bewoonde, uitgaande van het gewone zicht (`r.wide`), niet van waar de camera op dat moment naar kijkt.
 - Licht in de nacht: gebruik `softLight` in `daylight.js` (loopt zacht uit). Geen vlakken met een harde rand als lichtbundel. Iets verlichten doe je met `color-dodge`: dat geeft de eigen kleuren terug.
+- Plaatje van een cadeau: `giftPicture` in `gifts.js` gebruikt `drawBuilding`, meet eerst hoe groot het gebouw is en past het dan in het kader. Geen losse tekening voor het plaatje maken.

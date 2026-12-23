@@ -99,3 +99,15 @@ test('whoever sits or sails keeps both feet still, whoever walks does not',()=>{
  const feet=(walks,time)=>{const legs=[],r={sized:true,reduced:false,activityTime:time,ellipse(){},poly(){},line:(points,color,width)=>{if(width===1.3)legs.push(points[1][0]);}};IslandRenderer.prototype.person.call(r,10,0,'#4f6f86',1,walks);return legs;};
  assert.equal(feet(false,0).length,2);for(const time of [.2,.7,1.9,40])assert.deepEqual(feet(false,time),feet(false,0));assert.notDeepEqual(feet(true,.2),feet(true,.7));
 });
+test('the picture of a present is the building itself, whole, however tall it is',()=>{
+ const before=globalThis.document,K=1.5;
+ for(const [left,top,right,bottom] of [[120,14,180,262],[40,150,262,268]]){
+  const pixels=new Uint8ClampedArray(300*300*4);for(let y=top;y<bottom;y++)for(let x=left;x<right;x++)pixels[(y*300+x)*4+3]=255;
+  globalThis.document={createElement:()=>({getContext:()=>({setTransform(){},clearRect(){},getImageData:()=>({data:pixels})})})};
+  const built=[],moves=[],r={light:{winter:0,darkness:.8},ellipse(){},poly(){},diamond(){},drawBuilding:t=>built.push([t.building,r.light.darkness])},canvas={width:420,height:350,getContext:()=>({setTransform:(...m)=>moves.push(m),clearRect(){}})};
+  try{giftPicture(r,'carillon',canvas);}finally{globalThis.document=before;}
+  assert.deepEqual(built,[['carillon',0],['carillon',0]],'by daylight, first to measure and then for real');assert.equal(r.light.darkness,.8);
+  const [k,,,,x,y]=moves.at(-1),at=(px,py)=>[x+(px-150)/K*k,y+(py-240)/K*k],[x0,y0]=at(left,top),[x1,y1]=at(right,bottom);
+  assert.ok(x0>=0&&y0>=0&&x1<=420&&y1<=350,`${x0} ${y0} ${x1} ${y1}`);assert.ok(x1-x0>390||y1-y0>320,'and as large as fits');
+ }
+});

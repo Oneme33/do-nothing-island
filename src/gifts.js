@@ -111,9 +111,21 @@ const GIFT_ART={
 export const isGiftArt=type=>type in GIFT_ART;
 // A small portrait of a present, for whoever has to choose one: look, do not read.
 export function giftPicture(r,type,canvas){
- const c=canvas.getContext?.('2d');if(!c)return;const k=canvas.width/66,keep={ctx:r.ctx,scene:r.scene,windows:r.litWindows,lamps:r.litLamps,lava:r.litLava,blockers:r.lightBlockers,light:r.light,sized:r.sized,tile:r.currentTile};
- try{Object.assign(r,{ctx:c,scene:null,litWindows:[],litLamps:[],litLava:[],lightBlockers:[],light:{},sized:false,currentTile:null});c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.setTransform(k,0,0,k,canvas.width/2,canvas.height*.72);const tile={x:0,y:0,kind:'land',building:type};if(GIFT_ART[type])drawGift(r,tile);else r.drawBuilding(tile);}
- finally{Object.assign(r,{ctx:keep.ctx,scene:keep.scene,litWindows:keep.windows,litLamps:keep.lamps,litLava:keep.lava,lightBlockers:keep.blockers,light:keep.light,sized:keep.sized,currentTile:keep.tile});}
+ const c=canvas.getContext?.('2d');if(!c)return;const keep={ctx:r.ctx,scene:r.scene,litWindows:r.litWindows,litLamps:r.litLamps,litLava:r.litLava,lightBlockers:r.lightBlockers,light:r.light,sized:r.sized,currentTile:r.currentTile},light={...r.light,darkness:0,dusk:0,night:false};
+ const paint=(ctx,k,x,y)=>{
+  Object.assign(r,{ctx,scene:null,litWindows:[],litLamps:[],litLava:[],lightBlockers:[],light,sized:false,currentTile:null});ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ctx.canvas?.width||canvas.width,ctx.canvas?.height||canvas.height);ctx.setTransform(k,0,0,k,x,y);
+  const snow=(light.winter||0)>.6;if(type==='book-boat'){r.ellipse(-25,13,28,11,'#bdd8cc');r.ellipse(-25,13,23,8.6,'#c9e0d6');}
+  r.poly([[-31,0],[0,15.5],[0,19],[-31,3.5]],'#b9a57c');r.poly([[0,15.5],[31,0],[31,3.5],[0,19]],'#a8946c');r.diamond(0,0,31,15.5,snow?'#e4e9e2':'#a9c08a');
+  r.drawBuilding({x:0,y:0,kind:'land',building:type});if(type==='book-boat'){ctx.save();ctx.translate(-26,14);bookBoat(r,false);ctx.restore();}
+ };
+ try{
+  // First on a rough sheet, to see how much room it takes: a bell tower needs more sky than a garden.
+  const w=canvas.width,h=canvas.height;let box=[-34,-62,34,20];
+  try{const sheet=document.createElement('canvas'),K=1.5,X=150,Y=240;sheet.width=300;sheet.height=300;const g=sheet.getContext('2d',{willReadFrequently:true});paint(g,K,X,Y);const data=g.getImageData(0,0,300,300).data,seen=[300,300,0,0];
+   for(let y=0;y<300;y++)for(let x=0;x<300;x++)if(data[(y*300+x)*4+3]>70){seen[0]=Math.min(seen[0],x);seen[1]=Math.min(seen[1],y);seen[2]=Math.max(seen[2],x+1);seen[3]=Math.max(seen[3],y+1);}
+   if(seen[2]>seen[0])box=[(seen[0]-X)/K,(seen[1]-Y)/K,(seen[2]-X)/K,(seen[3]-Y)/K];}catch{/* Then the usual size will do. */}
+  const k=Math.min(w*.94/(box[2]-box[0]),h*.94/(box[3]-box[1]));paint(c,k,w/2-(box[0]+box[2])/2*k,h/2-(box[1]+box[3])/2*k);
+ }finally{Object.assign(r,keep);}
 }
 export function drawGift(r,tile){GIFT_ART[tile.building](r,tile);}
 // The boat itself follows the coast from its jetty, turns around at the end, and waits a while at home.
@@ -124,6 +136,15 @@ function bookRoute(r,home){
  if(start){const seen=new Set([start]);let now=start;path.push(start);while(path.length<15){const next=round(now,four).filter(t=>shore(t)&&!seen.has(t)).sort((a,b)=>round(b,four).filter(n=>n?.kind==='land').length-round(a,four).filter(n=>n?.kind==='land').length||a.x-b.x)[0];if(!next)break;seen.add(next);path.push(next);now=next;}}
  r.bookRoutes.set(`${home.x},${home.y}`,{key,sim:s,path});return path;
 }
+function bookBoat(r,sails){
+   const c=r.ctx;c.save();c.scale(1.25,1.25);
+   if(sails)for(let k=0;k<3;k++)r.line([[-13-k*5,1.4+k*.6],[-17-k*5,1.4+k*.6]],`rgba(255,255,250,${.6-k*.17})`,.8);
+   // She stands behind the gunwale, not on it.
+   r.ellipse(0,3.4,14,3.4,'rgba(60,110,110,.18)');r.line([[8,-2.4],[8,-20]],'#7a5c42',1);r.person(8.4,.2,'#4f6f86',1);r.poly([[-13,-1],[13,-2.6],[8,4],[-9,4]],'#b5523f');r.poly([[-13,-1],[13,-2.6],[11.6,-.6],[-11.8,.9]],'#f0e4cc');
+   r.rect(-8,-9.4,13,8,'#e9ddc2');r.rect(-9.4,-11,15.6,1.9,'#6f8fa0');for(let row=0;row<2;row++)for(let k=0;k<7;k++)r.rect(-7.4+k*1.7,-8.6+row*3.6,1.3,2.9,['#d4644f','#e2c26a','#5c8fc0','#8cb07a','#c98fb0'][(k*2+row*3)%5]);
+   const wave=(r.wind?.push||0)+Math.sin((r.reduced?0:r.time)*3)*.6;r.poly([[8,-20],[8,-14.6],[0+wave,-14.4],[1+wave,-18.6]],'#f7f1e0');r.poly([[2.4+wave,-17.6],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[2.4+wave,-15.8]],'#6f8fa0');r.poly([[7.4+wave*.2,-17.7],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[7.4+wave*.2,-15.9]],'#87a5b4');
+   c.restore();
+}
 export function drawBookBoats(r){
  for(const home of r.sim.land){
   if(home.building!=='book-boat')continue;const path=bookRoute(r,home);if(!path.length)continue;
@@ -131,12 +152,6 @@ export function drawBookBoats(r){
   const far=u<rest?0:u<rest+trip?(u-rest)/5.5:u<rest*2+trip?legs:legs-(u-rest*2-trip)/5.5,i=Math.min(legs,Math.floor(far)),a=r.p(path[i].x,path[i].y),b=r.p(path[Math.min(legs,i+1)].x,path[Math.min(legs,i+1)].y),f=far-i;
   const x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f+Math.sin((r.reduced?0:r.time)*1.3)*.8;if(r.origin&&!inSight(r,{x,y}))continue;
   const back=u>=rest*2+trip,right=(b.x-a.x)*(back?-1:1)>=0,sails=u>=rest&&(u<rest+trip||back);
-  r.enqueueActor(y+4,()=>{const c=r.ctx;c.save();c.translate(x,y);c.scale(right?1.25:-1.25,1.25);
-   if(sails)for(let k=0;k<3;k++)r.line([[-13-k*5,1.4+k*.6],[-17-k*5,1.4+k*.6]],`rgba(255,255,250,${.6-k*.17})`,.8);
-   // She stands behind the gunwale, not on it.
-   r.ellipse(0,3.4,14,3.4,'rgba(60,110,110,.18)');r.line([[8,-2.4],[8,-20]],'#7a5c42',1);r.person(8.4,.2,'#4f6f86',1);r.poly([[-13,-1],[13,-2.6],[8,4],[-9,4]],'#b5523f');r.poly([[-13,-1],[13,-2.6],[11.6,-.6],[-11.8,.9]],'#f0e4cc');
-   r.rect(-8,-9.4,13,8,'#e9ddc2');r.rect(-9.4,-11,15.6,1.9,'#6f8fa0');for(let row=0;row<2;row++)for(let k=0;k<7;k++)r.rect(-7.4+k*1.7,-8.6+row*3.6,1.3,2.9,['#d4644f','#e2c26a','#5c8fc0','#8cb07a','#c98fb0'][(k*2+row*3)%5]);
-   const wave=(r.wind?.push||0)+Math.sin((r.reduced?0:r.time)*3)*.6;r.poly([[8,-20],[8,-14.6],[0+wave,-14.4],[1+wave,-18.6]],'#f7f1e0');r.poly([[2.4+wave,-17.6],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[2.4+wave,-15.8]],'#6f8fa0');r.poly([[7.4+wave*.2,-17.7],[4.8+wave*.6,-17.2],[4.8+wave*.6,-15.4],[7.4+wave*.2,-15.9]],'#87a5b4');
-   c.restore();});
+  r.enqueueActor(y+4,()=>{const c=r.ctx;c.save();c.translate(x,y);if(!right)c.scale(-1,1);bookBoat(r,sails);c.restore();});
  }
 }

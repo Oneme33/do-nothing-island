@@ -1491,8 +1491,11 @@ export class IslandRenderer {
     this.ellipse(4,4,14,5,'#58654418');
     for(const [x,y] of [[-7,0],[7,0],[0,4],[0,-4]])this.line([[x,y],[x*.5,y*.5-34]],'#7f6a4f',1.6);
     for(let k=1;k<4;k++){const f=k/4;this.line([[-7+3.5*f,-34*f],[7-3.5*f,-34*f]],'#9b8463',1);}
-    this.poly([[-7,-34],[0,-31],[7,-34],[0,-37]],'#a08a64');this.poly([[-8,-41],[0,-48],[8,-41],[0,-38]],'#a5483c');
-    this.person(-2,-35,'#a37b5f',1);this.person(3,-34,'#7f9481',2);this.islandFlag(0,-48,.6);
+    this.poly([[-9,-34],[0,-30],[9,-34],[0,-38]],'#a08a64');this.line([[0,-37.4],[0,-56]],'#7f6a4f',1.1);
+    // Two people on the lookout, under the roof and behind the railing.
+    this.person(-2.8,-34.4,'#a37b5f',1);this.person(3.2,-33.8,'#7f9481',2);
+    for(const side of [-1,1]){this.line([[side*8.4,-34],[side*8.4,-54]],'#8d7757',1.2);this.line([[side*8.4,-38.6],[0,-34.8]],'#9b8463',1.1);this.line([[side*4.2,-36.7],[side*4.2,-32.2]],'#9b8463',.7);}this.line([[0,-34.8],[0,-30.2]],'#8d7757',1.1);
+    this.poly([[-11.5,-53.5],[0,-48.6],[0,-63]],'#b8574a');this.poly([[0,-48.6],[11.5,-53.5],[0,-63]],'#97402f');this.snow([[-11.5,-53.5],[0,-63],[11.5,-53.5],[0,-57]]);this.islandFlag(0,-62,.6);
   }
   roseGarden(){
     this.diamond(0,0,22,11,'#9fb47a');for(const [a,b] of [[[-20,0],[0,-10]],[[0,-10],[20,0]],[[20,0],[0,10]],[[0,10],[-20,0]]])this.line([a,b],'#5f7d4a',3);

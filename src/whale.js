@@ -10,10 +10,13 @@ const SWIM=6.4;
 const BREATHS=[[6,15],[18.5,27],[30.5,37.5]],DIVE=37.5;
 export function whaleRise(t){let up=0;for(const [a,b] of BREATHS)up=Math.max(up,glide(a,a+2.4,t)*(1-glide(b-1.8,b,t)));return t>=DIVE-1.8?Math.max(up,glide(DIVE-2,DIVE-.4,t)*(1-glide(DIVE+.9,DIVE+2.3,t))):up;}
 const ring=(r,x,y,rx,ry,alpha,width=1.1)=>{if(alpha<=.02)return;const c=r.ctx;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.strokeStyle=`rgba(246,250,246,${Math.min(1,alpha).toFixed(3)})`;c.lineWidth=width;c.stroke();};
-// The long shape under the surface, tail and all.
-function underWater(r,x,y,side,size,alpha,beat){
- if(alpha<=.02)return;const c=r.ctx;c.save();c.globalAlpha=alpha;c.translate(x,y);c.scale(side*size,size);
- r.ellipse(2,3,35,8,'#5f8a94');r.poly([[-28,1],[-46,2.4+beat],[-46,5+beat],[-28,6]],'#5f8a94');r.poly([[-44,3.6+beat],[-55,-2+beat*1.6],[-51,4+beat*1.4],[-55,9.6+beat*1.6]],'#5f8a94');r.poly([[8,8],[0,15],[-6,14],[-2,8]],'#5f8a94');c.restore();
+// Where the body ends and the tail begins, counted from the middle.
+const STOCK=-33;
+// The long shape under the surface, tail and all. In a dive (`sink`) the head goes down first, so the shape draws in towards the tail.
+function underWater(r,x,y,side,size,alpha,beat,sink=0){
+ if(alpha<=.02)return;const c=r.ctx;c.save();c.globalAlpha=alpha;c.translate(x,y);c.scale(side*size,size);if(sink>0){c.translate(STOCK,0);c.scale(1-.8*sink,1-.3*sink);c.translate(-STOCK,0);}
+ c.globalAlpha=alpha*(1-sink*.8);r.ellipse(2-sink*30,3,35,8,'#5f8a94');if(sink>.98){c.restore();return;}c.globalAlpha=alpha*(1-sink);
+ r.poly([[8,8],[0,15],[-6,14],[-2,8]],'#5f8a94');r.poly([[-28,1],[-46,2.4+beat],[-46,5+beat],[-28,6]],'#5f8a94');r.poly([[-44,3.6+beat],[-55,-2+beat*1.6],[-51,4+beat*1.4],[-55,9.6+beat*1.6]],'#5f8a94');c.restore();
 }
 // The part above water: a smooth back, steeper towards the head, with a small fin.
 function backOf(r,x,y,side,size,up,arch=0){
@@ -43,13 +46,14 @@ function splash(r,x,y,size,t,strong=1){for(const [delay,wide] of [[0,30],[.5,42]
 // One whale at time t of its visit. at(t) says where it swims.
 function drawVisit(r,at,t,size,seed){
  const p=at(Math.min(t,DIVE+1.6)),next=at(Math.min(t,DIVE+1.6)+.2),side=next.x>=p.x?1:-1,up=whaleRise(t),beat=Math.sin(t*2.1)*1.8;
- underWater(r,p.x,p.y+2,side,size,.62*glide(0,4,t)*(1-glide(DIVE+2.5,DIVE+6.5,t)),beat);
+ underWater(r,p.x,p.y+2,side,size,.62*glide(0,4,t)*(1-glide(DIVE+3,DIVE+6.8,t)),beat,glide(DIVE-.2,DIVE+2.4,t));
  // A wake that slowly closes behind it.
  for(let i=1;i<=6;i++){const q=at(Math.max(0,t-i*1.3)),then=whaleRise(t-i*1.3);ring(r,q.x-side*16*size,q.y+2,(7+i*4.4)*size,(2+i*1.5)*size,then*(.52-i*.075),1.2);}
  for(const [a] of BREATHS)if(t>a-.6)splash(r,at(a).x+side*8*size,at(a).y,size*.8,t-a+.6,.8);
  backOf(r,p.x,p.y+(r.reduced?0:Math.sin(t*1.5+seed)*.7),side,size,up,glide(DIVE-1.6,DIVE,t));
  for(const [a] of BREATHS)breath(r,at(a+1.6).x+(p.x-at(a+1.6).x)*.8,p.y,side,size,t-a-1.6);
- flukes(r,p.x-side*6*size,p.y+1,side,size,t-DIVE-1.5);splash(r,p.x-side*4*size,p.y+1,size*1.25,t-DIVE-5.8);splash(r,p.x+side*14*size,p.y,size*.9,t-DIVE-.9,.7);
+ // The tail follows last, at the end of the body and not halfway.
+ flukes(r,p.x+side*STOCK*size,p.y+1,side,size,t-DIVE-1.1);splash(r,p.x+side*STOCK*size,p.y+1,size*1.25,t-DIVE-5.4);splash(r,p.x+side*14*size,p.y,size*.9,t-DIVE-.9,.7);
 }
 // Look for a stretch of open water in the picture, along the coast and out of the way of harbours and buttons.
 function planVisit(r,layout,turn){
@@ -83,7 +87,7 @@ export function swellAt(r,x,y){const v=r.whale?.visit;if(!v||r.reduced)return 0;
 // Swimming in or away along the line between the coast and the open sea.
 export function drawPassing(r,x,y,out,far,t,leaving){
  const px=x+out.x*far,py=y+out.y*far,side=(leaving?1:-1)*(out.x>=0?1:-1);
- underWater(r,px,py+2,side,1.05,.62*(leaving?1-glide(9,12,t):glide(0,2.5,t)),Math.sin(t*2.1)*1.8);
+ underWater(r,px,py+2,side,1.05,.62*(leaving?1-glide(9,12,t):glide(0,2.5,t)),Math.sin(t*2.1)*1.8,leaving?glide(5.8,8,t):0);
  const up=leaving?1-glide(6,7.4,t):glide(2.5,4.6,t);backOf(r,px,py+Math.sin(t*1.5)*.7,side,1.05,up,leaving?glide(4.8,6.2,t):0);
- if(leaving){breath(r,px,py,side,1.05,t-1);flukes(r,px-side*6,py+1,side,1.05,t-5.6);splash(r,px,py+1,1.3,t-9.8);}else{breath(r,px,py,side,1.05,t-4.6);splash(r,px,py,.9,t-2.6);}
+ if(leaving){breath(r,px,py,side,1.05,t-1);flukes(r,px+side*STOCK*1.05,py+1,side,1.05,t-5.6);splash(r,px+side*STOCK*1.05,py+1,1.3,t-9.8);}else{breath(r,px,py,side,1.05,t-4.6);splash(r,px,py,.9,t-2.6);}
 }

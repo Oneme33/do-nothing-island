@@ -20,6 +20,8 @@ Aanleiding, feedback van Coen: het werd “bijna New York”. Te veel mensen en 
 - [x] **14.10 Het volgende eiland ligt er al.** Vanaf het begin zie je links in de verte het lege eiland waar je aan het eind heen vaart. Het ligt vast per eiland (`nextSeed`), dus ook na opnieuw laden en met de knop Nieuw. Het bewoonde eiland van de fles ligt nu ver rechts.
 - [x] **14.11 Stilstaan is stilstaan.** Wie zit, vaart of achter een kraam staat, loopt niet meer op de plaats. De vrouw op de boekenboot staat nu in de boot in plaats van op de rand.
 - [x] **14.12 Zacht licht in de nacht.** Een beeld krijgt zijn eigen kleuren terug in plaats van twee harde lichtbundels, lantaarns hebben geen harde schijf meer, en een lampje schijnt niet door het huis dat ervoor staat. In de winter ligt er ook sneeuw op het verre eiland.
+- [x] **14.13 Cadeaus zoals ze zijn.** Het plaatje in het keuzevenster tekent hetzelfde gebouw als op het eiland en past altijd in het kader, ook de klokkentoren. Op de uitkijktoren staan de mensen onder het dak.
+- [x] **14.14 De walvis duikt voorover.** Eerst de kop, als laatste de staart, aan het eind van zijn lijf en niet halverwege.
 
 Balans na 14.3 en 14.7 (vier eilanden, seeds 31, 7, 42 en 2024, zonder de geheimen die je zelf moet vinden):
 
