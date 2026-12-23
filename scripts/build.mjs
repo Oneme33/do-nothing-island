@@ -3,6 +3,7 @@ await rm('dist', { recursive:true, force:true });
 await mkdir('dist', { recursive:true });
 for (const file of ['index.html','styles.css','favicon.svg','share.jpg']) await copyFile(file,`dist/${file}`);
 await cp('src','dist/src',{recursive:true});
+await cp('fonts','dist/fonts',{recursive:true});
 // A self-contained entry point also runs directly from disk, without a server.
 const sources = await Promise.all(['language','english','localization','family','resident','wishes','challenges','balance','whispers','finale','inspection','consequences','spectacle','story','coast','quiet','bottle','homes','filmlog','fields','centuries','collection','away','square','river','identity','origin','commissions','delights','monuments','weather','wind','whale','visitors','islets','famous','medieval','hazards','simulation','chronicle','museum','tour','credits','postcard','feel','pageants','daylight','sea','fx','animals','gifts','constellations','ambient','festive','weatherfx','sound','react','people','daytime','pranks','shore','layers','renderer','timelapse','album','app'].map(name=>readFile(`src/${name}.js`,'utf8')));
 const script = sources.map(source=>source.replace(/^import .*;\n/gm,'').replace(/\bexport /g,'')).join('\n');
