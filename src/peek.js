@@ -5,7 +5,7 @@ import {companyOf,drawFolk,drawDancer} from './people.js';
 // Tap a home and its roof goes up for a moment. One room, seventeen things that could be going on in there.
 const peekHash=(x,y=0)=>{const n=Math.sin(x*53.9+y*197.1)*23719.7;return n-Math.floor(n);};
 export const PEEK_SECONDS=8;
-const HOME_KINDS=new Set(['hut','house','townhouse']),W=13,H=21;
+const PEEK_HOMES=new Set(['hut','house','townhouse']),W=13,H=21;
 export const ROOMS={
  dinner:'Het eten staat op tafel. Al een uur, want ze zijn nog aan het praten.',
  bath:'Daar zit iemand in bad. Die eend was er eerst.',
@@ -31,7 +31,7 @@ export function roomOf(s,t){
  const turn=Math.floor(s.year/25),trade=tradeOf(s,t);if(trade&&TRADE_ROOMS[trade]&&peekHash(t.x*3+turn,t.y)<.4)return TRADE_ROOMS[trade];
  return ROOM_IDS[(((t.x*5+t.y*3+turn+s.seed%17)%17)+17)%17];
 }
-export const canPeek=(s,t)=>!!t&&HOME_KINDS.has(t.building)&&!t.buildSite&&!t.fire&&!t.quakeDamage&&t.kind==='land';
+export const canPeek=(s,t)=>!!t&&PEEK_HOMES.has(t.building)&&!t.buildSite&&!t.fire&&!t.quakeDamage&&t.kind==='land';
 export function openPeek(r,t){
  if(!canPeek(r.sim,t))return null;const now=r.lastFrame/1000,old=r.peek;
  if(old&&old.sim===r.sim&&old.x===t.x&&old.y===t.y&&now-old.since<PEEK_SECONDS-.6){old.since=Math.min(old.since,now-PEEK_SECONDS+.6);return null;}
