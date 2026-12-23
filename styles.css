@@ -270,6 +270,7 @@ body>main{padding:0;margin:0;max-width:none}
 }
 
 
+.keur-needs{list-style:none;margin:2px 0 12px;padding:0;font-size:13px;line-height:1.6;color:#5d6a51}.keur-needs li{padding:4px 0;border-top:1px solid #e6e2cf}
 .keur-mood p{font-family:var(--serif);font-size:15px;line-height:1.55;color:#46523c;margin:0 0 8px}.keur-fold{margin:12px 0}.keur-fold summary{cursor:pointer;list-style:none}.keur-fold summary::-webkit-details-marker{display:none}.keur-fold>summary::after{content:' ▾';color:#8a9a7c}.keur-fold[open]>summary::after{content:' ▴'}
 details.score-row{display:block}details.score-row>summary{display:grid;grid-template-columns:115px 1fr 30px;align-items:center;gap:10px;cursor:pointer;list-style:none}details.score-row>summary::-webkit-details-marker{display:none}details.score-row .score-note{margin:4px 0 6px!important}
 

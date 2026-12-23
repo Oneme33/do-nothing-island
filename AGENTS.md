@@ -65,3 +65,11 @@
 - `r.farewell` is gezet tijdens het slot én in de foto. Losse nachtversiering (vallende ster, vuurwerk, sterrenbeelden) slaat zichzelf dan over; doe dat ook bij nieuwe versiering.
 - De film moet eindigen waar de avond begint: `duskStart` rekent de camera van de film om. Verander je de kadrering in `timelapse.js`, controleer dan de overgang rond 19 tot 21 seconden.
 - Letters staan in `fonts/` en gaan met de build mee naar `dist/fonts`. Geen letters van buiten laden.
+
+## Huizen en leven (vanaf 23-12-2026)
+- Huizen: `cottages.js` (vormen voor oude dorpen), `dwellers.js` (wie er woont, via `homeOf`), `peek.js` (dak omhoog). Het ene rare huis per tijd staat in `s.oddHomes`. Wat aan een huis zichtbaar verandert, hoort in de sleutel van de bewaarde tekening in `layers.js`.
+- Grote momenten: `stageFor(r,active,slot,stay)` in `stages.js` geeft aankomst, verblijf en vertrek in echte seconden, ook op 10×. `edges.js` wijst aan de schermrand wat buiten beeld gebeurt.
+- `risings.js`: bouwen in stappen en de golf bij een nieuwe tijd. `flair.js`: eigen aankleding per karakter van het eiland.
+- `regulars.js`: acht vaste figuren (index vanaf 400), plek van dit moment in `r.regularSeen`. `together.js`: wat mensen samen doen (`actsOf`, nooit twee keer hetzelfde tegelijk) en de scènes bij te veel of te weinig (`strainOf`, zelfde grenzen als `needLines` in `finale.js`). `antics.js`: dieren met een plan. `surf.js`: golfjes, netten, dolfijnen.
+- Al deze versiering laat de simulatie met rust; `tests/life.test.mjs` controleert dat en ook of er alleen echte getallen getekend worden.
+- Volgorde in `scripts/build.mjs`: een module waarvan een andere op het hoogste niveau een waarde gebruikt, staat ervoor (`regulars` vóór `collection`). De build leest het hele bestand na op dubbele namen. Draai de build vóór elke commit, want de losse modules werken ook als de bundel stuk is.

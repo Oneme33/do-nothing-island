@@ -69,8 +69,9 @@ Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard
   | Alles helpen (50 keer) | 16 | 47 tot 63 |
   | 8 tot 11 keer op het goede moment, passende cadeaus, alle vijf de geheimen | 6 tot 9 | 95 tot 100 |
 
-- [ ] **13.9 Je ziet de balans aan het eiland.** *(middel)* Geen extra meters. Te weinig plezier: mensen zitten verveeld op een muurtje. Te veel: slingers op de grond en iemand met watten in de oren. In het boek staat er één zin per behoefte: “Er is genoeg te doen. Meer hoeft echt niet.”
+- [x] **13.9 Je ziet de balans aan het eiland.** *(middel)* Geen extra meters. Te weinig plezier: mensen zitten verveeld op een muurtje. Te veel: slingers op de grond en iemand met watten in de oren. In het boek staat er één zin per behoefte: “Er is genoeg te doen. Meer hoeft echt niet.”
   *Deels gemaakt:* de zinnen in het boek zijn er; de beelden op het eiland nog niet.
+  *Gemaakt:* acht scènes voor te weinig of te veel rust, plezier, kennis en werk, en per behoefte één zin in het eilandboek. Geen getallen.
 - [x] **13.10 De ruimtehaven voor iedereen.** *(klein)* Wie veel helpt, haalt nu het einde vóór de ruimtehaven. Het einde wacht daar voortaan op.
 
 - [x] **13.14 ★ Geheimen voor de topscore.** *(middel)* Elk eiland kiest er vijf uit elf: twee keer kijken, twee keer doen en één keer weten wanneer. Vier punten per geheim. In het boek fluistert steeds één bewoner een hint; het eindscherm vertelt wat je vond en wat je miste. Regels in `src/whispers.js`.
@@ -132,8 +133,10 @@ Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algem
 - [x] **12.4 ★ Grotere mensen met een eigen vorm.** *(middel)* Mensen worden ongeveer de helft groter en krijgen echt verschillende lijven: lang en dun, klein en rond, breed, gebogen, kind. Hoeden, manden en jassen worden overdreven groot en krijgen duidelijkere kleuren. Huizen en deuren blijven kloppen. → *Klaar: `src/people.js` opnieuw getekend: zes lijven, tien jaskleuren, en gereedschap per beroep (hooivork, hengel, broodmand, zak, plank, boeken). Op het gewone zicht anderhalf keer zo groot, ongeveer 18 pixels; dichtbij krimpen ze terug, zodat deuren blijven kloppen.*
   *Klaar als:* mensen op desktop minstens 18 pixels hoog zijn en je op een gewoon schermbeeld vijf types kunt aanwijzen.
 - [x] **12.5 ★ Iedereen een eigen loopje.** *(middel)* De oude man schuifelt, het kind huppelt, de bakker heeft haast, de boer slentert, de hond trekt zijn baas vooruit. Nu loopt iedereen in dezelfde maat. → *Klaar: zeven loopjes met een eigen tempo, dus de bakker haalt de boer in. Wie stilstaat, staat nu ook echt stil en zwaait soms.*
-- [ ] **12.6 ★ Acht bekende gezichten.** *(groot)* Vaste figuren die je elke eeuw terugziet, telkens als nazaat van de vorige: de postbode die altijd te laat is, de visser die nooit iets vangt, de vrouw met de gans, de burgemeester met de te grote ketting, de uitvinder met rook uit zijn hoed. Elk met een eigen vorm, kleur en gewoonte. Tik erop en je loopt mee. Ze komen in de verzameling.
-- [ ] **12.7 Mensen doen iets met elkaar.** *(middel)* Zwaaien, een praatje, samen een plank of piano dragen, achter een weggelopen hond aan, op een bankje zitten, schuilen onder een afdak als het regent. Nu staan er vooral wat praters bij de winkels.
+- [x] **12.6 ★ Acht bekende gezichten.** *(groot)* Vaste figuren die je elke eeuw terugziet, telkens als nazaat van de vorige: de postbode die altijd te laat is, de visser die nooit iets vangt, de vrouw met de gans, de burgemeester met de te grote ketting, de uitvinder met rook uit zijn hoed. Elk met een eigen vorm, kleur en gewoonte. Tik erop en je loopt mee. Ze komen in de verzameling.
+  *Gemaakt:* acht vaste figuren in `regulars.js` (postbode, vrouw met de gans, burgemeester, uitvinder, kattenoma, nachtwacht, visser, schilder). Elke 55 jaar neemt de volgende in de rij het over. Tik erop en je loopt mee; ze staan ook in de verzameling onder Bekende gezichten.
+- [x] **12.7 Mensen doen iets met elkaar.** *(middel)* Zwaaien, een praatje, samen een plank of piano dragen, achter een weggelopen hond aan, op een bankje zitten, schuilen onder een afdak als het regent. Nu staan er vooral wat praters bij de winkels.
+  *Gemaakt:* `together.js`: groeten, een piano dragen, achter de hond met de worst aan, overgooien, roddelen, een dutje op de bank en schuilen onder een luifel. Nooit twee keer hetzelfde tegelijk.
 
 ### C. Alles beweegt een beetje
 
@@ -141,8 +144,10 @@ Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algem
   *Klaar als:* er rond jaar 900 op het gewone zicht minstens drie keer zoveel beweegt als nu.
 - [x] **12.9 Bouwen om naar te kijken.** *(middel)* Nu staat er een steiger en is het huis er ineens. Voortaan zie je het groeien: eerst palen, dan muren, en het dak landt er met een klein veertje op. Daarna gaat de deur open en trekt er iemand in.
   *Gemaakt:* eerst palen, dan muren, dan een open dakstoel. Het dak landt met een klein veertje, en daarna trekt er iemand in.
-- [ ] **12.10 Dieren met een plan.** *(middel)* Schapen lopen achter elkaar aan, een koe gaat midden op de weg staan, een kat springt van dak naar dak, een vlucht vogels strijkt neer en vliegt samen weer op.
-- [ ] **12.11 Een zee die leeft.** *(middel)* Golfjes rollen tot op het strand, boten trekken een spoor en halen netten op, dolfijnen zwemmen een stukje mee. Zelfde vlakke kleuren, geen verlopen.
+- [x] **12.10 Dieren met een plan.** *(middel)* Schapen lopen achter elkaar aan, een koe gaat midden op de weg staan, een kat springt van dak naar dak, een vlucht vogels strijkt neer en vliegt samen weer op.
+  *Gemaakt:* `antics.js`: schapen op een rij, een koe midden op de weg, een kat van dak naar dak en een zwerm vogels die neerstrijkt.
+- [x] **12.11 Een zee die leeft.** *(middel)* Golfjes rollen tot op het strand, boten trekken een spoor en halen netten op, dolfijnen zwemmen een stukje mee. Zelfde vlakke kleuren, geen verlopen.
+  *Gemaakt:* `surf.js`: golfjes op het strand, schuim achter boten, netten die vol omhoogkomen en drie dolfijnen langs de kust.
 
 ### D. Vanaf het begin anders
 
@@ -255,7 +260,7 @@ Gebaseerd op acht eilanden die zonder ingreep zijn uitgespeeld, schermbeelden ui
 
 Aanvullende visuele feedback, na het testen van deze reeks:
 
-- [ ] **Meer herkenbare mensjes.** Duidelijkere menselijke vormen en wat meer persoonlijkheid in de bewoners; behoud de kleine schaal en rustige uitstraling.
+- [x] **Meer herkenbare mensjes.** *(gedaan met 12.4, 12.5 en 12.6)* Duidelijkere menselijke vormen en wat meer persoonlijkheid in de bewoners; behoud de kleine schaal en rustige uitstraling.
 
 Daarna volgt **2.8 (filmisch einde op het echte eiland)**. Ronde 3 blijft open.
 

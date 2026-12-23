@@ -8,7 +8,7 @@ import { Civilization, ERAS, PROJECT_STAGES, AGES } from './simulation.js';
 import { IslandRenderer } from './renderer.js';
 import {describePlot} from './inspection.js';
 import {openPeek,ROOMS} from './peek.js';
-import {islandScores,islandMood,explainScore,SCORE_RECIPE,currentScores} from './finale.js';
+import {islandScores,islandMood,needLines,explainScore,SCORE_RECIPE,currentScores} from './finale.js';
 import {creditsFor} from './credits.js';
 import {ensureFamily,currentRelative,familyLore,sentenceCase} from './family.js';
 import {museumExhibits} from './museum.js';
@@ -20,6 +20,7 @@ import {DAY_SECONDS} from './daylight.js';
 import {feelings} from './feel.js';
 import {react} from './react.js';
 import {pickEdge} from './edges.js';
+import {pickRegular,regularAt,regularPerson} from './regulars.js';
 import {ARCHIPELAGO_KEY,readArchipelago,addToArchipelago,meetNeighbour,letterLines,bottleWaiting,openBottle,pickBottle,pickNeighbour} from './bottle.js';
 import {grazerOn} from './animals.js';
 import {isPasture} from './fields.js';
@@ -89,7 +90,7 @@ function renderCollection(){
   const total=COLLECTION_CATALOG.length,found=Object.keys(collection.entries).length;
   $('collection-progress').textContent=`${found} van ${total} vondsten`;
   $('collection-storage').textContent=collectionStorageAvailable?'Bewaard in deze browser, over al je eilanden heen. Nieuw eiland en Herstel vorig eiland wissen je vondsten niet.':'Bewaren lukt hier niet. Deze verzameling blijft tijdens dit bezoek in het geheugen.';
-  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21',odd:'M4 21 V11 H2 L11 3 16 8 V3 H19 V11 H22 V21 Z',centuries:'M6 3 H18 M6 21 H18 M7 3 V7 L12 12 7 17 V21 M17 3 V7 L12 12 17 17 V21'};
+  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21',faces:'M8 7 A4 4 0 1 0 16 7 A4 4 0 1 0 8 7 M5 21 C5 15 8 12 12 12 S19 15 19 21 Z',odd:'M4 21 V11 H2 L11 3 16 8 V3 H19 V11 H22 V21 Z',centuries:'M6 3 H18 M6 21 H18 M7 3 V7 L12 12 7 17 V21 M17 3 V7 L12 12 17 17 V21'};
   $('collection-groups').replaceChildren(...Object.entries(COLLECTION_GROUPS).map(([group,label])=>{
     const section=document.createElement('section'),heading=document.createElement('h3'),list=document.createElement('ol'),items=COLLECTION_CATALOG.filter(item=>item.group===group);
     heading.textContent=`${label} · ${items.filter(item=>collection.entries[item.id]).length} / ${items.length}`;list.className='collection-grid';
@@ -206,7 +207,7 @@ function renderAlbum(){
 function renderChallenges(){
   const state=ensureChallenges(sim),keur=islandScores(sim);
   // No numbers while they are still busy living: only what the neighbours say.
-  $('keur-now').replaceChildren(...islandMood(sim).map(line=>{const p=document.createElement('p');p.textContent=line;return p;}));$('keur-found').textContent=`Al gezien op dit eiland: ${keur.done} van ${keur.items}`;
+  $('keur-now').replaceChildren(...islandMood(sim).map(line=>{const p=document.createElement('p');p.textContent=line;return p;}));$('keur-needs').replaceChildren(...needLines(sim).map(line=>{const li=document.createElement('li');li.textContent=line;return li;}));$('keur-found').textContent=`Al gezien op dit eiland: ${keur.done} van ${keur.items}`;
   $('keur-now-list').replaceChildren(...keur.checklist.map(item=>{const li=document.createElement('li');li.textContent=item.label;li.dataset.done=String(item.done);return li;}));
   const secrets=whisperStates(sim).filter(w=>!w.live),known=secrets.filter(w=>w.found).length,total=whisperStates(sim).length;$('whisper-dots').textContent='●'.repeat(known)+'○'.repeat(total-known);$('whisper-dots').setAttribute('aria-label',`${known} van ${total} geheimen gevonden`);$('whisper-now').textContent=whisperNow(sim);
   $('challenge-note').textContent=state.trackingSince>1?`Bijhouden begonnen in jaar ${state.trackingSince}. Voorbijgegane doelen zijn niet achteraf beoordeeld.`:'Deze ideeën horen bij de seed van je eiland. Je hoeft ze niet te volgen.';
@@ -367,6 +368,13 @@ function walkAlong(index){
   $('resident-name').textContent=`${companion.person.name} ${companion.person.lastName}`;$('resident-trade').textContent=sentenceCase(companion.person.occupation);$('resident-bond').textContent=companion.person.bond;
   $('resident-card').hidden=false;advanceCompanion(performance.now());
 }
+// Somebody you have met before, or their great-grandparent.
+function meetRegular({def,index}){
+  sim.collectionRecords??={};const id=`face:${def.id}`,first=!collection.entries[id];if(!Number.isInteger(sim.collectionRecords[id]))sim.collectionRecords[id]=sim.year;syncCollection();
+  const known=regularPerson(sim,def);soundscape?.play('chime-soft');
+  if(index==null){showToast(`${def.title}: ${known.name}. ${def.line}`,5200);return;}
+  walkAlong(index);companion.person=known;$('resident-name').textContent=known.name;$('resident-trade').textContent=def.title;$('resident-bond').textContent=known.nth>1?`Al de ${known.nth}e op rij.`:'De eerste van een lange rij.';if(first)showToast(def.line,4600);companion.at=-Infinity;advanceCompanion(performance.now());
+}
 function advanceCompanion(now){
   if(!companion)return;
   if(!renderer.follow||sim.ending||cinemaActive()||farewell){renderer.follow=null;companion=null;$('resident-card').hidden=true;return;}
@@ -374,7 +382,7 @@ function advanceCompanion(now){
   // A new thought every nine seconds, or as soon as they step in or out of a door.
   if(now-companion.at<9000&&(stage===companion.stage||stage==='out'))return;
   companion.at=now;companion.stage=stage;companion.turn++;
-  const thought=thoughtFor(sim,step,{turn:companion.turn,light:renderer.light,index:companion.person.index});
+  const regular=regularAt(companion.person.index),thought=regular&&companion.turn%3!==2?regular.thoughts[(companion.turn-(companion.turn/3|0))%regular.thoughts.length]:thoughtFor(sim,step,{turn:companion.turn,light:renderer.light,index:companion.person.index});
   const aside=stage==='inside'?`${companion.person.name} ${thought}`:companion.turn%5===4?sentenceCase(`${companion.person.quirk}.`):'';
   $('resident-thought').classList.toggle('is-thought',!aside);$('resident-thought').textContent=aside||thought;
 }
@@ -941,6 +949,7 @@ canvas.addEventListener('pointerup',e=>{
     if(renderer.pickWishResident(x,y)){openWishes();drag=null;return;}
     const news=pickEdge(renderer,x,y,e.pointerType==='touch'?28:22);if(news){renderer.dive(news.tx,news.ty,14);drag=null;return;}
     if(pickBottle(renderer,x,y,e.pointerType==='touch'?26:18)){readLetter();drag=null;return;}
+    if(interferenceMode==='help'||interferenceMode==='look'){const known=pickRegular(renderer,x,y,e.pointerType==='touch'?20:13);if(known&&(known.index==null||known.index!==renderer.follow?.index)){meetRegular(known);drag=null;return;}}
     if(interferenceMode==='help'||interferenceMode==='look'){const walker=renderer.pickWalker(x,y,e.pointerType==='touch'?17:10);if(walker!==null&&walker!==renderer.follow?.index){walkAlong(walker);drag=null;return;}}
     if(interferenceMode==='help'||interferenceMode==='look'){const wish=ensureWishes(sim).active;if(wish&&tile.x===wish.x&&tile.y===wish.y)openWishes();else{inspectionPinned=true;inspectTile(sim.tile(tile.x,tile.y));if(pickNeighbour(renderer,x,y))waveAcross();else tickle(tile,x,y);}drag=null;return;}
     if(sim.ending){showToast("Hun verhaal is klaar. Open het naschrift om vrij verder te spelen.");drag=null;return;}

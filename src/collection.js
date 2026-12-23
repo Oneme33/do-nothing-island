@@ -5,6 +5,7 @@ import {TREASURE_CATALOG} from './coast.js';
 import {QUIET_CATALOG} from './quiet.js';
 import {CENTURY_CATALOG} from './centuries.js';
 import {ODD_CATALOG} from './dwellers.js';
+import {REGULAR_CATALOG} from './regulars.js';
 
 export const COLLECTION_STORAGE_KEY='do-nothing-island-collection-v1';
 const endingHints={artists:'Een eiland vol beroemde makers kiest misschien voor de kunst.',funfair:'Wie houdt van dieren, draaimolens en feest…',seafarers:'Bezoekers, buren en veerboten verbinden een eiland met de wereld.',independent:'Soms is blijven kijken genoeg.',sanctuary:'Misschien hoeft vooruitgang niet alles te vullen.',miracles:'Wat als de hemel deel van de begroting wordt?',fortress:'Een onrustige grond laat sporen in een cultuur.',phoenix:'As kan het begin van iets moois zijn.',retreat:'Een stap terug kan ook een toekomst zijn.','last-drop':'Er bestaat een grens aan winnen van de zee.'};
@@ -39,9 +40,10 @@ export const COLLECTION_CATALOG=[
  ...QUIET_CATALOG.map(({id,title,description,hint})=>({id:`quiet:${id}`,group:'quiet',title,description,hint})),
  ...CENTURY_CATALOG,
  ...ODD_CATALOG,
+ ...REGULAR_CATALOG,
  ...CHALLENGE_CATALOG.map(goal=>({id:`challenge:${goal.id}`,group:'challenges',title:goal.title,description:goal.description,hint:goal.experiment?'Een ongewoon idee van een eiland wacht op uitvoering.':'Sommige eilanden hebben een klein extra idee. Zoek hun uitdagingen op.'}))
 ];
-export const COLLECTION_GROUPS={endings:'Eindes',moments:'Bijzondere momenten',interventions:'Jouw ingrepen',challenges:'Uitdagingen',secrets:'Geheimen',treasures:'Schatten',quiet:'Stille gasten',centuries:'Eeuwmomenten',odd:'Rare huizen'};
+export const COLLECTION_GROUPS={endings:'Eindes',moments:'Bijzondere momenten',interventions:'Jouw ingrepen',challenges:'Uitdagingen',secrets:'Geheimen',treasures:'Schatten',quiet:'Stille gasten',centuries:'Eeuwmomenten',odd:'Rare huizen',faces:'Bekende gezichten'};
 const validCollectionRecord=r=>r&&Number.isInteger(r.seed)&&r.seed>=0&&r.seed<=0xffffffff&&Number.isInteger(r.year)&&r.year>=1;
 export function readCollection(raw){
  const result={version:1,entries:{}};let parsed;
@@ -95,7 +97,7 @@ export function missedThings(collection,seed=0){
  const open=group=>COLLECTION_CATALOG.filter(e=>e.group===group&&!collection.entries[e.id]),picked=[];
  const take=(group,salt)=>{const list=open(group).filter(e=>!picked.includes(e));if(list.length)picked.push(list[((Math.imul((seed>>>0)+salt*977,2654435761)>>>0)>>>7)%list.length]);};
  take('endings',1);take('centuries',2);take('centuries',3);take('quiet',4);
- for(const [i,group] of ['odd','secrets','treasures','centuries','challenges'].entries())if(picked.length<5)take(group,5+i);
+ for(const [i,group] of ['odd','faces','secrets','treasures','centuries','challenges'].entries())if(picked.length<5)take(group,5+i);
  return{list:picked,seen:COLLECTION_CATALOG.filter(e=>collection.entries[e.id]).length,all:COLLECTION_CATALOG.length};
 }
 // Silhouettes on a 24 by 24 field: just enough to wonder about.
@@ -109,6 +111,7 @@ const SHADOWS={
  'quiet:deer':'M7 11h9l3-4V2l2 3 2-2-1 5-3 5v8h-2v-6H9v6H7l-1-7zM6 11l-3 1','quiet:fox':'M3 5l4 3h6l4-3 1 7-8 8-8-8z','quiet:seals':'M2 19c3-8 9-6 12-11 1-3 6-3 6 1 0 5-4 10-9 10z','quiet:whale':'M2 14c1-5 6-7 11-6 4 1 6 3 6 6l3-3 1 1-3 6c-6 3-15 3-18-4z',
  'quiet:aurora':'M2 18C5 6 8 20 11 8s5 8 7-2l4 0v14H2z','quiet:meteors':'M3 3l9 9-2 2zM12 2l8 8-2 2zM3 13l7 7-2 2z',
  endings:'M2 17c3-4 17-4 20 0-3 4-17 4-20 0zM11 3h2v11h-2zM13 3l7 3-7 3z',centuries:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',quiet:'M12 11c4 0 7 4 6 7s-4 2-6 2-5 1-6-2 2-7 6-7zM5 7h3v4H5zM9 3h3v5H9zM14 4h3v5h-3z',
+ faces:'M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM5 21c0-6 3-9 7-9s7 3 7 9z',
  odd:'M4 21V10H2L12 2l4 3V3h3v5l3 2h-2v11h-6v-6h-4v6z',secrets:'M8 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 10l10 9-2 2-2-2-2 1-1-3-5-5z',treasures:'M3 10c0-6 18-6 18 0zM3 11h18v9H3zM10 9h4v5h-4z',challenges:'M5 2h2v20H5zM8 3h12l-3 5 3 5H8z'
 };
 export const shadowOf=entry=>SHADOWS[entry.id]||SHADOWS[entry.group]||SHADOWS.centuries;

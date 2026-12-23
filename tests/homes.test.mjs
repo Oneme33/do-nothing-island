@@ -74,3 +74,8 @@ test('a tap lifts the roof: at least ten rooms, never the same next door, and it
  r.peek.since-=PEEK_SECONDS;r.draw(r.lastFrame+16);assert.equal(r.peek,null);assert.equal(bad.length,0);assert.equal(openPeek(r,s.land.find(t=>t.building==='farm')),null);assert.equal(s.serialize(),before,'looking inside changes nothing');
  setLanguage('en');for(const line of Object.values(ROOMS))assert.notEqual(translate(line),line,line);setLanguage('nl');
 });
+test('somebody can be home at night in every shape of house, even the odd ones',()=>{
+ const r=new IslandRenderer(canvas(),late);r.draw(16);let panes=0;r.window=()=>{panes++;};const t={x:3,y:4,building:'house'};r.currentTile=t;
+ for(const shape of OLD_SHAPES){panes=0;drawCottage(r,t,shape);assert.ok(panes>0,shape);}
+ for(const odd of Object.keys(ODD_HOMES)){panes=0;drawOddHome(r,t,odd);assert.ok(panes>0,odd);}
+});

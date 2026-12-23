@@ -15,6 +15,10 @@ import {drawIslets,drawCauseway} from './islets.js';
 import {drawFamous} from './famous.js';
 import {drawEdges} from './edges.js';
 import {drawFlair,flairTaken} from './flair.js';
+import {drawRegulars} from './regulars.js';
+import {drawTogether} from './together.js';
+import {drawAntics} from './antics.js';
+import {drawSurf} from './surf.js';
 import {advanceRisings,drawSite,drawRisen,drawWaveFront,drawWave} from './risings.js';
 import {centuryLight,momentOn,seaFrozen,drawSeaIce,drawCenturies,drawCenturySky} from './centuries.js';
 import {drawMedieval,tulipTime,CATHEDRAL_YEARS} from './medieval.js';
@@ -236,7 +240,7 @@ export class IslandRenderer {
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
     advanceRisings(this);
-    this.drawTerrain(sorted,{minX,maxX,minY,maxY});drawWindyGrass(this);drawWaveFront(this);
+    this.drawTerrain(sorted,{minX,maxX,minY,maxY});if(!this.interacting&&!seaFrozen(this))drawSurf(this);drawWindyGrass(this);drawWaveFront(this);
     if(!this.interacting||this.width>=700)drawLongShadows(this);
     if(this.focus){const p=this.p(this.focus.x,this.focus.y);this.diamond(p.x,p.y-2,31,15,'#ead98c25','#c2ac6b');}
     this.scene=[];
@@ -256,7 +260,7 @@ export class IslandRenderer {
     if(this.cutout){this.scene.sort((a,b)=>a.depth-b.depth);for(const item of this.scene)item.draw();this.scene=null;c.restore();return;}
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
-    if(!this.interacting)drawFlair(this);
+    if(!this.interacting){drawFlair(this);if(!this.farewell){drawRegulars(this);drawTogether(this);drawAntics(this);}}
     drawInterventionFx(this);
     drawAnimals(this);drawBookBoats(this);if(!this.interacting)drawSeasonal(this);drawFestive(this);
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawWave(this);drawHazards(this);this.giftMarkers();

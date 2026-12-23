@@ -97,6 +97,14 @@ export function islandMood(s){
  for(const need of [...NEEDS].sort((a,b)=>Math.abs(needs[b].ratio-1)-Math.abs(needs[a].ratio-1))){const ratio=needs[need].ratio;if(ratio<.7)said.push(MUMBLES[need][0]);else if(ratio>1.25)said.push(MUMBLES[need][1]);}
  return said.length?said.slice(0,2):['Vandaag heeft niemand iets te klagen. Dat vinden ze zelf ook verdacht.'];
 }
+// One sentence per need in the book: too little, fine, or too much. Never how much.
+const NEED_LINES={
+ rust:['Rust: nergens. Zelfs de katten zoeken een ander eiland.','Rust: precies genoeg. Je hoort er bijna niets van.','Rust: zoveel dat iemand een wekker heeft geleend.'],
+ plezier:['Plezier: er zit al een week iemand op een muurtje.','Plezier: er is genoeg te doen. Meer hoeft echt niet.','Plezier: er loopt iemand met watten in de oren.'],
+ kennis:['Kennis: de kaart ligt ondersteboven en niemand ziet het.','Kennis: genoeg om het beleefd oneens te zijn.','Kennis: de boeken gaan uit lezen, de lezers niet.'],
+ werk:['Werk: de winkelier slaapt op de toonbank.','Werk: het komt af. Meestal vandaag.','Werk: iedereen rent, en niemand weet waarheen.']
+};
+export function needLines(s){if(s.year<90&&!s.ending)return[];const needs=needsOf(s,COMMISSIONS);return NEEDS.map(need=>NEED_LINES[need][needs[need].ratio<.7?0:needs[need].ratio>1.25?2:1]);}
 // What each part means, in plain words, with a short verdict for the value out of twenty.
 const SCORE_MEANING={
  balans:['Rust, plezier, kennis en werk die bij het eiland passen, en cadeaus die nog een cadeau zijn',['De verhoudingen zijn zoek.','Bijna in evenwicht.','Precies genoeg van alles.'],'Er staat vooral te veel.','Er mist nog het een en ander.'],
