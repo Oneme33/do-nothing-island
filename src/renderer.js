@@ -20,6 +20,7 @@ import {squareRole} from './square.js';
 import {islandIdentity} from './identity.js';
 import {drawQuiet} from './quiet.js';
 import {bottlePoint,drawBottle,drawNeighbour} from './bottle.js';
+import {farewellLight,steerFarewell,drawFarewellIsle,drawFarewellFolk,drawFarewellSky} from './farewell.js';
 import {homeShape,drawHome} from './homes.js';
 import {figureOf,drawFolk,drawLooseHat,paceOf,companyOf} from './people.js';
 import {advanceWind,windAt,TREE_BEND,drawWindyGrass,drawWindyField,drawWashing,drawGusts,hatTour,inSight} from './wind.js';
@@ -165,7 +166,7 @@ export class IslandRenderer {
     const dt=Math.max(0,Math.min(.08,(now-this.lastFrame)/1000||.016));this.lastFrame=now;
     if(!this.reduced) this.time+=dt;
     if(!this.paused)this.dayClock+=clockDt*Math.min(4,Math.max(1,this.daySpeed||1));
-    this.light=centuryLight(this,daylightAt(this.dayClock,this.dayNight!==false),dt);
+    this.light=this.farewell?farewellLight(this):centuryLight(this,daylightAt(this.dayClock,this.dayNight!==false),dt);
     if(!this.reduced && !this.paused)this.activityTime+=dt*Math.min(5,Math.max(.5,this.activityRate));
     if(!this.reduced && !this.paused && this.sim.power>0 && !this.sim.storm)this.wheelTime+=dt*Math.min(3,Math.max(.5,this.activityRate));
     for(const effect of this.effects)effect.elapsed+=dt;
@@ -188,7 +189,7 @@ export class IslandRenderer {
     if(!this.focus)target=Math.max(target,mix(mobile?1.3:1.5,target,early));
     if(this.flight||cinemaVisible(this.sim))this.follow=null;
     const led=this.followed(dt);if(led)target=mobile?1.75:2.2;
-    if(cinemaVisible(this.sim)&&!this.touring){this.focus=null;target=mobile?.72:.9;}
+    if(cinemaVisible(this.sim)){this.focus=null;target=mobile?.72:.9;}
     if(this.focus){this.focus.remaining-=dt;if(this.focus.remaining<=0)this.focus=null;}
     if(this.focus)target=this.focus.zoom?this.focus.zoom*(mobile?.85:1):mobile?1.65:2.05;
     this.fitZoom=target;
@@ -198,8 +199,7 @@ export class IslandRenderer {
     const focusPoint=led?{x:led.x,y:led.y+18}:this.focus?this.p(this.focus.x,this.focus.y):null,glide=Math.min(1,dt*(led?2.6:.9));
     const home=this.p(-1,1);
     this.center.x=mix(this.center.x,focusPoint?focusPoint.x:mix(home.x,(minX+maxX)/2,early),glide);
-    // During the closing tour the focus sits higher, above the caption card.
-    this.center.y=mix(this.center.y,focusPoint?focusPoint.y-24+(this.touring?this.height*.32/this.zoom:0):mix(home.y-10,(minY+maxY)/2+15,early),glide);
+    this.center.y=mix(this.center.y,focusPoint?focusPoint.y-24:mix(home.y-10,(minY+maxY)/2+15,early),glide);
     // A camera flight overrides the usual framing: an eased path through waypoints with a gentle zoom-out in the middle.
     if(this.flight){
       const f=this.flight;f.start??=now;const u=this.reduced?1:Math.min(1,(now-f.start)/1000/f.duration),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -208,6 +208,7 @@ export class IslandRenderer {
       if(u>=1&&!f.hold)this.flight=null;
       if(f.release&&now-f.start>(f.duration+f.release)*1000)this.flight=null;
     }
+    steerFarewell(this,clockDt);
     const quake=this.reduced?0:this.effects.filter(e=>e.type==='rumble'&&e.elapsed<1).reduce((s,e)=>s+Math.sin(e.elapsed*55)*(1-e.elapsed)*3,0);
     this.moveCamera(dt);
     const baseX=this.width*(mobile?.54:.55)-this.center.x*this.zoom,baseY=this.height*(cinemaVisible(this.sim)?.62:mobile?.54:.52)-this.center.y*this.zoom;
@@ -218,12 +219,12 @@ export class IslandRenderer {
     this.origin={x:baseX+this.pan.x+quake,y:baseY+this.pan.y};
     // Zoomed out, people are drawn a good deal larger than life, so you can tell them apart; up close they shrink back.
     this.lifeScale=Math.max(1.15,Math.min(1.5,1.4/this.zoom));
+    if(this.farewell)this.lifeScale=1.5;
     advanceWind(this,dt);
-    this.drawWater();
-    drawNightSky(this);
+    if(!this.cutout){this.drawWater();drawNightSky(this);}
     c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);
     let coastTop=Infinity,coastBottom=-Infinity;for(const t of land){const {y}=this.p(t.x,t.y);coastTop=Math.min(coastTop,y);coastBottom=Math.max(coastBottom,y);}
-    this.outline={left:minX,right:maxX,top:coastTop,bottom:coastBottom};drawNeighbour(this);drawIslets(this);
+    this.outline={left:minX,right:maxX,top:coastTop,bottom:coastBottom,peak:minY};if(this.farewell)drawFarewellIsle(this);else drawNeighbour(this);drawIslets(this);
     const sorted=land.sort((a,b)=>a.x+a.y-b.x-b.y||a.x-b.x);
     this.visibleTiles=sorted;
     const kept=this.kept;if(kept.on)kept.begin(now);
@@ -243,12 +244,14 @@ export class IslandRenderer {
       // A field lies flat: whoever walks along its far side stays in front of it.
       if(t.landform||t.building||t.buildSite)this.scene.push({depth:t.building==='farm'&&!t.buildSite?p.y-12:depth,draw:()=>{if(t.landform)this.drawLandform(t);if(t.building&&!kept.building(t))this.drawBuilding(t);if(t.buildSite)this.drawBuildingSite(t);}});
     }
+    // Only the land itself, on a see-through sheet: the island as it looks from the next one over.
+    if(this.cutout){this.scene.sort((a,b)=>a.depth-b.depth);for(const item of this.scene)item.draw();this.scene=null;c.restore();return;}
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
     drawInterventionFx(this);
     drawAnimals(this);drawBookBoats(this);if(!this.interacting)drawSeasonal(this);drawFestive(this);
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
-    if(!this.interacting)this.drawVisitors();drawLifeWorld(this);
+    if(!this.interacting)this.drawVisitors();drawLifeWorld(this);if(this.farewell)drawFarewellFolk(this);
     drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
     for(const item of this.scene)item.draw();
@@ -270,12 +273,11 @@ export class IslandRenderer {
     drawSummerSun(this);
     drawDaylight(this,this.light);
     drawNightLife(this);drawCenturySky(this);
-    drawFestivities(this);drawIdleEvent(this);
-    if(!this.quiet)this.drawEffectLabels();
+    drawFestivities(this);drawIdleEvent(this);if(this.farewell)drawFarewellSky(this);
+    if(!this.quiet&&!this.farewell)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
     if(!this.quiet&&!cinemaVisible(this.sim)){this.drawLandmarkLabels(now);const mail=!this.posing&&bottlePoint(this);if(mail)this.landmarkLabel('POST VOOR JOU',this.origin.x+mail.x*this.zoom,this.origin.y+(mail.y-13)*this.zoom-14);}
-    drawComicBubbles(this);
-    this.drawWishResident();
+    if(!this.farewell){drawComicBubbles(this);this.drawWishResident();}
   }
   // Everything that lies flat: shallow water, beaches, ground, river and roads. The waves move, so they are drawn
   // live between the two kept pictures; the ground then covers them where the land is in front.
@@ -559,7 +561,7 @@ export class IslandRenderer {
     if(!this.reduced)for(let i=0;i<26;i++){const tw=Math.sin(this.time*1.7+i*2.3);if(tw<.7)continue;const x=hash(i,41)*this.width,y=hash(i,43)*this.height;c.fillStyle=`rgba(255,255,250,${(tw-.7)*2})`;c.fillRect(x-2,y,4,.8);c.fillRect(x-.4,y-1.6,.8,4);}
     for(let i=0;i<(this.interacting?24:115);i++){
       const x=hash(i,2)*this.width+Math.sin(this.time*.13+i)*3;
-      const y=hash(i,8)*this.height;
+      const y=(hash(i,8)*this.height+(this.seaFlow||0))%this.height;
       const w=6+hash(i,9)*14;
       const alpha=.2+Math.sin(this.time*.7+i)*.1;
       c.strokeStyle=`rgba(255,255,240,${alpha})`;c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+w*.3,y+2,x+w*.7,y-2,x+w,y);c.stroke();

@@ -4,7 +4,7 @@ import {Civilization,neighbors} from '../src/simulation.js';
 import {startBlaze,tendFires,finishBlaze} from '../src/consequences.js';
 import {advanceEconomy,advanceEnvironment,chooseFinalPlan,finishStory,resumeSandbox} from '../src/story.js';
 import {describePlot} from '../src/inspection.js';
-import {islandScores,drawFinale} from '../src/finale.js';
+import {islandScores} from '../src/finale.js';
 import {nl} from '../src/language.js';
 
 test('fire spreads to wooden neighbors, while wet and stone houses resist',()=>{
@@ -63,10 +63,7 @@ test('scores reflect choices, stay bounded and freeze in the saved recap',()=>{
  for(const [name,n] of Object.entries(after.values))assert.ok(n>=0&&n<=after.maxes[name]);
  finishStory(s,'independent');const score=structuredClone(s.outcome.scores);resumeSandbox(s);for(let i=0;i<20;i++)s.tick();assert.deepEqual(s.outcome.scores,score);assert.deepEqual(Civilization.restore(s.serialize()).outcome.scores,score);
 });
-test('all seven dedicated finale scenes draw finite coordinates at small and large sizes',()=>{
- const s=new Civilization(31),calls=[];const c=new Proxy({},{get:(target,name)=>name in target?target[name]:(...args)=>{for(const n of args)if(typeof n==='number')assert.ok(Number.isFinite(n));calls.push(name);},set:(target,name,value)=>(target[name]=value,true)});
- for(const id of ['independent','sanctuary','fortress','phoenix','miracles','retreat','last-drop'])for(const w of [320,800])for(const elapsed of [0,5,12,24])drawFinale(c,w,300,s,{id,elapsed},false);
- assert.ok(calls.includes('fillRect'));assert.ok(calls.includes('ellipse'));
+test('older island stories keep their Dutch titles',()=>{
  assert.equal(nl('The Great Duck Regatta'),'De grote eendenrace');assert.equal(nl('The very cautious kingdom.'),'Het bijzonder voorzichtige koninkrijk.');
 });
 test('a tremor collapses fragile buildings near the epicentre and costs stores; reinforced homes only crack',()=>{

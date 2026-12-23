@@ -26,7 +26,7 @@ test('all six endings draw safely throughout the scene on desktop and mobile',()
   const sim=new Civilization(31),{canvas,calls}=canvasHarness(width,650),renderer=new IslandRenderer(canvas,sim);
   sim.ending=true;
   for(const id of Object.keys(ENDINGS)){
-   startCinema(sim,id);sim.cinematic.cheers=3;
+   startCinema(sim,id);
    for(const time of [0,5,11,19,24]){sim.cinematic.elapsed=time;renderer.draw(time*1000+100);}
   }
   assert.ok(calls.includes('fill'));assert.ok(calls.includes('ellipse'));

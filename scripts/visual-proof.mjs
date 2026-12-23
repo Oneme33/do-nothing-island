@@ -2,7 +2,6 @@ import {writeFile,mkdir} from 'node:fs/promises';
 import {Civilization} from '../src/simulation.js';
 import {startCinema} from '../src/spectacle.js';
 import {IslandRenderer} from '../src/renderer.js';
-import {drawFinale} from '../src/finale.js';
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 function recorder(width,height){
  let shapes=[],path=[],state={matrix:[1,0,0,1,0,0],fillStyle:'#000000',strokeStyle:'#000000',globalAlpha:1,lineWidth:1,font:'10px sans-serif',textAlign:'left'},stack=[],gradients=[];
@@ -38,9 +37,3 @@ for(const [name,year,width,focus,history,movie] of [['village-roads',301,1200,fa
  console.log(`${name}: year ${sim.year}, ${sim.land.length} tiles, ${Math.round(sim.population)} people`);
 }
 
-for(const [name,id,width]of [['finale-fortress','fortress',800],['finale-phoenix','phoenix',800],['finale-independent','independent',800],['finale-mobile','fortress',390]]){
- if(selected.length&&!selected.includes(name))continue;
- const s=new Civilization(31),r=recorder(width,330);drawFinale(r.canvas.getContext('2d'),width,330,s,{id,elapsed:17},false);
- await writeFile(`artifacts/${name}.svg`,r.svg().replace(/(fill|stroke)="(#[0-9a-fA-F]{6})([0-9a-fA-F]{2})"/g,(_,attr,color,alpha)=>`${attr}="${color}" ${attr}-opacity="${parseInt(alpha,16)/255}"`));
- console.log(`${name}: dedicated ending animation`);
-}

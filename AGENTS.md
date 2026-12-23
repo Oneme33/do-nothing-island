@@ -53,7 +53,7 @@
 - `wind.js` is de enige bron van wind: gebruik `windAt`/`gustAt`/`r.wind.push`, geen eigen `Math.sin`-gewiebel. `inSight` slaat over wat buiten beeld valt.
 - Grote momenten lopen op `r.time` (echte seconden), niet op speljaren; zie `guestStage` in `whale.js` als voorbeeld voor 12.2.
 - Dieren lopen via de kudde in `animals.js` (`showHerd`): geef elk dier een vaste sleutel, dan komt en gaat het geleidelijk. Nooit een dier aan- of uitzetten op een ja/nee zoals `night`.
-- `body.in-film` is aan tijdens de rondleiding aan het eind: zwarte balken, licht logo, geen knoppen. Tekst op het canvas: Georgia of `"DM Sans",sans-serif`.
+- `body.in-film` is aan tijdens het slot: het eiland vult het hele scherm, alleen logo en geluidsknop blijven. Geen filmbalken; Coen vond ze te hard. Tekst op het canvas: Georgia of `"DM Sans",sans-serif`.
 
 ## Ronde 13 (vanaf 23-12-2026)
 - `balance.js` bepaalt wat genoeg is: `tasteOf(s)` (eigen smaak per eiland), `needsOf(s,cadeaus)` (rust, plezier, kennis, werk) en `helpWorth(jaar)` (vroeg helpen telt zwaarder). De keur in `finale.js` gebruikt alleen die functies. Het spel legt de rekensom bewust niet uit; geef hooguit hints.
@@ -61,3 +61,7 @@
 - Geheimen: `whispers.js`. Een nieuw geheim heeft een `hint` zonder getallen, een `told` voor achteraf en een `done(s)` op opgeslagen gegevens. `live:true` als het pas aan het eind te beoordelen is.
 - Mensen: nooit de tijd in `phase` van `r.person(...)` stoppen, want dat getal kiest huid, haar en broek. Een groep bij een gebeurtenis komt uit `companyOf(s,sinds)`; dansen met `drawDancer`, anders `drawFolk`.
 - Verander je iets aan de keur, speel dan minstens vier eilanden uit met niets, vroeg, laat en alles helpen. Het midden moet winnen; de tabel staat bij 13.8 in `TODO.md`.
+- Het slot: `farewell.js` heeft de tijdlijn (film, schemer, lantaarns, zin, horizon), de steiger en het avondlicht; `crossing.js` tekent het volgende eiland aan de horizon en de foto op de eindkaart. De bediening staat in `app.js` (`startFarewell`, `advanceFarewell`, `sailTo`). `tour.js` bestaat niet meer.
+- `r.farewell` is gezet tijdens het slot én in de foto. Losse nachtversiering (vallende ster, vuurwerk, sterrenbeelden) slaat zichzelf dan over; doe dat ook bij nieuwe versiering.
+- De film moet eindigen waar de avond begint: `duskStart` rekent de camera van de film om. Verander je de kadrering in `timelapse.js`, controleer dan de overgang rond 19 tot 21 seconden.
+- Letters staan in `fonts/` en gaan met de build mee naar `dist/fonts`. Geen letters van buiten laden.

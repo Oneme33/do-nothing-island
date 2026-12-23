@@ -25,13 +25,18 @@ Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard
 
 ### A. Het einde
 
-- [ ] **13.1 ★ Het laatste licht.** *(groot)* Eén doorlopend slot in plaats van een rondleiding, een film en een lang formulier. Het eiland groeit in twintig seconden nog één keer op, van de eerste hut tot nu. Dan wordt het avond: de bewoners lopen met lantaarns naar het strand, het laatste kind van de familie van het eerste huis zwaait, en er verschijnt één zin over wat jij deed, of juist niet deed. Warm avondlicht in plaats van de grijze waas van nu.
+- [x] **13.1 ★ Het laatste licht.** *(groot)* Eén doorlopend slot in plaats van een rondleiding, een film en een lang formulier. Het eiland groeit in twintig seconden nog één keer op, van de eerste hut tot nu. Dan wordt het avond: de bewoners lopen met lantaarns naar het strand, het laatste kind van de familie van het eerste huis zwaait, en er verschijnt één zin over wat jij deed, of juist niet deed. Warm avondlicht in plaats van de grijze waas van nu.
   *Klaar als:* het slot ongeveer een minuut duurt, nergens stilvalt en zonder uitleg te begrijpen is.
-- [ ] **13.2 ★ Daar ligt er nog een.** *(middel)* In het laatste beeld ligt er een klein leeg eiland aan de horizon, met één boom. Eén grote knop: “Kijk wat hier gebeurt”. De camera glijdt over zee, zonder tussenscherm, en je bent er. De flessenpost van je oude eiland drijft mee.
+  *Gemaakt:* 59 seconden: twintig seconden film, die zonder sprong overloopt in de avond (39 seconden als er nog geen filmpje is). Tien bewoners lopen met lantaarns een steiger op en laten ze los boven zee. Overslaan en pauze kunnen altijd.
+- [x] **13.2 ★ Daar ligt er nog een.** *(middel)* In het laatste beeld ligt er een klein leeg eiland aan de horizon, met één boom. Eén grote knop: “Kijk wat hier gebeurt”. De camera glijdt over zee, zonder tussenscherm, en je bent er. De flessenpost van je oude eiland drijft mee.
   *Klaar als:* je met één klik van het oude eiland op het nieuwe staat.
-- [ ] **13.3 ★ Dit heb je nog niet gezien.** *(middel)* Een klein kaartje dat nieuwsgierig maakt: welke eeuwmomenten, bezoekers en eindes je op dit eiland miste, als schaduwen met een hint. Plus “Zelfde eiland, ander leven”: opnieuw beginnen op dezelfde grond en kijken wat er dan gebeurt.
-- [ ] **13.4 De eindkaart in de stijl van het spel.** *(middel)* Eén rustig scherm dat zonder scrollen past, met een echt plaatje van je eiland in plaats van gekleurde vierkantjes. Drie keuzes: het volgende eiland, nog een keer kijken, nog even blijven. De rest (keur, kroniek, kaart bewaren) zit achter “Meer over dit eiland”.
-- [ ] **13.5 Letters uit eigen huis.** *(klein)* De letters komen nu bij elk bezoek van Google. Gaat dat traag, dan zie je eerst een ander lettertype. Ze horen op de eigen server; dat is ook beter voor de privacy van bezoekers.
+  *Gemaakt:* aan de horizon ligt het échte volgende eiland, met dezelfde vorm en bergen als waar je aankomt. Op het eiland zelf tikken werkt ook.
+- [x] **13.3 ★ Dit heb je nog niet gezien.** *(middel)* Een klein kaartje dat nieuwsgierig maakt: welke eeuwmomenten, bezoekers en eindes je op dit eiland miste, als schaduwen met een hint. Plus “Zelfde eiland, ander leven”: opnieuw beginnen op dezelfde grond en kijken wat er dan gebeurt.
+  *Gemaakt:* vijf schaduwen op de eindkaart; tik erop voor een hint. “Zelfde eiland, ander leven” staat onder “Meer over dit eiland”.
+- [x] **13.4 De eindkaart in de stijl van het spel.** *(middel)* Eén rustig scherm dat zonder scrollen past, met een echt plaatje van je eiland in plaats van gekleurde vierkantjes. Drie keuzes: het volgende eiland, nog een keer kijken, nog even blijven. De rest (keur, kroniek, kaart bewaren) zit achter “Meer over dit eiland”.
+  *Gemaakt:* met een avondfoto van je eigen eiland, op desktop rechts naast de zee en op de telefoon onderaan.
+- [x] **13.5 Letters uit eigen huis.** *(klein)* De letters komen nu bij elk bezoek van Google. Gaat dat traag, dan zie je eerst een ander lettertype. Ze horen op de eigen server; dat is ook beter voor de privacy van bezoekers.
+  *Gemaakt:* DM Sans staat in `fonts/`; er gaat geen enkel verzoek meer naar Google.
 
 ### B. Cadeaus en balans
 
@@ -85,6 +90,7 @@ Hoort bij de open punten **12.12 ★ Oude dorpen met eigen huizen** en **12.13 �
 
 - [x] **Dieren verdwijnen niet meer.** Weidedieren en herten gingen bij schemer en in de winter in één klap uit; het konijn sprong terug naar zijn beginpunt; het losse schaap versprong bij elke nieuwbouw; ingezoomd verdwenen dieren aan de rand; op de telefoon gingen ze uit tijdens het slepen. Nu blijven ze het hele jaar, gaan ’s nachts liggen, en komen en gaan geleidelijk (`tests/animals.test.mjs`).
 - [x] **Filmbalken zwart, met een leesbaar logo.** De balken schuiven in beeld, de knoppenbalk is weg tijdens de film (op de telefoon lag hij over de tekst), en de slotfilm vult het hele scherm.
+  *Bijgesteld na feedback van Coen:* de balken zijn helemaal weg, ze waren te hard. Het eiland vult het scherm en het logo houdt zijn gewone kleur.
 - [x] **Eén lettertype.** Teksten in de film, op ansichtkaarten en in het filmpje gebruikten andere letters dan de rest.
 - [x] **Kaartje van het eiland** op de eindkaart: zonder zwart raster, en het hele eiland past erop.
 

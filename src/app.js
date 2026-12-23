@@ -1,14 +1,15 @@
 import {initLocalization,setLanguage,refreshLocalization} from './localization.js';
 import {nl} from './language.js';
-import { advanceCinema, startCinema, cinemaBeat } from './spectacle.js';
+import { advanceCinema, startCinema } from './spectacle.js';
+import {FAREWELL_FILM,farewellAt,farewellSeconds,farewellWords,farewellWave,farewellShot,openFarewell,pickFarewellIsle,RELEASE} from './farewell.js';
+import {islePicture,islandPortrait} from './crossing.js';
 import { eventPriority, resumeSandbox, ENDINGS } from './story.js';
 import { Civilization, ERAS, PROJECT_STAGES, AGES } from './simulation.js';
 import { IslandRenderer } from './renderer.js';
 import {describePlot} from './inspection.js';
 import {islandScores,islandMood,explainScore,SCORE_RECIPE,currentScores} from './finale.js';
-import {drawCredits,creditsFor} from './credits.js';
+import {creditsFor} from './credits.js';
 import {ensureFamily,currentRelative,familyLore,sentenceCase} from './family.js';
-import {tourStops} from './tour.js';
 import {museumExhibits} from './museum.js';
 import {ALBUM_STORAGE_KEY,readAlbum,albumMoment,albumCaption,addPhoto,snapshot} from './album.js';
 import {soundPlaces,Soundscape} from './sound.js';
@@ -32,7 +33,7 @@ import {ensureWishes,dismissWish,WISH_OUTCOMES,canHelpWish,helpActiveWish} from 
 import {ensureChallenges,CHALLENGE_CATALOG,challengeProgress} from './challenges.js';
 import {chronicleChapters,chroniclePlace,CHAPTER_ILLUSTRATIONS} from './chronicle.js';
 import {returnFromAway} from './away.js';
-import {COLLECTION_STORAGE_KEY,COLLECTION_CATALOG,COLLECTION_GROUPS,readCollection,mergeCollections,collectIsland} from './collection.js';
+import {COLLECTION_STORAGE_KEY,COLLECTION_CATALOG,COLLECTION_GROUPS,readCollection,mergeCollections,collectIsland,missedThings,shadowOf} from './collection.js';
 
 const $=id=>document.getElementById(id);
 initLocalization();
@@ -59,7 +60,7 @@ let introStep=0,inspectionPinned=false,nightShown=false,drawTick=0;
 const introKey='do-nothing-island-intro-v1';
 // One short greeting; the rest is explained the first time you meet it.
 const introScreens=[['Dit is jouw eiland.','Eén huisje, een akker en een handvol mensen. Je hoeft niets te doen: kijk maar wat ze ervan maken.']];
-function otherDialogOpen(){return [...document.querySelectorAll('dialog[open]')].some(d=>d!==$('cinema-dialog'));}
+function otherDialogOpen(){return document.querySelectorAll('dialog[open]').length>0;}
 function updateIntro(){const [title,line]=introScreens[introStep];$('intro-title').textContent=title;$('intro-line').textContent=line;$('intro-step').textContent='';$('intro-next').textContent='Bekijk mijn eiland →';$('intro-back').hidden=true;}
 function showIntro(){introStep=0;updateIntro();$('intro-dialog').showModal();accumulator=0;}
 let momentQueue=[],seenMoments=new Set(),momentAt=-Infinity,activeMoment=null,beatHoldUntil=0,snapshotSignature='';
@@ -264,7 +265,7 @@ const giftKey=offer=>offer?`${offer.year}:${offer.types.join()}`:'';
 function giftButtons(offer,prefix){return offer.types.map(type=>{const button=document.createElement('button'),effect=document.createElement('small');button.id=`${prefix}-${type}`;button.textContent=giftName(type);effect.textContent=COMMISSIONS[type].effect;button.append(effect);button.addEventListener('click',()=>chooseCommission(type));return button;});}
 // A small card, never in the way: the island goes on, and after a while they decide for themselves.
 function offerGift(){
-  const c=ensureCommissions(sim),offer=c.available>0?c.offer:null,key=giftKey(offer),show=!!offer&&key!==giftHidden&&!commissionChoice&&!sim.ending&&!tour&&!photoOn&&!renderer.follow;
+  const c=ensureCommissions(sim),offer=c.available>0?c.offer:null,key=giftKey(offer),show=!!offer&&key!==giftHidden&&!commissionChoice&&!sim.ending&&!farewell&&!photoOn&&!renderer.follow;
   if($('gift-card').hidden===show)$('gift-card').hidden=!show;if(!show){giftDrawn='';return;}
   if(giftDrawn===key+c.byHand)return;giftDrawn=key+c.byHand;giftWide=false;$('gift-card').classList.remove('is-open');
   // A minute to think about it, however fast the years go by.
@@ -336,7 +337,7 @@ window.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')
 const autoZoomOn=()=>sim.config.autoZoom??!(typeof window!=='undefined'&&window.innerWidth<700);
 function maybeDive(x,y,important=false){
   const now=performance.now();
-  if(!autoZoomOn()||tour||photoOn||renderer.follow||paused||renderer.reduced||otherDialogOpen()||now-lastUserActivity<20000||!important&&now-lastDive<90000)return;
+  if(!autoZoomOn()||farewell||photoOn||renderer.follow||paused||renderer.reduced||otherDialogOpen()||now-lastUserActivity<20000||!important&&now-lastDive<90000)return;
   lastDive=now;renderer.dive(x,y,6);
 }
 // Stillness only counts while the island is really on show; a paused or hidden island teaches the deer nothing.
@@ -364,7 +365,7 @@ function walkAlong(index){
 }
 function advanceCompanion(now){
   if(!companion)return;
-  if(!renderer.follow||sim.ending||cinemaActive()||tour){renderer.follow=null;companion=null;$('resident-card').hidden=true;return;}
+  if(!renderer.follow||sim.ending||cinemaActive()||farewell){renderer.follow=null;companion=null;$('resident-card').hidden=true;return;}
   const step=renderer.follow.step||renderer.sampleWalker(companion.person.index),stage=step?.stage==='inside'?'inside':step?.stage==='leaving'?'leaving':'out';
   // A new thought every nine seconds, or as soon as they step in or out of a door.
   if(now-companion.at<9000&&(stage===companion.stage||stage==='out'))return;
@@ -460,7 +461,7 @@ function updateUI(){
     $('project-percent').textContent=`${percent}%`;$('project-progress').style.width=`${percent}%`;
   }
   $('instruction').style.opacity=sim.year>90?'.5':'1';
-  if(sim.ending && !sim.endingSeen&&!cinemaActive()){sim.endingSeen=true;renderEnding();save();$('ending-dialog').showModal();updatePause();}
+  if(sim.ending && !sim.endingSeen&&!cinemaActive()){sim.endingSeen=true;save();openEnding();}
   updateHistory();
   updateClock();
 }
@@ -499,23 +500,13 @@ function updateSnapshotOptions(){
   select.replaceChildren(...sim.snapshots.map((snapshot,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=`${snapshot.year} · ${nl(snapshot.label)}`;return option;}));
   select.value=value&&sim.snapshots[Number(value)]?value:'0';renderer.historySnapshot=sim.snapshots[Number(select.value)];
 }
-// Both maps share one scale, wide enough for the island as it became, with a strip of sea around it.
-const mapReach=()=>Math.max(14,...sim.land.map(t=>Math.max(Math.abs(t.x),Math.abs(t.y))+1));
-const mapPlot=(x,y,reach,fill)=>{const size=250/(reach*2+1);return `<rect x="${(x+reach)*size}" y="${(y+reach)*size}" width="${size+.4}" height="${size+.4}" fill="${fill}"/>`;};
-function miniMap(land,fill='#a9b88d'){
-  const reach=mapReach();return '<rect width="250" height="250" fill="#cfe3e0"/>'+land.map(id=>{const [x,y]=id.split(',').map(Number);return Number.isFinite(x)&&Number.isFinite(y)?mapPlot(x,y,reach,fill):'';}).join('');
-}
-// The island at the end, coloured by what stands on each plot.
-function fullMap(){
-  const colour=t=>t.landform?'#9aab97':['hut','house','townhouse','tower','manor'].includes(t.building)?'#c9805f':t.building==='farm'?'#d8c27a':['park','forest','tree','garden','castle-garden','original-tree'].includes(t.building)?'#7fa36a':t.building==='beach'?'#ecdcae':t.building?'#e2b84a':t.road?'#c9c3ad':'#a9c28a';
-  const reach=mapReach();return '<rect width="250" height="250" fill="#cfe3e0"/>'+sim.land.map(t=>mapPlot(t.x,t.y,reach,colour(t))).join('');
-}
 function renderEnding(){
   const o=Object.fromEntries(Object.entries(sim.outcome||ENDINGS.independent).map(([key,value])=>[key,typeof value==='string'?nl(value):value]));
   // The island's own name is the title; how it ended is a sentence below it.
   $('ending-title').textContent=islandIdentity(sim).name;$('ending-quote').textContent=o.title;$('ending-description').textContent=`“${o.quote}” ${o.description}`;$('ending-consequence').textContent=o.consequence;$('ending-detail').textContent=`${o.detail}${sim.origin?` Het oudste spoor van het eiland: ${sim.origin.name.toLowerCase()}.`:''}`;
   $('ending-stats').textContent=`Jaar ${o.year||sim.year} · ${Math.round(o.population??sim.population).toLocaleString("nl-NL")} inwoners · ${o.land??sim.land.length} landtegels · ${o.interferences??sim.interferences} ingrepen`;
-  const first=sim.snapshots[0];$('ending-before').innerHTML=miniMap(first?.land||[],'#9fbb73');$('ending-after').innerHTML=fullMap();
+  try{$('ending-photo').hidden=!islandPortrait($('ending-photo'),sim);}catch{$('ending-photo').hidden=true;}
+  renderMissed();$('ending-more').open=false;
   const influence=o.influence||sim.influence;
   $('ending-causes').textContent=(o.interferences??sim.interferences)?`Jouw invloed: ${influence.rain} regenbuien, ${influence.nudge+influence.rescues} keer hulp, ${influence.rumble} bevingen. ${Math.round(influence.dependence)}% afhankelijkheid; ${influence.fear} angst. ${nl(o.lastConsequence||sim.interventionLedger.at(-1)?.consequence||'')}.`:"Jij keek toe. Zij namen hun eigen beslissingen. De wegen, ruzies en prestaties zijn van hen.";
   $('ending-chronicle').replaceChildren(...(o.chronicle||sim.history.filter(e=>['palace','reform','flood','endgame','legacy'].includes(e.type)).slice(-5)).map(historyItem));
@@ -528,45 +519,99 @@ function renderEnding(){
   $('score-breakdown').replaceChildren(...Object.entries(score.values).map(([name,value])=>{const item=document.createElement('details');item.className='score-row';const label=document.createElement('span'),number=document.createElement('strong'),bar=document.createElement('progress'),note=document.createElement('small'),info=explainScore(name,value,score.maxes?.[name]||score.max||100,score.tilt?.[name]);label.textContent=name;number.textContent=value;const max=score.maxes?.[name]||score.max||100;bar.max=max;bar.value=value;bar.setAttribute('aria-label',`${name}: ${value} van ${max}. ${info.what}. ${info.verdict}`);note.className='score-note';note.textContent=`${info.what}. ${info.verdict}`;const head=document.createElement('summary');head.append(label,bar,number);item.append(head,note);return item;}));
 }
 function cinemaActive(){return !!sim.cinematic&&!sim.cinematic.completed;}
-// 2.8: before the finale, the camera visits the island's big moments and ends under the old tree.
-let tour=null;
-const touring=()=>cinemaActive()&&sim.cinematic.toured===false;
-function showTourStop(){
-  const stop=tour.stops[tour.index];tour.at=performance.now();
-  const zoom=stop.zoom||1.7,point=renderer.p(stop.x,stop.y);renderer.flyTo([{x:point.x,y:point.y-24+renderer.height*.32/zoom,zoom}],2.6,{dip:.45});
-  $('tour-year').textContent=stop.eyebrow;$('tour-text').textContent=stop.text;$('tour-step').textContent=`${tour.index+1} / ${tour.stops.length}`;
+// The closing scene, live on the island itself: it grows up once more, evening falls, everybody comes to the beach with
+// a lantern, and the lanterns drift to the next island. That one is real: `waiting` is the island you would sail to.
+let farewell=null,waiting=null;
+function freshIsland(seed){
+  if(seed==null){try{seed=crypto.getRandomValues(new Uint32Array(1))[0];}catch{seed=(Date.now()^Math.floor(Math.random()*0xffffffff))>>>0;}if(!seed||seed===sim.seed)seed=(sim.seed+1)>>>0||1;}
+  return new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles});
 }
-function startTour(){
-  tour={stops:tourStops(sim),index:0,at:performance.now()};renderer.touring=true;
-  for(const dialog of document.querySelectorAll('dialog[open]'))if(dialog.id==='cinema-dialog')dialog.close();
-  $('island-window').classList.add('touring');document.body.classList.add('in-film');$('tour-caption').hidden=false;showTourStop();
+function prepareNext(seed){
+  const next=freshIsland(seed);let picture=null;try{picture=islePicture(next,renderer.width,renderer.height,Math.min(1.5,renderer.dpr));}catch{/* Without a second canvas the isle is a simple sandbank. */}
+  return{next,picture,from:sim.seed};
 }
-function finishTour(){
-  if(sim.cinematic)sim.cinematic.toured=true;tour=null;renderer.touring=false;renderer.flight=null;renderer.focus=null;renderer.recenter();
-  $('tour-caption').hidden=true;$('island-window').classList.remove('touring');document.body.classList.remove('in-film');accumulator=0;save();updateCinemaUI();
+function openScene(){
+  farewell={sim,stage:'',screening:null,said:''};renderer.recenter();renderer.follow=null;renderer.farewell=openFarewell(sim);
+  if(waiting?.from!==sim.seed)waiting=prepareNext();renderer.farewell.isle=waiting.picture;
+  $('farewell').hidden=false;$('island-window').classList.add('in-farewell');document.body.classList.add('in-film');
 }
-function advanceTour(now){
-  if(!touring()){if(tour)finishTour();return;}
-  if(!tour){startTour();return;}
-  if(paused||otherDialogOpen())return;
-  if(now-tour.at>=tour.stops[tour.index].seconds*1000){tour.index++;if(tour.index>=tour.stops.length)finishTour();else showTourStop();}
+function startFarewell(){
+  const movie=sim.cinematic;openScene();
+  if(movie.film===undefined||movie.film&&renderer.reduced){const film=!renderer.reduced&&filmReady(sim);movie.film=film;movie.duration=farewellSeconds(film);movie.elapsed=Math.min(movie.elapsed,movie.duration-1);}
+  if(!movie.film||movie.elapsed>=FAREWELL_FILM)return;
+  const stage=$('finale-canvas'),k=Math.min(1,1280/Math.max(renderer.width,renderer.height));
+  try{farewell.screening=new IslandFilm(stage,Civilization.restore(sim.serialize()),{width:Math.round(renderer.width*k),height:Math.round(renderer.height*k)});}catch{movie.film=false;movie.duration=farewellSeconds(false);movie.elapsed=0;}
 }
-function updateCinemaUI(){
-  const active=cinemaActive();$('cinema-caption').hidden=!active;$('island-window').classList.toggle('cinema-playing',active);
-  if(active&&sim.cinematic.toured!==false&&!$('cinema-dialog').open&&!otherDialogOpen())$('cinema-dialog').showModal();
-  if(!active)return;const beat=cinemaBeat(sim.cinematic);
-  $('cinema-title').textContent=nl(beat.title);$('cinema-line').textContent=nl(beat.caption);
-  $('cinema-skip').hidden=sim.cinematic.elapsed<8;
-  $('cinema-progress').value=beat.progress*100;
-  $('cinema-pause').textContent=paused?'Verder afspelen':'Pauze';
-  $('cinema-cheer').textContent=sim.cinematic.cheers?`Nog een applaus! · ${sim.cinematic.cheers}`:'Vier mee met de bewoners';
+function endFarewell(){
+  if(!farewell)return;farewell.screening?.close();const light=renderer.farewell?.dayClock;farewell=null;renderer.farewell=null;renderer.seaFlow=0;if(light)renderer.dayClock=light;renderer.recenter();
+  $('farewell').hidden=true;$('finale-canvas').classList.remove('is-on');$('island-window').classList.remove('in-farewell');$('island-window').classList.remove('at-rest');document.body.classList.remove('in-film');accumulator=0;
+}
+// Where the film ends, the living island takes over: same place, same size.
+function duskStart(){
+  const shot=farewellShot(renderer,'dusk').from,film=farewell.screening?.renderer;if(!film?.origin)return shot;
+  const zoom=film.zoom*renderer.width/film.width;return{x:film.center.x,y:film.center.y+renderer.height*(.62-(renderer.width<600?.54:.52))/zoom,zoom};
+}
+function moveCamera(stage){
+  const shot=farewellShot(renderer,stage);if(!shot)return;
+  if(stage==='dusk'){const from=duskStart();renderer.center={x:from.x,y:from.y};renderer.zoom=from.zoom;}
+  if(!shot.seconds){const last=shot.points.at(-1);renderer.center={x:last.x,y:last.y};renderer.zoom=last.zoom;}
+  renderer.flyTo(shot.points.length>1&&!shot.seconds?shot.points.slice(-1):shot.points,shot.seconds||.01,{dip:0});
+}
+// One short text at a time, faded by the style sheet.
+function say(title,line=''){
+  const key=`${title}|${line}`;if(farewell.said===key)return;farewell.said=key;const on=!!(title||line);
+  if(on){$('farewell-title').textContent=title;$('farewell-line').textContent=line;}
+  for(const id of ['farewell-title','farewell-line'])$(id).classList.toggle('is-on',on);
+}
+function showFarewell(){
+  const at=farewellAt(sim.cinematic),o=sim.outcome||ENDINGS.independent,scene=renderer.farewell;scene.clock=at.clock;
+  if(at.stage==='film'){
+    const page=farewell.screening?.draw(at.t,{bare:true}),on=at.t>.9;$('finale-canvas').classList.toggle('is-on',on);
+    if(page)$('farewell-year').textContent=`Jaar ${page.year} · ${page.population.toLocaleString('nl-NL')} inwoners`;$('farewell-year').classList.toggle('is-on',on);
+    say('',at.t>1.4&&at.t<4.6?'Zo begon het.':'');
+  }else{
+    if(farewell.screening&&at.clock>1.6){farewell.screening.close();farewell.screening=null;}
+    $('finale-canvas').classList.toggle('is-on',false);$('farewell-year').classList.toggle('is-on',false);
+    if(at.stage==='dusk')say(at.t>1&&at.t<6.4?nl(o.title):'',nl(o.quote));
+    else if(at.stage==='lanterns')say('',at.t>1.2&&at.t<6.6?'Op de laatste avond komt iedereen naar zee.':at.t>7.6&&at.t<14.2?farewellWave(sim):'');
+    else if(at.stage==='words')say(at.t>.8&&at.t<7.4?farewellWords(sim):'');
+    else say(at.t>4.2?'En daar ligt er nog een.':'');
+    if(at.clock>=RELEASE&&!scene.released){scene.released=true;soundscape?.play('chime-soft');}
+  }
+  // The evening stands ready behind the film, painted twice in advance, so the change from one to the other never waits.
+  for(const [i,left] of [2.6,1.3].entries())if(at.stage==='film'&&at.t>FAREWELL_FILM-left&&(scene.ready||0)<=i){scene.ready=i+1;const from=duskStart();renderer.center={x:from.x,y:from.y};renderer.zoom=from.zoom;renderer.flyTo([from],.01,{dip:0});renderer.draw(performance.now());}
+  if(at.stage!==farewell.stage){farewell.stage=at.stage;if(at.stage!=='film')moveCamera(at.stage);}
+}
+function updateCinemaUI(){$('island-window').classList.toggle('cinema-playing',cinemaActive());$('cinema-pause').textContent=paused?'Verder afspelen':'Pauze';}
+// The end card lies over the last picture: this coast, the lanterns, and the island in the distance.
+function openEnding(){
+  const glide=farewell?.sim===sim&&farewell.stage!=='film'&&farewell.stage!=='';if(!farewell||farewell.sim!==sim)openScene();const arrived=farewell.stage==='horizon'&&!!renderer.flight;
+  const scene=renderer.farewell;scene.clock=Math.max(scene.clock,farewellSeconds(false));farewell.stage='horizon';say('');$('farewell-year').classList.remove('is-on');$('finale-canvas').classList.remove('is-on');
+  $('island-window').classList.add('at-rest');if(!renderer.outline)renderer.draw(performance.now());
+  if(!glide)moveCamera('rest');else if(!arrived)renderer.flyTo(farewellShot(renderer,'horizon').points.slice(-1),1.8,{dip:0});
+  renderEnding();$('ending-dialog').showModal();updatePause();
 }
 function completeCinema(){
-  sim.cinematic.elapsed=sim.cinematic.duration;sim.cinematic.completed=true;sim.endingSeen=true;beatHoldUntil=0;momentQueue=[];$('cinema-dialog').close();renderEnding();$('ending-dialog').showModal();updateUI();updatePause();save();
+  sim.cinematic.elapsed=sim.cinematic.duration;sim.cinematic.completed=true;sim.endingSeen=true;beatHoldUntil=0;momentQueue=[];
+  openEnding();updateCinemaUI();updateUI();save();
 }
-function dismissCinema(){
-  if(sim.cinematic){sim.cinematic.elapsed=sim.cinematic.duration;sim.cinematic.completed=true;}
-  sim.endingSeen=true;$('cinema-dialog').close();dismissStory();updateUI();updatePause();save();
+// Sailing across: the card goes, the island comes closer, and at the end the picture of it becomes the real one.
+function sailTo(crossing){
+  waiting=crossing;if(!farewell)openScene();const scene=renderer.farewell;scene.isle=crossing.picture;scene.clock=Math.max(scene.clock,farewellSeconds(false));
+  scene.cross={t:0,length:renderer.reduced?.6:6.5};farewell.leaving=true;$('ending-dialog').close();say('');paused=false;updatePause();soundscape?.play('whoosh');
+}
+function landAshore(){
+  const cover=$('finale-canvas'),picture=waiting?.picture;
+  try{cover.width=canvas.width;cover.height=canvas.height;cover.getContext('2d').drawImage(canvas,0,0);cover.classList.add('is-cover');}catch{}
+  endFarewell();$('farewell').hidden=false;newIsland(waiting.next);waiting=null;
+  if(picture){renderer.center={...picture.center};renderer.zoom=picture.arrive.zoom;}renderer.dayClock=3.32*DAY_SECONDS;
+  const done=()=>{cover.classList.remove('is-cover');if(!farewell)$('farewell').hidden=true;};setTimeout(()=>cover.classList.add('is-gone'),60);setTimeout(()=>{done();cover.classList.remove('is-gone');},1300);
+}
+function renderMissed(){
+  const missed=missedThings(collection,sim.seed),row=$('missed-row');$('missed').hidden=!missed.list.length;$('missed-title').textContent=`Dit heb je nog niet gezien · ${missed.seen} van ${missed.all} gevonden`;
+  const show=(entry,button)=>{$('missed-hint').textContent=entry.hint;for(const b of row.children)b.setAttribute('aria-pressed',String(b===button));};
+  row.replaceChildren(...missed.list.map((entry,i)=>{const button=document.createElement('button');button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shadowOf(entry)}"/></svg>`;button.setAttribute('aria-label',`Hint ${i+1}`);button.addEventListener('click',()=>show(entry,button));return button;}));
+  if(missed.list.length)show(missed.list[0],row.children[0]);
 }
 function finishIntro(){
   try{localStorage.setItem(introKey,'done');}catch{}
@@ -574,7 +619,17 @@ function finishIntro(){
   for(const button of document.querySelectorAll('[data-speed]')){const selected=Number(button.dataset.speed)===1;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));}
   $('intro-dialog').close();updateCinemaUI();updatePause();save();
 }
-function cheerCinema(){if(!cinemaActive())return;sim.cinematic.cheers++;updateCinemaUI();}
+function advanceFarewell(dt,modal){
+  if(cinemaActive()){
+    if(!farewell||farewell.sim!==sim){if(modal)return;endFarewell();startFarewell();}
+    if(paused||modal||document.hidden)return;
+    if(advanceCinema(sim,dt))completeCinema();else showFarewell();
+  }else if(farewell){
+    const scene=renderer.farewell;scene.clock+=dt;
+    if(scene.cross){if(scene.cross.t>=scene.cross.length)landAshore();}
+    else if(!$('ending-dialog').open)endFarewell();
+  }
+}
 function frame(now){
   const dt=Math.min(.15,(now-lastTime)/1000);lastTime=now;
   const modal=otherDialogOpen();
@@ -587,32 +642,27 @@ function frame(now){
       updateUI();
     }
   }
-  advanceTour(now);offerGift();
+  advanceFarewell(dt,modal);offerGift();
   if(!paused&&!modal&&!document.hidden&&!sim.ending&&!cinemaActive()){sim.watch??={total:0,slow:0};sim.watch.total+=dt;if(speed===1)sim.watch.slow+=dt;}
   watchQuiet(now,modal);advanceCompanion(now);if(renderer.follow&&!paused&&!modal&&!document.hidden&&!sim.ending)ensureWhispers(sim).walked+=dt;watchBottle();
   // Doing truly nothing for ten minutes is rewarded with something rare.
   if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
   if(soundscape?.enabled&&now-soundAt>400){soundAt=now;const middle=renderer.screenToTile(renderer.width/2,renderer.height/2),L=renderer.light||{};soundscape.update({place:soundPlaces((x,y)=>sim.tile(x,y),middle.x,middle.y,Math.max(2,Math.min(6,Math.round(4.5/renderer.zoom)))),winter:L.winter>.6,summer:L.summer>.5,era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
-  if(cinemaActive()&&!touring()&&!paused&&!modal&&!document.hidden){if(advanceCinema(sim,dt))completeCinema();else updateCinemaUI();}
   if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type!=='gift'&&signal.moment)maybeDive(signal.x,signal.y,true);if(signal.moment){soundscape?.play(signal.moment.sound);showToast(signal.moment.text,5200);}}sim.signals=[];}
   presentMoment(now);
   if(paused||modal||photoOn||commissionChoice||document.hidden||sim.ending||cinemaActive()){windowSince=now;setWindowMode(false);}
   else if(now-windowSince>=WINDOW_MODE_MS)setWindowMode(true);
   if(!document.hidden)saveTimer+=dt;if(saveTimer>=10){saveTimer=0;save();}
-  renderer.paused=paused||modal||sim.ending&&!tour||now<beatHoldUntil;
+  renderer.paused=paused||modal||sim.ending&&!farewell||now<beatHoldUntil;
   // A paused island only needs half the frames, and so does a device that struggles to keep up.
   // While you touch, drag or zoom, every frame is drawn.
   drawTick=(drawTick+1)%2;const slow=(renderer.drawCost||0)>22,interacting=now-lastUserActivity<1500;
   // Whether a drag hides the small details is settled when it starts, and only on a phone that cannot keep up.
   const moving=now-lastCameraMove<500;if(moving&&!wasMoving)lighten=lowDetailWhileMoving()&&(renderer.drawCost||0)>14;wasMoving=moving;
   renderer.interacting=moving&&lighten;
-  if((!renderer.paused&&(!slow||interacting))||interacting||tour||drawTick===0||renderer.needsDraw){renderer.needsDraw=false;const t0=performance.now();renderer.draw(now);renderer.drawCost=(renderer.drawCost||0)*.9+(performance.now()-t0)*.1;}
+  const covered=farewell?.screening&&farewell.stage==='film'&&sim.cinematic.elapsed>2.2&&sim.cinematic.elapsed<FAREWELL_FILM;
+  if(!covered&&((!renderer.paused&&(!slow||interacting))||interacting||farewell&&(!modal||!slow)||drawTick===0||renderer.needsDraw)){renderer.needsDraw=false;const t0=performance.now();renderer.draw(now);renderer.drawCost=(renderer.drawCost||0)*.9+(performance.now()-t0)*.1;}
   const night=renderer.light.darkness>.3;if(night!==nightShown){nightShown=night;$('island-window').classList.toggle('is-night',night);updateUI();}
-  if(cinemaActive()){
-    const stage=$('finale-canvas'),box=stage.getBoundingClientRect(),w=Math.max(300,Math.round(box.width)),h=Math.max(200,Math.round(box.height));
-    if(stage.width!==w||stage.height!==h){stage.width=w;stage.height=h;}
-    drawCredits(stage.getContext('2d'),w,h,sim,sim.cinematic,renderer.reduced,canvas);
-  }
   requestAnimationFrame(frame);
 }
 
@@ -637,7 +687,7 @@ $('open-journal').addEventListener('click',()=>openBook('journal'));
 $('away-dismiss').addEventListener('click',()=>{if(sim.awayReport)sim.awayReport.dismissed=true;updateAwayReport();save();});
 $('away-show').addEventListener('click',()=>{
   const report=sim.awayReport;if(!report)return;
-  if(report.biggest.type==='ending'){report.dismissed=true;renderEnding();$('ending-dialog').showModal();updatePause();}
+  if(report.biggest.type==='ending'){report.dismissed=true;openEnding();}
   else{report.focused=true;chooseMode('help');inspectionPinned=true;focusPlace(momentTarget(report.biggest));}
   updateAwayReport();
   save();
@@ -660,17 +710,13 @@ $('family-latest').addEventListener('click',()=>$('family-generations').scrollTo
 $('family-find-home').addEventListener('click',()=>{$('book-dialog').close();chooseMode('help');inspectionPinned=true;focusPlace(sim.tile(-1,1));});
 $('canvas-journal').addEventListener('click',()=>openBook());
 $('inspector-close').addEventListener('click',()=>{inspectionPinned=false;$('tile-inspector').hidden=true;});
-$('cinema-cheer').addEventListener('click',cheerCinema);
 $('cinema-pause').addEventListener('click',()=>{togglePause();updateCinemaUI();});
-$('cinema-dialog').addEventListener('cancel',e=>{e.preventDefault();dismissCinema();});
-$('cinema-close').addEventListener('click',dismissCinema);
 $('ending-close').addEventListener('click',()=>$('ending-dialog').close());
 $('intro-dialog').addEventListener('cancel',e=>{e.preventDefault();finishIntro();});
 $('intro-close').addEventListener('click',finishIntro);
 $('intro-back').addEventListener('click',()=>{introStep=Math.max(0,introStep-1);updateIntro();});
 $('intro-next').addEventListener('click',()=>{if(introStep<introScreens.length-1){introStep++;updateIntro();return;}finishIntro();});
 $('cinema-skip').addEventListener('click',completeCinema);
-$('tour-skip').addEventListener('click',finishTour);
 // 3.6: photo mode hides the interface, offers day or night and saves a postcard.
 let photoPaused=false,photoOn=false;
 function setPhotoMode(on){
@@ -710,16 +756,18 @@ $('film-save').addEventListener('click',()=>{if(!filmFile)return;const url=URL.c
 for(const id of ['ending-film','album-film'])$(id).addEventListener('click',playFilm);
 function islandLink(){try{return `${location.origin}${location.pathname}?seed=${sim.seed}`;}catch{return `?seed=${sim.seed}`;}}
 $('ending-card').addEventListener('click',()=>{try{const id=islandIdentity(sim),o=sim.outcome||ENDINGS.independent,family=ensureFamily(sim),keur=currentScores(sim,o.scores),score=keur.total;
-  const lines=creditsFor(sim);downloadCanvas(makeEndCard({identity:id,title:nl(o.title),quote:nl(o.quote),familyName:family.lastName,generations:family.generations.length,seed:sim.seed,year:o.year||sim.year,score,before:sim.snapshots[0]?.land,after:o.coast||sim.land.map(t=>`${t.x},${t.y}`),link:islandLink(),photo:canvas,keur,awards:lines.filter(l=>l.kind==='award'),stats:lines.filter(l=>l.kind==='stat')}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-eindkaart.png`);showToast('Eindkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
+  const lines=creditsFor(sim);downloadCanvas(makeEndCard({identity:id,title:nl(o.title),quote:nl(o.quote),familyName:family.lastName,generations:family.generations.length,seed:sim.seed,year:o.year||sim.year,score,before:sim.snapshots[0]?.land,after:o.coast||sim.land.map(t=>`${t.x},${t.y}`),link:islandLink(),photo:$('ending-photo'),keur,awards:lines.filter(l=>l.kind==='award'),stats:lines.filter(l=>l.kind==='stat')}),`${id.name.replace(/\s+/g,'-').toLowerCase()}-eindkaart.png`);showToast('Eindkaart bewaard.',2400);}catch{showToast('Bewaren lukt niet in deze browser.');}});
 $('toggle-details').addEventListener('click',()=>{const on=$('island-window').classList.toggle('show-details');renderer.showDetails=!!on;$('toggle-details').setAttribute('aria-pressed',String(!!on));});
 $('ending-link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(islandLink());showToast('Link gekopieerd. Een vriend speelt hetzelfde eiland en mag anders ingrijpen.',3600);}catch{showToast(islandLink(),6000);}});
-$('ending-replay').addEventListener('click',()=>{$('ending-dialog').close();startCinema(sim,sim.outcome.id,true);paused=false;renderer.focus=null;renderer.recenter();updateCinemaUI();updatePause();save();});
+$('ending-replay').addEventListener('click',()=>{$('ending-dialog').close();endFarewell();startCinema(sim,sim.outcome.id,true);paused=false;updateCinemaUI();updatePause();save();});
 $('find-beach').addEventListener('click',()=>focusPlace(sim.beaches[Math.floor(sim.beaches.length/2)]));
 $('find-fun').addEventListener('click',()=>{if(sim.festival&&sim.year<=sim.festival.until){focusPlace(sim.tile(sim.festival.x,sim.festival.y));showToast(`${nl(sim.festival.title)} · iedereen is welkom.`,3200);return;}showToast(`Nu even geen feest. Het volgende is rond jaar ${sim.nextFestival}.`,3200);focusPlace(sim.buildings.find(t=>t.building==='town-square')||sim.buildings.find(t=>t.building==='fairground')||sim.buildings.find(t=>t.building==='bonfire'));});
-$('ending-continue').addEventListener('click',()=>$('ending-dialog').close());
-$('ending-sandbox').addEventListener('click',()=>{resumeSandbox(sim);beatHoldUntil=0;momentQueue=[];$('ending-dialog').close();updateUI();updatePause();save();});
-$('ending-new').addEventListener('click',()=>newIsland());
-$('open-ending').addEventListener('click',()=>{renderEnding();$('ending-dialog').showModal();});
+$('ending-sandbox').addEventListener('click',()=>{resumeSandbox(sim);beatHoldUntil=0;momentQueue=[];$('ending-dialog').close();endFarewell();updateUI();updatePause();save();});
+$('ending-new').addEventListener('click',()=>sailTo(waiting?.from===sim.seed?waiting:prepareNext()));
+$('ending-same').addEventListener('click',()=>sailTo(prepareNext(sim.seed)));
+// The island in the distance can be tapped as well.
+$('ending-dialog').addEventListener('click',e=>{if(e.target!==$('ending-dialog')||!farewell)return;const box=canvas.getBoundingClientRect();if(pickFarewellIsle(renderer,e.clientX-box.left,e.clientY-box.top))$('ending-new').click();});
+$('open-ending').addEventListener('click',openEnding);
 $('find-palace').addEventListener('click',()=>focusPlace(sim.tile(-1,1)));
 $('find-knowledge').addEventListener('click',()=>focusPlace(sim.buildings.find(t=>['science-center','library','school'].includes(t.building))||sim.freeLand.find(t=>t.district==='knowledge')));
 $('find-fields').addEventListener('click',()=>focusPlace(sim.farms[0]));
@@ -731,7 +779,7 @@ $('moment-close').addEventListener('click',dismissStory);
 $('intervention-close').addEventListener('click',()=>{clearTimeout(interventionTimer);$('intervention-result').hidden=true;});
 $('toast-close').addEventListener('click',()=>{clearTimeout(toastTimer);$('toast').classList.remove('visible');});
 for(const button of document.querySelectorAll('[data-close]')) button.addEventListener('click',()=>button.closest('dialog').close());
-for(const dialog of document.querySelectorAll('dialog')) {dialog.addEventListener('close',()=>{accumulator=0;lastTime=performance.now();updatePause();});dialog.addEventListener('click',e=>{if(e.target!==dialog || ['ending-dialog','intro-dialog','cinema-dialog'].includes(dialog.id))return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
+for(const dialog of document.querySelectorAll('dialog')) {dialog.addEventListener('close',()=>{accumulator=0;lastTime=performance.now();updatePause();});dialog.addEventListener('click',e=>{if(e.target!==dialog || ['ending-dialog','intro-dialog'].includes(dialog.id))return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
 $('expansion-limit').addEventListener('change',e=>{
   const occupied=sim.land.length+(sim.project?.tiles.length||0)+sim.reclaimed.filter(t=>t.kind==='flooded').length;
   const requested=Number(e.target.value);
@@ -779,23 +827,19 @@ function waveAcross(){renderer.waveAt=renderer.time;soundscape?.play('chime-soft
 $('letter-wave').addEventListener('click',()=>{$('letter-dialog').close();renderer.recenter();waveAcross();});
 // Once a bottle is bobbing along the coast, mention it a single time.
 function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;showToast('Er spoelt een fles aan met post van je vorige eiland. Tik erop om de brief te lezen.',5200);}}
-function newIsland(){
+function newIsland(next=null){
   archipelagoBefore=archipelago;keepArchipelago(addToArchipelago(archipelago,sim));
-  previousIsland=sim.serialize();
-  let seed;
-  try{seed=crypto.getRandomValues(new Uint32Array(1))[0];}catch{seed=(Date.now()^Math.floor(Math.random()*0xffffffff))>>>0;}
-  if(!seed||seed===sim.seed)seed=(sim.seed+1)>>>0||1;
-  const next=new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles});meetNeighbour(next,archipelago);
+  previousIsland=sim.serialize();endFarewell();next||=freshIsland();meetNeighbour(next,archipelago);
   switchIsland(next,"Een nieuwe kust. Nieuwe bergen. De bewoners weten van niets.");
   $('undo-reset').hidden=false;clearTimeout(undoTimer);
   undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},10000);
 }
-$('new-island').addEventListener('click',newIsland);
+$('new-island').addEventListener('click',()=>newIsland());
 $('story-chip').addEventListener('click',()=>{$('story-chip').hidden=true;openBook(chipEntry?.type==='family'?'family':'journal');});
 try{const id=islandIdentity(sim);$('title-island').textContent=sim.year>1?`${id.name} · jaar ${sim.year}`:`${id.name} · een nieuw begin`;}catch{}
 // Minimal interface: the few buttons that used to live around the island join the bar at the bottom.
 $('island-toolbar').append($('new-island'),$('undo-reset'),$('open-ending'));
-$('confirm-restart').addEventListener('click',newIsland);
+$('confirm-restart').addEventListener('click',()=>newIsland());
 $('undo-reset').addEventListener('click',()=>{
   const previous=previousIsland&&Civilization.restore(previousIsland);if(!previous)return;
   if(archipelagoBefore){keepArchipelago(archipelagoBefore);archipelagoBefore=null;}

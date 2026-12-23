@@ -63,7 +63,7 @@ export function drawSeasonal(r){
 }
 // Screen-space feasts: fireworks on the carnival night, bats on autumn nights.
 export function drawFestivities(r){
- const L=r.light||{},c=r.ctx,W=r.width,H=r.height,t=r.reduced?0:r.time,firstDay=Math.floor((r.dayClock||0)/150)%2===0;if(r.sim.ending)return;
+ const L=r.light||{},c=r.ctx,W=r.width,H=r.height,t=r.reduced?0:r.time,firstDay=Math.floor((r.dayClock||0)/150)%2===0;if(r.sim.ending||r.farewell)return;
  c.save();c.setTransform(r.dpr,0,0,r.dpr,0,0);
  if(L.summer>.5&&firstDay&&L.darkness>.4&&!r.reduced)for(let k=0;k<4;k++){const cyc=(t*.3+k*.27)%1,x=W*(.25+ambHash(k,Math.floor(t*.3+k*.27))*.5),y=H*(.12+ambHash(k,9)*.2),col=['#ff6b5a','#ffd36a','#7fd0ff','#f1a5c0'][k];if(cyc<.25){c.fillStyle='rgba(255,240,200,.8)';c.fillRect(x-.6,y+(1-cyc/.25)*H*.3,1.2,4);}else{const open=(cyc-.25)/.75;c.globalAlpha=1-open;c.fillStyle=col;for(let i=0;i<16;i++){const a=i/16*Math.PI*2;c.beginPath();c.ellipse(x+Math.cos(a)*open*42,y+Math.sin(a)*open*32+open*10,1.8,1.8,0,0,Math.PI*2);c.fill();}c.globalAlpha=1;}}
  if(L.autumn>.5&&L.darkness>.4&&!r.reduced){c.strokeStyle='rgba(30,30,36,.75)';c.lineWidth=1.2;for(let k=0;k<3;k++){const u=(t*.04+k*.33)%1,x=W*u,y=H*(.18+k*.06)+Math.sin(t*2+k)*8,wing=2.4+Math.sin(t*12+k)*1.8;c.beginPath();c.moveTo(x-5,y-wing);c.lineTo(x-2,y);c.lineTo(x,y-1);c.lineTo(x+2,y);c.lineTo(x+5,y-wing);c.stroke();}}
@@ -91,7 +91,7 @@ export function drawNightSky(r){
  const L=r.light||{},c=r.ctx,W=r.width,H=r.height,t=r.reduced?0:r.time;if(!L.darkness||L.darkness<.35)return;
  c.save();c.setTransform(r.dpr,0,0,r.dpr,0,0);const d=L.darkness;
  for(let i=0;i<118;i++){const tw=.5+.5*Math.sin(t*2+i*1.7),size=1.1+ambHash(i,7)*1.5;c.fillStyle=`rgba(255,250,225,${(.38+.55*tw)*d})`;c.fillRect(ambHash(i,1)*W,ambHash(i,2)*H,size,size);}
- const constellations=constellationsFor(r.sim);
+ const constellations=r.farewell?[]:constellationsFor(r.sim);
  constellations.forEach((shape,i)=>{
   const spread=constellations.length===1?.5:.28+i*.4,scale=Math.min(W,H)*(W<600?.075:.065),x=W*spread,y=H*(.13+(i?.15:0)),fade=d*(.45+.2*Math.sin(t*.3+i));
   c.strokeStyle=`rgba(236,241,224,${(fade*.58).toFixed(3)})`;c.lineWidth=1.15;
@@ -109,6 +109,6 @@ export function drawNightLife(r){
  c.save();const d=L.darkness;
  if(L.summer>.4&&!r.reduced)for(let i=0;i<24;i++){const x=W*(.25+ambHash(i,3)*.5)+Math.sin(t*.7+i)*14,y=H*(.35+ambHash(i,4)*.4)+Math.cos(t*.9+i)*8,glow=.5+.5*Math.sin(t*3+i*2);c.fillStyle=`rgba(220,255,140,${glow*.8*d})`;c.beginPath();c.ellipse(x,y,1.4,1.4,0,0,Math.PI*2);c.fill();}
  const cycle=(t/45)%1;
- if(!r.reduced&&cycle<.04){const u=cycle/.04,x=W*(.15+u*.5),y=H*(.08+u*.18);c.strokeStyle=`rgba(255,255,240,${(1-u)*d})`;c.lineWidth=1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x-40,y-14);c.stroke();c.fillStyle=`rgba(250,246,226,${(1-u)*d})`;c.font='11px Georgia, serif';c.fillText('Iemand doet een wens…',x+8,y+14);}
+ if(!r.reduced&&!r.farewell&&cycle<.04){const u=cycle/.04,x=W*(.15+u*.5),y=H*(.08+u*.18);c.strokeStyle=`rgba(255,255,240,${(1-u)*d})`;c.lineWidth=1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x-40,y-14);c.stroke();c.fillStyle=`rgba(250,246,226,${(1-u)*d})`;c.font='11px Georgia, serif';c.fillText('Iemand doet een wens…',x+8,y+14);}
  c.restore();
 }

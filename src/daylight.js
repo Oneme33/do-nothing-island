@@ -66,19 +66,20 @@ export function lightHidden(sim,t){
  return coversLight(sim.tile(t.x+1,t.y+1))||TALL.has(sim.tile(t.x+2,t.y+2)?.building);
 }
 // Darkness is multiplied over the finished island; windows, fires and streetlights glow on top.
+const FAREWELL_NIGHT=[74,62,116];
 export function drawDaylight(r,light){
  if(!light||(!light.darkness&&!light.dusk))return;
  const c=r.ctx;c.save();c.setTransform(r.dpr,0,0,r.dpr,0,0);
  if(light.dusk>0){c.globalCompositeOperation='source-over';c.fillStyle=`rgba(240,160,96,${(light.dusk*.14).toFixed(3)})`;c.fillRect(0,0,r.width,r.height);}
  if(light.darkness>0){
-  const k=light.darkness*.52,night=[56,72,118].map(v=>Math.round(255+(v-255)*k));
+  const k=light.darkness*.52,night=(r.farewell?FAREWELL_NIGHT:[56,72,118]).map(v=>Math.round(255+(v-255)*k));
   c.globalCompositeOperation='multiply';c.fillStyle=`rgb(${night.join(',')})`;c.fillRect(0,0,r.width,r.height);
   c.globalCompositeOperation='lighter';c.translate(r.origin.x,r.origin.y);c.scale(r.zoom,r.zoom);
   const d=light.darkness,glow=(x,y,rx,ry,color)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,DAY_TAU);c.fillStyle=color;c.fill();};
    for(const t of r.visibleTiles||[]){
    if(t.kind!=='land')continue;const p=r.p(t.x,t.y);
    if(t.building==='lighthouse'){
-    if(r.lightsOut)continue;
+    if(r.lightsOut||r.farewell)continue;
     // A slow sweep of light over the sea; the beam is a soft wedge from the lantern room.
     const angle=(r.dayClock*.8)%DAY_TAU,x=p.x,y=p.y-2+LIGHTHOUSE_LANTERN_Y*LIGHTHOUSE_SCALE*buildingGrowthScale(r.sim.year,t),len=280,spread=.12;
     c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(angle-spread)*len,y+Math.sin(angle-spread)*len*.5);c.lineTo(x+Math.cos(angle+spread)*len,y+Math.sin(angle+spread)*len*.5);c.closePath();

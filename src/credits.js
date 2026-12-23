@@ -3,7 +3,7 @@ import {TREASURE_CATALOG} from './coast.js';
 import {nl} from './language.js';
 import {wishTally} from './wishes.js';
 import {currentScores} from './finale.js';
-// The ending as a film: the real island in the background, an effect per ending, and credits written from this island's own history.
+// Credits written from this island's own history, for the end card.
 const credHash=(a,b=0)=>{const n=Math.sin(a*91.17+b*57.3)*43758.5453;return n-Math.floor(n);};
 const credPick=(s,list,salt)=>list[Math.floor(credHash((s.seed>>>0)%9973,salt)*list.length)];
 const nlNumber=n=>n>=1e6?`${(n/1e6).toFixed(1).replace('.',',')} miljoen`:Math.round(n).toLocaleString('nl-NL');
@@ -50,34 +50,4 @@ export function creditsFor(s){
   {kind:'end',text:'Do Nothing Island',sub:'Geen dieren of eilanders kwamen iets tekort tijdens het maken van dit eiland.'}
  ];
  return lines;
-}
-const credEase=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
-// The closing film: only the island, slowly coming closer while the light turns to evening, and a few quiet lines.
-export function drawCredits(c,w,h,s,movie,reduced,island){
- if(!movie)return;const u=reduced?Math.min(1,Math.floor(movie.elapsed/6)*6/movie.duration+.0001):Math.min(1,movie.elapsed/movie.duration),t=movie.elapsed;
- c.setTransform(1,0,0,1,0,0);c.fillStyle='#000';c.fillRect(0,0,w,h);
- if(island&&island.width&&island.height){const zoom=1.02+u*.1,iw=island.width,ih=island.height,scale=Math.max(w/iw,h/ih)*zoom;c.drawImage(island,(w-iw*scale)/2,(h-ih*scale)/2-u*h*.03,iw*scale,ih*scale);}
- // Golden hour first, then dusk settles.
- const warm=credEase(0,.45,u)*(1-credEase(.7,1,u)),dusk=credEase(.5,1,u);
- c.save();c.globalCompositeOperation='soft-light';c.fillStyle=`rgba(255,170,90,${(.55*warm).toFixed(3)})`;c.fillRect(0,0,w,h);c.restore();
- c.save();c.globalCompositeOperation='multiply';c.fillStyle=`rgba(70,80,120,${(.55*dusk).toFixed(3)})`;c.fillRect(0,0,w,h);c.restore();
- const v=c.createRadialGradient(w/2,h*.5,Math.min(w,h)*.25,w/2,h*.5,Math.max(w,h)*.75);if(v?.addColorStop){v.addColorStop(0,'rgba(10,16,14,0)');v.addColorStop(1,`rgba(10,16,14,${(.45+.25*u).toFixed(3)})`);c.fillStyle=v;c.fillRect(0,0,w,h);}
- const keur=currentScores(s,s.outcome?.scores),o=s.outcome||{};
- // Only a perfect island gets a little extra: soft golden lights drifting up.
- if(keur.level.id==='perfect'&&!reduced)for(let i=0;i<26;i++){const f=(t*.03+credHash(i,3))%1;c.fillStyle=`rgba(255,226,150,${(Math.sin(f*Math.PI)*.7).toFixed(3)})`;c.beginPath();c.ellipse(w*credHash(i,4)+Math.sin(t*.5+i)*12,h*(1-f),1.6,1.6,0,0,Math.PI*2);c.fill();}
- const scale=Math.min(1.25,Math.max(.6,w/900)),text=(str,y,font,alpha,color='#fbf8ee')=>{if(alpha<=.01)return;c.globalAlpha=alpha;c.fillStyle=color;c.font=font;c.fillText(str,w/2,y);c.globalAlpha=1;};
- // A soft dark haze behind the words, so they read against a busy island.
- const words=Math.max(credEase(.16,.25,u)*(1-credEase(.6,.68,u)),credEase(.68,.74,u)*(1-credEase(.88,.93,u)));
- if(words>0){const g=c.createRadialGradient(w/2,h*.5,0,w/2,h*.5,Math.max(w,h)*.55);if(g?.addColorStop){g.addColorStop(0,`rgba(12,18,16,${(.72*words).toFixed(3)})`);g.addColorStop(.55,`rgba(12,18,16,${(.42*words).toFixed(3)})`);g.addColorStop(1,'rgba(12,18,16,0)');c.fillStyle=g;c.fillRect(0,0,w,h);}}
- c.save();c.textAlign='center';c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14;
- const name=islandIdentity(s).name,showName=credEase(.16,.25,u)*(1-credEase(.6,.68,u)),showLine=credEase(.3,.38,u)*(1-credEase(.6,.68,u)),showCredits=credEase(.68,.74,u)*(1-credEase(.88,.93,u)),showEnd=credEase(.92,.97,u);
- text(name,h*.44,`${Math.round(62*scale)}px Georgia, serif`,showName);
- text(`JAAR 1 – ${o.year||s.year}`,h*.44+30*scale,`600 ${Math.round(12*scale)}px "DM Sans",sans-serif`,showName*.85,'#e8dfc4');
- text(nl(o.title||''),h*.56,`italic ${Math.round(22*scale)}px Georgia, serif`,showLine);
- if(o.quote)text(`“${nl(o.quote)}”`,h*.56+30*scale,`${Math.round(14*scale)}px Georgia, serif`,showLine*.8,'#e8dfc4');
- const family=s.family;
- [[family?`Familie ${family.lastName} · ${family.generations.length} generaties sleutelhouders`:'',0],[`${Math.round(o.population??s.population).toLocaleString('nl-NL')} eilanders`,1],[`Eilandkeur ${keur.total} · ${keur.level.title.toLowerCase()}`,2]].forEach(([line,i])=>text(line,h*.44+i*28*scale,`${Math.round(16*scale)}px Georgia, serif`,showCredits*credEase(.68+i*.03,.74+i*.03,u)));
- c.shadowBlur=0;c.fillStyle=`rgba(0,0,0,${(showEnd*.8).toFixed(3)})`;c.fillRect(0,0,w,h);
- text('Do Nothing Island',h*.5,`${Math.round(26*scale)}px Georgia, serif`,showEnd);
- c.restore();
 }

@@ -45,15 +45,14 @@ test('Help allows looking around without interference; deliberately choosing rai
  assert.ok(e.get('history-snapshot').children.length>0);
 });
 test('the actual application shows a contextual recap, then permits explicit free play',async()=>{
- const sim=new Civilization(201);while(!sim.ending)sim.tick();sim.cinematic.toured=true;const a=await appHarness(sim),e=a.elements;
- assert.equal(e.get('ending-dialog').open,false);assert.equal(e.get('cinema-caption').hidden,false);
- e.get('cinema-cheer').handlers.click();assert.match(e.get('cinema-cheer').textContent,/1/);
- a.advance(9);assert.equal(e.get('cinema-skip').hidden,false);e.get('cinema-skip').handlers.click();
- assert.equal(e.get('ending-dialog').open,true);assert.equal(e.get('ending-quote').textContent,nl(sim.outcome.title));assert.ok(e.get('ending-title').textContent.length>2,'the island name is the title');assert.match(e.get('ending-before').innerHTML,/<rect/);assert.match(e.get('ending-after').innerHTML,/<rect/);
+ const sim=new Civilization(201);while(!sim.ending)sim.tick();const a=await appHarness(sim),e=a.elements;
+ assert.equal(e.get('ending-dialog').open,false);a.advance(1);assert.equal(e.get('farewell').hidden,false,'the closing scene plays on the island');
+ e.get('cinema-skip').handlers.click();
+ assert.equal(e.get('ending-dialog').open,true);assert.equal(e.get('ending-quote').textContent,nl(sim.outcome.title));assert.ok(e.get('ending-title').textContent.length>2,'the island name is the title');assert.ok(e.get('missed-row').children.length>=3);assert.ok(e.get('missed-hint').textContent.length>5);
  assert.match(e.get('ending-causes').textContent,/Jij keek toe/);assert.equal(e.get('score-breakdown').children.length,7);const stats=e.get('ending-stats').textContent,score=e.get('ending-score').textContent;
  e.get('ending-replay').handlers.click();assert.equal(e.get('ending-dialog').open,false);assert.equal(a.saved().cinematic.elapsed,0);
- a.advance(41);assert.equal(e.get('ending-dialog').open,true);assert.equal(a.saved().cinematic.completed,true);
- e.get('ending-sandbox').handlers.click();assert.equal(e.get('ending-dialog').open,false);assert.equal(a.saved().sandbox,true);
+ a.advance(62);assert.equal(e.get('ending-dialog').open,true);assert.equal(a.saved().cinematic.completed,true);
+ e.get('ending-sandbox').handlers.click();assert.equal(e.get('ending-dialog').open,false);assert.equal(a.saved().sandbox,true);assert.equal(e.get('farewell').hidden,true);
  a.advance(5);assert.ok(e.get('year').textContent>sim.year);
  e.get('open-ending').handlers.click();assert.equal(e.get('ending-dialog').open,true);assert.equal(e.get('ending-stats').textContent,stats,'recap keeps the original ending rather than the free-play world');
  assert.equal(e.get('ending-score').textContent,score,'scores stay frozen after free play');
@@ -78,16 +77,16 @@ test('population remarks update before their normal hold when six residents beco
  const sim=new Civilization(31);sim.population=8;const a=await appHarness(sim);assert.doesNotMatch(a.elements.get('population-note').textContent,/Zes|Six/);assert.match(a.elements.get('population-note').textContent,/8/);
 });
 test('an unfinished reclamation card is hidden after the ending',async()=>{
- const sim=new Civilization(31);while(!sim.ending)sim.tick();sim.cinematic.toured=true;sim.project={stage:2,elapsed:5,tiles:[],manual:false};
+ const sim=new Civilization(31);while(!sim.ending)sim.tick();sim.project={stage:2,elapsed:5,tiles:[],manual:false};
  const a=await appHarness(sim);assert.equal(a.elements.get('project-overlay').hidden,true);
- a.advance(41);assert.equal(a.elements.get('project-overlay').hidden,true);assert.equal(a.elements.get('cinema-dialog').open,false);assert.equal(a.elements.get('ending-dialog').open,true);
+ a.advance(62);assert.equal(a.elements.get('project-overlay').hidden,true);assert.equal(a.elements.get('ending-dialog').open,true);
 });
 test('a saved ending resumes its scene, while a completed recap stays completed on reload',async()=>{
- const sim=new Civilization(31);while(!sim.ending)sim.tick();sim.cinematic.toured=true;sim.cinematic.elapsed=12;sim.cinematic.cheers=2;
- const a=await appHarness(sim);assert.equal(a.elements.get('cinema-caption').hidden,false);a.advance(29);
- assert.equal(a.elements.get('ending-dialog').open,true);assert.equal(a.saved().cinematic.cheers,2);
+ const sim=new Civilization(31);while(!sim.ending)sim.tick();sim.cinematic.elapsed=sim.cinematic.duration-10;
+ const a=await appHarness(sim);a.advance(5);assert.equal(a.elements.get('farewell').hidden,false);assert.equal(a.elements.get('ending-dialog').open,false);a.advance(8);
+ assert.equal(a.elements.get('ending-dialog').open,true);
  const b=await appHarness(Civilization.restore(JSON.stringify(a.saved())));
- assert.equal(b.elements.get('cinema-caption').hidden,true);assert.equal(b.elements.get('ending-dialog').open,false);
+ b.frame(16);assert.equal(b.elements.get('farewell').hidden,true);assert.equal(b.elements.get('ending-dialog').open,false);
  b.elements.get('open-ending').handlers.click();assert.equal(b.elements.get('ending-dialog').open,true);
 });
 test('story cards are off by default and milestones do not interrupt watching',async()=>{
@@ -103,10 +102,8 @@ test('opted-in cards have an immediate close button and never automatically paus
 });
 test('the intro and ending windows can be dismissed immediately without a replacement popup',async()=>{
  const intro=await appHarness(new Civilization(31),{firstVisit:true});intro.elements.get('intro-close').handlers.click();assert.equal(intro.elements.get('intro-dialog').open,false);intro.advance(2);assert.ok(intro.elements.get('year').textContent>1);
- const sim=new Civilization(31);while(!sim.ending)sim.tick();sim.cinematic.toured=true;const a=await appHarness(sim),e=a.elements;
- assert.equal(e.get('cinema-dialog').open,true);e.get('cinema-close').handlers.click();assert.equal(e.get('cinema-dialog').open,false);assert.equal(e.get('ending-dialog').open,false);
- a.advance(41);assert.equal(e.get('cinema-dialog').open,false);assert.equal(e.get('ending-dialog').open,false);
- e.get('open-ending').handlers.click();assert.equal(e.get('ending-dialog').open,true);e.get('ending-close').handlers.click();a.advance(1);assert.equal(e.get('ending-dialog').open,false);
+ const sim=new Civilization(31);while(!sim.ending)sim.tick();const a=await appHarness(sim),e=a.elements;
+ a.advance(1);e.get('cinema-skip').handlers.click();assert.equal(e.get('ending-dialog').open,true);e.get('ending-close').handlers.click();a.advance(1);assert.equal(e.get('ending-dialog').open,false);assert.equal(e.get('farewell').hidden,true);a.advance(5);assert.equal(e.get('ending-dialog').open,false);
 });
 test('the family tree is opened deliberately, pauses time and points back to the founding home',async()=>{
  const sim=new Civilization(31);while(sim.year<100)sim.tick();const a=await appHarness(sim),e=a.elements;
@@ -160,7 +157,7 @@ test('a found secret stays in the collection after switching to another island',
 });
 test('return summaries are inline and dismissible; Show focuses the real place without an automatic popup',async()=>{
  const s=new Civilization(31);s.lastVisitAt=Date.now()-120000;const a=await appHarness(s),e=a.elements;
- assert.equal(e.get('away-summary').hidden,false);assert.ok(a.saved().year>1);assert.equal(e.get('tile-inspector').hidden,true);assert.equal(e.get('moment-card').hidden,true);assert.equal(e.get('cinema-dialog').open,false);
+ assert.equal(e.get('away-summary').hidden,false);assert.ok(a.saved().year>1);assert.equal(e.get('tile-inspector').hidden,true);assert.equal(e.get('moment-card').hidden,true);assert.equal(e.get('farewell').hidden,true);
  e.get('away-show').handlers.click();assert.equal(e.get('away-heading').textContent,'Het grootste moment');assert.equal(e.get('tile-inspector').hidden,false);assert.equal(e.get('away-show').hidden,true);assert.equal(e.get('book-dialog').open,false);
  e.get('away-dismiss').handlers.click();assert.equal(e.get('away-summary').hidden,true);assert.equal(a.saved().awayReport.dismissed,true);
  const b=await appHarness(Civilization.restore(JSON.stringify(a.saved())));assert.equal(b.elements.get('away-summary').hidden,true);
@@ -189,14 +186,13 @@ test('one island book replaces five windows; tabs switch pages and the book reme
  e.get('canvas-journal').handlers.click();assert.equal(e.get('book-collection').hidden,false,'reopening returns to the last page');
  e.get('book-close').handlers.click();e.get('open-journal').handlers.click();assert.equal(e.get('book-journal').hidden,false,'the history link always opens the chronicle');
 });
-test('the ending first tours the real island, then opens the finale; the tour can be skipped',async()=>{
- const sim=new Civilization(31);while(!sim.ending)sim.tick();sim.interfere(1,1,'rain');const a=await appHarness(sim),e=a.elements;a.frame(16);
- assert.equal(e.get('tour-caption').hidden,false);assert.equal(e.get('cinema-dialog').open,false,'no finale window during the tour');
- assert.match(e.get('tour-step').textContent,/^1 \//);const steps=Number(e.get('tour-step').textContent.split('/ ')[1]);assert.ok(steps>=3);
- a.advance(5);assert.match(e.get('tour-step').textContent,/^2 \//);
- for(let i=0;i<60&&!e.get('tour-caption').hidden;i++)a.advance(1);assert.equal(e.get('tour-caption').hidden,true);assert.equal(e.get('cinema-dialog').open,true);assert.equal(a.saved().cinematic.toured,true);
- const b=await appHarness(Civilization.restore(JSON.stringify({...JSON.parse(sim.serialize()),cinematic:{...sim.cinematic,toured:false}})),{});b.frame(16);
- b.elements.get('tour-skip').handlers.click();assert.equal(b.elements.get('tour-caption').hidden,true);assert.equal(b.elements.get('cinema-dialog').open,true);
+test('one button leads from the end card to the next island, and the old one stays out there',async()=>{
+ const sim=new Civilization(31);while(!sim.ending)sim.tick();const a=await appHarness(sim),e=a.elements;a.advance(1);
+ assert.equal(e.get('ending-dialog').open,false);e.get('cinema-skip').handlers.click();assert.equal(e.get('ending-dialog').open,true);
+ e.get('ending-new').handlers.click();assert.equal(e.get('ending-dialog').open,false);assert.equal(a.saved().seed,31,'you are still on the way');
+ a.advance(9);assert.notEqual(a.saved().seed,31);assert.ok(a.saved().year<20);assert.equal(a.saved().neighbour.seed,31);assert.equal(e.get('undo-reset').hidden,false);
+ const again=await appHarness(Civilization.restore(sim.serialize()));again.advance(1);again.elements.get('cinema-skip').handlers.click();again.elements.get('ending-same').handlers.click();again.advance(9);
+ assert.equal(again.saved().seed,31,'the same coast');assert.ok(again.saved().year<20,'but a new life');
 });
 test('a new age shows a short title card on the island',async()=>{
  const sim=new Civilization(31);sim.year=598;const a=await appHarness(sim),e=a.elements;a.frame(16);assert.equal(e.get('age-card').hidden,true);

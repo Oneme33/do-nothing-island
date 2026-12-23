@@ -87,3 +87,25 @@ export function collectIsland(collection,s){
  for(const {id} of COLLECTION_CATALOG){const year=facts[id];if(!collection.entries[id]&&Number.isInteger(year)&&year>=1){collection.entries[id]={seed:s.seed,year};changed=true;}}
  return changed;
 }
+// What this visitor has not met on any island yet: an ending, two of the moments a century can bring, and a surprise.
+export function missedThings(collection,seed=0){
+ const open=group=>COLLECTION_CATALOG.filter(e=>e.group===group&&!collection.entries[e.id]),picked=[];
+ const take=(group,salt)=>{const list=open(group).filter(e=>!picked.includes(e));if(list.length)picked.push(list[((Math.imul((seed>>>0)+salt*977,2654435761)>>>0)>>>7)%list.length]);};
+ take('endings',1);take('centuries',2);take('centuries',3);take('quiet',4);
+ for(const [i,group] of ['secrets','treasures','centuries','challenges'].entries())if(picked.length<5)take(group,5+i);
+ return{list:picked,seen:COLLECTION_CATALOG.filter(e=>collection.entries[e.id]).length,all:COLLECTION_CATALOG.length};
+}
+// Silhouettes on a 24 by 24 field: just enough to wonder about.
+const SHADOWS={
+ 'century:frozen-sea':'M3 17h18l-2 3H5zM12 3v11M7 6l10 5M17 6 7 11','century:lost-whale':'M2 14c1-5 6-7 11-6 4 1 6 3 6 6l3-3 1 1-3 6c-6 3-15 3-18-4zM9 7V3M7 4l2-2 2 2',
+ 'century:cheese-quarrel':'M2 15 15 6c4 1 6 4 6 9v4H2z','century:no-lanterns':'M8 7h8l2 10H6zM9 4h6v2H9zM8 18h8v2H8z','century:geese':'M4 9l5-3 2 2-3 1c0 4 3 5 7 4l6-1c-1 5-5 7-9 7-5 0-7-4-6-9z',
+ 'century:long-table':'M1 9h22v3h-2v8h-2v-8H5v8H3v-8H1zM5 4h3v4H5zM11 3h2v5h-2zM16 5h3v3h-3z','century:pumpkin':'M12 7c8-3 11 2 10 7s-5 7-10 7-9-2-10-7 2-10 10-7zM11 6V2h3l-1 4z',
+ 'century:elephant':'M3 12c0-5 4-7 9-7 3 0 4 1 5 2 4 0 5 3 5 7v4h-2v-5l-2 1v6h-3v-4H9v4H6v-4c-2-1-3-2-3-4z','century:fog':'M3 7h13v2H3zM7 11h14v2H7zM2 15h15v2H2zM8 19h11v2H8z',
+ 'century:comet':'M16 12l2 3 4 1-3 3 0 4-3-2-4 2 1-4-3-3 4-1zM2 2l10 10M7 2l7 8M2 7l8 7','century:tubs':'M2 11h20v2c0 4-3 6-6 6H8c-3 0-6-2-6-6zM5 10V5c0-3 4-3 4 0H7v5zM7 20h2v2H7zM15 20h2v2h-2z',
+ 'century:no-screens':'M2 5h20v12H2zM8 19h8v2H8z','century:nothing-day':'M2 6c4 8 16 8 20 0l-1 6c-4 5-14 5-18 0zM2 3v17M22 3v17','century:long-scarf':'M7 3h10v5H7zM8 8h4v13H8zM14 8h3v9h-3z',
+ 'quiet:deer':'M7 11h9l3-4V2l2 3 2-2-1 5-3 5v8h-2v-6H9v6H7l-1-7zM6 11l-3 1','quiet:fox':'M3 5l4 3h6l4-3 1 7-8 8-8-8z','quiet:seals':'M2 19c3-8 9-6 12-11 1-3 6-3 6 1 0 5-4 10-9 10z','quiet:whale':'M2 14c1-5 6-7 11-6 4 1 6 3 6 6l3-3 1 1-3 6c-6 3-15 3-18-4z',
+ 'quiet:aurora':'M2 18C5 6 8 20 11 8s5 8 7-2l4 0v14H2z','quiet:meteors':'M3 3l9 9-2 2zM12 2l8 8-2 2zM3 13l7 7-2 2z',
+ endings:'M2 17c3-4 17-4 20 0-3 4-17 4-20 0zM11 3h2v11h-2zM13 3l7 3-7 3z',centuries:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',quiet:'M12 11c4 0 7 4 6 7s-4 2-6 2-5 1-6-2 2-7 6-7zM5 7h3v4H5zM9 3h3v5H9zM14 4h3v5h-3z',
+ secrets:'M8 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 10l10 9-2 2-2-2-2 1-1-3-5-5z',treasures:'M3 10c0-6 18-6 18 0zM3 11h18v9H3zM10 9h4v5h-4z',challenges:'M5 2h2v20H5zM8 3h12l-3 5 3 5H8z'
+};
+export const shadowOf=entry=>SHADOWS[entry.id]||SHADOWS[entry.group]||SHADOWS.centuries;

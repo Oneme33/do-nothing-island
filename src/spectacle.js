@@ -1,3 +1,5 @@
+import {farewellSeconds} from './farewell.js';
+import {filmReady} from './filmlog.js';
 import {ensureConsequences,startBlaze,finishBlaze,tendFires,keepFireTradition,advanceTraditions} from './consequences.js';
 // Small pleasures and an ending performed by the island, in real time.
 const adjacent=t=>[[t.x+1,t.y],[t.x-1,t.y],[t.x,t.y+1],[t.x,t.y-1]];
@@ -83,30 +85,13 @@ export function jokeAfterTouch(s,spot,type){
  const options=lines[type]||lines.nudge;
  s.liveJoke={x:spot.x,y:spot.y,text:options[s.interferences%options.length],until:s.year+12};
 }
+// The closing scene. It starts with a film of the island growing up, if it kept enough of a diary for that.
 export function startCinema(s,endingId,replay=false){
- s.cinematic={id:endingId,elapsed:0,duration:40,completed:false,cheers:0,replay,toured:!!replay};s.endingSeen=false;
+ const film=filmReady(s);s.cinematic={id:endingId,elapsed:0,duration:farewellSeconds(film),completed:false,replay,film};s.endingSeen=false;
 }
 export function advanceCinema(s,seconds){
  const movie=s.cinematic;if(!movie||movie.completed)return false;
  movie.elapsed=Math.min(movie.duration,movie.elapsed+Math.max(0,Math.min(.2,seconds)));
  if(movie.elapsed>=movie.duration){movie.completed=true;return true;}return false;
 }
-export function cinemaBeat(movie){
- if(!movie)return null;const t=movie.elapsed*24/(movie.duration||24);
- const beats={
-  independent:['THEY HAVE A PLAN.','THE LAST GREAT INVENTION','NO MORE RESPONSIBILITY.','THEY HAVE LIFTED OFF.'],
-  sanctuary:['ONE LAST DEVELOPMENT PLAN.','MORE SHADE. LESS EVERYTHING.','THE WORLD’S MOST ADVANCED PICNIC.','PROGRESS CAN WAIT.'],
-  miracles:['THEY BUILT YOU SOMETHING.','A MONUMENT TO THE VISITING HAND','PLEASE KEEP TOUCHING.','YOU ARE NOW A PUBLIC UTILITY.'],
-  fortress:['THE SKY IS CONSIDERED UNRELIABLE.','THE GREAT NATIONAL UMBRELLA','THEY ARE READY FOR YOU.','PLEASE KNOCK NEXT TIME.'],
-  artists:['IEDEREEN PAKT EEN KWAST.','HET GROOTSTE SCHILDERIJ OOIT','HET EILAND POSEERT.','KUNST. OVERAL.'],
-  funfair:['NOG ÉÉN RONDJE.','DE ACHTBAAN VAN HET HELE EILAND','DE GIRAF IN DE DRAAIMOLEN.','HET FEEST STOPT NOOIT.'],
-  seafarers:['ALLE SCHEPEN KOMEN THUIS.','EEN BRUG VAN BOOTJES','DE BUREN ZWAAIEN TERUG.','THUIS IS WAAR DE VEERBOOT AANLEGT.'],
-  phoenix:['UIT DE AS.','STEEDS WEER HERBOUWD.','DE STAD DIE TERUGKWAM.','MOOIER. EN MET BRANDWEER.'],
-  retreat:['THE SEA HAS KEPT THE RECEIPT.','A VERY ORGANIZED RETREAT','SMALLER IS STILL SOMEWHERE.','THEY LIVE TO ARGUE ANOTHER DAY.'],
-  'last-drop':['THE LAST BASIN IS EMPTY.','THE OCEAN IS BEING DISCONTINUED.','THE VERY LAST DROP.','ONE SMALL WATER SHORTAGE.']
- };
- const index=t<5?0:t<11?1:t<19?2:3;
- return{index,title:(beats[movie.id]||beats.independent)[index],caption:t<5?'The inhabitants gather.':t<11?'They may have taken this a little too far.':movie.id==='independent'?'The entire island. With balloons. Of course.':movie.id==='last-drop'?'The engineers celebrate. The tap disagrees.':'A civilization gets the ending it built.',progress:Math.min(1,t/24)};
-}
-
 export function cinemaVisible(s){return !!s.cinematic&&(!s.cinematic.completed||s.ending&&!s.sandbox);}
