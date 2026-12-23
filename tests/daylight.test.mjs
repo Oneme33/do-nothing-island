@@ -89,3 +89,12 @@ test('a mountain hides the lit windows behind it, not the ones in front',()=>{
  const at=(x,y,baseY)=>({baseY,points:[[x-2,y-2],[x+2,y-2],[x+2,y+2],[x-2,y+2]]});
  assert.equal(lightBlocked(r,at(197,262,290)),true);assert.equal(lightBlocked(r,at(197,262,330)),false);assert.equal(lightBlocked(r,at(250,262,290)),false);
 });
+test('a statue is lit softly at night: no beam with an edge, and no lamp shining through the house in front',()=>{
+ const sim=new Civilization(31);while(sim.year<60)sim.tick();const pools=[];
+ const night=place=>{pools.length=0;const {canvas,context}=canvasHarness(),r=new IslandRenderer(canvas,sim);r.dayClock=DAY_SECONDS*(SEASON_DAYS+5.98);
+  const own=context.createRadialGradient;context.createRadialGradient=(...a)=>{const light=own(...a);if(a[5]===1)pools.push(light);return{addColorStop:(stop,color)=>light.stops=[...(light.stops||[]),[stop,color]]};};place?.();r.draw(16);return pools.length;};
+ const t=sim.land.find(t=>!t.building&&!t.landform&&!t.river&&[[1,0],[0,1],[1,1],[2,1],[1,2],[2,2]].every(([x,y])=>{const n=sim.tile(t.x+x,t.y+y);return n?.kind==='land'&&!n.building&&!n.landform;}));assert.ok(t);
+ const before=night();t.building='statue';t.variant=.5;const lit=night();assert.ok(lit>before,'the statue has its own light');
+ for(const light of pools)assert.match(light.stops?.at(-1)?.[1]||'rgba(0,0,0,0)',/,0\)$/,'every pool of light fades to nothing');
+ sim.tile(t.x+2,t.y+1).building='house';sim.tile(t.x+1,t.y+2).building='house';assert.ok(night()<lit,'both lamps stand behind a house');
+});

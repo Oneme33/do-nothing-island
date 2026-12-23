@@ -67,6 +67,13 @@ export function lightHidden(sim,t){
 }
 // Darkness is multiplied over the finished island; windows, fires and streetlights glow on top.
 const FAREWELL_NIGHT=[74,62,116];
+// A pool of light without an edge: full in the middle (up to `core`), nothing at the rim. Every colour is mixed once.
+const softColours=new WeakMap();
+function softLight(c,x,y,rx,ry,colour,strength,core=0,turn=0){
+ let mixed=softColours.get(c);if(!mixed)softColours.set(c,mixed=new Map());const key=`${colour}/${core}`;let light=mixed.get(key);
+ if(!light){light=c.createRadialGradient(0,0,0,0,0,1);if(!light)return;for(const [stop,a] of [[0,1],[core+(1-core)*.25,.82],[core+(1-core)*.55,.36],[core+(1-core)*.8,.09],[1,0]])light.addColorStop(stop,`rgba(${colour},${a})`);mixed.set(key,light);}
+ c.save();c.globalAlpha*=Math.min(1,strength);c.translate(x,y);if(turn)c.rotate(turn);c.scale(rx,ry);c.fillStyle=light;c.fillRect(-1,-1,2,2);c.restore();
+}
 export function drawDaylight(r,light){
  if(!light||(!light.darkness&&!light.dusk))return;
  const c=r.ctx;c.save();c.setTransform(r.dpr,0,0,r.dpr,0,0);
@@ -87,13 +94,17 @@ export function drawDaylight(r,light){
     glow(x,y,20,14,`rgba(255,225,150,${(.22*d).toFixed(3)})`);glow(x,y,5,5,`rgba(255,245,200,${(.6*d).toFixed(3)})`);continue;
    }
    if(lightHidden(r.sim,t))continue;
-   // Two small spotlights in the grass, crossed over whoever stands on the plinth. Before electricity they are oil lamps, and softer.
+   // Two small lamps in the grass. The statue itself gets its daylight back, a little warmer, and the light fades out softly:
+   // no beams with an edge, those hide what they should show. Before electricity they are oil lamps, and dimmer.
    if((t.building==='statue'||t.building==='monument')&&!r.lightsOut&&!t.fire){
-    const k=d*(r.sim.power>0?1:.7),tall=t.building==='statue'?78:60;
-    for(const side of [-1,1]){const x=p.x+side*21,y=p.y+7;
-     for(const [near,wide,a] of [[2.5,11,.13],[1.5,6.5,.12]]){c.beginPath();c.moveTo(x-near,y);c.lineTo(p.x-side*3-wide,p.y-tall);c.lineTo(p.x-side*3+wide,p.y-tall);c.lineTo(x+near,y);c.closePath();c.fillStyle=`rgba(255,226,160,${(a*k).toFixed(3)})`;c.fill();}
-     glow(x,y,5,2.6,`rgba(255,232,180,${(.45*k).toFixed(3)})`);glow(x,y,2,1.4,`rgba(255,248,222,${(.8*k).toFixed(3)})`);}
-    glow(p.x,p.y-2,25,11,`rgba(255,220,150,${(.12*k).toFixed(3)})`);continue;
+    const k=d*(r.sim.power>0?1:.85),tall=t.building==='statue'?74:84;
+    c.globalCompositeOperation='color-dodge';softLight(c,p.x,p.y-tall*.55,25,tall*.68,'118,108,78',k,.45);softLight(c,p.x,p.y+4,36,16,'62,54,34',k*.8,.1);
+    c.globalCompositeOperation='lighter';
+    for(const side of [-1,1]){
+     // A house right in front of a lamp keeps its light behind the house.
+     if(coversLight(r.sim.tile(t.x+(side>0?1:0),t.y+(side>0?0:1)))||FRONT_HEIGHT[r.sim.tile(t.x+(side>0?2:1),t.y+(side>0?1:2))?.building]>=36)continue;
+     const x=p.x+side*21,y=p.y+7;softLight(c,x-side*7,y-14,7,23,'255,222,150',.1*k,0,side*-.5);softLight(c,x,y,9,5,'255,228,170',.34*k);softLight(c,x,y,2.4,1.6,'255,244,214',.75*k,.1);}
+    continue;
    }
    if(FIRES.has(t.building)||t.fire){glow(p.x,p.y-8,34,17,`rgba(255,150,70,${(.13*d).toFixed(3)})`);glow(p.x,p.y-8,12,7,`rgba(255,190,110,${(.22*d).toFixed(3)})`);continue;}
   }
@@ -104,7 +115,7 @@ export function drawDaylight(r,light){
   c.globalCompositeOperation='lighter';
   // Glowing lava stays bright in the dark.
   for(const l of r.litLava||[]){glow(l.x,l.y,16*l.scale,8*l.scale,`rgba(255,110,40,${(.32*d).toFixed(3)})`);glow(l.x,l.y,5*l.scale,2.6*l.scale,`rgba(255,190,90,${(.75*d).toFixed(3)})`);}
-  if(!r.lightsOut)for(const l of r.litLamps||[]){if(l.tile&&lightHidden(r.sim,l.tile))continue;if(lightBlocked(r,{baseY:l.baseY??l.y,points:[[l.x,l.y]]}))continue;glow(l.x,l.y,9*l.scale,6*l.scale,`rgba(255,215,150,${(.16*d).toFixed(3)})`);glow(l.x,l.y,2.2*l.scale,2*l.scale,`rgba(255,236,180,${(.7*d).toFixed(3)})`);}
+  if(!r.lightsOut)for(const l of r.litLamps||[]){if(l.tile&&lightHidden(r.sim,l.tile))continue;if(lightBlocked(r,{baseY:l.baseY??l.y,points:[[l.x,l.y]]}))continue;softLight(c,l.x,l.y,15*l.scale,11*l.scale,'255,215,150',.36*d);softLight(c,l.x,l.y,3*l.scale,2.8*l.scale,'255,236,180',.85*d,.35);}
  }
  c.restore();
 }

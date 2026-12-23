@@ -150,7 +150,9 @@ const FAR_ISLE=.155;
 export function drawFarIsle(r){
  const picture=r.nextIsle?.from===r.sim.seed?r.nextIsle.picture:null;if(!picture?.canvas)return;
  const hidden=r.sim.storm||weatherActive(r.sim)?0:.94;r.isleShown=(r.isleShown||0)+(hidden-(r.isleShown||0))*(r.reduced?1:.02);if(r.isleShown<.02)return;
- const p=farPoint(r,-1,128,32),k=FAR_ISLE/picture.arrive.zoom,c=r.ctx;c.save();c.globalAlpha*=r.isleShown;c.translate(p.x,p.y);c.scale(k,k);if('imageSmoothingQuality' in c)c.imageSmoothingQuality='high';c.drawImage(picture.canvas,-picture.anchor.x,-picture.anchor.y,picture.width,picture.height);c.restore();
+ const p=farPoint(r,-1,128,32),k=FAR_ISLE/picture.arrive.zoom,c=r.ctx;c.save();c.globalAlpha*=r.isleShown;c.translate(p.x,p.y);c.scale(k,k);if('imageSmoothingQuality' in c)c.imageSmoothingQuality='high';c.drawImage(picture.canvas,-picture.anchor.x,-picture.anchor.y,picture.width,picture.height);
+ // It snows over there as well.
+ const winter=r.light?.winter||0;if(winter>.02&&picture.snow){c.globalAlpha*=winter;c.drawImage(picture.snow,-picture.anchor.x,-picture.anchor.y,picture.width,picture.height);}c.restore();
 }
 export function pickFarIsle(r,sx,sy){
  if(r.nextIsle?.from!==r.sim.seed||(r.isleShown||0)<.4||!r.farAt?.[-1])return false;const p=r.farAt[-1];return Math.abs(sx-r.origin.x-p.x*r.zoom)<Math.max(26,62*r.zoom)&&Math.abs(sy-r.origin.y-p.y*r.zoom)<Math.max(20,30*r.zoom);

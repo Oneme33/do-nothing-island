@@ -26,7 +26,8 @@ export function isleStamp(next,width,height){
  while(from.width>640){const half=document.createElement('canvas');half.width=Math.round(from.width/2);half.height=Math.round(from.height/2);const c=half.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(from,0,0,half.width,half.height);from.width=from.height=0;from=half;}
  // Air lies between here and there.
  const c=from.getContext('2d');c.globalCompositeOperation='source-atop';c.fillStyle='rgba(203,222,219,.34)';c.fillRect(0,0,from.width,from.height);c.globalCompositeOperation='source-over';
- return{...picture,canvas:from};
+ const snow=document.createElement('canvas');snow.width=from.width;snow.height=from.height;const w=snow.getContext('2d');w.drawImage(from,0,0);w.globalCompositeOperation='source-atop';w.fillStyle='rgba(238,243,244,.62)';w.fillRect(0,0,snow.width,snow.height);
+ return{...picture,canvas:from,snow};
 }
 // The finished island on a summer evening, as large as fits, on a canvas of the end card.
 export function islandPortrait(target,s){
