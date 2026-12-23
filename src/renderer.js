@@ -245,7 +245,7 @@ export class IslandRenderer {
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
     drawInterventionFx(this);
-    if(!this.interacting){drawAnimals(this);drawSeasonal(this);drawFestive(this);}
+    drawAnimals(this);if(!this.interacting){drawSeasonal(this);drawFestive(this);}
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
     if(!this.interacting){this.drawVisitors();drawLifeWorld(this);}
     drawQuiet(this);
@@ -1588,29 +1588,32 @@ export class IslandRenderer {
     const p=this.p(t.x,t.y),c=this.ctx,time=this.reduced?0:this.time,{type,i}=t.yardOf,fence=(color='#8a7552')=>{for(const [a,b] of [[[-21,0],[0,-10.5]],[[0,-10.5],[21,0]],[[21,0],[0,10.5]],[[0,10.5],[-21,0]]])this.line([a,b],color,.9);for(const [x,y] of [[-21,0],[0,-10.5],[21,0],[0,10.5],[-10.5,-5.25],[10.5,-5.25],[10.5,5.25],[-10.5,5.25]])this.line([[x,y],[x,y-3]],color,.8);};
     c.save();c.translate(p.x,p.y-1);
     if(type==='statue'||type==='monument'){this.line([[-14,4],[-7,7]],'#a08d6b',1.6);for(let k=0;k<3;k++)this.ellipse(12+k*2,-3-k,1.1,.7,k%2?'#d9bd82':'#b7ad9b');c.restore();return;}
-    if(type==='zoo'&&(i<3||i===5)&&this.light.night){
-      // Night at the zoo: the animals lie asleep.
-      this.diamond(0,0,22,11,i===1?'#b9cbc6':'#a9b882');for(const [x,y,w,col] of [[-6,-2,6,i===1?'#2f3236':i===0?'#9a9c98':i===5?'#d9a858':'#d1a35c'],[6,1,5,i===1?'#2f3236':i===0?'#9a9c98':i===5?'#d9a858':'#d1a35c']]){this.ellipse(x,y,w,w*.45,col);this.ellipse(x+w*.7,y-1,w*.35,w*.3,col);}
-      const c=this.ctx;c.save();c.fillStyle='rgba(250,249,240,.75)';c.font='italic 5px Georgia, serif';const bob=this.reduced?0:Math.sin(this.time*1.2)*1.2;c.fillText('z',-2,-8+bob);c.fillText('z',1,-11+bob);c.restore();
-      for(const [a,b] of [[[-21,0],[0,-10.5]],[[0,-10.5],[21,0]],[[21,0],[0,10.5]],[[0,10.5],[-21,0]]])this.line([a,b],'#8a7552',.9);
-    }else if(type==='zoo'&&(i<3||i===5)){
+    if(type==='zoo'&&(i<3||i===5)){
+      // At dusk the animals settle down gradually: the waking and the sleeping picture melt into each other.
+      const asleep=Math.max(0,Math.min(1,((this.light.darkness||0)-.38)/.3)),base=c.globalAlpha;
       this.diamond(0,0,22,11,i===1?'#c7d8d2':'#b9c58f');
-      if(i===0){// Elephants by a muddy pool.
-        this.ellipse(4,3,9,3.4,'#9cb7ae');for(const [x,ph] of [[-7,0],[8,2]]){const ex=x+Math.sin(time*.25+ph)*1.5;this.ellipse(ex,-4,6,4.4,'#9a9c98');this.ellipse(ex+5.4,-5.6,2.8,2.8,'#9a9c98');this.ellipse(ex+3,-6.4,2,2.6,'#888a86');this.line([[ex+7.6,-4.6],[ex+8.6,-.6+Math.sin(time*1.3+ph)]],'#9a9c98',1.7);for(const lx of [-3.5,2.5])this.line([[ex+lx,-1.2],[ex+lx,1.8]],'#858782',2.2);}
-      }else if(i===1){// Penguins on an ice floe, one diving.
-        this.ellipse(0,1,14,5.5,'#8fbcc8');this.poly([[-12,-1],[-4,-5],[4,-3],[2,1],[-9,2]],'#f2f5f6');
-        for(let k=0;k<5;k++){const px=-9+k*3,hop=this.reduced?0:Math.max(0,Math.sin(time*3+k))*1.8;this.ellipse(px,-3-hop,1.1,1.8,'#2f3236');this.ellipse(px,-2.6-hop,.7,1.1,'#f2f0ea');this.ellipse(px+.6,-4.4-hop,.4,.25,'#e0a040');}
-        const dive=(time*.5)%1;if(!this.reduced&&dive<.3)this.ellipse(8,2-Math.sin(dive/.3*Math.PI)*5,1,1.7,'#2f3236');
-      }else if(i===5){// Giraffes nibbling at a tall feeder.
-        this.line([[8,4],[8,-24]],'#8a7552',1.2);this.ellipse(8,-25,4,2,'#7f9f62');
-        for(const [gx,ph] of [[-6,0],[2,1.7]]){const sway=this.reduced?0:Math.sin(time*.4+ph)*1.2;this.ellipse(gx,-6,4.4,2.6,'#d9a858');for(const lx of [-2.6,-1,1.6,3])this.line([[gx+lx,-4],[gx+lx,1.5]],'#b88a45',1);
-          this.line([[gx+3,-7.4],[gx+5+sway,-21]],'#d9a858',2.4);this.ellipse(gx+6+sway,-21.6,2.4,1.4,'#d9a858');this.line([[gx+5.2+sway,-22.8],[gx+5+sway,-24.4]],'#9c6d36',.6);
-          for(const [sx,sy] of [[-2,-6.6],[0,-5.4],[1.8,-6.8],[gx>0?0:-1,-8]])this.ellipse(gx+sx,sy,.9,.7,'#9c6d36');}
-      }else{// A rock with lions and a monkey tree.
-        this.poly([[-14,2],[-8,-8],[0,-6],[3,2]],'#b3a68a');this.poly([[0,-6],[3,2],[-2,3]],'#9d917a');
-        const lion=(x,y)=>{this.ellipse(x,y,4,2.2,'#d1a35c');this.ellipse(x+3.6,y-1.4,2.4,2.2,'#a8743a');this.ellipse(x+3.9,y-1.2,1.5,1.4,'#d1a35c');};lion(-9,-8.5);lion(-2,1.5);
-        c.save();c.translate(11,0);c.scale(.6,.6);this.tree(false,1);c.restore();const sw=this.reduced?0:Math.sin(time*1.8)*3;this.line([[12,-14],[12+sw,-9]],'#6e5a44',.6);this.ellipse(12+sw,-8,1.4,1.6,'#7a5a40');
-      }
+      if(asleep>0){c.globalAlpha=base*asleep;
+        for(const [x,y,w,col] of [[-6,-2,6,i===1?'#2f3236':i===0?'#9a9c98':i===5?'#d9a858':'#d1a35c'],[6,1,5,i===1?'#2f3236':i===0?'#9a9c98':i===5?'#d9a858':'#d1a35c']]){this.ellipse(x,y,w,w*.45,col);this.ellipse(x+w*.7,y-1,w*.35,w*.3,col);}
+        c.save();c.fillStyle='rgba(250,249,240,.75)';c.font='italic 5px Georgia, serif';const bob=this.reduced?0:Math.sin(this.time*1.2)*1.2;c.fillText('z',-2,-8+bob);c.fillText('z',1,-11+bob);c.restore();
+        c.globalAlpha=base;}
+      if(asleep<1){c.globalAlpha=base*(1-asleep);
+        if(i===0){// Elephants by a muddy pool.
+          this.ellipse(4,3,9,3.4,'#9cb7ae');for(const [x,ph] of [[-7,0],[8,2]]){const ex=x+Math.sin(time*.25+ph)*1.5;this.ellipse(ex,-4,6,4.4,'#9a9c98');this.ellipse(ex+5.4,-5.6,2.8,2.8,'#9a9c98');this.ellipse(ex+3,-6.4,2,2.6,'#888a86');this.line([[ex+7.6,-4.6],[ex+8.6,-.6+Math.sin(time*1.3+ph)]],'#9a9c98',1.7);for(const lx of [-3.5,2.5])this.line([[ex+lx,-1.2],[ex+lx,1.8]],'#858782',2.2);}
+        }else if(i===1){// Penguins on an ice floe, one diving.
+          this.ellipse(0,1,14,5.5,'#8fbcc8');this.poly([[-12,-1],[-4,-5],[4,-3],[2,1],[-9,2]],'#f2f5f6');
+          for(let k=0;k<5;k++){const px=-9+k*3,hop=this.reduced?0:Math.max(0,Math.sin(time*3+k))*1.8;this.ellipse(px,-3-hop,1.1,1.8,'#2f3236');this.ellipse(px,-2.6-hop,.7,1.1,'#f2f0ea');this.ellipse(px+.6,-4.4-hop,.4,.25,'#e0a040');}
+          const dive=(time*.5)%1;if(!this.reduced&&dive<.3)this.ellipse(8,2-Math.sin(dive/.3*Math.PI)*5,1,1.7,'#2f3236');
+        }else if(i===5){// Giraffes nibbling at a tall feeder.
+          this.line([[8,4],[8,-24]],'#8a7552',1.2);this.ellipse(8,-25,4,2,'#7f9f62');
+          for(const [gx,ph] of [[-6,0],[2,1.7]]){const sway=this.reduced?0:Math.sin(time*.4+ph)*1.2;this.ellipse(gx,-6,4.4,2.6,'#d9a858');for(const lx of [-2.6,-1,1.6,3])this.line([[gx+lx,-4],[gx+lx,1.5]],'#b88a45',1);
+            this.line([[gx+3,-7.4],[gx+5+sway,-21]],'#d9a858',2.4);this.ellipse(gx+6+sway,-21.6,2.4,1.4,'#d9a858');this.line([[gx+5.2+sway,-22.8],[gx+5+sway,-24.4]],'#9c6d36',.6);
+            for(const [sx,sy] of [[-2,-6.6],[0,-5.4],[1.8,-6.8],[gx>0?0:-1,-8]])this.ellipse(gx+sx,sy,.9,.7,'#9c6d36');}
+        }else{// A rock with lions and a monkey tree.
+          this.poly([[-14,2],[-8,-8],[0,-6],[3,2]],'#b3a68a');this.poly([[0,-6],[3,2],[-2,3]],'#9d917a');
+          const lion=(x,y)=>{this.ellipse(x,y,4,2.2,'#d1a35c');this.ellipse(x+3.6,y-1.4,2.4,2.2,'#a8743a');this.ellipse(x+3.9,y-1.2,1.5,1.4,'#d1a35c');};lion(-9,-8.5);lion(-2,1.5);
+          c.save();c.translate(11,0);c.scale(.6,.6);this.tree(false,1);c.restore();const sw=this.reduced?0:Math.sin(time*1.8)*3;this.line([[12,-14],[12+sw,-9]],'#6e5a44',.6);this.ellipse(12+sw,-8,1.4,1.6,'#7a5a40');
+        }
+        c.globalAlpha=base;}
       fence();
     }else if(type==='theme-park'&&i<3){
       this.diamond(0,0,22,11,'#cfc7ac');
@@ -1988,7 +1991,6 @@ export class IslandRenderer {
     this.lastSeen??=new Map();const last=this.lastSeen.get(index)||{x:p.x,right:true};if(Math.abs(p.x-last.x)>.02)last.right=p.x>last.x;last.x=p.x;this.lastSeen.set(index,last);return last.right;
   }
   drawWorkers(){
-    const tiles=this.sim.land.filter(t=>!t.landform);
     const count=this.walkerCount(),tour=this.wind?hatTour(this,this.time):null;let chosen=null;
     for(let i=0;i<count;i++){
       const p=this.sampleWalker(i);if(!p||p.stage==='inside'||this.indoors(i)||this.origin&&!inSight(this,p))continue;
@@ -2011,11 +2013,6 @@ export class IslandRenderer {
         this.enqueueActor(y,()=>this.lifesize(x,y,()=>{this.person(x,y,['#b18d6b','#879c76','#bea47a'][i%3],i);
         if(i%2===0){this.line([[x+2,y-5],[x+2,y-17]],'#a3916c',1);this.rect(x-2,y-21,9,5,'#e3d2a4');this.line([[x,y-19],[x+5,y-19]],'#ad9470',.6);}}));
       }
-    }
-    // Sheep have no interest in the progress of civilization.
-    if(this.sim.year<600){
-      const t=tiles.find(t=>!t.building && t.x>0 && t.y>0);
-      if(t){const p=this.p(t.x,t.y);this.enqueueActor(p.y+2,()=>{this.ellipse(p.x+2,p.y-1,4,2.5,'#e9e5c8');this.ellipse(p.x+6,p.y-1,1.8,1.6,'#8c9176');this.line([[p.x,p.y],[p.x,p.y+2]],'#7c8368',1);this.line([[p.x+4,p.y],[p.x+4,p.y+2]],'#7c8368',1);});}
     }
   }
   // Vehicles follow history: handcarts, horse and cart, coaches, then oldtimers and finally modern cars.

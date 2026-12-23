@@ -197,7 +197,7 @@ test('a dive glides in close, holds, and then hands the camera back',()=>{
 });
 
 test('pasture animals are drawn after the field and before its front fence',()=>{
- const sim=new Civilization(31);let tile=sim.land.find(t=>isPasture(t)&&!t.building&&!t.landform&&!t.reservedFor);
+ const sim=new Civilization(31);sim.year=700;let tile=sim.land.find(t=>isPasture(t)&&!t.building&&!t.landform&&!t.reservedFor);
  assert.ok(tile,'the island has a free pasture plot');tile.building='farm';
  const renderer={sim,reduced:false,activityTime:2,light:{winter:0,night:false},visibleTiles:[tile],p:()=>({x:100,y:100}),scene:[],enqueueActor(depth,draw){this.scene.push({depth,draw});}};
  drawAnimals(renderer);

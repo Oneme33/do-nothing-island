@@ -45,7 +45,7 @@ export function drawSeaLife(r){
   const moor={x:home.x+12+(i>=layout.docks.length?14:0),y:home.y+10};
   const x=moor.x+(sea.x-moor.x)*out,y=moor.y+(sea.y-moor.y)*out+Math.sin(time*1.1+i)*.7+swellAt(r,x,moor.y+(sea.y-moor.y)*out);
   layout.boats.push({x,y});c.save();c.translate(x,y);if(!r.reduced)c.rotate(Math.sin(time*1.3+i*2)*.05+swellAt(r,x+9,y)*.035);if(sea.x<moor.x&&out>.05)c.scale(-1,1);fishingBoat(r,HULLS[i%HULLS.length],out>.9);c.restore();
-  if(out>.6){c.strokeStyle='#7d9785aa';c.lineWidth=.8;for(let g=0;g<2;g++){const a=time*.9+g*Math.PI+i;gull(c,x+Math.cos(a)*14,y-26+Math.sin(a)*4,1.5+Math.sin(time*6+g)*1);}}
+  if(out>.6){c.save();c.globalAlpha*=seaSmooth(.6,.85,out);c.strokeStyle='#7d9785aa';c.lineWidth=.8;for(let g=0;g<2;g++){const a=time*.9+g*Math.PI+i;gull(c,x+Math.cos(a)*14,y-26+Math.sin(a)*4,1.5+Math.sin(time*6+g)*1);}c.restore();}
  }
  if(r.reduced||!layout.coast.length)return;
  // A few fish jump near the shore; each takes its own turn.

@@ -79,10 +79,19 @@ canvas[data-mode=help]{cursor:help}.wish-actions{display:flex;gap:18px;align-ite
 .tour-caption p{font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink);margin:6px 0 10px}
 .tour-actions{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#7b866e}
 .tour-actions button{font-size:11px;padding:7px 12px;border-radius:16px;background:#e2ead0;border:1px solid #cdd8b4;color:#3f5536;cursor:pointer}
-.island-window.touring:before,.island-window.touring:after{content:'';position:absolute;left:0;right:0;height:7%;background:#22372c;z-index:5;pointer-events:none}
-.island-window.touring:before{top:0}.island-window.touring:after{top:auto;bottom:0;inset:auto 0 0 0;border-radius:0 0 9px 9px;box-shadow:none}
+.island-window.touring:before,.island-window.touring:after{content:'';position:absolute;left:0;right:0;height:max(9%,62px);background:#000;z-index:5;pointer-events:none;animation:film-bars 1.2s cubic-bezier(.3,0,.2,1) both}
+@keyframes film-bars{from{height:0}}
+.island-window.touring:before{top:0}.island-window.touring:after{top:auto;bottom:0;inset:auto 0 0 0;border-radius:0;box-shadow:none}
+/* During the film only the logo and the sound button stay, light on the black bar. */
+.site-header .brand{transition:color .8s ease}
+.in-film .site-header .brand{color:#f6f0dd}
+.in-film .header-actions>*:not(.sound-toggle),.in-film :is(.interference-tools,.interference-buttons,.timeline,.toast){opacity:0!important;pointer-events:none!important;transition:opacity .6s ease}
+.in-film .interference-buttons *{pointer-events:none!important}
+.in-film .header-actions .sound-toggle{color:#f6f0dd;background:none!important;border-color:transparent!important}
+.in-film .header-actions .sound-toggle::before{background:none!important;border-color:#f6f0dd40!important}
+.in-film .sound-slash{background:#f6f0dd;box-shadow:0 0 0 2px #000}
 .island-window.touring .population-card,.island-window.touring .civic-overview,.island-window.touring .island-heading,.island-window.touring .weather,.island-window.touring .map-controls,.island-window.touring .instruction,.island-window.touring .island-toolbar,.island-window.touring .wish-bubble,.island-window.touring .project-overlay{opacity:0;pointer-events:none;transition:opacity .6s}
-@media (max-width:600px){.tour-caption{bottom:60px;padding:12px 14px 10px}.tour-caption p{font-size:13px}}
+@media (max-width:600px){.tour-caption{bottom:calc(max(9%,62px) + 12px);padding:12px 14px 10px}.tour-caption p{font-size:13px}}
 
 /* 3.4 Age transitions */
 .age-card{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;text-align:center;pointer-events:none;background:#fbf8eee8;border:1px solid #dfe3d2;border-radius:10px;padding:16px 28px;box-shadow:0 10px 40px #213e3022;animation:age-in 4.8s ease forwards}
@@ -278,13 +287,13 @@ body>main{padding:0;margin:0;max-width:none}
 /* The closing film fills the screen: the island and its words, with two small buttons in the corner. */
 .cinema-dialog{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#000!important;overflow:hidden}
 .cinema-dialog::backdrop{background:#000}
-.cinema-dialog #finale-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.cinema-dialog #finale-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;margin:0;border-radius:0;background:#000}
 .cinema-dialog>.eyebrow,.cinema-dialog .dialog-note,.cinema-dialog progress,.cinema-dialog #cinema-title,.cinema-dialog #cinema-line,.cinema-dialog .cinema-caption>.eyebrow,#cinema-cheer{display:none!important}
 .cinema-dialog .cinema-caption{position:absolute!important;right:16px;bottom:14px;width:auto!important;background:none}
 .cinema-dialog .cinema-caption div{display:flex;gap:6px}
 .cinema-dialog button#cinema-skip,.cinema-dialog #cinema-pause{position:relative;font-size:11px;padding:6px 12px;border-radius:16px;background:rgba(250,249,240,.16);color:#f3efe2;border:1px solid rgba(250,249,240,.3)}
 .cinema-dialog #cinema-pause{position:absolute;right:16px;bottom:52px}
-.cinema-dialog #cinema-close{z-index:3;color:#f3efe2;background:rgba(250,249,240,.12);border-color:rgba(250,249,240,.3)}
+.cinema-dialog #cinema-close{position:absolute!important;top:16px!important;right:16px!important;float:none;margin:0!important;transform:none!important;box-shadow:none!important;outline-offset:2px;z-index:3;color:#f3efe2;background:rgba(250,249,240,.12);border-color:rgba(250,249,240,.3)}
 
 .keur-fold{margin:12px 0}.keur-fold summary{cursor:pointer;list-style:none}.keur-fold summary::-webkit-details-marker{display:none}.keur-fold summary::after{content:' ▾';color:#8a9a7c}.keur-fold[open] summary::after{content:' ▴'}
 details.score-row{display:block}details.score-row>summary{display:grid;grid-template-columns:115px 1fr 30px;align-items:center;gap:10px;cursor:pointer;list-style:none}details.score-row>summary::-webkit-details-marker{display:none}details.score-row .score-note{margin:4px 0 6px!important}
@@ -302,7 +311,7 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 /* The ending page: the small green beginning set into the big, full island. */
 .ending-maps{position:relative;display:block!important}.ending-maps figure:last-child{max-width:420px;margin:0 auto}.ending-maps figure:last-child svg{max-height:none!important;aspect-ratio:1;border-radius:10px;box-shadow:0 6px 22px #2f3d2b22}
 .ending-maps figure:first-child{position:absolute;left:8px;top:8px;width:110px;z-index:2;background:#fbf8ee;padding:5px;border-radius:8px;box-shadow:0 3px 10px #2f3d2b22}.ending-maps figure:first-child svg{max-height:none!important}
-.ending-maps figcaption{text-align:center}
+.ending-maps figcaption{text-align:center}.ending-maps svg{stroke:none}.ending-dialog .primary-button{text-align:center}
 .commission-auto{margin:6px 0 10px}
 
 .version-line{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#8a846e;}

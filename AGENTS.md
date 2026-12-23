@@ -52,3 +52,5 @@
 - `lifesize(x,y,draw)` in `renderer.js` vergroot een persoon mét alles wat die vasthoudt. Teken je iets bij `r.person(...)`, zet het dan samen in `lifesize`, anders past het niet.
 - `wind.js` is de enige bron van wind: gebruik `windAt`/`gustAt`/`r.wind.push`, geen eigen `Math.sin`-gewiebel. `inSight` slaat over wat buiten beeld valt.
 - Grote momenten lopen op `r.time` (echte seconden), niet op speljaren; zie `guestStage` in `whale.js` als voorbeeld voor 12.2.
+- Dieren lopen via de kudde in `animals.js` (`showHerd`): geef elk dier een vaste sleutel, dan komt en gaat het geleidelijk. Nooit een dier aan- of uitzetten op een ja/nee zoals `night`.
+- `body.in-film` is aan tijdens de rondleiding aan het eind: zwarte balken, licht logo, geen knoppen. Tekst op het canvas: Georgia of `"DM Sans",sans-serif`.

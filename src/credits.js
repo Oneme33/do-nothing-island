@@ -72,7 +72,7 @@ export function drawCredits(c,w,h,s,movie,reduced,island){
  c.save();c.textAlign='center';c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14;
  const name=islandIdentity(s).name,showName=credEase(.16,.25,u)*(1-credEase(.6,.68,u)),showLine=credEase(.3,.38,u)*(1-credEase(.6,.68,u)),showCredits=credEase(.68,.74,u)*(1-credEase(.88,.93,u)),showEnd=credEase(.92,.97,u);
  text(name,h*.44,`${Math.round(62*scale)}px Georgia, serif`,showName);
- text(`JAAR 1 – ${o.year||s.year}`,h*.44+30*scale,`600 ${Math.round(12*scale)}px sans-serif`,showName*.85,'#e8dfc4');
+ text(`JAAR 1 – ${o.year||s.year}`,h*.44+30*scale,`600 ${Math.round(12*scale)}px "DM Sans",sans-serif`,showName*.85,'#e8dfc4');
  text(nl(o.title||''),h*.56,`italic ${Math.round(22*scale)}px Georgia, serif`,showLine);
  if(o.quote)text(`“${nl(o.quote)}”`,h*.56+30*scale,`${Math.round(14*scale)}px Georgia, serif`,showLine*.8,'#e8dfc4');
  const family=s.family;

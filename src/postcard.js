@@ -17,7 +17,7 @@ export function makePostcard(source,{identity,year,line}){
  c.drawImage(source,pad+(w-pad*2-sw)/2,pad+(photoH-sh)/2,sw,sh);
  drawFlag(c,identity,pad,h-140,54);
  c.fillStyle='#293d32';c.font='48px Georgia, serif';c.fillText(`Groeten uit ${identity.name}`,pad+72,h-102);
- c.fillStyle='#6f7f61';c.font='22px sans-serif';c.fillText(`Jaar ${year} · ${line}`,pad+72,h-64);
+ c.fillStyle='#6f7f61';c.font='22px "DM Sans",sans-serif';c.fillText(`Jaar ${year} · ${line}`,pad+72,h-64);
  c.textAlign='right';c.fillText('Do Nothing Island',w-pad,h-64);
  return canvas;
 }
@@ -43,7 +43,7 @@ function miniature(source,{identity,year,line}){
  const layers=[[tiny(canvas,5),.37,.63],[tiny(tiny(canvas,4),11),.22,.8]];
  for(const [small,top,bottom] of layers){const {canvas:mask,c:m}=sheet(w,h);m.imageSmoothingEnabled=true;m.imageSmoothingQuality='high';m.drawImage(small,0,0,w,h);m.globalCompositeOperation='destination-in';const g=m.createLinearGradient(0,0,0,h);g.addColorStop(0,'#000');g.addColorStop(Math.max(0,top-.12),'#000');g.addColorStop(top+.06,'rgba(0,0,0,0)');g.addColorStop(bottom-.06,'rgba(0,0,0,0)');g.addColorStop(Math.min(1,bottom+.12),'#000');g.addColorStop(1,'#000');m.fillStyle=g;m.fillRect(0,0,w,h);c.drawImage(mask,0,0);}
  c.strokeStyle='#fdfbf4';c.lineWidth=44;c.strokeRect(22,22,w-44,h-44);c.fillStyle='#fdfbf4';c.fillRect(0,h-104,w,104);
- c.fillStyle='#293d32';c.font='38px Georgia, serif';c.fillText(identity.name,48,h-44);c.fillStyle='#6f7f61';c.font='21px sans-serif';c.textAlign='right';c.fillText(`Jaar ${year} · ${line}`,w-48,h-46);
+ c.fillStyle='#293d32';c.font='38px Georgia, serif';c.fillText(identity.name,48,h-44);c.fillStyle='#6f7f61';c.font='21px "DM Sans",sans-serif';c.textAlign='right';c.fillText(`Jaar ${year} · ${line}`,w-48,h-46);
  return canvas;
 }
 // An old sea chart: parchment, compass lines, a scale nobody can read, and a sea monster that means well.
@@ -80,21 +80,21 @@ export function makeEndCard({identity,title,quote,familyName,generations,seed,ye
  c.fillStyle='#dcebe4';c.fillRect(48,48,860,560);
  if(photo&&photo.width){const scale=Math.max(860/photo.width,560/photo.height),pw=photo.width*scale,ph=photo.height*scale;c.save();c.beginPath();c.rect(48,48,860,560);c.clip();c.drawImage(photo,48+(860-pw)/2,48+(560-ph)/2,pw,ph);c.restore();}
  c.strokeStyle='#fbf8ee';c.lineWidth=10;c.strokeRect(53,53,850,550);
- drawFlag(c,identity,950,60,64);c.fillStyle='#7b866e';c.font='600 18px sans-serif';c.fillText(`${identity.name.toUpperCase()} · JAAR ${year}`,1030,88);
+ drawFlag(c,identity,950,60,64);c.fillStyle='#7b866e';c.font='600 18px "DM Sans",sans-serif';c.fillText(`${identity.name.toUpperCase()} · JAAR ${year}`,1030,88);
  c.fillStyle='#293d32';c.font='48px Georgia, serif';wrap(c,title,950,170,500,52);
  c.fillStyle='#5c6c4e';c.font='italic 24px Georgia, serif';wrap(c,`“${quote}”`,950,260,500,32);
- cardMiniMap(c,before,950,360,150);cardMiniMap(c,after,1120,360,150);c.fillStyle='#7b866e';c.font='14px sans-serif';c.fillText('toen',950,530);c.fillText('nu',1120,530);
+ cardMiniMap(c,before,950,360,150);cardMiniMap(c,after,1120,360,150);c.fillStyle='#7b866e';c.font='14px "DM Sans",sans-serif';c.fillText('toen',950,530);c.fillText('nu',1120,530);
  // The inspection medal, in the colour of its level.
- c.fillStyle=keur?.level?.color||'#e2c26a';c.beginPath();c.ellipse(1360,445,62,62,0,0,Math.PI*2);c.fill();c.fillStyle='#293d32';c.textAlign='center';c.font='bold 40px Georgia, serif';c.fillText(String(score),1360,452);c.font='13px sans-serif';c.fillText('VAN 100',1360,475);if(keur){c.font='italic 18px Georgia, serif';c.fillText(keur.level.title,1360,535);c.font='13px sans-serif';c.fillText(`${keur.done} van ${keur.items} dingen erop en eraan`,1360,558);}c.textAlign='left';
- c.fillStyle='#293d32';c.font='600 16px sans-serif';c.fillText('PRIJZEN',60,660);
- awards.slice(0,3).forEach((a,i)=>{c.fillStyle='#8a7552';c.font='600 20px sans-serif';c.fillText(`🏆 ${a.text}`,60,700+i*58);c.fillStyle='#5f6a5e';c.font='17px sans-serif';wrap(c,a.sub,92,724+i*58,780,20);});
- c.fillStyle='#293d32';c.font='600 16px sans-serif';c.fillText('IN CIJFERS',950,600);
- stats.slice(0,4).forEach((st,i)=>{c.fillStyle='#5f6a5e';c.font='17px sans-serif';c.fillText(`${st.text}: ${st.sub}`,950,636+i*30);});
- c.fillStyle='#293d32';c.font='20px sans-serif';c.fillText(`Familie ${familyName} · ${generations} generaties`,950,790);
- c.fillStyle='#6f7f61';c.font='17px sans-serif';c.fillText(`Speel hetzelfde eiland: seed ${seed}`,950,830);if(link)c.fillText(link,950,856);
+ c.fillStyle=keur?.level?.color||'#e2c26a';c.beginPath();c.ellipse(1360,445,62,62,0,0,Math.PI*2);c.fill();c.fillStyle='#293d32';c.textAlign='center';c.font='bold 40px Georgia, serif';c.fillText(String(score),1360,452);c.font='13px "DM Sans",sans-serif';c.fillText('VAN 100',1360,475);if(keur){c.font='italic 18px Georgia, serif';c.fillText(keur.level.title,1360,535);c.font='13px "DM Sans",sans-serif';c.fillText(`${keur.done} van ${keur.items} dingen erop en eraan`,1360,558);}c.textAlign='left';
+ c.fillStyle='#293d32';c.font='600 16px "DM Sans",sans-serif';c.fillText('PRIJZEN',60,660);
+ awards.slice(0,3).forEach((a,i)=>{c.fillStyle='#8a7552';c.font='600 20px "DM Sans",sans-serif';c.fillText(`🏆 ${a.text}`,60,700+i*58);c.fillStyle='#5f6a5e';c.font='17px "DM Sans",sans-serif';wrap(c,a.sub,92,724+i*58,780,20);});
+ c.fillStyle='#293d32';c.font='600 16px "DM Sans",sans-serif';c.fillText('IN CIJFERS',950,600);
+ stats.slice(0,4).forEach((st,i)=>{c.fillStyle='#5f6a5e';c.font='17px "DM Sans",sans-serif';c.fillText(`${st.text}: ${st.sub}`,950,636+i*30);});
+ c.fillStyle='#293d32';c.font='20px "DM Sans",sans-serif';c.fillText(`Familie ${familyName} · ${generations} generaties`,950,790);
+ c.fillStyle='#6f7f61';c.font='17px "DM Sans",sans-serif';c.fillText(`Speel hetzelfde eiland: seed ${seed}`,950,830);if(link)c.fillText(link,950,856);
  // The stamp.
- c.save();c.translate(1330,900);c.rotate(-.14);c.strokeStyle='#a5483c';c.lineWidth=4;c.strokeRect(-150,-38,300,76);c.fillStyle='#a5483c';c.textAlign='center';c.font='bold 18px sans-serif';c.fillText('GOEDGEKEURD DOOR',0,-6);c.fillText('DE OUDE BOOM',0,20);c.restore();
- c.fillStyle='#6f7f61';c.font='16px sans-serif';c.fillText('Do Nothing Island',60,h-50);
+ c.save();c.translate(1330,900);c.rotate(-.14);c.strokeStyle='#a5483c';c.lineWidth=4;c.strokeRect(-150,-38,300,76);c.fillStyle='#a5483c';c.textAlign='center';c.font='bold 18px "DM Sans",sans-serif';c.fillText('GOEDGEKEURD DOOR',0,-6);c.fillText('DE OUDE BOOM',0,20);c.restore();
+ c.fillStyle='#6f7f61';c.font='16px "DM Sans",sans-serif';c.fillText('Do Nothing Island',60,h-50);
  return canvas;
 }
 export function downloadCanvas(canvas,filename){

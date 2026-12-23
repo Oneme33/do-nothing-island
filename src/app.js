@@ -295,9 +295,11 @@ let shownAge=null,ageTimer;
 // Now and then the camera glides in close to something happening, but never while you are busy yourself.
 let lastUserActivity=-Infinity,lastDive=-Infinity,idleSince=performance.now(),idleShown=false;
 for(const type of ['pointerdown','wheel','keydown'])window.addEventListener(type,()=>{lastUserActivity=performance.now();idleSince=lastUserActivity;idleShown=false;},{capture:true,passive:true});
-// On phones, dragging and pinching may briefly hide the small details. On desktop the island keeps its people and animals.
+// On slow phones, dragging and pinching may briefly hide the people and boats. The animals always stay.
 const lowDetailWhileMoving=()=>typeof window!=='undefined'&&window.innerWidth<700;
-let lastCameraMove=-Infinity;
+// Texts drawn on the canvas use the same letters as the page; ask for them early, so no card is made without.
+for(const weight of [400,600,700])document.fonts?.load?.(`${weight} 16px "DM Sans"`).catch(()=>{});
+let lastCameraMove=-Infinity,wasMoving=false,lighten=false;
 // Window mode: after half a minute without a movement only the island remains. Any movement brings the controls back.
 const WINDOW_MODE_MS=30000;
 let windowSince=performance.now(),windowMode=false,windowPointer='';
@@ -484,13 +486,16 @@ function updateSnapshotOptions(){
   select.replaceChildren(...sim.snapshots.map((snapshot,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=`${snapshot.year} · ${nl(snapshot.label)}`;return option;}));
   select.value=value&&sim.snapshots[Number(value)]?value:'0';renderer.historySnapshot=sim.snapshots[Number(select.value)];
 }
+// Both maps share one scale, wide enough for the island as it became, with a strip of sea around it.
+const mapReach=()=>Math.max(14,...sim.land.map(t=>Math.max(Math.abs(t.x),Math.abs(t.y))+1));
+const mapPlot=(x,y,reach,fill)=>{const size=250/(reach*2+1);return `<rect x="${(x+reach)*size}" y="${(y+reach)*size}" width="${size+.4}" height="${size+.4}" fill="${fill}"/>`;};
 function miniMap(land,fill='#a9b88d'){
-  return '<rect width="250" height="250" fill="#cfe3e0"/>'+land.map(id=>{const [x,y]=id.split(',').map(Number);if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)>14||Math.abs(y)>14)return'';return `<rect x="${(x+14)*250/29}" y="${(y+14)*250/29}" width="${250/29+.4}" height="${250/29+.4}" fill="${fill}"/>`;}).join('');
+  const reach=mapReach();return '<rect width="250" height="250" fill="#cfe3e0"/>'+land.map(id=>{const [x,y]=id.split(',').map(Number);return Number.isFinite(x)&&Number.isFinite(y)?mapPlot(x,y,reach,fill):'';}).join('');
 }
 // The island at the end, coloured by what stands on each plot.
 function fullMap(){
   const colour=t=>t.landform?'#9aab97':['hut','house','townhouse','tower','manor'].includes(t.building)?'#c9805f':t.building==='farm'?'#d8c27a':['park','forest','tree','garden','castle-garden','original-tree'].includes(t.building)?'#7fa36a':t.building==='beach'?'#ecdcae':t.building?'#e2b84a':t.road?'#c9c3ad':'#a9c28a';
-  return '<rect width="250" height="250" fill="#cfe3e0"/>'+sim.land.map(t=>Math.abs(t.x)>14||Math.abs(t.y)>14?'':`<rect x="${(t.x+14)*250/29}" y="${(t.y+14)*250/29}" width="${250/29+.4}" height="${250/29+.4}" fill="${colour(t)}"/>`).join('');
+  const reach=mapReach();return '<rect width="250" height="250" fill="#cfe3e0"/>'+sim.land.map(t=>mapPlot(t.x,t.y,reach,colour(t))).join('');
 }
 function renderEnding(){
   const o=Object.fromEntries(Object.entries(sim.outcome||ENDINGS.independent).map(([key,value])=>[key,typeof value==='string'?nl(value):value]));
@@ -519,11 +524,11 @@ function showTourStop(){
 function startTour(){
   tour={stops:tourStops(sim),index:0,at:performance.now()};renderer.touring=true;
   for(const dialog of document.querySelectorAll('dialog[open]'))if(dialog.id==='cinema-dialog')dialog.close();
-  $('island-window').classList.add('touring');$('tour-caption').hidden=false;showTourStop();
+  $('island-window').classList.add('touring');document.body.classList.add('in-film');$('tour-caption').hidden=false;showTourStop();
 }
 function finishTour(){
   if(sim.cinematic)sim.cinematic.toured=true;tour=null;renderer.touring=false;renderer.flight=null;renderer.focus=null;renderer.recenter();
-  $('tour-caption').hidden=true;$('island-window').classList.remove('touring');accumulator=0;save();updateCinemaUI();
+  $('tour-caption').hidden=true;$('island-window').classList.remove('touring');document.body.classList.remove('in-film');accumulator=0;save();updateCinemaUI();
 }
 function advanceTour(now){
   if(!touring()){if(tour)finishTour();return;}
@@ -583,7 +588,9 @@ function frame(now){
   // A paused island only needs half the frames, and so does a device that struggles to keep up.
   // While you touch, drag or zoom, every frame is drawn.
   drawTick=(drawTick+1)%2;const slow=(renderer.drawCost||0)>22,interacting=now-lastUserActivity<1500;
-  renderer.interacting=lowDetailWhileMoving()&&now-lastCameraMove<500;
+  // Whether a drag hides the small details is settled when it starts, and only on a phone that cannot keep up.
+  const moving=now-lastCameraMove<500;if(moving&&!wasMoving)lighten=lowDetailWhileMoving()&&(renderer.drawCost||0)>14;wasMoving=moving;
+  renderer.interacting=moving&&lighten;
   if((!renderer.paused&&(!slow||interacting))||interacting||tour||drawTick===0||renderer.needsDraw){renderer.needsDraw=false;const t0=performance.now();renderer.draw(now);renderer.drawCost=(renderer.drawCost||0)*.9+(performance.now()-t0)*.1;}
   const night=renderer.light.darkness>.3;if(night!==nightShown){nightShown=night;$('island-window').classList.toggle('is-night',night);updateUI();}
   if(cinemaActive()){

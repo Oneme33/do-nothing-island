@@ -48,7 +48,7 @@ export function drawWindyGrass(r){
  }
  if(!any)return;c.strokeStyle=winter?'rgba(255,255,255,.95)':(L.autumn||0)>.5?'rgba(226,212,150,.85)':'rgba(214,228,158,.85)';c.lineWidth=1.15;c.lineCap='round';c.stroke();
 }
-export const inSight=(r,p,m=40)=>{const x=r.origin.x+p.x*r.zoom,y=r.origin.y+p.y*r.zoom;return x>-m&&x<r.width+m&&y>-m&&y<r.height+m*2;};
+export const inSight=(r,p,m=24+32*r.zoom)=>{const x=r.origin.x+p.x*r.zoom,y=r.origin.y+p.y*r.zoom;return x>-m&&x<r.width+m&&y>-m&&y<r.height+m*2;};
 const EARS={wheat:'#fbf0b8',rape:'#fdf3a0',flax:'#dcd3ee',cabbage:'#c5dba4',beet:'#bcd39a'};
 // Grain rolls like water: the ears light up and lean over, field after field.
 export function drawWindyField(r,t){

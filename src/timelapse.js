@@ -41,7 +41,7 @@ export class IslandFilm{
   const c=this.c,w=this.width,h=this.height,k=h/720;c.drawImage(this.stage,0,0,w,h);
   c.save();c.scale(k,k);const W=w/k;c.textAlign='left';
   c.fillStyle='rgba(251,248,238,.92)';c.fillRect(40,588,344,92);c.fillStyle=this.identity.main;c.fillRect(40,588,7,92);
-  c.fillStyle='#293d32';c.font='46px Georgia, serif';c.fillText(String(year),66,648);const wide=c.measureText('0000').width;c.font='17px sans-serif';c.fillStyle='#5c6c4e';c.fillText(this.identity.name,82+wide,626);c.fillStyle='#7b866e';c.fillText(`${page[1].toLocaleString('nl-NL')} inwoners`,82+wide,651);
+  c.fillStyle='#293d32';c.font='46px Georgia, serif';c.fillText(String(year),66,648);const wide=c.measureText('0000').width;c.font='17px "DM Sans",sans-serif';c.fillStyle='#5c6c4e';c.fillText(this.identity.name,82+wide,626);c.fillStyle='#7b866e';c.fillText(`${page[1].toLocaleString('nl-NL')} inwoners`,82+wide,651);
   if(end>.35){c.globalAlpha=Math.min(1,(end-.35)*2.4);c.textAlign='center';c.font='34px Georgia, serif';c.fillStyle='#fdfbf4';c.strokeStyle='rgba(34,52,48,.55)';c.lineWidth=5;c.lineJoin='round';const line=this.helped===0?'En jij deed niets.':this.helped<=10?'En jij deed bijna niets.':'En jij kon het niet laten.';c.strokeText(line,W/2,92);c.fillText(line,W/2,92);c.globalAlpha=1;}
   c.restore();
  }
