@@ -92,22 +92,23 @@ test('modern life and the finale receive readable time even when automatic accel
 });
 import {islandScores,scoreInputs,scoreLevel,ISLAND_CHECKLIST,SCORE_MAX} from '../src/finale.js';
 import {ensureWishes,canHelpWish,helpActiveWish} from '../src/wishes.js';
-import {placeCommission,canCommission} from '../src/commissions.js';
 // Plays an island with a share of the wishes helped and a few trials of your own.
 function playStyle(seed,share,trials=[]){
  const s=new Civilization(seed,{maxTiles:720}),seen=new Set();let asked=0,helped=0;
  while(!s.ending){s.tick();const w=ensureWishes(s).active;
   if(w&&!seen.has(w.id)){seen.add(w.id);asked++;if(helped<share*asked&&canHelpWish(s,w)){helped++;helpActiveWish(s,w.id);}}
-  if(trials.includes(s.year)){const t=s.houses.find(t=>!t.foundingHome&&!t.fire);s.interfere(t.x,t.y,s.year%2?'fire':'rumble');}
-  if(s.commissions?.available){const spot=s.land.find(t=>canCommission(s,t));if(spot)placeCommission(s,'rose-garden',spot.x,spot.y);}}
+  if(trials.includes(s.year)){const t=s.houses.find(t=>!t.foundingHome&&!t.fire);s.interfere(t.x,t.y,s.year%2?'fire':'rumble');}}
  return s;
 }
-test('the island inspection is win-win: helping never costs, a few trials help, a heavy hand costs',()=>{
- const watched=playStyle(7,0),helpful=playStyle(7,1),balanced=playStyle(7,.5,[400,901,1500]);
+test('the island inspection rewards the middle: helping with everything ends below doing nothing much',()=>{
+ const watched=playStyle(7,0),helpful=playStyle(7,1),balanced=playStyle(7,.45,[400,901,1500]);
  const quiet=islandScores(watched),all=islandScores(helpful),middle=islandScores(balanced);
- assert.ok(quiet.total>=50&&quiet.total<88,`watching alone: ${quiet.total}`);assert.ok(quiet.values.band>0&&quiet.values.band<35,'wishes they solve themselves count too');
- assert.equal(all.values.band,35,'helping with everything never costs');assert.ok(all.total>=88,`helping all: ${all.total}`);
- assert.ok(middle.total>=93,`middle ground: ${JSON.stringify(middle.values)}`);assert.ok(middle.total>=all.total&&middle.total>quiet.total);
+ assert.ok(quiet.total>=50&&quiet.total<82,`watching alone: ${quiet.total}`);assert.ok(quiet.values.band>0&&quiet.values.band<20,'wishes they solve themselves count too');
+ assert.ok(all.total<78&&all.values.band<quiet.values.band,`helping with everything is too much: ${JSON.stringify(all.values)}`);assert.equal(all.tilt.band,1);assert.equal(all.tilt.balans,1);
+ assert.ok(middle.total>=88,`middle ground: ${JSON.stringify(middle.values)}`);assert.ok(middle.total>all.total+15&&middle.total>quiet.total+15);
+ assert.equal(watched.commissions.available,0);assert.ok(watched.commissions.built.length>=1&&watched.commissions.built.length<=4,'a quiet island gets a few presents too');
+ assert.ok(balanced.commissions.built.length>=8&&balanced.commissions.built.length<=12,`${balanced.commissions.built.length} presents`);assert.ok(helpful.commissions.built.length>13&&helpful.commissions.built.length<=16);
+ assert.ok(helpful.hasBuilding('spaceport'),'helping a lot does not end the story before the spaceport');
  assert.equal(scoreInputs(balanced).tests,3);assert.equal(scoreInputs(helpful).unrequested,0,'asked-for help never counts as meddling');
  assert.ok(scoreInputs(helpful).helped>24,'help is counted beyond the short wish history');
  // A heavy hand costs resilience and the bond again.

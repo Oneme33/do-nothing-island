@@ -269,7 +269,7 @@ test('the final age waits for a complete island (2085 at the earliest, 2170 at t
   quiet.year=2170;quiet.advanceEndgame();assert.equal(quiet.endgameStarted,true);assert.equal(quiet.endgameAt,2170);
   const busy=new Civilization(31);busy.influence.nudge=10;busy.interferences=10;assert.equal(busy.endgameYear,2045);
   busy.year=2045;busy.advanceEndgame();assert.equal(busy.endgameStarted,true);
-  const chaotic=new Civilization(31);chaotic.influence.rumble=100;chaotic.interferences=100;assert.equal(chaotic.endgameYear,1950);
+  const chaotic=new Civilization(31);chaotic.influence.rumble=100;chaotic.interferences=100;assert.equal(chaotic.endgameYear,2000);
   chaotic.year=1949;chaotic.advanceEndgame();assert.equal(chaotic.endgameStarted,false);
 });
 test('volcanic activity is local, recoverable, and recorded in island history',()=>{

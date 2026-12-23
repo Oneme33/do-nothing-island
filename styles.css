@@ -295,7 +295,7 @@ body>main{padding:0;margin:0;max-width:none}
 .cinema-dialog #cinema-pause{position:absolute;right:16px;bottom:52px}
 .cinema-dialog #cinema-close{position:absolute!important;top:16px!important;right:16px!important;float:none;margin:0!important;transform:none!important;box-shadow:none!important;outline-offset:2px;z-index:3;color:#f3efe2;background:rgba(250,249,240,.12);border-color:rgba(250,249,240,.3)}
 
-.keur-fold{margin:12px 0}.keur-fold summary{cursor:pointer;list-style:none}.keur-fold summary::-webkit-details-marker{display:none}.keur-fold summary::after{content:' ▾';color:#8a9a7c}.keur-fold[open] summary::after{content:' ▴'}
+.keur-mood p{font-family:var(--serif);font-size:15px;line-height:1.55;color:#46523c;margin:0 0 8px}.keur-fold{margin:12px 0}.keur-fold summary{cursor:pointer;list-style:none}.keur-fold summary::-webkit-details-marker{display:none}.keur-fold summary::after{content:' ▾';color:#8a9a7c}.keur-fold[open] summary::after{content:' ▴'}
 details.score-row{display:block}details.score-row>summary{display:grid;grid-template-columns:115px 1fr 30px;align-items:center;gap:10px;cursor:pointer;list-style:none}details.score-row>summary::-webkit-details-marker{display:none}details.score-row .score-note{margin:4px 0 6px!important}
 
 /* Readability: a touch larger and darker, still calm. */
@@ -312,7 +312,7 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
 .ending-maps{position:relative;display:block!important}.ending-maps figure:last-child{max-width:420px;margin:0 auto}.ending-maps figure:last-child svg{max-height:none!important;aspect-ratio:1;border-radius:10px;box-shadow:0 6px 22px #2f3d2b22}
 .ending-maps figure:first-child{position:absolute;left:8px;top:8px;width:110px;z-index:2;background:#fbf8ee;padding:5px;border-radius:8px;box-shadow:0 3px 10px #2f3d2b22}.ending-maps figure:first-child svg{max-height:none!important}
 .ending-maps figcaption{text-align:center}.ending-maps svg{stroke:none}.ending-dialog .primary-button{text-align:center}
-.commission-auto{margin:6px 0 10px}
+.commission-auto{margin:6px 0 10px}.commission-list{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.commission-list:empty{display:none}.commission-list li{font-size:11px;line-height:1.5;padding:4px 10px;border-radius:14px;background:#fbf8ee;border:1px solid #ddd6bd;color:#5b5f45}.commission-choices button small{display:block;font-size:10px;color:#6b7a58;margin-top:2px}.commission-choices button{text-align:left;border-radius:10px!important}
 
 .version-line{margin-top:14px;font-size:11px;letter-spacing:.04em;color:#8a846e;}
 .version-line strong{font-weight:600;color:#6f7a5d;}

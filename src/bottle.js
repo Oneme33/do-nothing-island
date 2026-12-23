@@ -6,7 +6,7 @@ export const ARCHIPELAGO_KEY='do-nothing-island-archipelago-v1';
 export const BOTTLE_YEAR=30;
 const ARCHIPELAGO_MAX=6,PROFILE=26;
 const postHash=(a,b)=>{const n=Math.sin((a%9973)*12.9898+b*78.233)*43758.5453;return n-Math.floor(n);};
-const SKYLINE={tree:30,'original-tree':46,forest:30,hut:26,house:36,townhouse:48,tower:74,manor:48,palace:88,'royal-palace':96,church:62,cathedral:74,monastery:40,lighthouse:78,windmill:56,factory:50,powerplant:52,carillon:56,watchtower:50,turbine:70,statue:46,monument:46,fairground:46,museum:34,station:28,'science-center':40};
+const SKYLINE={tree:30,'original-tree':46,forest:30,hut:26,house:36,townhouse:48,tower:74,manor:48,palace:88,'royal-palace':96,church:62,cathedral:74,monastery:40,lighthouse:78,windmill:56,factory:50,powerplant:52,carillon:56,watchtower:50,'tea-house':32,bandstand:32,'book-boat':22,'bee-garden':14,bathhouse:28,'fire-bell':52,allotment:18,'kite-field':10,turbine:70,statue:46,monument:46,fairground:46,museum:34,station:28,'science-center':40};
 // What the neighbours may remember: a name, a face, a skyline. Small enough to keep for years.
 export function rememberIsland(s){
  const id=islandIdentity(s),family=ensureFamily(s),person=currentRelative(s),land=s.land;

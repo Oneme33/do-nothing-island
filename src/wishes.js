@@ -2,6 +2,7 @@ import {currentRelative} from './family.js';
 import {findTreasure} from './coast.js';
 import {startParty} from './spectacle.js';
 import {earnCommission} from './commissions.js';
+import {helpWorth} from './balance.js';
 
 const wishNear=(a,b,r=3)=>Math.hypot(a.x-b.x,a.y-b.y)<=r;
 const wishClamp=n=>Math.max(0,Math.min(100,n));
@@ -29,10 +30,17 @@ export function wishTally(s,status){
  state.tally??=state.history.reduce((t,w)=>(t[w.status]=(t[w.status]||0)+1,t),{});
  return state.tally[status]||0;
 }
+// How much of the asking you took on, counted by what help was worth at that moment.
+export function helpWeighed(s){
+ const state=s.wishes;if(!state)return{helped:0,asked:0};const helped=wishTally(s,'helped');
+ return state.weighed??={helped,asked:helped+wishTally(s,'independent')+wishTally(s,'expired')};
+}
 function closeWish(s,status){
  const state=ensureWishes(s),wish=state.active;if(!wish)return;
+ const weighed=helpWeighed(s),worth=helpWorth(s.year);if(status!=='changed'){weighed.asked+=worth;if(status==='helped')weighed.helped+=worth;}
  wish.status=status;wish.closedAt=s.year;wishTally(s,status);state.tally[status]=(state.tally[status]||0)+1;
- if(status==='helped'){earnCommission(s);const lasting=rewardWish(s,wish);if(lasting)wish.thanks=`${wish.thanks||'Het is gelukt.'} ${lasting}`;startParty(s,s.tile(wish.x,wish.y),'Een feestje als dank');}
+ if(status==='independent')earnCommission(s,.5);
+ if(status==='helped'){earnCommission(s,worth);const lasting=rewardWish(s,wish);if(lasting)wish.thanks=`${wish.thanks||'Het is gelukt.'} ${lasting}`;startParty(s,s.tile(wish.x,wish.y),'Een feestje als dank');}
  if(status==='helped'){s.influence.trust=wishClamp(s.influence.trust+3);s.influence.dependence=wishClamp(s.influence.dependence+1.5);}
  // Wishes come about twice as often as before, so each unanswered one weighs half as much.
  if(status==='independent'){s.influence.trust=wishClamp(s.influence.trust+.5);s.influence.dependence=wishClamp(s.influence.dependence-.15);}

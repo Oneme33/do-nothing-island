@@ -52,7 +52,7 @@ export function finishBlaze(s,t,rescued=false){
 }
 export function tendFires(s){
  ensureConsequences(s);let changed=false;
- const brigade=s.buildings.some(t=>t.building==='fire-station');
+ const brigade=s.buildings.some(t=>t.building==='fire-station'),bell=s.land.some(t=>t.building==='fire-bell');
  for(const t of s.land){
   if(t.rebuildFrom&&s.year>=t.rebuildAt&&s.wood>=2){
    s.wood-=2;t.building=t.rebuildFrom;delete t.rebuildFrom;delete t.rebuildAt;
@@ -60,6 +60,8 @@ export function tendFires(s){
    s.log('Uit de as verrijst een stenen gebouw. De brand van vroeger blijft in de gevel herdacht.','reform',{x:t.x,y:t.y});s.signal('built',t,'Sterker herbouwd');
   }
   const fire=t.fire;if(!fire)continue;
+  // With a bell everybody is there sooner, and about half of the fires are put out in time.
+  if(bell&&s.year-fire.started>=3&&(t.x+t.y+fire.started)%2===0){finishBlaze(s,t,true);changed=true;continue;}
   if((brigade&&s.year-fire.started>=5)||s.year>=fire.until){finishBlaze(s,t);changed=true;continue;}
   if(s.year<(fire.nextSpread??fire.started+3))continue;
   fire.nextSpread=s.year+(s.era<1?2:3);
@@ -67,7 +69,7 @@ export function tendFires(s){
   for(const other of adjacentPlots(s,t)){
    if(other.kind!=='land'||!other.building||other.fire||protectedPlot(other)||['farm','beach','well','fire-station','ruins','quarry'].includes(other.building)||other.wetUntil>s.year)continue;
    const stone=other.material==='stone'||other.material==='brick'||s.era>=2;
-   const chance=(stone?.1:s.era<1?.45:.28)*(brigade?.25:1);
+   const chance=(stone?.1:s.era<1?.45:.28)*(brigade?.25:1)*(bell?.6:1);
    if(s.random()<chance){startBlaze(s,other,true);changed=true;}
   }
  }

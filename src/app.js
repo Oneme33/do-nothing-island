@@ -5,7 +5,7 @@ import { eventPriority, resumeSandbox, ENDINGS } from './story.js';
 import { Civilization, ERAS, PROJECT_STAGES, AGES } from './simulation.js';
 import { IslandRenderer } from './renderer.js';
 import {describePlot} from './inspection.js';
-import {islandScores,explainScore,SCORE_RECIPE,currentScores} from './finale.js';
+import {islandScores,islandMood,explainScore,SCORE_RECIPE,currentScores} from './finale.js';
 import {drawCredits,creditsFor} from './credits.js';
 import {ensureFamily,currentRelative,familyLore,sentenceCase} from './family.js';
 import {tourStops} from './tour.js';
@@ -26,7 +26,7 @@ import {awakeHome} from './daytime.js';
 import {residentOf,thoughtFor} from './resident.js';
 import {advanceQuiet,QUIET_CATALOG} from './quiet.js';
 import {WEATHER,weatherActive} from './weather.js';
-import {COMMISSIONS,ensureCommissions,placeCommission,canCommission} from './commissions.js';
+import {COMMISSIONS,ensureCommissions,placeCommission,canCommission,giftName} from './commissions.js';
 import {ensureWishes,dismissWish,WISH_OUTCOMES,canHelpWish,helpActiveWish} from './wishes.js';
 import {ensureChallenges,CHALLENGE_CATALOG,challengeProgress} from './challenges.js';
 import {chronicleChapters,chroniclePlace,CHAPTER_ILLUSTRATIONS} from './chronicle.js';
@@ -201,7 +201,8 @@ function renderAlbum(){
 }
 function renderChallenges(){
   const state=ensureChallenges(sim),keur=islandScores(sim);
-  $('keur-now').textContent=`Als het eiland nu gekeurd werd: ${keur.total} van 100, ${keur.level.title.toLowerCase()}. Alles erop en eraan: ${keur.done} van ${keur.items}. ${Object.entries(keur.values).map(([name,value])=>`${name} ${value}/${keur.maxes[name]}`).join(' · ')}.`;
+  // No numbers while they are still busy living: only what the neighbours say.
+  $('keur-now').replaceChildren(...islandMood(sim).map(line=>{const p=document.createElement('p');p.textContent=line;return p;}));$('keur-found').textContent=`Al gezien op dit eiland: ${keur.done} van ${keur.items}`;
   $('keur-now-list').replaceChildren(...keur.checklist.map(item=>{const li=document.createElement('li');li.textContent=item.label;li.dataset.done=String(item.done);return li;}));
   $('challenge-note').textContent=state.trackingSince>1?`Bijhouden begonnen in jaar ${state.trackingSince}. Voorbijgegane doelen zijn niet achteraf beoordeeld.`:'Deze ideeën horen bij de seed van je eiland. Je hoeft ze niet te volgen.';
   $('challenge-list').replaceChildren(...state.goals.map(goal=>{
@@ -255,24 +256,28 @@ function openBook(name=bookPage){
   updatePause();
 }
 function openWishes(){openBook('wishes');}
-// Commissions: choose in the book, then point at a free plot on the island.
+// Presents: the residents see to them by themselves. Whoever unticks that chooses in the book and then points at a free plot.
 let commissionChoice=null,giftsOffered=null;
-// The moment the residents want to build you something, the choice opens by itself.
+// Only for whoever likes to choose: the moment there is something to choose, the book opens by itself.
 function offerGift(){
   const c=ensureCommissions(sim);if(giftsOffered===null||giftsOffered>c.earned){giftsOffered=c.earned;return;}
-  if(c.earned<=giftsOffered||c.available<1||sim.ending||tour)return;
+  if(c.earned<=giftsOffered)return;
+  if(!c.byHand){giftsOffered=c.earned;return;}
+  if(c.available<1||sim.ending||tour)return;
   const book=$('book-dialog').open;if(!book&&otherDialogOpen())return;
   giftsOffered=c.earned;openBook('wishes');showToast('De bewoners willen iets voor je bouwen. Kies wat het wordt en klik daarna op een plek.',5200);
 }
-function renderCommissions(){
-  const c=ensureCommissions(sim);$('commission-box').hidden=c.available<1;
-  $('commission-note').textContent=`Je mag ${c.available===1?'één bouwwerk':`${c.available} bouwwerken`} kiezen. Daarna klik je op een vrije plek op het eiland.`;
+function chooseCommission(type){
+  const name=giftName(type).toLowerCase();commissionChoice=type;$('book-dialog').close();chooseMode('nudge');$('interaction-hint').textContent=`Klik op een vrije plek voor je ${name}. ${COMMISSIONS[type].effect}`;showToast(`Kies een plek voor je ${name}.`,3600);
 }
-function giftSpot(){return sim.land.filter(t=>canCommission(sim,t)).sort((a,b)=>Number(['park','garden','tree'].includes(b.building)||!b.building)-Number(['park','garden','tree'].includes(a.building)||!a.building)||Math.hypot(a.x-.5,a.y-2)-Math.hypot(b.x-.5,b.y-2))[0];}
-for(const type of Object.keys(COMMISSIONS))$(`commission-${type}`).addEventListener('click',()=>{
-  if($('commission-auto').checked){const spot=giftSpot();if(spot&&placeCommission(sim,type,spot.x,spot.y)){$('book-dialog').close();showToast(`De bewoners bouwen je ${COMMISSIONS[type].name.toLowerCase()} op een mooie plek. Kijk maar waar het cadeautje zweeft.`,4200);renderCommissions();updateUI();save();return;}}
-  commissionChoice=type;$('book-dialog').close();chooseMode('nudge');$('interaction-hint').textContent=`Klik op een vrije plek voor je ${COMMISSIONS[type].name.toLowerCase()}. ${COMMISSIONS[type].effect}`;showToast(`Kies een plek voor je ${COMMISSIONS[type].name.toLowerCase()}.`,3600);
-});
+function renderCommissions(){
+  const c=ensureCommissions(sim),kinds=[...new Set(c.built.map(g=>g.type))];$('commission-auto').checked=!c.byHand;
+  $('commission-note').textContent=c.byHand&&c.available?(c.available===1?'Je mag één cadeau kiezen. Daarna klik je op een vrije plek op het eiland.':`Je mag ${c.available} cadeaus kiezen. Daarna klik je op een vrije plek op het eiland.`):c.built.length?'Dit bouwden ze tot nu toe voor je:':'Lossen ze samen iets op, of help je een handje, dan bouwen ze af en toe iets voor je. Er staat nog niets. Dat is geen verwijt.';
+  $('commission-list').replaceChildren(...kinds.map(type=>{const li=document.createElement('li'),times=c.built.filter(g=>g.type===type).length;li.textContent=times>1?`${giftName(type)} (${times}×)`:giftName(type);return li;}));
+  const choices=$('commission-choices');choices.hidden=!c.byHand||c.available<1||!!sim.ending;
+  choices.replaceChildren(...(choices.hidden?[]:Object.entries(COMMISSIONS).filter(([,def])=>sim.year>=(def.since||0)).map(([type,def])=>{const button=document.createElement('button'),effect=document.createElement('small');button.id=`commission-${type}`;button.textContent=def.name;effect.textContent=def.effect;button.append(effect);button.addEventListener('click',()=>chooseCommission(type));return button;})));
+}
+$('commission-auto').addEventListener('change',()=>{const c=ensureCommissions(sim);c.byHand=!$('commission-auto').checked;if(!c.byHand)commissionChoice=null;renderCommissions();save();});
 function updateAwayReport(){
   const report=sim.awayReport;$('away-summary').hidden=!report||report.dismissed;
   if(!report||report.dismissed)return;
@@ -510,7 +515,7 @@ function renderEnding(){
   $('keur-title').textContent=score.level.title;$('keur-line').textContent=score.level.line+(score.patience?` Plus ${score.patience} punten voor je geduld.`:'');$('keur-medal').style.setProperty?.('--medal',score.level.color);
   $('keur-count').textContent=`Alles erop en eraan: ${score.done} van ${score.items}`;
   $('keur-list').replaceChildren(...score.checklist.map(item=>{const li=document.createElement('li');li.textContent=item.label;li.dataset.done=String(item.done);return li;}));
-  $('score-breakdown').replaceChildren(...Object.entries(score.values).map(([name,value])=>{const item=document.createElement('details');item.className='score-row';const label=document.createElement('span'),number=document.createElement('strong'),bar=document.createElement('progress'),note=document.createElement('small'),info=explainScore(name,value,score.maxes?.[name]||score.max||100);label.textContent=name;number.textContent=value;const max=score.maxes?.[name]||score.max||100;bar.max=max;bar.value=value;bar.setAttribute('aria-label',`${name}: ${value} van ${max}. ${info.what}. ${info.verdict}`);note.className='score-note';note.textContent=`${info.what}. ${info.verdict}`;const head=document.createElement('summary');head.append(label,bar,number);item.append(head,note);return item;}));
+  $('score-breakdown').replaceChildren(...Object.entries(score.values).map(([name,value])=>{const item=document.createElement('details');item.className='score-row';const label=document.createElement('span'),number=document.createElement('strong'),bar=document.createElement('progress'),note=document.createElement('small'),info=explainScore(name,value,score.maxes?.[name]||score.max||100,score.tilt?.[name]);label.textContent=name;number.textContent=value;const max=score.maxes?.[name]||score.max||100;bar.max=max;bar.value=value;bar.setAttribute('aria-label',`${name}: ${value} van ${max}. ${info.what}. ${info.verdict}`);note.className='score-note';note.textContent=`${info.what}. ${info.verdict}`;const head=document.createElement('summary');head.append(label,bar,number);item.append(head,note);return item;}));
 }
 function cinemaActive(){return !!sim.cinematic&&!sim.cinematic.completed;}
 // 2.8: before the finale, the camera visits the island's big moments and ends under the old tree.

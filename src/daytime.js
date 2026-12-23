@@ -16,7 +16,7 @@ export function awakeHome(r){
  const homes=s.houses.filter(t=>['hut','house','townhouse'].includes(t.building)&&!t.fire&&s.tile(t.x+1,t.y+1)&&!['townhouse','house','tower','palace','factory'].includes(s.tile(t.x+1,t.y+1).building)&&!s.tile(t.x+1,t.y+1).landform);
  r.awakeSim=s;r.awakeNight=night;r.awakeTile=homes.length?homes[Math.floor(timeHash(night,s.seed%997)*homes.length)]:null;return r.awakeTile;
 }
-const SHADE={tree:26,'original-tree':46,forest:20,hut:22,house:32,townhouse:46,tower:66,manor:44,palace:60,'royal-palace':80,church:52,cathedral:64,lighthouse:70,windmill:46,factory:44,powerplant:46,warehouse:32,statue:36,monument:36,school:24,library:24,museum:28,carillon:44,watchtower:42,turbine:46,monastery:26};
+const SHADE={tree:26,'original-tree':46,forest:20,hut:22,house:32,townhouse:46,tower:66,manor:44,palace:60,'royal-palace':80,church:52,cathedral:64,lighthouse:70,windmill:46,factory:44,powerplant:46,warehouse:32,statue:36,monument:36,school:24,library:24,museum:28,carillon:44,watchtower:42,'tea-house':32,bandstand:32,'book-boat':22,bathhouse:28,'fire-bell':52,allotment:18,turbine:46,monastery:26};
 // Everything throws one flat shadow: to the left in the morning, to the right in the evening, short at noon.
 export function drawLongShadows(r){
  const L=r.light||{};if(r.reduced&&!L.phase||L.darkness>.35||r.sim.storm)return;const sun=-Math.cos(Math.PI*2*L.phase);if(sun<=0)return;

@@ -54,3 +54,8 @@
 - Grote momenten lopen op `r.time` (echte seconden), niet op speljaren; zie `guestStage` in `whale.js` als voorbeeld voor 12.2.
 - Dieren lopen via de kudde in `animals.js` (`showHerd`): geef elk dier een vaste sleutel, dan komt en gaat het geleidelijk. Nooit een dier aan- of uitzetten op een ja/nee zoals `night`.
 - `body.in-film` is aan tijdens de rondleiding aan het eind: zwarte balken, licht logo, geen knoppen. Tekst op het canvas: Georgia of `"DM Sans",sans-serif`.
+
+## Ronde 13 (vanaf 23-12-2026)
+- `balance.js` bepaalt wat genoeg is: `tasteOf(s)` (eigen smaak per eiland), `needsOf(s,cadeaus)` (rust, plezier, kennis, werk) en `helpWorth(jaar)` (vroeg helpen telt zwaarder). De keur in `finale.js` gebruikt alleen die functies. Het spel legt de rekensom bewust niet uit; geef hooguit hints.
+- Cadeaus: regels in `commissions.js`, tekeningen in `gifts.js`. Bewoners kiezen en plaatsen zelf, tenzij `commissions.byHand` aan staat.
+- Verander je iets aan de keur, speel dan minstens vier eilanden uit met niets, vroeg, laat en alles helpen. Het midden moet winnen; de tabel staat bij 13.8 in `TODO.md`.

@@ -5,6 +5,7 @@ import {daylightAt,drawDaylight,seasonalLeaf,randomDaylightStart,buildingGrowthS
 import {drawSeaLife} from './sea.js';
 import {drawInterventionFx} from './fx.js';
 import {drawAnimals} from './animals.js';
+import {drawGift,isGiftArt,drawBookBoats} from './gifts.js';
 import {isPasture,fieldOf,drawField,drawPasture,pastureFence} from './fields.js';
 import {drawFestive} from './festive.js';
 import {drawSeasonal,drawNightSky,drawNightLife,drawSummerSun,drawFestivities,drawIdleEvent} from './ambient.js';
@@ -41,7 +42,7 @@ const HOUSE_ROOFS=['#9c5a4c','#6f7c86','#5c6468','#7f8a62','#6a8a86','#a8704f','
 const THATCH=['#c9b27a','#b89a5c','#d1bd84','#a98d5a','#9a957a','#8a6a4c'];
 const HOUSE_SHUTTERS=['#6c806c','#7b8c79','#8a6f5c','#6f7f95','#9a7a56','#7d6b84','#5f7d7a'];
 const shadeColor=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(Math.max(0,Math.min(255,parseInt(hex.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
-const SPECIAL_BIG=new Set(['cathedral','museum','circus','station','pool','spaceport','zoo','theme-park','petting-farm','observatory','ice-cream','greenhouse','watermill','watchtower','rose-garden','grand-fountain','carillon','monument','lighthouse']);
+const SPECIAL_BIG=new Set(['cathedral','museum','circus','station','pool','spaceport','zoo','theme-park','petting-farm','observatory','ice-cream','greenhouse','watermill','watchtower','rose-garden','grand-fountain','carillon','tea-house','bandstand','book-boat','bee-garden','bathhouse','fire-bell','allotment','kite-field','monument','lighthouse']);
 const DEFAULT_LOOK={wall:'#d7cdb0',side:'#b9b99b',roof:null,gable:null,shutter:'#6c806c',shutterSide:'#7b8c79',sx:1,sy:1,extra:0,flowers:null,chimney:null};
 function houseLook(t){
  const a=hash(t.x,t.y),b=hash(t.y+31,t.x-17),c=hash(t.x*3+7,t.y*5-2);
@@ -245,7 +246,7 @@ export class IslandRenderer {
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
     drawInterventionFx(this);
-    drawAnimals(this);if(!this.interacting){drawSeasonal(this);drawFestive(this);}
+    drawAnimals(this);drawBookBoats(this);if(!this.interacting){drawSeasonal(this);drawFestive(this);}
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
     if(!this.interacting){this.drawVisitors();drawLifeWorld(this);}
     drawQuiet(this);
@@ -870,6 +871,7 @@ export class IslandRenderer {
     else if(b==='rose-garden')this.roseGarden();
     else if(b==='grand-fountain')this.grandFountain();
     else if(b==='carillon')this.carillon();
+    else if(isGiftArt(b))drawGift(this,t);
     else if(b==='theme-park')this.themePark();
     else if(b==='station')this.station(t);
     else if(b==='pool')this.pool();

@@ -8,7 +8,7 @@ Een vinkje betekent: geïmplementeerd en gepusht. Het betekent niet dat Coens te
 
 Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard vanzelf laten neerzetten, meer cadeaugebouwen die elk iets doen voor de score, en niet te veel en niet te weinig in plaats van “meer is beter”. Het einde mag mooier en inspirerender: meteen zin in het volgende eiland, én zin om het nog een keer te zien, in de stijl van de rest van het spel.
 
-**Zo werkt het nu** (drie of vier eilanden per speelwijze helemaal uitgespeeld):
+**Zo werkte het vóór deze ronde** (drie of vier eilanden per speelwijze helemaal uitgespeeld):
 
 | Speelwijze | Cadeaus | Keur |
 | --- | --- | --- |
@@ -35,9 +35,10 @@ Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard
 
 ### B. Cadeaus en balans
 
-- [ ] **13.6 ★ Cadeaus komen vanzelf.** *(klein)* De bewoners kiezen zelf wat het eiland mist en zetten het op een mooie plek. Je ziet het pakje zweven en krijgt één regel tekst; het boek springt niet meer open. Zelf kiezen blijft mogelijk, met een vinkje in het boek. Ook wensen die ze zelf oplossen tellen mee, dus wie niets doet krijgt ook cadeaus, alleen minder. Hooguit zes per eiland, nooit twee dezelfde.
+- [x] **13.6 ★ Cadeaus komen vanzelf.** *(klein)* De bewoners kiezen zelf wat het eiland mist en zetten het op een mooie plek. Je ziet het pakje zweven en krijgt één regel tekst; het boek springt niet meer open. Zelf kiezen blijft mogelijk, met een vinkje in het boek. Ook wensen die ze zelf oplossen tellen mee, dus wie niets doet krijgt ook cadeaus, alleen minder. Hooguit zes per eiland, nooit twee dezelfde.
+  *Gemaakt, na feedback van Coen:* niet zes maar ongeveer tien is het beste aantal (9, 10 of 11, per eiland anders); er kunnen er zestien komen en dat is te veel. Dezelfde komt pas terug als alle twaalf soorten er staan.
   *Klaar als:* een onaangeraakt eiland aan het eind twee of drie cadeaus heeft en je nergens op hoeft te klikken.
-- [ ] **13.7 ★ Acht nieuwe cadeaus.** *(groot)* Elk cadeau is goed voor één ding, kost een beetje van iets anders, en beweegt zichtbaar.
+- [x] **13.7 ★ Acht nieuwe cadeaus.** *(groot)* Elk cadeau is goed voor één ding, kost een beetje van iets anders, en beweegt zichtbaar.
 
   | Cadeau | Goed voor | Kost een beetje | Wat je ziet |
   | --- | --- | --- | --- |
@@ -51,10 +52,22 @@ Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard
   | Vliegerweide | plezier | ruimte | vliegers die de wind volgen |
 
   De vier van nu krijgen ook een keerzijde: de klokkentoren kost rust, de fontein water, de rozentuin ruimte, en de uitkijktoren trekt drukte.
-- [ ] **13.8 ★ Niet te veel, niet te weinig.** *(groot)* Elk gebouw hoort bij een behoefte: rust, plezier, kennis of werk. Hoeveel er nodig is, groeit mee met het aantal bewoners. Precies goed geeft alle punten, te weinig minder, en te veel kost ook: drie pretparken naast een klooster is geen feest. De lijst van 26 dingen blijft als verzameling, maar telt nauwelijks meer voor de keur. Eerst uitrekenen op acht eilanden, dan pas inbouwen.
+- [x] **13.8 ★ Niet te veel, niet te weinig.** *(groot)* Elk gebouw hoort bij een behoefte: rust, plezier, kennis of werk. Hoeveel er nodig is, groeit mee met het aantal bewoners. Precies goed geeft alle punten, te weinig minder, en te veel kost ook: drie pretparken naast een klooster is geen feest. De lijst van 26 dingen blijft als verzameling, maar telt nauwelijks meer voor de keur. Eerst uitrekenen op acht eilanden, dan pas inbouwen.
   *Klaar als:* niets doen 65 tot 80 oplevert, de helft helpen 85 tot 100, en alles volbouwen of alles helpen duidelijk lager uitkomt dan het midden. Bewaarde eindscores van oude eilanden veranderen niet.
+  *Gemaakt, na feedback van Coen:* vroeg helpen telt vier keer zo zwaar als laat, en elk eiland heeft een eigen idee van genoeg. Het spel zegt dat nergens letterlijk; bewoners en het boek geven alleen hints. Gemeten op vier uitgespeelde eilanden:
+
+  | Speelwijze | Cadeaus | Keur |
+  | --- | --- | --- |
+  | Niets doen | 2 of 3 | 57 tot 70 |
+  | 6 keer helpen, meteen in het begin | 7 | 89 tot 95 |
+  | 10 keer helpen, meteen in het begin | 9 of 10 | 93 tot 96 |
+  | 12 keer, verspreid over de hele tijd | 7 of 8 | 93 tot 97 |
+  | 10 keer helpen, pas na jaar 1300 | 4 of 5 | 85 tot 89 |
+  | Alles helpen (50 keer) | 16 | 58 tot 66 |
+
 - [ ] **13.9 Je ziet de balans aan het eiland.** *(middel)* Geen extra meters. Te weinig plezier: mensen zitten verveeld op een muurtje. Te veel: slingers op de grond en iemand met watten in de oren. In het boek staat er één zin per behoefte: “Er is genoeg te doen. Meer hoeft echt niet.”
-- [ ] **13.10 De ruimtehaven voor iedereen.** *(klein)* Wie veel helpt, haalt nu het einde vóór de ruimtehaven. Het einde wacht daar voortaan op.
+  *Deels gemaakt:* de zinnen in het boek zijn er; de beelden op het eiland nog niet.
+- [x] **13.10 De ruimtehaven voor iedereen.** *(klein)* Wie veel helpt, haalt nu het einde vóór de ruimtehaven. Het einde wacht daar voortaan op.
 
 ### C. Huizen
 
@@ -74,7 +87,7 @@ Hoort bij de open punten **12.12 ★ Oude dorpen met eigen huizen** en **12.13 �
 
 ### Voorgestelde volgorde
 
-1. **Cadeaus en balans:** 13.6 en 13.10, dan 13.8 en 13.7 samen, zodat de nieuwe gebouwen meteen in de balans passen.
+1. ~~**Cadeaus en balans:** 13.6, 13.10, 13.8 en 13.7.~~ Klaar.
 2. **Het einde:** 13.1 tot en met 13.5.
 3. **Huizen:** 12.12 en 13.12, dan 13.11.
 4. **De rest:** 13.9, 13.3 uitbreiden, 13.13 en de open punten van ronde 12.
