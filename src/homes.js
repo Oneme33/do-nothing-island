@@ -1,7 +1,7 @@
 // Late towns: a handful of home shapes, so that streets get their own character instead of one repeated gable.
 // Shapes are pure decoration. They follow from the plot, the age and the view, and never change the rules.
 const homeHash=(x,y=0)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n);};
-const tint=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(Math.max(0,Math.min(255,parseInt(hex.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
+export const tint=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(Math.max(0,Math.min(255,parseInt(hex.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
 const BRICK=['#c58a70','#b97c63','#cfa07c','#c9a98a','#b58d78'],PLASTER=['#efe6d2','#e8d9c2','#e6d3c6','#dde2d2','#eadfb9','#d9dfe0'];
 const TILES=['#9c5a4c','#a8704f','#6f7c86','#7f8a62','#86705a','#946f62'],SLATE=['#6d7b86','#707f7c','#7a7585'];
 const LOW={house:['low','twin','court','low','twin'],townhouse:['low','court','twin','court']};
@@ -23,16 +23,16 @@ export function homeShape(s,t){
  return list[Math.floor((spot<.5?area:own)*list.length)];
 }
 // Ground coordinates: u runs to the lower right, v to the lower left, h goes up.
-const at=(u,v,h=0)=>[u-v,(u+v)/2-h-2.5];
-function walls(r,u0,u1,v0,v1,h,left,right=tint(left,.84),from=0){
+export const at=(u,v,h=0)=>[u-v,(u+v)/2-h-2.5];
+export function walls(r,u0,u1,v0,v1,h,left,right=tint(left,.84),from=0){
  r.poly([at(u0,v1,from),at(u1,v1,from),at(u1,v1,h),at(u0,v1,h)],left);
  r.poly([at(u1,v1,from),at(u1,v0,from),at(u1,v0,h),at(u1,v1,h)],right);
 }
-const paneLeft=(r,u,v,h,w,tall,color)=>r.window([at(u,v,h),at(u+w,v,h),at(u+w,v,h+tall),at(u,v,h+tall)],color);
-const paneRight=(r,u,v,h,w,tall,color)=>r.window([at(u,v,h),at(u,v-w,h),at(u,v-w,h+tall),at(u,v,h+tall)],color);
-const doorLeft=(r,u,v,color,w=3)=>r.poly([at(u,v,0),at(u+w,v,0),at(u+w,v,5.6),at(u,v,5.6)],color);
+export const paneLeft=(r,u,v,h,w,tall,color)=>r.window([at(u,v,h),at(u+w,v,h),at(u+w,v,h+tall),at(u,v,h+tall)],color);
+export const paneRight=(r,u,v,h,w,tall,color)=>r.window([at(u,v,h),at(u,v-w,h),at(u,v-w,h+tall),at(u,v,h+tall)],color);
+export const doorLeft=(r,u,v,color,w=3)=>r.poly([at(u,v,0),at(u+w,v,0),at(u+w,v,5.6),at(u,v,5.6)],color);
 // A saddle roof with its ridge along u (gable on the right) or along v (gable on the left).
-function saddle(r,u0,u1,v0,v1,h,rise,color,wall,alongU,over=1){
+export function saddle(r,u0,u1,v0,v1,h,rise,color,wall,alongU,over=1){
  if(alongU){
   const m=(v0+v1)/2,a=at(u0-over,m,h+rise),b=at(u1+over,m,h+rise);
   r.poly([at(u0-over,v0-over,h-.6),at(u1+over,v0-over,h-.6),b,a],tint(color,.82));
@@ -45,19 +45,19 @@ function saddle(r,u0,u1,v0,v1,h,rise,color,wall,alongU,over=1){
   const front=[at(u1+over,v0-over,h-.6),at(u1+over,v1+over,h-.6),b,a];r.poly(front,tint(color,.88));r.snow(front,true);r.line([a,b],tint(color,.74),.7);
  }
 }
-function hipped(r,u0,u1,v0,v1,h,rise,color,over=1.2){
+export function hipped(r,u0,u1,v0,v1,h,rise,color,over=1.2){
  const inset=Math.min(u1-u0,v1-v0)/2,alongU=u1-u0>=v1-v0,m=(v0+v1)/2,n=(u0+u1)/2,a=alongU?at(u0+inset,m,h+rise):at(n,v0+inset,h+rise),b=alongU?at(u1-inset,m,h+rise):at(n,v1-inset,h+rise);
  const A=at(u0-over,v0-over,h-.6),B=at(u1+over,v0-over,h-.6),C=at(u1+over,v1+over,h-.6),D=at(u0-over,v1+over,h-.6);
  r.poly([A,B,C,D],tint(color,.8));
  const left=alongU?[D,C,b,a]:[D,C,b],right=alongU?[C,B,b]:[C,B,a,b];r.poly(left,color);r.poly(right,tint(color,.86));r.snow(left);r.snow(right,true);r.line([a,b],tint(color,.74),.7);
 }
-const bush=(r,u,v,size=1,color='#86a062')=>{const [x,y]=at(u,v);r.ellipse(x,y-1.6*size,2.6*size,2.1*size,color);r.ellipse(x-.6*size,y-2.4*size,1.5*size,1.1*size,tint(color,1.12));};
+export const bush=(r,u,v,size=1,color='#86a062')=>{const [x,y]=at(u,v);r.ellipse(x,y-1.6*size,2.6*size,2.1*size,color);r.ellipse(x-.6*size,y-2.4*size,1.5*size,1.1*size,tint(color,1.12));};
 export function drawHome(r,t,shape,look){
- const a=homeHash(t.x,t.y),b=homeHash(t.y+31,t.x-17),c=homeHash(t.x*3+7,t.y*5-2),tall=t.building==='townhouse',glass=look.shutter,roof=TILES[Math.floor(b*TILES.length)],plaster=PLASTER[Math.floor(a*PLASTER.length)],door=['#7a5a44','#5f7a6c','#8a4f42','#56697a'][Math.floor(c*4)];
+ const a=homeHash(t.x,t.y),b=homeHash(t.y+31,t.x-17),c=homeHash(t.x*3+7,t.y*5-2),tall=t.building==='townhouse',paint=look.palette,own=paint&&homeHash(t.x*11+3,t.y*13)<.72,tiles=own?paint.tiles:TILES,plasters=own?paint.plaster:PLASTER,bricks=own?paint.brick:BRICK,glass=own?paint.shutter[Math.floor(c*paint.shutter.length)]:look.shutter,roof=tiles[Math.floor(b*tiles.length)],plaster=plasters[Math.floor(a*plasters.length)],door=['#7a5a44','#5f7a6c','#8a4f42','#56697a'][Math.floor(c*4)];
  r.ellipse(5,4,19,6,'#58654413');
  if(shape==='stepped'){
   // A brick front with a stepped gable, whitestone on every step.
-  const brick=BRICK[Math.floor(a*BRICK.length)],h=tall?25+Math.floor(c*3)*3:15,trim='#efe6d3',u0=-6.5,u1=6.5,v=8;
+  const brick=bricks[Math.floor(a*bricks.length)],h=tall?25+Math.floor(c*3)*3:15,trim='#efe6d3',u0=-6.5,u1=6.5,v=8;
   walls(r,u0,u1,-7,v,h,brick);saddle(r,u0,u1,-7,v-1.4,h,12,roof,null,false,.4);
   const steps=[[6.5,3.2],[5,6.2],[3.4,9.2],[1.9,12.4]];let from=h;for(const [w,up] of steps){r.poly([at(-w,v,from),at(w,v,from),at(w,v,h+up),at(-w,v,h+up)],brick);r.poly([at(w,v,from),at(w,v-1.4,from),at(w,v-1.4,h+up),at(w,v,h+up)],tint(brick,.8));r.line([at(-w,v,h+up),at(w,v,h+up)],trim,1);from=h+up;}
   for(let y=8;y<h;y+=8.5)for(const u of [-4.6,-1.2,2.2]){if(y+5<h+2)paneLeft(r,u,v,y,2.4,4.6,glass);}
@@ -67,7 +67,7 @@ export function drawHome(r,t,shape,look){
   // Three narrow houses that lean on each other, each with its own colour and top.
   const base=tall?23:13,v=7.5;
   for(let i=0;i<3;i++){
-   const u0=-10+i*6.7,u1=u0+6.7,n=homeHash(t.x*5+i,t.y*3-i),wall=n<.5?BRICK[Math.floor(n*2*BRICK.length)]:PLASTER[Math.floor((n-.5)*2*PLASTER.length)],h=base+Math.floor(homeHash(t.x+i*3,t.y*7)*4)*2.4,cap=TILES[Math.floor(homeHash(t.y+i,t.x)*TILES.length)],top=Math.floor(homeHash(t.x*7,t.y+i*5)*3);
+   const u0=-10+i*6.7,u1=u0+6.7,n=homeHash(t.x*5+i,t.y*3-i),wall=n<.5?bricks[Math.floor(n*2*bricks.length)]:plasters[Math.floor((n-.5)*2*plasters.length)],h=base+Math.floor(homeHash(t.x+i*3,t.y*7)*4)*2.4,cap=tiles[Math.floor(homeHash(t.y+i,t.x)*tiles.length)],top=Math.floor(homeHash(t.x*7,t.y+i*5)*3);
    walls(r,u0,u1,-6,v,h,wall);
    if(top===0){r.poly([at(u0,-6,h),at(u1,-6,h),at(u1,v,h),at(u0,v,h)],tint(cap,.95));r.poly([at(u0-.3,v+.4,h-.6),at(u1+.3,v+.4,h-.6),at(u1+.3,v+.4,h+1.8),at(u0-.3,v+.4,h+1.8)],'#efe8d8');}
    else{saddle(r,u0,u1,-6,v,h,top===1?8:6,cap,wall,false,.3);if(top===2){const m=(u0+u1)/2;r.poly([at(u0+.4,v+.2,h-.5),at(u1-.4,v+.2,h-.5),at(m+1.8,v+.2,h+4),at(m+1.6,v+.2,h+7.4),at(m-1.6,v+.2,h+7.4),at(m-1.8,v+.2,h+4)],wall);r.line([at(m-1.8,v+.2,h+7.6),at(m+1.8,v+.2,h+7.6)],'#efe8d8',1);}}
@@ -103,7 +103,7 @@ export function drawHome(r,t,shape,look){
   r.line([at(6.6,-.6,1.4),at(6.6,3.4,1.4)],'#94784f',1.3);bush(r,-1.6,7.4,.8);bush(r,7.6,7.6,.7,'#95ab6b');for(let i=0;i<4;i++){const [fx,fy]=at(-1.8+i*2.4,8.2);r.ellipse(fx,fy-1,.9,.8,['#d58f7a','#e2c26a','#c98fb0','#f1ead4'][i]);}
  }else if(shape==='twin'){
   // Two homes under one roof: one door each, and opinions about the paint.
-  const other=PLASTER[Math.floor(c*PLASTER.length)],h=tall?17:11;walls(r,-10,10,-5.5,6,h,plaster);r.poly([at(0,6,0),at(10,6,0),at(10,6,h),at(0,6,h)],other);r.poly([at(10,6,0),at(10,-5.5,0),at(10,-5.5,h),at(10,6,h)],tint(other,.84));
+  const other=plasters[Math.floor(c*plasters.length)],h=tall?17:11;walls(r,-10,10,-5.5,6,h,plaster);r.poly([at(0,6,0),at(10,6,0),at(10,6,h),at(0,6,h)],other);r.poly([at(10,6,0),at(10,-5.5,0),at(10,-5.5,h),at(10,6,h)],tint(other,.84));
   doorLeft(r,-3.6,6,door,2.4);doorLeft(r,1.4,6,['#c98f55','#5f7a6c','#8a4f42'][Math.floor(a*3)],2.4);
   for(let y=2.2;y+4<h+1;y+=7){paneLeft(r,-8.4,6,y,3,3.8,glass);paneLeft(r,5.6,6,y,3,3.8,glass);paneRight(r,10,2.2,y,3,3.6,glass);}
   if(tall)for(const u of [-3.6,1.4])paneLeft(r,u,6,9.2,2.4,3.8,glass);

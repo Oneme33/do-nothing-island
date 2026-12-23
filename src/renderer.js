@@ -21,7 +21,10 @@ import {islandIdentity} from './identity.js';
 import {drawQuiet} from './quiet.js';
 import {bottlePoint,drawBottle,drawNeighbour} from './bottle.js';
 import {farewellLight,steerFarewell,drawFarewellIsle,drawFarewellFolk,drawFarewellSky} from './farewell.js';
-import {homeShape,drawHome} from './homes.js';
+import {drawHome} from './homes.js';
+import {dwellingShape,drawCottage,homePalette,OLD_SHAPES} from './cottages.js';
+import {drawPeek} from './peek.js';
+import {tradeOf,familyRoom,drawTrade,drawFamilyRoom,oddHomeAt,drawOddHome} from './dwellers.js';
 import {figureOf,drawFolk,drawLooseHat,paceOf,companyOf} from './people.js';
 import {advanceWind,windAt,TREE_BEND,drawWindyGrass,drawWindyField,drawWashing,drawGusts,hatTour,inSight} from './wind.js';
 import {lateHoursAt,streetLife,awakeHome,drawLongShadows,drawMorningMist,drawBustle} from './daytime.js';
@@ -45,13 +48,14 @@ const HOUSE_SHUTTERS=['#6c806c','#7b8c79','#8a6f5c','#6f7f95','#9a7a56','#7d6b84
 const shadeColor=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(Math.max(0,Math.min(255,parseInt(hex.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
 const SPECIAL_BIG=new Set(['cathedral','museum','circus','station','pool','spaceport','zoo','theme-park','petting-farm','observatory','ice-cream','greenhouse','watermill','watchtower','rose-garden','grand-fountain','carillon','tea-house','bandstand','book-boat','bee-garden','bathhouse','fire-bell','allotment','kite-field','monument','lighthouse']);
 const DEFAULT_LOOK={wall:'#d7cdb0',side:'#b9b99b',roof:null,gable:null,shutter:'#6c806c',shutterSide:'#7b8c79',sx:1,sy:1,extra:0,flowers:null,chimney:null};
-function houseLook(t){
+function houseLook(t,palette=null){
  const a=hash(t.x,t.y),b=hash(t.y+31,t.x-17),c=hash(t.x*3+7,t.y*5-2);
  const wall=HOUSE_WALLS[Math.floor(a*HOUSE_WALLS.length)],roof=HOUSE_ROOFS[Math.floor(b*HOUSE_ROOFS.length)],shutter=HOUSE_SHUTTERS[Math.floor(c*HOUSE_SHUTTERS.length)];
- return{wall,side:shadeColor(wall,.86),roof,gable:shadeColor(roof,1.12),shutter,shutterSide:shadeColor(shutter,1.1),sx:.86+b*.3,sy:.9+c*.24,extra:Math.floor(a*3)*3,flowers:c<.35?['#d58f7a','#e2c26a','#c98fb0'][Math.floor(a*3)]:null,chimney:b>.25};
+ return{wall,side:shadeColor(wall,.86),roof,gable:shadeColor(roof,1.12),shutter,shutterSide:shadeColor(shutter,1.1),sx:.86+b*.3,sy:.9+c*.24,extra:Math.floor(a*3)*3,flowers:c<.35?['#d58f7a','#e2c26a','#c98fb0'][Math.floor(a*3)]:null,chimney:b>.25,palette};
 }
 
 const STATUE_MATERIALS=[['#718e7a','#a5baa2','#526b5a','#d2ddc5'],['#a28560','#c6ae83','#7d664b','#e4d4af'],['#a3acaa','#d0d6ce','#7b8986','#e6e9df'],['#c4bba7','#e3dbc8','#9b9281','#f4efdf']];
+const NO_HOME={shape:'plain',room:{annex:false,kids:false},trade:'',odd:'',key:''};
 export class IslandRenderer {
   constructor(canvas,simulation) {
     this.canvas=canvas;
@@ -274,6 +278,8 @@ export class IslandRenderer {
     drawDaylight(this,this.light);
     drawNightLife(this);drawCenturySky(this);
     drawFestivities(this);drawIdleEvent(this);if(this.farewell)drawFarewellSky(this);
+    // The lit room comes after the evening light, so you can always see what goes on inside.
+    if(this.peek){c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);drawPeek(this);c.restore();}
     if(!this.quiet&&!this.farewell)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
     if(!this.quiet&&!cinemaVisible(this.sim)){this.drawLandmarkLabels(now);const mail=!this.posing&&bottlePoint(this);if(mail)this.landmarkLabel('POST VOOR JOU',this.origin.x+mail.x*this.zoom,this.origin.y+(mail.y-13)*this.zoom-14);}
@@ -843,7 +849,7 @@ export class IslandRenderer {
     const growth=buildingGrowthScale(this.sim.year,t);if(growth!==1)c.scale(growth,growth);
     if(t.kind==='flooded')c.globalAlpha=.78;
     const b=t.building;this.currentTile=t;
-    this.look=['hut','house','townhouse'].includes(b)?houseLook(t):null;
+    this.look=['hut','house','townhouse'].includes(b)?houseLook(t,homePalette(this.sim)):null;
     if(this.look)c.scale(this.look.sx,this.look.sy);
     // Special places are drawn larger so they stand out between the houses.
     if(SPECIAL_BIG.has(b)){const scale=b==='lighthouse'?LIGHTHOUSE_SCALE:1.4;c.scale(scale,scale);}
@@ -856,9 +862,9 @@ export class IslandRenderer {
     else if(['shop','bakery','cafe'].includes(b))this.commercial(b,t.variant);
     else if(b==='playground')this.playground();
     else if(b==='fairground')this.fairground();
+    else if(this.look&&this.homeOf(t).odd)drawOddHome(this,t,this.homeOf(t).odd);
     else if((b==='hut'||b==='house')&&this.sim.year>=150&&this.nearFields(t))this.farmhouse(t);
-    else if(b==='hut')this.house(t.variant,t.material==='stone'?1:0);
-    else if(b==='house'||b==='townhouse'){const shape=this.shapeOf(t);if(shape==='plain')this.house(t.variant,b==='house'?1:2);else drawHome(this,t,shape,this.look);}
+    else if(this.look){const {shape,room,trade}=this.homeOf(t);if(room.annex)drawFamilyRoom(this,t,{annex:true});if(shape==='plain')this.house(t.variant,b==='hut'?t.material==='stone'?1:0:b==='house'?1:2);else if(OLD_SHAPES.has(shape))drawCottage(this,t,shape);else drawHome(this,t,shape,this.look);if(trade)drawTrade(this,t,trade);if(room.kids)drawFamilyRoom(this,t,{kids:true});}
     else if(b==='tower')this.tower(t.variant);
     else if(b==='lighthouse')this.lighthouse();
     else if(b==='town-square')this.townSquare(t);
@@ -928,9 +934,13 @@ export class IslandRenderer {
   // The shape of a home is worked out once and kept until its plot, age or surroundings change.
   shapeOf(t){
     if(t.building==='farm'){const f=this.fieldAt(t);return f.crop+f.sides.map(Number).join('');}
-    if(t.building!=='house'&&t.building!=='townhouse')return'plain';
-    this.shapes??=new WeakMap();const kept=this.shapes.get(t),stamp=`${this.sim.year>>3}|${t.building}|${t.architecture}|${t.material}`;if(kept?.stamp===stamp)return kept.shape;
-    const shape=homeShape(this.sim,t);this.shapes.set(t,{stamp,shape});return shape;
+    return this.homeOf(t).shape;
+  }
+  // Everything you can see about a home from the street: its shape, who lives there and whether there are children.
+  homeOf(t){
+    if(!['hut','house','townhouse'].includes(t.building))return NO_HOME;
+    this.shapes??=new WeakMap();const kept=this.shapes.get(t),stamp=`${this.sim.year>>2}|${this.sim.character}|${t.building}|${t.architecture}|${t.material}|${t.extensionLevel||0}|${t.builtYear||0}`;if(kept?.stamp===stamp)return kept;
+    const shape=dwellingShape(this.sim,t),room=familyRoom(this.sim,t,shape),trade=tradeOf(this.sim,t),odd=oddHomeAt(this.sim,t),home={stamp,shape,room,trade,odd,key:odd||`${shape}|${trade}|${room.annex?1:0}${room.kids?1:0}`};this.shapes.set(t,home);return home;
   }
   fieldAt(t){
     this.fields??=new WeakMap();const kept=this.fields.get(t),stamp=this.sim.year;if(kept?.stamp===stamp)return kept.field;

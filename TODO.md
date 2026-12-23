@@ -81,10 +81,13 @@ Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard
 
 Hoort bij de open punten **12.12 ★ Oude dorpen met eigen huizen** en **12.13 ★ Elk eiland een eigen gezicht** hieronder.
 
-- [ ] **13.11 ★ Kijkje binnen.** *(groot)* Tik op een huis en het dak gaat een paar tellen omhoog. Je ziet één kamer: een familie aan tafel, iemand in bad, een kat op het fornuis, een vergadering die nergens over gaat. Elke tijd heeft een eigen inrichting.
+- [x] **13.11 ★ Kijkje binnen.** *(groot)* Tik op een huis en het dak gaat een paar tellen omhoog. Je ziet één kamer: een familie aan tafel, iemand in bad, een kat op het fornuis, een vergadering die nergens over gaat. Elke tijd heeft een eigen inrichting.
   *Klaar als:* er minstens tien kamers zijn en je bij buren niet hetzelfde ziet.
-- [ ] **13.12 ★ Huizen die laten zien wie er woont.** *(middel)* Netten aan de muur bij de visser, een krakeling bij de bakker, boeken voor het raam bij de meester. Krijgt een familie kinderen, dan komt er een stukje aan het huis.
-- [ ] **13.13 Het rare huis.** *(middel)* Elk eiland krijgt per tijd één huis dat niemand had goedgekeurd: een omgekeerde boot, een huis in een boom, een huis dat precies achterstevoren staat. Goed voor de verzameling.
+  *Gemaakt:* zeventien kamers in `peek.js`, in zes stijlen. Tik op een huis; na acht seconden gaat het dak vanzelf weer dicht.
+- [x] **13.12 ★ Huizen die laten zien wie er woont.** *(middel)* Netten aan de muur bij de visser, een krakeling bij de bakker, boeken voor het raam bij de meester. Krijgt een familie kinderen, dan komt er een stukje aan het huis.
+  *Gemaakt:* tien beroepen met iets op de stoep (netten, krakeling, boeken met een uil), een uitgebouwd kamertje en een hobbelpaard of sneeuwpop als er kinderen zijn. Staat in `dwellers.js`.
+- [x] **13.13 Het rare huis.** *(middel)* Elk eiland krijgt per tijd één huis dat niemand had goedgekeurd: een omgekeerde boot, een huis in een boom, een huis dat precies achterstevoren staat. Goed voor de verzameling.
+  *Gemaakt:* acht rare huizen, één per tijd en per eiland andere: boot, boomhut, scheef huis, paddenstoel, ondersteboven, ballon, theepot en laars. Ze tellen mee in de verzameling.
 
 ### Meteen gerepareerd (23-12-2026)
 
@@ -140,8 +143,9 @@ Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algem
 
 ### D. Vanaf het begin anders
 
-- [ ] **12.12 ★ Oude dorpen met eigen huizen.** *(groot)* De eerste 16 minuten bestaat het dorp uit een paar huisvormen die overal terugkomen. Nieuw voor de vroege tijd: rieten hut, langhuis, vakwerkhuis, huis met buitentrap, schuur met ooievaarsnest, smidse met gloeiend vuur.
+- [x] **12.12 ★ Oude dorpen met eigen huizen.** *(groot)* De eerste 16 minuten bestaat het dorp uit een paar huisvormen die overal terugkomen. Nieuw voor de vroege tijd: rieten hut, langhuis, vakwerkhuis, huis met buitentrap, schuur met ooievaarsnest, smidse met gloeiend vuur.
   *Klaar als:* een schermbeeld van jaar 300 en van jaar 900 duidelijk anders oogt dan nu.
+  *Gemaakt:* zestien nieuwe vormen in `cottages.js`: vijf voor de eerste eeuw, vijf voor de oudheid en zes voor de middeleeuwen. Buren krijgen niet dezelfde.
 - [ ] **12.13 ★ Elk eiland een eigen gezicht.** *(groot)* Het karakter van een eiland (zeevaarders, tuiniers, uitvinders of bouwers) verandert nu vooral de cijfers. Voortaan zie je het ook: het zeevarende eiland heeft witte huisjes, netten en scheve steigers, het tuineiland boomgaarden en bloemendaken, het uitvinderseiland rare molens en buizen, het bouwerseiland torens en steigers.
   *Klaar als:* je bij vier eilanden naast elkaar in een oogopslag ziet dat ze verschillen.
 - [ ] **12.14 Elke tijd komt met een klein feest binnen.** *(middel)* Bij een nieuw tijdperk trekt de verandering als een golf over het eiland: lantaarns springen aan, daken wisselen, de eerste trein toetert. Nu zie je vooral een titel.

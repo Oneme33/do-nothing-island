@@ -7,6 +7,7 @@ import { eventPriority, resumeSandbox, ENDINGS } from './story.js';
 import { Civilization, ERAS, PROJECT_STAGES, AGES } from './simulation.js';
 import { IslandRenderer } from './renderer.js';
 import {describePlot} from './inspection.js';
+import {openPeek,ROOMS} from './peek.js';
 import {islandScores,islandMood,explainScore,SCORE_RECIPE,currentScores} from './finale.js';
 import {creditsFor} from './credits.js';
 import {ensureFamily,currentRelative,familyLore,sentenceCase} from './family.js';
@@ -87,7 +88,7 @@ function renderCollection(){
   const total=COLLECTION_CATALOG.length,found=Object.keys(collection.entries).length;
   $('collection-progress').textContent=`${found} van ${total} vondsten`;
   $('collection-storage').textContent=collectionStorageAvailable?'Bewaard in deze browser, over al je eilanden heen. Nieuw eiland en Herstel vorig eiland wissen je vondsten niet.':'Bewaren lukt hier niet. Deze verzameling blijft tijdens dit bezoek in het geheugen.';
-  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21',centuries:'M6 3 H18 M6 21 H18 M7 3 V7 L12 12 7 17 V21 M17 3 V7 L12 12 17 17 V21'};
+  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21',odd:'M4 21 V11 H2 L11 3 16 8 V3 H19 V11 H22 V21 Z',centuries:'M6 3 H18 M6 21 H18 M7 3 V7 L12 12 7 17 V21 M17 3 V7 L12 12 17 17 V21'};
   $('collection-groups').replaceChildren(...Object.entries(COLLECTION_GROUPS).map(([group,label])=>{
     const section=document.createElement('section'),heading=document.createElement('h3'),list=document.createElement('ol'),items=COLLECTION_CATALOG.filter(item=>item.group===group);
     heading.textContent=`${label} · ${items.filter(item=>collection.entries[item.id]).length} / ${items.length}`;list.className='collection-grid';
@@ -857,7 +858,7 @@ function chooseMode(mode,{toggle=false}={}){
 }
 for(const button of document.querySelectorAll('[data-interference]'))button.addEventListener('click',()=>chooseMode(button.dataset.interference,{toggle:true}));
 function inspectTile(tile){
-  const panel=$('tile-inspector');panel.hidden=!tile;
+  const panel=$('tile-inspector');panel.hidden=!tile||!!renderer.peek;
   if(tile)panel.textContent=interferenceMode==='help'?describePlot(sim,tile):describePlot(sim,tile).split('\n')[0];
 }
 function showIntervention(x,y){
@@ -878,7 +879,8 @@ let drag=null,keyCursor=null;
 // Looking around tickles a little: leaves rustle, a bell rings, a fish jumps. It never counts as an intervention.
 const AWAKE_LINES=['Hier is nog iemand wakker. Het boek is te spannend.','Hier brandt nog licht. Iemand bakt alvast het brood van morgen.','Hier is nog iemand wakker. Er moest nog één brief af.','Hier brandt nog licht. Er wordt geluisterd naar de zee.'];
 function tickle(at,x,y){
-  const tile=sim.tile(at.x,at.y),sound=react(renderer,tile,{x:(x-renderer.origin.x)/renderer.zoom,y:(y-renderer.origin.y)/renderer.zoom},t=>isPasture(t)&&grazerOn(t,sim.year));
+  const tile=sim.tile(at.x,at.y),room=openPeek(renderer,tile);if(room){$('tile-inspector').hidden=true;showToast(ROOMS[room],5200);soundscape?.play('knock');return;}
+  const sound=react(renderer,tile,{x:(x-renderer.origin.x)/renderer.zoom,y:(y-renderer.origin.y)/renderer.zoom},t=>isPasture(t)&&grazerOn(t,sim.year));
   if(tile&&(renderer.light?.darkness||0)>.6&&awakeHome(renderer)===tile)showToast(AWAKE_LINES[Math.floor(renderer.dayClock/150)%AWAKE_LINES.length],4200);
   if(!sound)return;renderer.needsDraw=true;soundscape?.play(sound);if(sound==='splash')renderer.ripple(x,y);
 }

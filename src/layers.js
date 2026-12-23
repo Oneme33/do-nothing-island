@@ -77,7 +77,7 @@ export class LayerCache{
  building(t){
   const r=this.r,box=KEPT_BUILDINGS[t.building],year=r.sim.year;
   if(!box||t.kind!=='land'||t.quakeDamage||t.builtYear&&year-t.builtYear<3)return false;
-  const look=`${t.building}|${t.material||''}|${t.architecture||r.sim.age.id}|${t.extensionLevel||0}|${t.inspired?1:0}|${t.retrofitted?1:0}|${t.gardenStyle||''}|${r.shapeOf(t)}`;
+  const look=`${t.building}|${t.material||''}|${t.architecture||r.sim.age.id}|${r.sim.character}|${t.extensionLevel||0}|${t.inspired?1:0}|${t.retrofitted?1:0}|${t.gardenStyle||''}|${r.shapeOf(t)}|${r.homeOf(t).key}`;
   return this.sprite('b',t,look,t.extensionLevel?[box[0],box[1],42,box[3]]:box,()=>r.drawBuilding(t),LEAFY.has(t.building)?t.variant:null);
  }
  yard(t){return keepsYard(t)&&this.sprite('y',t,`${t.yardOf.type}|${t.yardOf.i}`,YARD_BOX,()=>this.r.delightYard(t),null);}

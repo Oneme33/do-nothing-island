@@ -4,6 +4,7 @@ import {ensureFamily,advanceFamily,rememberInFamily} from './family.js';
 import {ensureWishes,advanceWishes,answerWish} from './wishes.js';
 import {ensureChallenges,advanceChallenges} from './challenges.js';
 import {advanceCollection} from './collection.js';
+import {advanceOddHomes} from './dwellers.js';
 import {advanceCoast,coastNotice} from './coast.js';
 import {ensureSquare,advanceSquare} from './square.js';
 import {carveRiver,rerouteRiver,advanceRiverBridges,claimBridgeApproaches} from './river.js';
@@ -446,7 +447,7 @@ export class Civilization {
     this.advanceEndgame();
     this.tryLastDrop();
     advanceChallenges(this);
-    advanceCollection(this);
+    advanceOddHomes(this);advanceCollection(this);
   }
   develop() {
     if(this.wood < 7 || this.food < 3) return;

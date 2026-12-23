@@ -1,6 +1,7 @@
 export const PLACE_NAMES={airfield:'Vliegveld',monastery:'Klooster',cathedral:'Kathedraal',warehouse:'Pakhuis',hut:'Huisje',house:'Woonhuis',townhouse:'Herenhuis',tower:'Appartementen',manor:'Landhuis',palace:'Paleis',farm:'Akker',forest:'Bos',beach:'Strand',park:'Park',garden:'Tuin',tree:'Boom','original-tree':'De oorspronkelijke boom',well:'Waterput',market:'Markt',library:'Bibliotheek',school:'School','science-center':'Wetenschapscentrum',factory:'Fabriek',workshop:'Werkplaats',powerplant:'Elektriciteitscentrale',solar:'Zonnepanelen',turbine:'Windturbine',windmill:'Molen',statue:'Standbeeld',theater:'Theater',shrine:'Heiligdom',church:'Kerk',dock:'Aanlegsteiger',harbor:'Haven',bridge:'Brug',pump:'Gemaal',shop:'Winkel',bakery:'Bakkerij',cafe:'Café',playground:'Speeltuin',fairground:'Kermis',campfire:'Kampvuur',bonfire:'Vuurplaats','festival-ground':'Feestterrein','palace-wing':'Paleisvleugel','royal-garden':'Paleistuin','palace-square':'Paleisplein','campus-square':'Kennisplein','fire-station':'Brandweerkazerne',quarry:'Steengroeve',lighthouse:'Vuurtoren','town-square':'Dorpsplein','petting-farm':'Kinderboerderij',museum:'Eilandmuseum',monument:'Standbeeld','royal-palace':'Het nieuwe paleis','castle-garden':'Kasteeltuin',zoo:'Dierentuin',watermill:'Watermolen',watchtower:'Uitkijktoren','rose-garden':'Rozentuin','grand-fountain':'Grote fontein',carillon:'Klokkentoren','tea-house':'Theehuis',bandstand:'Muziekkoepel','book-boat':'Boekenboot','bee-garden':'Bijentuin',bathhouse:'Badhuis','fire-bell':'Brandklok',allotment:'Buurtmoestuin','kite-field':'Vliegerweide','theme-park':'Pretpark',circus:'Circustent',station:'Treinstation',pool:'Openluchtzwembad',spaceport:'Ruimtehaven',observatory:'Sterrenwacht','ice-cream':'IJssalon',greenhouse:'Kas',ruins:'Ruïne',origin:'Oudste plek'};
 import {currentRelative,familyStory} from './family.js';
 import {TREASURE_CATALOG} from './coast.js';
+import {tradeOf,HOME_TRADES,ODD_HOMES,oddHomeAt} from './dwellers.js';
 const names=['Noor','Sam','Bo','Mila','Daan','Lou','Iris','Mo','Tess','Finn','Ada','Jip'];
 const surnames=['de Vries','van de Kust','Bos','van Dijk','de Boer','Steen','van de Berg','Visser'];
 export function describePlot(s,t){
@@ -23,6 +24,7 @@ export function describePlot(s,t){
  if(index>=0){
   const population=Math.floor(s.population),count=Math.floor(population/s.houses.length)+(index<population%s.houses.length?1:0);
   if(!t.foundingHome)lines.push(`Hier woont familie ${surnames[hash%surnames.length]}: ${names[hash%names.length]} en ${names[(hash+5)%names.length]}${count>2?` en ${count-2} huisgenoten`:''}. ${count} bewoners.`);
+  const odd=oddHomeAt(s,t),trade=odd?'':tradeOf(s,t);if(odd)lines.push(ODD_HOMES[odd].description);else if(trade)lines.push(HOME_TRADES[trade].line);
   lines.push(`Bouwmateriaal: ${t.material==='stone'?'steen':t.material==='brick'?'baksteen':s.era>=2?'baksteen en steen':'hout en leem'}.`);
  }
  if(t.fire)lines.push('Brandt nu. De bewoners brengen emmers; elke seconde telt.');
