@@ -1,6 +1,7 @@
 // Every century leaves one thing to remember, and every island remembers other things. Seeded, so the simulation's own luck stays untouched.
 import {MEDIEVAL,ensureMedieval} from './medieval.js';
 import {isPasture} from './fields.js';
+import {companyOf,drawDancer} from './people.js';
 import {guestStage,drawPassing} from './whale.js';
 const ageHash=(seed,a,b=0)=>{let x=(seed^Math.imul(a+53,0x2545f491)^Math.imul(b+17,0x9e3779b1))>>>0;x=Math.imul(x^(x>>>15),0x85ebca6b);x^=x>>>13;return(x>>>0)/4294967296;};
 export const CENTURY_YEARS=18;
@@ -129,7 +130,7 @@ export function drawSeaIce(r){
  for(const t of near.values()){const v=ageHash(s.seed,t.x+90,t.y);if(v>.34)continue;const p=r.p(t.x,t.y);if(v<.16)r.line([[p.x-15,p.y+2],[p.x-5,p.y-1],[p.x+1,p.y+3],[p.x+13,p.y]],'#c2d6d9',.8);else r.ellipse(p.x+v*20-5,p.y,8,2.6,'#f1f6f4');}
 }
 const WEAR=['#6d8b96','#b9705a','#857599','#5f7f6c','#c79a4e','#a65f6d','#4f7f8b'];
-const waver=(r,x,y,i,side=1)=>{const up=r.reduced?0:Math.sin(r.time*5+i*1.7)*1.6;r.lifesize(x,y,()=>{r.person(x,y,WEAR[i%WEAR.length],i);r.line([[x+side*1.9,y-7],[x+side*5,y-11.5+up]],WEAR[i%WEAR.length],1.1);});};
+const waver=(r,x,y,i,side=1)=>{drawDancer(r,x,y,i,{...companyOf(r.sim,Math.round(r.sim.centuries?.active?.year||900),10)[i%10]},side>0);};
 // The onlookers on the shore, looking at whatever is out there.
 function onlookers(r,a,count){
  if(!a.shore)return;const p=r.p(a.shore[0]+a.dir[0]*.34,a.shore[1]+a.dir[1]*.34),sx=a.dir[0]?-1:1;

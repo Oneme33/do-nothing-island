@@ -21,7 +21,7 @@ import {islandIdentity} from './identity.js';
 import {drawQuiet} from './quiet.js';
 import {drawBottle,drawNeighbour} from './bottle.js';
 import {homeShape,drawHome} from './homes.js';
-import {figureOf,drawFolk,drawLooseHat,paceOf} from './people.js';
+import {figureOf,drawFolk,drawLooseHat,paceOf,companyOf} from './people.js';
 import {advanceWind,windAt,TREE_BEND,drawWindyGrass,drawWindyField,drawWashing,drawGusts,hatTour,inSight} from './wind.js';
 import {lateHoursAt,streetLife,awakeHome,drawLongShadows,drawMorningMist,drawBustle} from './daytime.js';
 import {drawPranks} from './pranks.js';
@@ -246,9 +246,9 @@ export class IslandRenderer {
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
     drawInterventionFx(this);
-    drawAnimals(this);drawBookBoats(this);if(!this.interacting){drawSeasonal(this);drawFestive(this);}
+    drawAnimals(this);drawBookBoats(this);if(!this.interacting)drawSeasonal(this);drawFestive(this);
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
-    if(!this.interacting){this.drawVisitors();drawLifeWorld(this);}
+    if(!this.interacting)this.drawVisitors();drawLifeWorld(this);
     drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
     for(const item of this.scene)item.draw();
@@ -1972,14 +1972,17 @@ export class IslandRenderer {
   }
   person(x,y,color,phase=0){
     if(!this.sized){this.lifesize(x,y,()=>this.person(x,y,color,phase));return;}
+    // The phase says who this is, so it has to stay the same; the movement comes from the clock.
     const n=Math.abs(Math.floor(phase*7.3+3))%6,step=this.reduced?0:Math.sin(this.activityTime*(3.4+n*.7)+phase),k=1.2;
     const skin=['#e8c9a4','#d9ad84','#b98560','#8d5f40','#f1d6b8','#c99a72'][n],hair=['#3d2f26','#6b4a2f','#c9a15a','#8a8a86','#a5483c','#2b2b2b'][(n+2)%6],legs=['#5d6670','#6f5a44','#4f5a5e'][n%3];
     this.ellipse(x+1,y+1.2,3.2,1.2,'#3d4a3a2a');
     this.line([[x-.9,y-2.4*k],[x-.9-step*.8,y+1]],legs,1.3);
     this.line([[x+.9,y-2.4*k],[x+.9+step*.8,y+1]],legs,1.3);
-    this.poly([[x-1.9,y-2.4*k],[x+1.9,y-2.4*k],[x+1.6,y-6.4*k],[x-1.6,y-6.4*k]],color);
+    if(n===1||n===4){this.ellipse(x,y-7.4*k,2.1,2.9,hair);this.poly([[x-3,y-1.5],[x+3,y-1.5],[x+1.5,y-6.4*k],[x-1.5,y-6.4*k]],color);}
+    else if(n===2){this.ellipse(x,y-4.1*k,3.1,3.2,color);this.poly([[x-1.9,y-4*k],[x+1.9,y-4*k],[x+1.6,y-6.4*k],[x-1.6,y-6.4*k]],color);}
+    else this.poly([[x-1.9,y-2.4*k],[x+1.9,y-2.4*k],[x+(n===5?2.6:1.6),y-6.4*k],[x-(n===5?2.6:1.6),y-6.4*k]],color);
     this.line([[x-1.9,y-6*k],[x-2.5+step*.6,y-3.4*k]],color,1);this.line([[x+1.9,y-6*k],[x+2.5-step*.6,y-3.4*k]],color,1);
-    this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);
+    this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);if(n===3||n===5)this.poly([[x-1.5,y-7.7*k],[x+1.5,y-7.7*k],[x,y-5.9*k]],hair);
   }
   // At night most people are home; whoever you walk along with simply keeps going.
   indoors(index){return this.follow?.index!==index&&(centuryNow(this.sim)==='nothing-day'||hash(index*3+1,17)>streetLife(this.light?.phase??.5));}
@@ -2010,9 +2013,9 @@ export class IslandRenderer {
     this.drawBicycles();
     if(this.sim.protestUntil>this.sim.year){
       const center=this.sim.tile(0,1),p=this.p(center.x,center.y);
-      for(let i=0;i<8;i++){
-        const x=p.x+(i%4-1.5)*5,y=p.y+12+Math.abs(x-p.x)*.5+Math.floor(i/4)*2;
-        this.enqueueActor(y,()=>this.lifesize(x,y,()=>{this.person(x,y,['#b18d6b','#879c76','#bea47a'][i%3],i);
+      const crowd=companyOf(this.sim,Math.round(this.sim.protestUntil));for(let i=0;i<8;i++){
+        const x=p.x+(i%4-1.5)*11+(i>3?5:0),y=p.y+12+Math.abs(x-p.x)*.3+Math.floor(i/4)*6;
+        this.enqueueActor(y,()=>this.lifesize(x,y,()=>{drawFolk(this,x,y,70+i,crowd[i],i%2===0,false);
         if(i%2===0){this.line([[x+2,y-5],[x+2,y-17]],'#a3916c',1);this.rect(x-2,y-21,9,5,'#e3d2a4');this.line([[x,y-19],[x+5,y-19]],'#ad9470',.6);}}));
       }
     }
@@ -2063,7 +2066,7 @@ export class IslandRenderer {
       this.car(i,away);return;
     }
     if(kind==='oldtimer'){this.car(i,away,{L:12,W:5.6,H:3.2,color:['#3d3a36','#6e2f2a','#2f4a3e','#c9b27a'][i%4],glass:'#d8dcc4'});return;}
-    if(kind==='handcart'){wheel(-2,2,2.2,'#7c6a4c');this.poly([[-7,-2],[1,1],[5,-1],[-3,-4]],'#b79c70');this.rect(-4,-5,4,2,'#cdb37a');this.line([[3,-1],[7,-3]],'#8a7552',1);this.person(9,1,'#a2926e',i+step);}
+    if(kind==='handcart'){wheel(-2,2,2.2,'#7c6a4c');this.poly([[-7,-2],[1,1],[5,-1],[-3,-4]],'#b79c70');this.rect(-4,-5,4,2,'#cdb37a');this.line([[3,-1],[7,-3]],'#8a7552',1);this.person(9,1,'#a2926e',i);}
     else if(kind==='horse'){wheel(-6,2,2.4,'#7c6a4c');wheel(1,3,2.4,'#7c6a4c');this.poly([[-10,-2],[2,2],[5,0],[-7,-4]],'#a88a5e');this.rect(-7,-6,8,3,'#c9a76c');this.line([[4,0],[8,-3]],'#7c6a4c',1);this.horse(11,1,step);}
     else if(kind==='coach'){wheel(-7,2);wheel(1,3);this.poly([[-10,-2],[2,3],[2,-8],[-10,-13]],'#3f5f4f');this.poly([[2,3],[5,1],[5,-10],[2,-8]],'#30483c');this.poly([[-10,-13],[2,-8],[5,-10],[-7,-15]],'#2b3d33');this.rect(-7,-10,4,3,'#e7d9a7');this.line([[5,-1],[9,-3]],'#5f5040',1);this.horse(13,1,step);}
     else if(kind==='oldtimer'){const color=['#3d3a36','#6e2f2a','#2f4a3e'][i%3];wheel(-5,2,2.3,'#2b2b2b');wheel(5,2,2.3,'#2b2b2b');this.poly([[-9,-2],[1,3],[10,-2],[0,-7]],color);this.poly([[-6,-4],[-1,-12],[5,-9],[0,-2]],color);this.poly([[-1,-11],[4,-8.5],[2,-5],[-3,-7]],'#d8dcc4');this.ellipse(9,-3,1.3,1.1,'#f0dda2');}

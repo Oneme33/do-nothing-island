@@ -1,3 +1,4 @@
+import {companyOf,drawDancer} from './people.js';
 // A real party: bunting, lanterns, a ring of dancers, music notes, a snack stall and fireworks after dark.
 const festHash=(a,b)=>{const n=Math.sin(a*63.7+b*11.3)*31337.7;return n-Math.floor(n);};
 const FEST_COLOURS=['#d4644f','#e2c26a','#7fa3a8','#c98fb0','#93a77b'];
@@ -11,8 +12,8 @@ export function drawFestive(r){
   for(let k=0;k<6;k++){const u=(k+.5)/6,x=p.x+ax+(bx-ax)*u,y=p.y+ay-22+(by-ay)*u+Math.sin(u*Math.PI)*4;
    r.poly([[x-2,y],[x+2,y],[x,y+3.5]],FEST_COLOURS[(i+k)%5]);
    if(k%2===0){r.ellipse(x,y+5,1.6,2,dark>.2?'#ffd98c':'#f0c870');if(dark>.2){c.save();c.globalAlpha=.25*dark;r.ellipse(x,y+5,6,6,'#ffcf7a');c.restore();}}}}
- // A ring of dancers turning around the centre.
- for(let i=0;i<8;i++){const a=t*.9+i/8*Math.PI*2,x=p.x+Math.cos(a)*16,y=p.y+Math.sin(a)*8,hop=r.reduced?0:Math.abs(Math.sin(t*5+i))*2;r.enqueueActor(y,()=>r.person(x,y-hop,FEST_COLOURS[i%5],t*6+i));}
+ // A ring of dancers turning around the centre: the same eight guests all evening, each with a dance of their own.
+ companyOf(r.sim,f.until).forEach((guest,i)=>{const a=t*.42+i/8*Math.PI*2,x=p.x+Math.cos(a)*25,y=p.y-3+Math.sin(a)*12;r.enqueueActor(y+3,()=>drawDancer(r,x,y,i,guest,Math.sin(a)<0));});
  // A snack stall with a striped roof.
  r.enqueueActor(p.y+12,()=>{const x=p.x+22,y=p.y+10;r.poly([[x-6,y],[x+6,y-3],[x+6,y-8],[x-6,y-5]],'#b29b74');r.poly([[x-8,y-6],[x+8,y-10],[x+7,y-14],[x-7,y-10]],'#d4644f');r.line([[x-4,y-7],[x+5,y-10]],'#fbf3e4',1.2);});
  if(r.reduced)return;

@@ -1,6 +1,7 @@
 // Seasonal customs and night life: only scenery, never a change to the island itself.
 import {constellationsFor} from './constellations.js';
 import {isPasture} from './fields.js';
+import {companyOf,drawDancer} from './people.js';
 const ambHash=(a,b)=>{const n=Math.sin(a*73.1+b*19.7)*31415.9;return n-Math.floor(n);};
 export function drawSeasonal(r){
  const L=r.light||{},still=r.reduced,t=still?0:r.time;
@@ -40,7 +41,7 @@ export function drawSeasonal(r){
     }
     if(tile.building==='town-square'&&tile.x===0&&tile.y===2&&L.summer>.5&&firstDay&&!dark){
      // Carnival on the square: costumes, flags and confetti.
-     r.enqueueActor(p.y+6,()=>{for(let k=0;k<7;k++){const x=p.x-16+k*5.5+Math.sin(t2*1.5+k)*2,y=p.y+(k%2?3:-2)-Math.abs(Math.sin(t2*5+k))*2;r.lifesize(x,y,()=>{r.person(x,y,['#d4644f','#e2c26a','#5c8fc0','#c98fb0','#8cc07a'][k%5],k);if(k%2===0){r.line([[x+2,y-8],[x+2,y-15]],'#6e5a44',.5);r.poly([[x+2,y-15],[x+6,y-14],[x+2,y-13]],['#e2c26a','#d4644f','#5c8fc0'][k%3]);}});}
+     const guests=companyOf(r.sim,Math.floor((r.dayClock||0)/600)+500,7);r.enqueueActor(p.y+6,()=>{for(let k=0;k<7;k++){const x=p.x-27+k*9+Math.sin(t2*1.5+k)*2,y=p.y+(k%2?5:-3);r.lifesize(x,y,()=>{drawDancer(r,x,y,40+k,guests[k],k<4);if(k%2===0){r.line([[x+2,y-8],[x+2,y-15]],'#6e5a44',.5);r.poly([[x+2,y-15],[x+6,y-14],[x+2,y-13]],['#e2c26a','#d4644f','#5c8fc0'][k%3]);}});}
       for(let k=0;k<14;k++){const f=(t2*.35+ambHash(k,3))%1;r.rect(p.x-18+ambHash(k,5)*36,p.y-26+f*28,1.4,1,['#d4644f','#e2c26a','#5c8fc0','#c98fb0'][k%4]);}});
     }
    }

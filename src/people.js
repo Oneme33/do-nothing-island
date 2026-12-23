@@ -23,6 +23,7 @@ const GAITS={
  stroll:{rate:3.7,stride:2.3,bounce:.5,raise:.5,lean:-.5,roll:.05,arm:.8,pace:.72},
  stride:{rate:5.4,stride:2.8,bounce:.6,raise:.8,lean:.4,roll:0,arm:1.6,pace:1},
  waddle:{rate:5.6,stride:1.6,bounce:.3,raise:.6,lean:0,roll:.15,arm:1,pace:.82},
+ dance:{rate:6,stride:1.5,bounce:0,raise:1,lean:0,roll:0,arm:.6,pace:1},
  pulled:{rate:8,stride:2.5,bounce:.7,raise:1.1,lean:-1.8,roll:.03,arm:.4,pace:1.3}
 };
 export const paceOf=figure=>GAITS[figure?.gait]?.pace||1;
@@ -57,7 +58,7 @@ function drawBody(r,f,clock,moving,look={}){
  pairOf(r,[lx>0?.7:-.7,hip+.4,lx,ly],[rx>0?.7:-.7,hip+.4,rx,ry],f.legs,1.5);pairOf(r,[lx-.2,ly,lx+1.1,ly],[rx-.2,ry,rx+1.1,ry],'#40392f',1.2);
  // Shoulders, with the far arm behind the body and the near one in front of it.
  const sx=lean,sy=top+1,swing=s*g.arm,arm=(dx,dy,c)=>r.line([[sx+dx*.3,sy],[lean*.5+dx,dy]],c,1.4);
- const stroll=f.gait==='stroll'&&!f.tool;arm(stroll?-2.6:-swing-.9,hip-.3,shade);
+ const stroll=f.gait==='stroll'&&!f.tool;if(look.cheer)r.line([[sx-.5,sy],[sx-3.8,sy-4.2-s*.9]],shade,1.4);else arm(stroll?-2.6:-swing-.9,hip-.3,shade);
  if(f.build==='round')r.ellipse(lean*.5,mid+.3,b.hip,(hip-top)/2+1.1,color);
  else r.poly([[-b.hip,hip+.6],[b.hip,hip+.6],[sx+b.chest,top+.6],[sx+b.chest*.6,top],[sx-b.chest*.6,top],[sx-b.chest,top+.6]],color);
  if(f.skirt){const sway=moving?-s*.7:0;r.poly([[lean*.3-b.hip,mid+.4],[lean*.3+b.hip,mid+.4],[b.hip+1.7+sway,-1.4-lift],[-b.hip-1.7+sway,-1.4-lift]],color);r.line([[-b.hip-1.5+sway,-1.7-lift],[b.hip+1.5+sway,-1.7-lift]],shade,.8);}
@@ -96,6 +97,7 @@ function carry(r,f,b,s,year){
  else if(f.tool==='sack'){r.ellipse(sx-4.2,sy+1.6+bob,3.9,4.4,'#c9a66b');r.poly([[sx-3.6,sy-2.4+bob],[sx-1,sy-3.4+bob],[sx-1.6,sy-1+bob]],'#b08b52');r.line([[sx-1.4,sy-2+bob],[sx+2.2,sy+1.8]],'#8f7040',.9);hand(sx+2.2,sy+1.8);}
  else if(f.tool==='plank'){r.poly([[sx-10,sy-3.4+s],[sx+9.5,sy-1.6-s],[sx+9.5,sy-.2-s],[sx-10,sy-2+s]],'#d3a765');r.line([[sx-10,sy-2.1+s],[sx+9.5,sy-.3-s]],'#a67d42',.7);hand(sx+2.2,sy-.9);}
  else if(f.tool==='book'){const x=sx+3,y=mid+.2;if(era(year)===3){r.poly([[sx-4.6,sy],[sx-1.7,sy-.4],[sx-1.7,hip-.4],[sx-4.6,hip-1]],'#c9584a');r.line([[sx-1.7,sy],[sx+.8,mid]],'#8f3c34',.8);b.free();}else{for(const [i,c] of ['#a9493e','#e6d9b4','#4f7f8b'].entries())r.rect(x-1.4,y-1.6*i,4.2,1.4,c);hand(x-.6,y+1);}}
+ else if(f.tool==='bucket'){const x=sx+3.8,y=hip+.6+bob*1.6;r.poly([[x-2.1,y-2.2],[x+2.1,y-2.2],[x+1.5,y+2],[x-1.5,y+2]],'#8a8f94');r.ellipse(x,y-2.2,2.1,.8,'#8fc3da');r.line([[x-2,y-2.2],[x,y-4.8],[x+2,y-2.2]],'#6c7175',.7);hand(x,y-4.8);}
  else if(f.tool==='basket'){const x=sx+3.6,y=hip-.4+bob;r.poly([[x-3.6,y-1.4],[x+3.6,y-1.4],[x+2.6,y+2.6],[x-2.6,y+2.6]],'#b98f56');r.ellipse(x-1.5,y-1.7,1.6,1.3,'#c9604c');r.ellipse(x+1.3,y-1.8,1.6,1.3,'#e0b85a');r.line([[x-3.2,y-1.4],[x,y-5.4],[x+3.2,y-1.4]],'#8f6a38',.9);hand(x,y-5.3);}
  else b.free();
 }
@@ -122,6 +124,38 @@ export function drawFolk(r,x,y,index,figure,right=true,moving=true){
   else carry(r,figure,body,run,s.year);
   const loose=r.wind?.hat===index;if(figure.head||winter&&index%2===0)if(!loose)headwear(r,body,figure.head,s.year,winter,figure.coat);
   if(wet&&figure.umbrella&&!small)umbrella(r,body.sx+2.6,body.hy-2.4,['#c9584a','#4f7f9b','#dba43a','#5f8c4c'][index%4]);
+  c.restore();
+ });
+}
+// A company of people for one occasion: no two neighbours share a build, a coat or a way of moving, and all of them
+// stay who they are for as long as it lasts.
+const COMPANY=[
+ {kind:'child',build:'small',gait:'hop'},{kind:'hat',build:'broad',gait:'stroll',head:'straw',beard:true},{kind:'plain',build:'slim',gait:'stride',skirt:true,long:true},{kind:'hat',build:'tall',gait:'stride',head:'tall'},
+ {kind:'basket',build:'round',gait:'waddle',head:'toque'},{kind:'elder',build:'bent',gait:'shuffle',hair:'#f1eee6'},{kind:'plain',build:'tall',gait:'stride',skirt:true,long:true},{kind:'plain',build:'round',gait:'waddle',head:'cap',beard:true},
+ {kind:'child',build:'small',gait:'hop',long:true},{kind:'hat',build:'broad',gait:'stroll',head:'oilskin'}
+];
+const companies=new Map();
+export function companyOf(s,since,size=8){
+ const key=`${s.seed}:${since}`;let list=companies.get(key);
+ if(!list){
+  const start=Math.floor(folkHash(s.seed%89,since%97)*10),n=k=>folkHash(start*7+k,since%53+3);
+  list=COMPANY.map((_,i)=>{const own=COMPANY[(start+i*3)%10],coat=COATS[(start+i*7)%10];return{tool:'',head:'',skirt:false,long:false,beard:false,hair:HAIRS[Math.floor(n(i+30)*HAIRS.length)],...own,coat:own.kind==='child'?BRIGHT[i%5]:coat,shade:darker(own.kind==='child'?BRIGHT[i%5]:coat),small:BRIGHT[(i+2)%5],skin:SKINS[(start+i*5)%6],legs:LEGS[(start+i)%4],umbrella:false,dog:'#8a6a4c'};});
+  if(companies.size>24)companies.clear();companies.set(key,list);
+ }
+ return list.slice(0,size);
+}
+// Everybody dances the way they walk: the children jump, the baker rolls from side to side and grandpa swings his cane.
+const DANCES={small:{rate:8.4,bounce:4.2,roll:.06},broad:{rate:4.2,bounce:1.1,roll:.13},slim:{rate:6.3,bounce:2.2,roll:.1},tall:{rate:5.2,bounce:1.6,roll:.16},round:{rate:4.6,bounce:.9,roll:.24},bent:{rate:3.4,bounce:.4,roll:.09}};
+export function drawDancer(r,x,y,index,figure,right=true){
+ const c=r.ctx,own=DANCES[figure.build]||DANCES.slim,clock=(r.reduced?.4:r.activityTime)+index*1.3,winter=(r.light?.winter||0)>.6,beat=Math.sin(clock*own.rate);
+ r.lifesize(x,y,()=>{
+  c.save();c.translate(x,y);if(!right)c.scale(-1,1);r.ellipse(.6,.7,(BUILDS[figure.build]||BUILDS.slim).shade,1.2,'#3d4a3a30');
+  const hop=figure.gait==='hop'?Math.max(0,beat)*own.bounce:Math.abs(beat)*own.bounce;c.translate(0,-hop);c.rotate(beat*own.roll);
+  const body=drawBody(r,{...figure,gait:'dance'},clock*own.rate/GAITS.dance.rate,!r.reduced,{cheer:figure.build!=='bent',apron:figure.head==='toque'});
+  if(figure.build==='bent'){const tip=[body.sx+7.4,body.sy-7+beat*1.6];body.hand(body.sx+3.6,body.sy-2.6+beat*.8);r.line([[body.sx+3,body.sy-1.4+beat*.6],tip],'#6f4f30',1.2);r.line([tip,[tip[0]-1.6,tip[1]-.8]],'#6f4f30',1.2);}
+  else body.hand(body.sx+3.8,body.sy-4.4+beat*1.1);
+  if(winter)r.line([[body.sx-1.7,body.top+.2],[body.sx+1.7,body.top+.4],[body.sx+2.5,body.top+3.4]],'#e0a040',1.5);
+  if(figure.head||winter&&index%2===0)headwear(r,body,figure.head,r.sim.year,winter,figure.coat);
   c.restore();
  });
 }

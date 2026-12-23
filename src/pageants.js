@@ -1,4 +1,5 @@
 import { cinemaVisible } from './spectacle.js';
+import {companyOf,drawFolk} from './people.js';
 import {nl} from './language.js';
 export function drawFlames(r,x,y,size=1){
  const clock=r.reduced?0:r.activityTime;
@@ -33,8 +34,9 @@ export function drawLifeWorld(r){
  const party=s.festival;if(party&&party.until>=s.year){
   const tile=s.tile(party.x,party.y);if(!tile||tile.kind!=='land')return;
   const p=r.p(party.x,party.y),clock=r.reduced?0:r.activityTime;
-  for(let i=0;i<6;i++){const x=p.x+(i%3-1)*9,y=p.y+14+Math.floor(i/3)*5+Math.abs(i%3-1)*3;
-   r.enqueueActor(y,()=>{if(party.kind==='picnic')r.diamond(x,y,7,3,i%2?'#d8ba94':'#c1c49b');r.person(x,y,['#c09870','#899e78','#d2ba84'][i%3],i);});}
+  // The onlookers stand outside the ring and mostly have opinions.
+  companyOf(s,party.until+7,6).forEach((guest,i)=>{const side=i%2?1:-1,row=i>>1,x=p.x+side*(9+row*11),y=p.y+19-row*4.5;
+   r.enqueueActor(y+3,()=>{if(party.kind==='picnic')r.diamond(x,y,8,3.6,i%2?'#d8ba94':'#c1c49b');drawFolk(r,x,y,60+i,guest,side<0,false);});});
   if(party.kind==='duck-race'){
    const water=[[tile.x+1,tile.y],[tile.x-1,tile.y],[tile.x,tile.y+1],[tile.x,tile.y-1]].map(([x,y])=>s.tile(x,y)).find(t=>t?.kind==='water');
    if(water){const q=r.p(water.x,water.y);r.enqueueActor(q.y,()=>{for(let i=0;i<4;i++){const a=clock*.8+i*1.5,x=q.x+Math.cos(a)*20,y=q.y+Math.sin(a)*7;r.ellipse(x,y,4,2,'#e9cf7c');r.ellipse(x+3,y-3,2,2,'#f1d994');r.poly([[x+4,y-3],[x+7,y-2],[x+4,y-1]],'#c88a53');}});}
@@ -57,7 +59,7 @@ export function drawComicBubbles(r){
   const maxWidth=mobile?205:285,words=speech.text.split(' '),rows=[];let line='';
   for(const word of nl(speech.text).split(' ')){if(line&&c.measureText(line+' '+word).width>maxWidth){rows.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)rows.push(line);
   const w=Math.min(maxWidth+22,Math.max(...rows.map(t=>c.measureText(t).width))+22),h=rows.length*16+16;
-  const box=r.reserveLabel(p.x,p.y-62*r.zoom,w,h);if(!box){c.restore();continue;}const x=box.x+w/2,y=box.y;
+  const box=r.reserveLabel(p.x,p.y-80*r.zoom,w,h);if(!box){c.restore();continue;}const x=box.x+w/2,y=box.y;
   c.fillStyle='#fcf4dfee';c.fillRect(x-w/2,y,w,h);r.poly([[x-5,y+h],[x+3,y+h+7],[x+8,y+h]],'#fcf4df');
   c.fillStyle='#6f7654';c.textAlign='center';rows.forEach((text,i)=>c.fillText(text,x,y+18+i*16));c.restore();
  }

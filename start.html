@@ -504,7 +504,7 @@ details.score-row{display:block}details.score-row>summary{display:grid;grid-temp
   <dialog id="book-dialog" class="book-dialog" aria-label="Het eilandboek"><div class="book-bar"><div class="book-tabs" role="tablist" aria-label="Hoofdstukken van het eilandboek"><button id="book-tab-journal" role="tab" aria-controls="book-journal" aria-selected="true" tabindex="0"><span aria-hidden="true">✳</span> Kroniek</button><button id="book-tab-family" role="tab" aria-controls="book-family" aria-selected="false" tabindex="-1"><span aria-hidden="true">♧</span> Familie</button><button id="book-tab-wishes" role="tab" aria-controls="book-wishes" aria-selected="false" tabindex="-1"><span aria-hidden="true">♡</span> Wensen</button><button id="book-tab-challenges" role="tab" aria-controls="book-challenges" aria-selected="false" tabindex="-1"><span aria-hidden="true">✧</span> Uitdagingen</button><button id="book-tab-museum" role="tab" aria-controls="book-museum" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌂</span> Museum</button><button id="book-tab-album" role="tab" aria-controls="book-album" aria-selected="false" tabindex="-1"><span aria-hidden="true">▣</span> Album</button><button id="book-tab-collection" role="tab" aria-controls="book-collection" aria-selected="false" tabindex="-1"><span aria-hidden="true">▧</span> Verzameling</button></div><button id="book-close" class="dialog-close book-close" aria-label="Sluit het eilandboek">×</button></div><section id="book-journal" class="book-page journal-page" role="tabpanel" aria-labelledby="book-tab-journal"><span class="eyebrow">HET EILANDARCHIEF</span><h2>De kroniek van jouw eiland.</h2><p>Hoofdstukken vol familie, eigen ideeën en jouw ingrepen. Laat zien brengt je naar de plek zoals die er nu bij ligt.</p><div class="chronicle-legend"><span>♧ Familie</span><span>✳ Jouw ingreep</span></div><nav id="journal-chapters" class="journal-chapters" aria-label="Hoofdstukken van de kroniek"></nav><p class="dialog-note">De kroniek bewaart maximaal 350 berichten. Grote momenten en familie krijgen voorrang op dagelijkse nieuwtjes.</p><div id="journal-entries"></div></section><section id="book-family" class="book-page family-page" role="tabpanel" aria-labelledby="book-tab-family" hidden><span class="eyebrow">DE FAMILIE VAN HET EERSTE HUIS</span><h2 id="family-title"></h2><p>Het huis blijft. Iedere generatie geeft de sleutel door.</p><section id="family-current" class="family-current"></section><p id="family-note" class="dialog-note"></p><div class="family-navigation"><button id="family-oldest">Naar de eerste generatie ↑</button><button id="family-latest">Naar de huidige generatie ↓</button><button id="family-find-home">Bekijk hun huis ↗</button></div><ol id="family-generations" class="family-generations" aria-label="Generaties van de eerste familie"></ol></section><section id="book-wishes" class="book-page wishes-page" role="tabpanel" aria-labelledby="book-tab-wishes" hidden><span class="eyebrow">EEN VRAAG VAN HET EILAND</span><h2 id="wishes-title">Wensen van inwoners</h2><p>Je mag helpen of gewoon blijven kijken. Hulp vergroot hun vertrouwen én de verwachting dat je terugkomt. Zonder ingreep zoeken ze hun eigen weg.</p><section id="commission-box" class="commission-box"><h3>Cadeaus van de bewoners</h3><p id="commission-note"></p><ul id="commission-list" class="commission-list"></ul><label class="setting-row commission-auto"><span>De bewoners kiezen zelf wat het wordt en waar het komt</span><input id="commission-auto" type="checkbox" checked></label><div id="commission-choices" class="commission-choices" hidden></div></section><section id="wish-current" class="family-current"></section><div class="wish-actions"><button id="wish-help" class="primary-button" hidden>Help deze inwoner</button><button id="wish-find" class="secondary-button" hidden>Bekijk inwoner ↗</button></div><label class="setting-row"><span>Toon kleine wenswolkjes</span><input id="wish-bubbles" type="checkbox"></label><h3>Eerdere wensen</h3><ol id="wish-history" class="wish-history"></ol></section><section id="book-challenges" class="book-page challenges-page" role="tabpanel" aria-labelledby="book-tab-challenges" hidden><span class="eyebrow">ALLEEN ALS JE ZIN HEBT</span><h2 id="challenges-title">Kleine uitdagingen</h2><p>Dit eiland heeft een paar vrijblijvende ideeën. Er hangt geen beloning of straf aan. Gewoon kijken blijft genoeg.</p><p id="challenge-note" class="dialog-note"></p><ol id="challenge-list" class="challenge-list"></ol><h3>Wat ze er zelf van vinden</h3><div id="keur-now" class="keur-mood"></div><p id="keur-found" class="dialog-note"></p><ul id="keur-now-list" class="keur-list"></ul></section><section id="book-museum" class="book-page museum-page" role="tabpanel" aria-labelledby="book-tab-museum" hidden><span class="eyebrow">EEN TIJDCAPSULE</span><h2>Het eilandmuseum</h2><p id="museum-note"></p><ol id="museum-list" class="challenge-list"></ol></section><section id="book-album" class="book-page album-page" role="tabpanel" aria-labelledby="book-tab-album" hidden><span class="eyebrow">VANZELF GEKIEKT</span><h2>Het fotoalbum</h2><p id="album-note"></p><button id="album-photo" class="album-photo">Maak een ansichtkaart</button> <button id="album-film" class="album-photo">Bekijk je eiland in 20 seconden</button><div id="album-grid" class="album-grid"></div></section><section id="book-collection" class="book-page collection-page" role="tabpanel" aria-labelledby="book-tab-collection" hidden><span class="eyebrow">SPOREN VAN AL JE EILANDEN</span><h2 id="collection-title">De verzameling</h2><p id="collection-progress"></p><p id="collection-storage" class="dialog-note"></p><div id="collection-groups"></div></section></dialog>
   <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">FLESSENPOST</span><h2 id="letter-title"></h2><div id="letter-body"></div><p class="letter-sign" id="letter-sign"></p><button id="letter-wave" class="letter-wave">Zwaai terug</button></dialog>
   <dialog id="film-dialog" class="film-dialog" aria-label="Je eiland in twintig seconden"><button class="dialog-close" data-close aria-label="Sluiten">×</button><canvas id="film-canvas" width="1280" height="720"></canvas><div class="film-actions"><button id="film-save" class="letter-wave" disabled>Bewaar filmpje ↓</button><button id="film-again" class="letter-wave">Nog een keer</button></div></dialog>
-  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 10:37</span></p></dialog>
+  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 11:00</span></p></dialog>
 
   <dialog id="ending-dialog" class="ending-dialog"><button id="ending-close" class="dialog-close" aria-label="Sluit het naschrift">×</button><span class="eyebrow">HET EILAND HEEFT EEN VERHAAL</span><div class="ending-symbol">◉</div><h2 id="ending-title">De erfenis van het eiland.</h2><p class="ending-quote" id="ending-quote"></p><p id="ending-description"></p><div class="ending-shortage"><span>WAT ZE ACHTERLATEN</span><strong id="ending-consequence"></strong><p id="ending-detail"></p></div><section class="island-scores" aria-label="De eilandkeur"><span class="eyebrow">DE EILANDKEUR</span><div class="keur-head"><div id="keur-medal" class="keur-medal"><strong id="ending-score"></strong><small>van 100</small></div><div><h3 id="keur-title"></h3><p id="keur-line"></p></div></div><div id="score-breakdown"></div><details class="keur-fold"><summary id="keur-count" class="keur-count"></summary><ul id="keur-list" class="keur-list"></ul></details><details class="keur-fold"><summary class="keur-count">Hoe werkt de keur?</summary><p>De keur kijkt naar zes dingen: balans, band, welzijn, natuur, veerkracht en verzameling. Bijna overal bestaat een te weinig én een te veel. Waar het midden ligt, verschilt per eiland, en niemand vertelt het je.</p><p id="score-recipe" class="dialog-note"></p></details></section><p id="ending-stats"></p><div class="ending-maps"><figure><svg id="ending-before" viewBox="0 0 250 250" role="img" aria-label="Het oorspronkelijke eiland"></svg><figcaption>Het begin</figcaption></figure><figure><svg id="ending-after" viewBox="0 0 250 250" role="img" aria-label="Het uiteindelijke eiland"></svg><figcaption>Het eiland dat zij maakten</figcaption></figure></div><details class="keur-fold ending-more"><summary class="keur-count">Meer over dit eiland</summary><p id="ending-causes"></p><div id="ending-chronicle"></div></details><button id="ending-continue" class="primary-button">Bekijk het uiteindelijke eiland ↗</button><button id="ending-replay" class="secondary-button">Speel de eindscène opnieuw ↻</button><button id="ending-sandbox" class="secondary-button">Speel vrij verder →</button><button id="ending-new" class="secondary-button">Begin een nieuw eiland ↻</button><button id="ending-film" class="secondary-button">Bekijk je eiland in 20 seconden</button><button id="ending-card" class="secondary-button">Bewaar eindkaart ↓</button><button id="ending-link" class="secondary-button">Kopieer link naar dit eiland</button></dialog>
   <script>(()=>{
@@ -4731,7 +4731,7 @@ function drawSeaIce(r){
  for(const t of near.values()){const v=ageHash(s.seed,t.x+90,t.y);if(v>.34)continue;const p=r.p(t.x,t.y);if(v<.16)r.line([[p.x-15,p.y+2],[p.x-5,p.y-1],[p.x+1,p.y+3],[p.x+13,p.y]],'#c2d6d9',.8);else r.ellipse(p.x+v*20-5,p.y,8,2.6,'#f1f6f4');}
 }
 const WEAR=['#6d8b96','#b9705a','#857599','#5f7f6c','#c79a4e','#a65f6d','#4f7f8b'];
-const waver=(r,x,y,i,side=1)=>{const up=r.reduced?0:Math.sin(r.time*5+i*1.7)*1.6;r.lifesize(x,y,()=>{r.person(x,y,WEAR[i%WEAR.length],i);r.line([[x+side*1.9,y-7],[x+side*5,y-11.5+up]],WEAR[i%WEAR.length],1.1);});};
+const waver=(r,x,y,i,side=1)=>{drawDancer(r,x,y,i,{...companyOf(r.sim,Math.round(r.sim.centuries?.active?.year||900),10)[i%10]},side>0);};
 // The onlookers on the shore, looking at whatever is out there.
 function onlookers(r,a,count){
  if(!a.shore)return;const p=r.p(a.shore[0]+a.dir[0]*.34,a.shore[1]+a.dir[1]*.34),sx=a.dir[0]?-1:1;
@@ -7569,8 +7569,9 @@ function drawLifeWorld(r){
  const party=s.festival;if(party&&party.until>=s.year){
   const tile=s.tile(party.x,party.y);if(!tile||tile.kind!=='land')return;
   const p=r.p(party.x,party.y),clock=r.reduced?0:r.activityTime;
-  for(let i=0;i<6;i++){const x=p.x+(i%3-1)*9,y=p.y+14+Math.floor(i/3)*5+Math.abs(i%3-1)*3;
-   r.enqueueActor(y,()=>{if(party.kind==='picnic')r.diamond(x,y,7,3,i%2?'#d8ba94':'#c1c49b');r.person(x,y,['#c09870','#899e78','#d2ba84'][i%3],i);});}
+  // The onlookers stand outside the ring and mostly have opinions.
+  companyOf(s,party.until+7,6).forEach((guest,i)=>{const side=i%2?1:-1,row=i>>1,x=p.x+side*(9+row*11),y=p.y+19-row*4.5;
+   r.enqueueActor(y+3,()=>{if(party.kind==='picnic')r.diamond(x,y,8,3.6,i%2?'#d8ba94':'#c1c49b');drawFolk(r,x,y,60+i,guest,side<0,false);});});
   if(party.kind==='duck-race'){
    const water=[[tile.x+1,tile.y],[tile.x-1,tile.y],[tile.x,tile.y+1],[tile.x,tile.y-1]].map(([x,y])=>s.tile(x,y)).find(t=>t?.kind==='water');
    if(water){const q=r.p(water.x,water.y);r.enqueueActor(q.y,()=>{for(let i=0;i<4;i++){const a=clock*.8+i*1.5,x=q.x+Math.cos(a)*20,y=q.y+Math.sin(a)*7;r.ellipse(x,y,4,2,'#e9cf7c');r.ellipse(x+3,y-3,2,2,'#f1d994');r.poly([[x+4,y-3],[x+7,y-2],[x+4,y-1]],'#c88a53');}});}
@@ -7593,7 +7594,7 @@ function drawComicBubbles(r){
   const maxWidth=mobile?205:285,words=speech.text.split(' '),rows=[];let line='';
   for(const word of nl(speech.text).split(' ')){if(line&&c.measureText(line+' '+word).width>maxWidth){rows.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)rows.push(line);
   const w=Math.min(maxWidth+22,Math.max(...rows.map(t=>c.measureText(t).width))+22),h=rows.length*16+16;
-  const box=r.reserveLabel(p.x,p.y-62*r.zoom,w,h);if(!box){c.restore();continue;}const x=box.x+w/2,y=box.y;
+  const box=r.reserveLabel(p.x,p.y-80*r.zoom,w,h);if(!box){c.restore();continue;}const x=box.x+w/2,y=box.y;
   c.fillStyle='#fcf4dfee';c.fillRect(x-w/2,y,w,h);r.poly([[x-5,y+h],[x+3,y+h+7],[x+8,y+h]],'#fcf4df');
   c.fillStyle='#6f7654';c.textAlign='center';rows.forEach((text,i)=>c.fillText(text,x,y+18+i*16));c.restore();
  }
@@ -7770,7 +7771,7 @@ function drawInterventionFx(r){
   if(e.type==='rumble'&&t<3.5){
    // Residents run out, wait, and wander back once the ground is quiet.
    const out=t<1.6?t/1.6:t<2.3?1:Math.max(0,1-(t-2.3)/1.2);
-   for(let i=0;i<7;i++){const a=i/7*Math.PI*2+fxHash(i,e.x),d=8+out*34;const x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d*.5;r.enqueueActor(y,()=>{r.person(x,y,['#a37b5f','#7f9481','#c09870'][i%3],still?0:i+t*8);if(t<1.6)r.ellipse(x-Math.cos(a)*5,y-Math.sin(a)*2.5+2,3,1.2,'rgba(190,175,140,.5)');});}
+   companyOf(r.sim,e.x*31+e.y,7).forEach((folk,i)=>{const a=i/7*Math.PI*2+fxHash(i,e.x)*.6,d=8+out*34;const x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d*.5,away=t<2.3?Math.cos(a)>0:Math.cos(a)<0;r.enqueueActor(y,()=>{drawFolk(r,x,y,80+i,folk.build==='small'||folk.build==='bent'?folk:{...folk,gait:'rush'},away,t<1.6||t>=2.3);if(t<1.6)r.ellipse(x-Math.cos(a)*5,y-Math.sin(a)*2.5+2,3,1.2,'rgba(190,175,140,.5)');});});
    if(t<1.2){c.strokeStyle=`rgba(150,130,100,${.5*(1-t/1.2)})`;c.lineWidth=1.5;c.beginPath();c.ellipse(p.x,p.y,10+t*40,5+t*20,0,0,Math.PI*2);c.stroke();}
   }else if(e.type==='rain'&&t<3){
    c.strokeStyle='rgba(150,190,200,.6)';c.lineWidth=.9;
@@ -7792,7 +7793,7 @@ function drawInterventionFx(r){
  // A bucket brigade walks to every burning plot until the fire is out.
  for(const t of r.visibleTiles||[]){
   if(!t.fire)continue;const p=r.p(t.x,t.y);
-  for(let i=0;i<3;i++){const sway=still?0:Math.sin(r.time*3+i*2)*2,x=p.x+20+i*9,y=p.y+12+i*4.5+sway*.3;r.enqueueActor(y,()=>{r.lifesize(x,y,()=>{r.person(x,y,['#7f9481','#a37b5f','#899e78'][i],still?0:r.time*4+i);r.rect(x-5,y-8+sway,3,3,'#8a8f94');});});}
+  companyOf(r.sim,t.x*17+t.y*5,10).filter(f=>f.build!=='small'&&f.build!=='bent').slice(0,3).forEach((folk,i)=>{const sway=still?0:Math.sin(r.time*3+i*2)*2,x=p.x+21+i*11,y=p.y+12+i*5.5+sway*.3;r.enqueueActor(y,()=>drawFolk(r,x,y,90+i,{...folk,kind:'plain',tool:'bucket'},false,true));});
   if(!still){const f=(r.time*.8)%1;r.ellipse(p.x+18-f*14,p.y+4-Math.sin(f*Math.PI)*14,1.6,1.6,'rgba(170,205,220,.8)');}
  }
 }
@@ -8127,7 +8128,7 @@ function drawSeasonal(r){
     }
     if(tile.building==='town-square'&&tile.x===0&&tile.y===2&&L.summer>.5&&firstDay&&!dark){
      // Carnival on the square: costumes, flags and confetti.
-     r.enqueueActor(p.y+6,()=>{for(let k=0;k<7;k++){const x=p.x-16+k*5.5+Math.sin(t2*1.5+k)*2,y=p.y+(k%2?3:-2)-Math.abs(Math.sin(t2*5+k))*2;r.lifesize(x,y,()=>{r.person(x,y,['#d4644f','#e2c26a','#5c8fc0','#c98fb0','#8cc07a'][k%5],k);if(k%2===0){r.line([[x+2,y-8],[x+2,y-15]],'#6e5a44',.5);r.poly([[x+2,y-15],[x+6,y-14],[x+2,y-13]],['#e2c26a','#d4644f','#5c8fc0'][k%3]);}});}
+     const guests=companyOf(r.sim,Math.floor((r.dayClock||0)/600)+500,7);r.enqueueActor(p.y+6,()=>{for(let k=0;k<7;k++){const x=p.x-27+k*9+Math.sin(t2*1.5+k)*2,y=p.y+(k%2?5:-3);r.lifesize(x,y,()=>{drawDancer(r,x,y,40+k,guests[k],k<4);if(k%2===0){r.line([[x+2,y-8],[x+2,y-15]],'#6e5a44',.5);r.poly([[x+2,y-15],[x+6,y-14],[x+2,y-13]],['#e2c26a','#d4644f','#5c8fc0'][k%3]);}});}
       for(let k=0;k<14;k++){const f=(t2*.35+ambHash(k,3))%1;r.rect(p.x-18+ambHash(k,5)*36,p.y-26+f*28,1.4,1,['#d4644f','#e2c26a','#5c8fc0','#c98fb0'][k%4]);}});
     }
    }
@@ -8212,8 +8213,8 @@ function drawFestive(r){
   for(let k=0;k<6;k++){const u=(k+.5)/6,x=p.x+ax+(bx-ax)*u,y=p.y+ay-22+(by-ay)*u+Math.sin(u*Math.PI)*4;
    r.poly([[x-2,y],[x+2,y],[x,y+3.5]],FEST_COLOURS[(i+k)%5]);
    if(k%2===0){r.ellipse(x,y+5,1.6,2,dark>.2?'#ffd98c':'#f0c870');if(dark>.2){c.save();c.globalAlpha=.25*dark;r.ellipse(x,y+5,6,6,'#ffcf7a');c.restore();}}}}
- // A ring of dancers turning around the centre.
- for(let i=0;i<8;i++){const a=t*.9+i/8*Math.PI*2,x=p.x+Math.cos(a)*16,y=p.y+Math.sin(a)*8,hop=r.reduced?0:Math.abs(Math.sin(t*5+i))*2;r.enqueueActor(y,()=>r.person(x,y-hop,FEST_COLOURS[i%5],t*6+i));}
+ // A ring of dancers turning around the centre: the same eight guests all evening, each with a dance of their own.
+ companyOf(r.sim,f.until).forEach((guest,i)=>{const a=t*.42+i/8*Math.PI*2,x=p.x+Math.cos(a)*25,y=p.y-3+Math.sin(a)*12;r.enqueueActor(y+3,()=>drawDancer(r,x,y,i,guest,Math.sin(a)<0));});
  // A snack stall with a striped roof.
  r.enqueueActor(p.y+12,()=>{const x=p.x+22,y=p.y+10;r.poly([[x-6,y],[x+6,y-3],[x+6,y-8],[x-6,y-5]],'#b29b74');r.poly([[x-8,y-6],[x+8,y-10],[x+7,y-14],[x-7,y-10]],'#d4644f');r.line([[x-4,y-7],[x+5,y-10]],'#fbf3e4',1.2);});
  if(r.reduced)return;
@@ -8544,6 +8545,7 @@ const GAITS={
  stroll:{rate:3.7,stride:2.3,bounce:.5,raise:.5,lean:-.5,roll:.05,arm:.8,pace:.72},
  stride:{rate:5.4,stride:2.8,bounce:.6,raise:.8,lean:.4,roll:0,arm:1.6,pace:1},
  waddle:{rate:5.6,stride:1.6,bounce:.3,raise:.6,lean:0,roll:.15,arm:1,pace:.82},
+ dance:{rate:6,stride:1.5,bounce:0,raise:1,lean:0,roll:0,arm:.6,pace:1},
  pulled:{rate:8,stride:2.5,bounce:.7,raise:1.1,lean:-1.8,roll:.03,arm:.4,pace:1.3}
 };
 const paceOf=figure=>GAITS[figure?.gait]?.pace||1;
@@ -8578,7 +8580,7 @@ function drawBody(r,f,clock,moving,look={}){
  pairOf(r,[lx>0?.7:-.7,hip+.4,lx,ly],[rx>0?.7:-.7,hip+.4,rx,ry],f.legs,1.5);pairOf(r,[lx-.2,ly,lx+1.1,ly],[rx-.2,ry,rx+1.1,ry],'#40392f',1.2);
  // Shoulders, with the far arm behind the body and the near one in front of it.
  const sx=lean,sy=top+1,swing=s*g.arm,arm=(dx,dy,c)=>r.line([[sx+dx*.3,sy],[lean*.5+dx,dy]],c,1.4);
- const stroll=f.gait==='stroll'&&!f.tool;arm(stroll?-2.6:-swing-.9,hip-.3,shade);
+ const stroll=f.gait==='stroll'&&!f.tool;if(look.cheer)r.line([[sx-.5,sy],[sx-3.8,sy-4.2-s*.9]],shade,1.4);else arm(stroll?-2.6:-swing-.9,hip-.3,shade);
  if(f.build==='round')r.ellipse(lean*.5,mid+.3,b.hip,(hip-top)/2+1.1,color);
  else r.poly([[-b.hip,hip+.6],[b.hip,hip+.6],[sx+b.chest,top+.6],[sx+b.chest*.6,top],[sx-b.chest*.6,top],[sx-b.chest,top+.6]],color);
  if(f.skirt){const sway=moving?-s*.7:0;r.poly([[lean*.3-b.hip,mid+.4],[lean*.3+b.hip,mid+.4],[b.hip+1.7+sway,-1.4-lift],[-b.hip-1.7+sway,-1.4-lift]],color);r.line([[-b.hip-1.5+sway,-1.7-lift],[b.hip+1.5+sway,-1.7-lift]],shade,.8);}
@@ -8617,6 +8619,7 @@ function carry(r,f,b,s,year){
  else if(f.tool==='sack'){r.ellipse(sx-4.2,sy+1.6+bob,3.9,4.4,'#c9a66b');r.poly([[sx-3.6,sy-2.4+bob],[sx-1,sy-3.4+bob],[sx-1.6,sy-1+bob]],'#b08b52');r.line([[sx-1.4,sy-2+bob],[sx+2.2,sy+1.8]],'#8f7040',.9);hand(sx+2.2,sy+1.8);}
  else if(f.tool==='plank'){r.poly([[sx-10,sy-3.4+s],[sx+9.5,sy-1.6-s],[sx+9.5,sy-.2-s],[sx-10,sy-2+s]],'#d3a765');r.line([[sx-10,sy-2.1+s],[sx+9.5,sy-.3-s]],'#a67d42',.7);hand(sx+2.2,sy-.9);}
  else if(f.tool==='book'){const x=sx+3,y=mid+.2;if(era(year)===3){r.poly([[sx-4.6,sy],[sx-1.7,sy-.4],[sx-1.7,hip-.4],[sx-4.6,hip-1]],'#c9584a');r.line([[sx-1.7,sy],[sx+.8,mid]],'#8f3c34',.8);b.free();}else{for(const [i,c] of ['#a9493e','#e6d9b4','#4f7f8b'].entries())r.rect(x-1.4,y-1.6*i,4.2,1.4,c);hand(x-.6,y+1);}}
+ else if(f.tool==='bucket'){const x=sx+3.8,y=hip+.6+bob*1.6;r.poly([[x-2.1,y-2.2],[x+2.1,y-2.2],[x+1.5,y+2],[x-1.5,y+2]],'#8a8f94');r.ellipse(x,y-2.2,2.1,.8,'#8fc3da');r.line([[x-2,y-2.2],[x,y-4.8],[x+2,y-2.2]],'#6c7175',.7);hand(x,y-4.8);}
  else if(f.tool==='basket'){const x=sx+3.6,y=hip-.4+bob;r.poly([[x-3.6,y-1.4],[x+3.6,y-1.4],[x+2.6,y+2.6],[x-2.6,y+2.6]],'#b98f56');r.ellipse(x-1.5,y-1.7,1.6,1.3,'#c9604c');r.ellipse(x+1.3,y-1.8,1.6,1.3,'#e0b85a');r.line([[x-3.2,y-1.4],[x,y-5.4],[x+3.2,y-1.4]],'#8f6a38',.9);hand(x,y-5.3);}
  else b.free();
 }
@@ -8643,6 +8646,38 @@ function drawFolk(r,x,y,index,figure,right=true,moving=true){
   else carry(r,figure,body,run,s.year);
   const loose=r.wind?.hat===index;if(figure.head||winter&&index%2===0)if(!loose)headwear(r,body,figure.head,s.year,winter,figure.coat);
   if(wet&&figure.umbrella&&!small)umbrella(r,body.sx+2.6,body.hy-2.4,['#c9584a','#4f7f9b','#dba43a','#5f8c4c'][index%4]);
+  c.restore();
+ });
+}
+// A company of people for one occasion: no two neighbours share a build, a coat or a way of moving, and all of them
+// stay who they are for as long as it lasts.
+const COMPANY=[
+ {kind:'child',build:'small',gait:'hop'},{kind:'hat',build:'broad',gait:'stroll',head:'straw',beard:true},{kind:'plain',build:'slim',gait:'stride',skirt:true,long:true},{kind:'hat',build:'tall',gait:'stride',head:'tall'},
+ {kind:'basket',build:'round',gait:'waddle',head:'toque'},{kind:'elder',build:'bent',gait:'shuffle',hair:'#f1eee6'},{kind:'plain',build:'tall',gait:'stride',skirt:true,long:true},{kind:'plain',build:'round',gait:'waddle',head:'cap',beard:true},
+ {kind:'child',build:'small',gait:'hop',long:true},{kind:'hat',build:'broad',gait:'stroll',head:'oilskin'}
+];
+const companies=new Map();
+function companyOf(s,since,size=8){
+ const key=`${s.seed}:${since}`;let list=companies.get(key);
+ if(!list){
+  const start=Math.floor(folkHash(s.seed%89,since%97)*10),n=k=>folkHash(start*7+k,since%53+3);
+  list=COMPANY.map((_,i)=>{const own=COMPANY[(start+i*3)%10],coat=COATS[(start+i*7)%10];return{tool:'',head:'',skirt:false,long:false,beard:false,hair:HAIRS[Math.floor(n(i+30)*HAIRS.length)],...own,coat:own.kind==='child'?BRIGHT[i%5]:coat,shade:darker(own.kind==='child'?BRIGHT[i%5]:coat),small:BRIGHT[(i+2)%5],skin:SKINS[(start+i*5)%6],legs:LEGS[(start+i)%4],umbrella:false,dog:'#8a6a4c'};});
+  if(companies.size>24)companies.clear();companies.set(key,list);
+ }
+ return list.slice(0,size);
+}
+// Everybody dances the way they walk: the children jump, the baker rolls from side to side and grandpa swings his cane.
+const DANCES={small:{rate:8.4,bounce:4.2,roll:.06},broad:{rate:4.2,bounce:1.1,roll:.13},slim:{rate:6.3,bounce:2.2,roll:.1},tall:{rate:5.2,bounce:1.6,roll:.16},round:{rate:4.6,bounce:.9,roll:.24},bent:{rate:3.4,bounce:.4,roll:.09}};
+function drawDancer(r,x,y,index,figure,right=true){
+ const c=r.ctx,own=DANCES[figure.build]||DANCES.slim,clock=(r.reduced?.4:r.activityTime)+index*1.3,winter=(r.light?.winter||0)>.6,beat=Math.sin(clock*own.rate);
+ r.lifesize(x,y,()=>{
+  c.save();c.translate(x,y);if(!right)c.scale(-1,1);r.ellipse(.6,.7,(BUILDS[figure.build]||BUILDS.slim).shade,1.2,'#3d4a3a30');
+  const hop=figure.gait==='hop'?Math.max(0,beat)*own.bounce:Math.abs(beat)*own.bounce;c.translate(0,-hop);c.rotate(beat*own.roll);
+  const body=drawBody(r,{...figure,gait:'dance'},clock*own.rate/GAITS.dance.rate,!r.reduced,{cheer:figure.build!=='bent',apron:figure.head==='toque'});
+  if(figure.build==='bent'){const tip=[body.sx+7.4,body.sy-7+beat*1.6];body.hand(body.sx+3.6,body.sy-2.6+beat*.8);r.line([[body.sx+3,body.sy-1.4+beat*.6],tip],'#6f4f30',1.2);r.line([tip,[tip[0]-1.6,tip[1]-.8]],'#6f4f30',1.2);}
+  else body.hand(body.sx+3.8,body.sy-4.4+beat*1.1);
+  if(winter)r.line([[body.sx-1.7,body.top+.2],[body.sx+1.7,body.top+.4],[body.sx+2.5,body.top+3.4]],'#e0a040',1.5);
+  if(figure.head||winter&&index%2===0)headwear(r,body,figure.head,r.sim.year,winter,figure.coat);
   c.restore();
  });
 }
@@ -9236,9 +9271,9 @@ class IslandRenderer {
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
     if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
     drawInterventionFx(this);
-    drawAnimals(this);drawBookBoats(this);if(!this.interacting){drawSeasonal(this);drawFestive(this);}
+    drawAnimals(this);drawBookBoats(this);if(!this.interacting)drawSeasonal(this);drawFestive(this);
     drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawHazards(this);this.giftMarkers();
-    if(!this.interacting){this.drawVisitors();drawLifeWorld(this);}
+    if(!this.interacting)this.drawVisitors();drawLifeWorld(this);
     drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
     for(const item of this.scene)item.draw();
@@ -10962,14 +10997,17 @@ class IslandRenderer {
   }
   person(x,y,color,phase=0){
     if(!this.sized){this.lifesize(x,y,()=>this.person(x,y,color,phase));return;}
+    // The phase says who this is, so it has to stay the same; the movement comes from the clock.
     const n=Math.abs(Math.floor(phase*7.3+3))%6,step=this.reduced?0:Math.sin(this.activityTime*(3.4+n*.7)+phase),k=1.2;
     const skin=['#e8c9a4','#d9ad84','#b98560','#8d5f40','#f1d6b8','#c99a72'][n],hair=['#3d2f26','#6b4a2f','#c9a15a','#8a8a86','#a5483c','#2b2b2b'][(n+2)%6],legs=['#5d6670','#6f5a44','#4f5a5e'][n%3];
     this.ellipse(x+1,y+1.2,3.2,1.2,'#3d4a3a2a');
     this.line([[x-.9,y-2.4*k],[x-.9-step*.8,y+1]],legs,1.3);
     this.line([[x+.9,y-2.4*k],[x+.9+step*.8,y+1]],legs,1.3);
-    this.poly([[x-1.9,y-2.4*k],[x+1.9,y-2.4*k],[x+1.6,y-6.4*k],[x-1.6,y-6.4*k]],color);
+    if(n===1||n===4){this.ellipse(x,y-7.4*k,2.1,2.9,hair);this.poly([[x-3,y-1.5],[x+3,y-1.5],[x+1.5,y-6.4*k],[x-1.5,y-6.4*k]],color);}
+    else if(n===2){this.ellipse(x,y-4.1*k,3.1,3.2,color);this.poly([[x-1.9,y-4*k],[x+1.9,y-4*k],[x+1.6,y-6.4*k],[x-1.6,y-6.4*k]],color);}
+    else this.poly([[x-1.9,y-2.4*k],[x+1.9,y-2.4*k],[x+(n===5?2.6:1.6),y-6.4*k],[x-(n===5?2.6:1.6),y-6.4*k]],color);
     this.line([[x-1.9,y-6*k],[x-2.5+step*.6,y-3.4*k]],color,1);this.line([[x+1.9,y-6*k],[x+2.5-step*.6,y-3.4*k]],color,1);
-    this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);
+    this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);if(n===3||n===5)this.poly([[x-1.5,y-7.7*k],[x+1.5,y-7.7*k],[x,y-5.9*k]],hair);
   }
   // At night most people are home; whoever you walk along with simply keeps going.
   indoors(index){return this.follow?.index!==index&&(centuryNow(this.sim)==='nothing-day'||hash(index*3+1,17)>streetLife(this.light?.phase??.5));}
@@ -11000,9 +11038,9 @@ class IslandRenderer {
     this.drawBicycles();
     if(this.sim.protestUntil>this.sim.year){
       const center=this.sim.tile(0,1),p=this.p(center.x,center.y);
-      for(let i=0;i<8;i++){
-        const x=p.x+(i%4-1.5)*5,y=p.y+12+Math.abs(x-p.x)*.5+Math.floor(i/4)*2;
-        this.enqueueActor(y,()=>this.lifesize(x,y,()=>{this.person(x,y,['#b18d6b','#879c76','#bea47a'][i%3],i);
+      const crowd=companyOf(this.sim,Math.round(this.sim.protestUntil));for(let i=0;i<8;i++){
+        const x=p.x+(i%4-1.5)*11+(i>3?5:0),y=p.y+12+Math.abs(x-p.x)*.3+Math.floor(i/4)*6;
+        this.enqueueActor(y,()=>this.lifesize(x,y,()=>{drawFolk(this,x,y,70+i,crowd[i],i%2===0,false);
         if(i%2===0){this.line([[x+2,y-5],[x+2,y-17]],'#a3916c',1);this.rect(x-2,y-21,9,5,'#e3d2a4');this.line([[x,y-19],[x+5,y-19]],'#ad9470',.6);}}));
       }
     }
@@ -11053,7 +11091,7 @@ class IslandRenderer {
       this.car(i,away);return;
     }
     if(kind==='oldtimer'){this.car(i,away,{L:12,W:5.6,H:3.2,color:['#3d3a36','#6e2f2a','#2f4a3e','#c9b27a'][i%4],glass:'#d8dcc4'});return;}
-    if(kind==='handcart'){wheel(-2,2,2.2,'#7c6a4c');this.poly([[-7,-2],[1,1],[5,-1],[-3,-4]],'#b79c70');this.rect(-4,-5,4,2,'#cdb37a');this.line([[3,-1],[7,-3]],'#8a7552',1);this.person(9,1,'#a2926e',i+step);}
+    if(kind==='handcart'){wheel(-2,2,2.2,'#7c6a4c');this.poly([[-7,-2],[1,1],[5,-1],[-3,-4]],'#b79c70');this.rect(-4,-5,4,2,'#cdb37a');this.line([[3,-1],[7,-3]],'#8a7552',1);this.person(9,1,'#a2926e',i);}
     else if(kind==='horse'){wheel(-6,2,2.4,'#7c6a4c');wheel(1,3,2.4,'#7c6a4c');this.poly([[-10,-2],[2,2],[5,0],[-7,-4]],'#a88a5e');this.rect(-7,-6,8,3,'#c9a76c');this.line([[4,0],[8,-3]],'#7c6a4c',1);this.horse(11,1,step);}
     else if(kind==='coach'){wheel(-7,2);wheel(1,3);this.poly([[-10,-2],[2,3],[2,-8],[-10,-13]],'#3f5f4f');this.poly([[2,3],[5,1],[5,-10],[2,-8]],'#30483c');this.poly([[-10,-13],[2,-8],[5,-10],[-7,-15]],'#2b3d33');this.rect(-7,-10,4,3,'#e7d9a7');this.line([[5,-1],[9,-3]],'#5f5040',1);this.horse(13,1,step);}
     else if(kind==='oldtimer'){const color=['#3d3a36','#6e2f2a','#2f4a3e'][i%3];wheel(-5,2,2.3,'#2b2b2b');wheel(5,2,2.3,'#2b2b2b');this.poly([[-9,-2],[1,3],[10,-2],[0,-7]],color);this.poly([[-6,-4],[-1,-12],[5,-9],[0,-2]],color);this.poly([[-1,-11],[4,-8.5],[2,-5],[-3,-7]],'#d8dcc4');this.ellipse(9,-3,1.3,1.1,'#f0dda2');}
