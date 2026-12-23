@@ -105,8 +105,8 @@ export function drawPeek(r){
  const k=r.peek;if(!k)return;if(k.sim!==r.sim||r.farewell||r.posing){r.peek=null;return;}
  const age=r.lastFrame/1000-k.since;if(age>PEEK_SECONDS){r.peek=null;return;}const t=r.sim.tile(k.x,k.y);if(!canPeek(r.sim,t)){r.peek=null;return;}
  r.needsDraw=true;
- const open=r.reduced?1:ease(age/.55)*ease((PEEK_SECONDS-age)/.5);if(open<=0)return;
- const wide=Math.min(230,Math.max(168,r.width*.2)),size=Math.max(1,wide/(W*4)/r.zoom),scale=.5+(size-.5)*open,lift=r.reduced?1:ease((age-.25)/.7)*ease((PEEK_SECONDS-age-.15)/.5),p=r.p(k.x,k.y),c=r.ctx,a=peekHash(k.x,k.y),era=eraOf(r.sim.year),style=STYLES[era],pal=homePalette(r.sim),roof=(era<1?['#c9b27a','#b89a5c']:pal?.tiles||['#a8604a'])[Math.floor(a*(era<1?2:pal?.tiles.length||1))];
+ const open=r.reduced?1:peekEase(age/.55)*peekEase((PEEK_SECONDS-age)/.5);if(open<=0)return;
+ const wide=Math.min(230,Math.max(168,r.width*.2)),size=Math.max(1,wide/(W*4)/r.zoom),scale=.5+(size-.5)*open,lift=r.reduced?1:peekEase((age-.25)/.7)*peekEase((PEEK_SECONDS-age-.15)/.5),p=r.p(k.x,k.y),c=r.ctx,a=peekHash(k.x,k.y),era=eraOf(r.sim.year),style=STYLES[era],pal=homePalette(r.sim),roof=(era<1?['#c9b27a','#b89a5c']:pal?.tiles||['#a8604a'])[Math.floor(a*(era<1?2:pal?.tiles.length||1))];
  // Keep the whole room on the screen, also for a home at the edge.
  const half=W*2*scale*r.zoom+10,sx=r.origin.x+p.x*r.zoom,sy=r.origin.y+p.y*r.zoom,up=62*scale*r.zoom,dx=(Math.max(half,Math.min(r.width-half,sx))-sx)/r.zoom,dy=(Math.max(up+8,Math.min(r.height-22*scale*r.zoom-(r.width<700?120:64),sy+6*scale*r.zoom))-sy)/r.zoom;
  c.save();c.translate(p.x+dx*open,p.y+dy*open);c.scale(scale,scale);c.globalAlpha=Math.min(1,open*1.6);r.ellipse(1,5,33,17,'#2f3d3630');r.ellipse(0,2,29,15,'#2f3d3626');

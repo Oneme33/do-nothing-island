@@ -3,7 +3,7 @@ import {drawCottage,cotArc,drum,cone,wisp} from './cottages.js';
 // Who lives where. You can see it from the street: nets, a pretzel, a pile of books, and an extra room when there are children.
 // All of it follows from the plot and the year, so it never touches the dice of the island.
 const dwellHash=(x,y=0)=>{const n=Math.sin(x*61.7+y*173.3)*19373.1;return n-Math.floor(n);};
-const DWELLINGS=new Set(['hut','house','townhouse']);
+const LIVED_IN=new Set(['hut','house','townhouse']);
 export const HOME_TRADES={
  fisher:{since:1,line:'Aan de netten zie je het al: hier woont een visser. Aan de geur ook.'},
  gardener:{since:1,line:'Hier woont een tuinder. De pompoenen hebben voorrang.'},
@@ -20,7 +20,7 @@ const LIKES={harbor:['fisher','fisher','weaver'],garden:['gardener','gardener','
 const lifeOf=(s,t)=>Math.floor((s.year+dwellHash(t.x,t.y*3)*90)/90);
 // The trade of a home: the surroundings count first, then what this island is good at. A new family brings a new trade.
 export function tradeOf(s,t){
- if(!DWELLINGS.has(t.building)||t.foundingHome||s.year<14)return'';
+ if(!LIVED_IN.has(t.building)||t.foundingHome||s.year<14)return'';
  const life=lifeOf(s,t),chance=dwellHash(t.x*5+life,t.y*7+s.seed%41);if(chance>.56)return'';
  const near=(...kinds)=>{for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){const n=s.tile(t.x+dx,t.y+dy);if(n&&kinds.includes(n.building)||n&&kinds.includes(n.kind)&&Math.abs(dx)+Math.abs(dy)<2)return true;}return false;};
  const pick=dwellHash(t.y*3+life,t.x*11),choice=near('water')&&pick<.62?'fisher':near('school','library','campus-square')&&pick<.55?'teacher':near('bakery','market')&&pick<.4?'baker':near('farm','garden')&&pick<.42?'gardener':pick>.72?(LIKES[s.character]||[])[Math.floor(dwellHash(t.x,t.y+life)*3)]:null;
@@ -30,7 +30,7 @@ export function tradeOf(s,t){
 const NARROW=new Set(['plain','timber','stair','keep','smithy','porch','terrace','trullo','roundhut','turf','vine','stepped','mansard','corner','roofgarden']);
 // A family with children builds a room on; the hobby horse outside goes again when they have grown up.
 export function familyRoom(s,t,shape){
- if(!DWELLINGS.has(t.building)||t.extensionLevel||s.year<35)return{annex:false,kids:false};
+ if(!LIVED_IN.has(t.building)||t.extensionLevel||s.year<35)return{annex:false,kids:false};
  const phase=(s.year+dwellHash(t.y*3,t.x)*64)%64,kids=phase<24&&dwellHash(t.x*7,t.y*5+Math.floor((s.year+dwellHash(t.y*3,t.x)*64)/64))<.42;
  return{annex:NARROW.has(shape)&&s.year-(t.builtYear||1)>20+dwellHash(t.x,t.y)*50&&dwellHash(t.x*17,t.y*3)<.4,kids};
 }
@@ -108,7 +108,7 @@ export function advanceOddHomes(s){
  const spot=homes.map(t=>[t,(t.x+t.y)*.05+dwellHash(t.x*7+s.seed%61,t.y*11)]).sort((a,b)=>b[1]-a[1])[0]?.[0];if(!spot)return null;
  s.oddHomes[age.id]={id,x:spot.x,y:spot.y,year:s.year};s.log(`${ODD_HOMES[id].title}: ${ODD_HOMES[id].description}`,'life',{x:spot.x,y:spot.y});return s.oddHomes[age.id];
 }
-export const oddHomeAt=(s,t)=>DWELLINGS.has(t.building)&&Object.values(s.oddHomes||{}).find(o=>o.x===t.x&&o.y===t.y)?.id||'';
+export const oddHomeAt=(s,t)=>LIVED_IN.has(t.building)&&Object.values(s.oddHomes||{}).find(o=>o.x===t.x&&o.y===t.y)?.id||'';
 const roundWindow=(r,x,y,rad)=>{r.ellipse(x,y,rad+.8,rad+.8,'#e9dcc0');r.window([[x-rad*.8,y+rad*.7],[x+rad*.8,y+rad*.7],[x+rad,y-rad*.3],[x,y-rad],[x-rad,y-rad*.3]],'#7f9aa0');};
 export function drawOddHome(r,t,id){
  const a=dwellHash(t.x,t.y),c=r.ctx;r.ellipse(5,4,19,6.5,'#58654422');

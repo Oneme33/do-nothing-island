@@ -557,7 +557,7 @@ body.in-film:has(.at-rest) :is(.brand,.sound-toggle){opacity:0!important;pointer
   <dialog id="book-dialog" class="book-dialog" aria-label="Het eilandboek"><div class="book-bar"><div class="book-tabs" role="tablist" aria-label="Hoofdstukken van het eilandboek"><button id="book-tab-journal" role="tab" aria-controls="book-journal" aria-selected="true" tabindex="0"><span aria-hidden="true">✳</span> Kroniek</button><button id="book-tab-family" role="tab" aria-controls="book-family" aria-selected="false" tabindex="-1"><span aria-hidden="true">♧</span> Familie</button><button id="book-tab-wishes" role="tab" aria-controls="book-wishes" aria-selected="false" tabindex="-1"><span aria-hidden="true">♡</span> Wensen</button><button id="book-tab-challenges" role="tab" aria-controls="book-challenges" aria-selected="false" tabindex="-1"><span aria-hidden="true">✧</span> Uitdagingen</button><button id="book-tab-museum" role="tab" aria-controls="book-museum" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌂</span> Museum</button><button id="book-tab-album" role="tab" aria-controls="book-album" aria-selected="false" tabindex="-1"><span aria-hidden="true">▣</span> Album</button><button id="book-tab-collection" role="tab" aria-controls="book-collection" aria-selected="false" tabindex="-1"><span aria-hidden="true">▧</span> Verzameling</button></div><button id="book-close" class="dialog-close book-close" aria-label="Sluit het eilandboek">×</button></div><section id="book-journal" class="book-page journal-page" role="tabpanel" aria-labelledby="book-tab-journal"><span class="eyebrow">HET EILANDARCHIEF</span><h2>De kroniek van jouw eiland.</h2><p>Hoofdstukken vol familie, eigen ideeën en jouw ingrepen. Laat zien brengt je naar de plek zoals die er nu bij ligt.</p><div class="chronicle-legend"><span>♧ Familie</span><span>✳ Jouw ingreep</span></div><nav id="journal-chapters" class="journal-chapters" aria-label="Hoofdstukken van de kroniek"></nav><p class="dialog-note">De kroniek bewaart maximaal 350 berichten. Grote momenten en familie krijgen voorrang op dagelijkse nieuwtjes.</p><div id="journal-entries"></div></section><section id="book-family" class="book-page family-page" role="tabpanel" aria-labelledby="book-tab-family" hidden><span class="eyebrow">DE FAMILIE VAN HET EERSTE HUIS</span><h2 id="family-title"></h2><p>Het huis blijft. Iedere generatie geeft de sleutel door.</p><section id="family-current" class="family-current"></section><p id="family-note" class="dialog-note"></p><div class="family-navigation"><button id="family-oldest">Naar de eerste generatie ↑</button><button id="family-latest">Naar de huidige generatie ↓</button><button id="family-find-home">Bekijk hun huis ↗</button></div><ol id="family-generations" class="family-generations" aria-label="Generaties van de eerste familie"></ol></section><section id="book-wishes" class="book-page wishes-page" role="tabpanel" aria-labelledby="book-tab-wishes" hidden><span class="eyebrow">EEN VRAAG VAN HET EILAND</span><h2 id="wishes-title">Wensen van inwoners</h2><p>Je mag helpen of gewoon blijven kijken. Hulp vergroot hun vertrouwen én de verwachting dat je terugkomt. Zonder ingreep zoeken ze hun eigen weg.</p><section id="commission-box" class="commission-box"><h3>Cadeaus van de bewoners</h3><p id="commission-note"></p><ul id="commission-list" class="commission-list"></ul><label class="setting-row commission-auto"><span>De bewoners zoeken zelf een mooie plek uit</span><input id="commission-auto" type="checkbox" checked></label><div id="commission-choices" class="commission-choices" hidden></div></section><section id="wish-current" class="family-current"></section><div class="wish-actions"><button id="wish-help" class="primary-button" hidden>Help deze inwoner</button><button id="wish-find" class="secondary-button" hidden>Bekijk inwoner ↗</button></div><label class="setting-row"><span>Toon kleine wenswolkjes</span><input id="wish-bubbles" type="checkbox"></label><h3>Eerdere wensen</h3><ol id="wish-history" class="wish-history"></ol></section><section id="book-challenges" class="book-page challenges-page" role="tabpanel" aria-labelledby="book-tab-challenges" hidden><span class="eyebrow">ALLEEN ALS JE ZIN HEBT</span><h2 id="challenges-title">Kleine uitdagingen</h2><p>Dit eiland heeft een paar vrijblijvende ideeën. Er hangt geen beloning of straf aan. Gewoon kijken blijft genoeg.</p><p id="challenge-note" class="dialog-note"></p><ol id="challenge-list" class="challenge-list"></ol><h3>Wat ze er zelf van vinden</h3><div id="keur-now" class="keur-mood"></div><h3>Er wordt gefluisterd</h3><p id="whisper-dots" class="whisper-dots"></p><div class="keur-mood"><p id="whisper-now"></p></div><p id="keur-found" class="dialog-note"></p><ul id="keur-now-list" class="keur-list"></ul></section><section id="book-museum" class="book-page museum-page" role="tabpanel" aria-labelledby="book-tab-museum" hidden><span class="eyebrow">EEN TIJDCAPSULE</span><h2>Het eilandmuseum</h2><p id="museum-note"></p><ol id="museum-list" class="challenge-list"></ol></section><section id="book-album" class="book-page album-page" role="tabpanel" aria-labelledby="book-tab-album" hidden><span class="eyebrow">VANZELF GEKIEKT</span><h2>Het fotoalbum</h2><p id="album-note"></p><button id="album-photo" class="album-photo">Maak een ansichtkaart</button> <button id="album-film" class="album-photo">Bekijk je eiland in 20 seconden</button><div id="album-grid" class="album-grid"></div></section><section id="book-collection" class="book-page collection-page" role="tabpanel" aria-labelledby="book-tab-collection" hidden><span class="eyebrow">SPOREN VAN AL JE EILANDEN</span><h2 id="collection-title">De verzameling</h2><p id="collection-progress"></p><p id="collection-storage" class="dialog-note"></p><div id="collection-groups"></div></section></dialog>
   <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">FLESSENPOST</span><h2 id="letter-title"></h2><div id="letter-body"></div><p class="letter-sign" id="letter-sign"></p><button id="letter-wave" class="letter-wave">Zwaai terug</button></dialog>
   <dialog id="film-dialog" class="film-dialog" aria-label="Je eiland in twintig seconden"><button class="dialog-close" data-close aria-label="Sluiten">×</button><canvas id="film-canvas" width="1280" height="720"></canvas><div class="film-actions"><button id="film-save" class="letter-wave" disabled>Bewaar filmpje ↓</button><button id="film-again" class="letter-wave">Nog een keer</button></div></dialog>
-  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 11:52</span></p></dialog>
+  <dialog id="settings-dialog"><button class="dialog-close" data-close aria-label="Sluiten">×</button><span class="eyebrow">EEN PAAR KLEINE VOORKEUREN</span><h2>Jouw hoekje van de oceaan.</h2><label class="setting-row mobile-language-setting"><span><strong>Taal</strong></span><select id="mobile-language-switch" class="language-switch" aria-label="Taal / Language" data-language-native><option value="nl">Nederlands</option><option value="en">English</option></select></label><label class="setting-row"><span><strong>Ruimte om te groeien</strong><small>Een vaste grens aan de ambities van het eiland.</small></span><select id="expansion-limit"><option value="160" hidden>Oud klein eiland · 160</option><option value="320" hidden>Bewaard eiland · 320</option><option value="440">Ruimte voor buurten · 440</option><option value="480">Een groeiende wereld · 480</option><option value="560">Een klein rijk · 560</option><option value="625">Een groot rijk · 625</option><option value="720" selected>Groeit mee · tot 720</option></select></label><label class="setting-row"><span><strong>Leven tijdens afwezigheid</strong><small>Bij terugkomst maximaal drie eeuwen verder, behalve wanneer je pauzeert.</small></span><input type="checkbox" id="offline-life" checked></label><label class="setting-row"><span><strong>Wisselend tempo</strong><small>Vlot in de eerste eeuwen, rustiger in de korte moderne tijdperken.</small></span><input type="checkbox" id="accelerating" checked></label><label class="setting-row"><span><strong>Af en toe inzoomen</strong><small>De camera glijdt soms dichtbij een nieuw tijdperk, een schat of een opening, als je even niets doet.</small></span><input type="checkbox" id="auto-zoom" checked></label><label class="setting-row"><span><strong>Muziek</strong><small>Een rustige muziekbedding die per tijdperk van klank verandert.</small></span><input type="range" id="music-volume" min="0" max="100" step="5" value="50" aria-label="Volume van de muziek"></label><label class="setting-row"><span><strong>Geluiden</strong><small>Zee, vogels, het dorp en grote momenten.</small></span><input type="range" id="effects-volume" min="0" max="100" step="5" value="100" aria-label="Volume van de geluiden"></label><label class="setting-row"><span><strong>Exacte getallen</strong><small>Toon voorraden en percentages als cijfers in plaats van in woorden.</small></span><input type="checkbox" id="show-numbers"></label><label class="setting-row"><span><strong>Dag, nacht en seizoenen</strong><small>Avondlicht, lantaarns, herfstbladeren en sneeuw. Alleen sfeer: het eiland zelf merkt er niets van.</small></span><input type="checkbox" id="day-night" checked></label><label class="setting-row"><span><strong>Zeldzame eindes</strong><small>Laat ruimte voor buitengewone beslissingen.</small></span><input type="checkbox" id="rare-endings" checked></label><label class="setting-row"><span><strong>Verhaalkaarten op het eiland</strong><small>Standaard uit. Alle gebeurtenissen blijven in het logboek.</small></span><input type="checkbox" id="story-cards"></label><label class="setting-row"><span><strong>Rustige animaties</strong><small>Minder golven, wolken en beweging.</small></span><input type="checkbox" id="reduce-motion"></label><p class="dialog-note">De laatste druppel vraagt om geavanceerde techniek, ongewone ambitie en ruimte om vrijwel de hele oceaan droog te leggen. De meeste eilanden komen nooit zo ver.</p><button id="restart" class="text-danger">Begin een nieuw eiland</button><div id="restart-confirm" hidden><p>Het huidige eiland en zijn geschiedenis worden vervangen.</p><button id="confirm-restart" class="primary-button">Een nieuw begin</button><button id="cancel-restart" class="secondary-button">Bewaar dit eiland</button></div><p id="save-status" class="save-status">Je eiland is op dit apparaat opgeslagen.</p><p class="dialog-note version-line">Versie <strong id="app-version">1.2.0</strong> · gebouwd <span id="build-date">23-12-2026, 12:35</span></p></dialog>
 
   <dialog id="ending-dialog" class="ending-dialog" aria-labelledby="ending-title"><button id="ending-close" class="dialog-close" aria-label="Sluit het naschrift">×</button>
     <canvas id="ending-photo" class="ending-photo" width="1000" height="560" role="img" aria-label="Het eiland op de laatste avond"></canvas>
@@ -1141,6 +1141,58 @@ function nl(value){if(value==null)return "";return String(value).replace(dutchPa
 
 // Fixed Dutch-to-English game text; prepared locally, no translation service is used while playing.
 const englishCatalog={
+ "Het eten staat op tafel. Al een uur, want ze zijn nog aan het praten.": "Dinner is on the table. It has been for an hour, because they are still talking.",
+ "Daar zit iemand in bad. Die eend was er eerst.": "Somebody is in the bath. The duck was there first.",
+ "De kat ligt op het fornuis. Er wordt vandaag niet gekookt.": "The cat is on the stove. There will be no cooking today.",
+ "Er wordt vergaderd over wie de vergadering heeft bedacht.": "They are holding a meeting about whose idea the meeting was.",
+ "Hier slaapt iemand uit. Sinds dinsdag.": "Somebody is having a lie-in here. Since Tuesday.",
+ "Het schaap heeft de stoel. De bewoner heeft de grond.": "The sheep has the chair. The resident has the floor.",
+ "Het bolletje wol was in de aanbieding.": "The ball of wool was on offer.",
+ "Eén speelt, één luistert, één zoekt de deur.": "One plays, one listens, one is looking for the door.",
+ "Het begon met één stekje.": "It started with one little cutting.",
+ "De muur is bijna af. De kat ook.": "The wall is nearly done. So is the cat.",
+ "Ze oefenen voor het feest. Welk feest, dat zien ze nog wel.": "They are practising for the party. Which party, they will see.",
+ "Verstoppertje. Niemand zegt iets over die voeten.": "Hide and seek. Nobody mentions the feet.",
+ "De boot is klaar. Nu de deur nog.": "The boat is finished. Now for the door.",
+ "Hier doet iemand helemaal niets. Vakwerk.": "Somebody is doing nothing at all here. Real craftsmanship.",
+ "Het dak lekt op drie plekken. Samen klinkt het best aardig.": "The roof leaks in three places. Together they sound rather nice.",
+ "Er is taart. Er was meer taart.": "There is cake. There was more cake.",
+ "Nog één bladzijde. Dat was vier hoofdstukken geleden.": "Just one more page. That was four chapters ago.",
+ "Aan de netten zie je het al: hier woont een visser. Aan de geur ook.": "The nets give it away: a fisher lives here. So does the smell.",
+ "Hier woont een tuinder. De pompoenen hebben voorrang.": "A gardener lives here. The pumpkins have right of way.",
+ "Hier woont een pottenbakker. Er ontbreekt altijd één kopje.": "A potter lives here. There is always one cup missing.",
+ "Hier woont een wever. De was hangt nooit alleen voor de was.": "A weaver lives here. The washing is never just washing.",
+ "Hier woont een timmerman. De eigen deur klemt al jaren.": "A carpenter lives here. Their own door has been sticking for years.",
+ "Hier woont een bakker. De straat staat graag vroeg op.": "A baker lives here. The street likes to get up early.",
+ "Hier woont een onderwijzer. De uil doet de moeilijke vakken.": "A teacher lives here. The owl handles the difficult subjects.",
+ "Hier woont een muzikant. De buren kennen alle toonladders.": "A musician lives here. The neighbours know every scale.",
+ "Hier woont een schilder. Het schilderij is bijna af, al sinds de lente.": "A painter lives here. The painting is nearly done, and has been since spring.",
+ "Hier woont een uitvinder. Niemand weet wat het ding doet, ook het ding niet.": "An inventor lives here. Nobody knows what the thing does, not even the thing.",
+ "Het huis dat een boot was": "The house that was a boat",
+ "Een omgekeerde boot met een voordeur. Bij regen kloppen de vissen aan.": "An upturned boat with a front door. When it rains, the fish knock.",
+ "Niet elke boot wil de zee op.": "Not every boat wants to go to sea.",
+ "Het huis in de boom": "The house in the tree",
+ "De boom stond er eerst. Dus kwam het huis erbovenop.": "The tree was there first. So the house went on top.",
+ "Kijk eens omhoog waar anderen zouden kappen.": "Look up where others would chop.",
+ "Het scheve huis": "The crooked house",
+ "Scheef gebouwd, met twee balken ertegenaan. De bewoners lopen er recht van.": "Built crooked, with two beams to hold it. The residents walk straight because of it.",
+ "Een waterpas is ook maar een mening.": "A spirit level is just another opinion.",
+ "Het huis in de paddenstoel": "The house in the toadstool",
+ "Het rook er naar herfst, maar de huur was laag.": "It smelled of autumn, but the rent was low.",
+ "Na veel regen groeit er soms een woning.": "After enough rain, a home sometimes grows.",
+ "Het huis ondersteboven": "The upside-down house",
+ "De tekening lag verkeerd om. Niemand durfde er iets van te zeggen.": "The drawing was the wrong way up. Nobody dared to mention it.",
+ "Leg een bouwtekening nooit zomaar neer.": "Never just put a building plan down.",
+ "Het huis aan een ballon": "The house on a balloon",
+ "Geen last van muizen. Wel van de wind.": "No trouble with mice. Some trouble with the wind.",
+ "Iemand vond de begane grond te druk.": "Somebody found the ground floor too busy.",
+ "De theepot": "The teapot",
+ "Een huis in de vorm van een theepot. Uit de tuit komt echte stoom.": "A house in the shape of a teapot. Real steam comes out of the spout.",
+ "Sommige architecten hebben altijd dorst.": "Some architects are always thirsty.",
+ "Het huis in de laars": "The house in the boot",
+ "Eén grote laars, drie verdiepingen. De andere laars is nooit gevonden.": "One big boot, three floors. The other boot was never found.",
+ "Ergens op een eiland mist een reus iets.": "Somewhere on an island, a giant is missing something.",
+ "Rare huizen": "Odd houses",
  "Jij deed niets. En kijk eens wat daarvan gekomen is.": "You did nothing. And look what came of it.",
  "Jij kon het niet laten. Ze vertellen er nog steeds over.": "You could not help yourself. They still tell stories about it.",
  "Jij hielp {0} keer. De helft hadden ze ook zelf gekund. Zeggen ze.": "You helped {0} times. Half of it they could have done themselves. They say.",
@@ -3601,6 +3653,7 @@ function describePlot(s,t){
  if(index>=0){
   const population=Math.floor(s.population),count=Math.floor(population/s.houses.length)+(index<population%s.houses.length?1:0);
   if(!t.foundingHome)lines.push(`Hier woont familie ${surnames[hash%surnames.length]}: ${names[hash%names.length]} en ${names[(hash+5)%names.length]}${count>2?` en ${count-2} huisgenoten`:''}. ${count} bewoners.`);
+  const odd=oddHomeAt(s,t),trade=odd?'':tradeOf(s,t);if(odd)lines.push(ODD_HOMES[odd].description);else if(trade)lines.push(HOME_TRADES[trade].line);
   lines.push(`Bouwmateriaal: ${t.material==='stone'?'steen':t.material==='brick'?'baksteen':s.era>=2?'baksteen en steen':'hout en leem'}.`);
  }
  if(t.fire)lines.push('Brandt nu. De bewoners brengen emmers; elke seconde telt.');
@@ -4520,11 +4573,11 @@ function hipped(r,u0,u1,v0,v1,h,rise,color,over=1.2){
 }
 const bush=(r,u,v,size=1,color='#86a062')=>{const [x,y]=at(u,v);r.ellipse(x,y-1.6*size,2.6*size,2.1*size,color);r.ellipse(x-.6*size,y-2.4*size,1.5*size,1.1*size,tint(color,1.12));};
 function drawHome(r,t,shape,look){
- const a=homeHash(t.x,t.y),b=homeHash(t.y+31,t.x-17),c=homeHash(t.x*3+7,t.y*5-2),tall=t.building==='townhouse',glass=look.shutter,roof=TILES[Math.floor(b*TILES.length)],plaster=PLASTER[Math.floor(a*PLASTER.length)],door=['#7a5a44','#5f7a6c','#8a4f42','#56697a'][Math.floor(c*4)];
+ const a=homeHash(t.x,t.y),b=homeHash(t.y+31,t.x-17),c=homeHash(t.x*3+7,t.y*5-2),tall=t.building==='townhouse',paint=look.palette,own=paint&&homeHash(t.x*11+3,t.y*13)<.72,tiles=own?paint.tiles:TILES,plasters=own?paint.plaster:PLASTER,bricks=own?paint.brick:BRICK,glass=own?paint.shutter[Math.floor(c*paint.shutter.length)]:look.shutter,roof=tiles[Math.floor(b*tiles.length)],plaster=plasters[Math.floor(a*plasters.length)],door=['#7a5a44','#5f7a6c','#8a4f42','#56697a'][Math.floor(c*4)];
  r.ellipse(5,4,19,6,'#58654413');
  if(shape==='stepped'){
   // A brick front with a stepped gable, whitestone on every step.
-  const brick=BRICK[Math.floor(a*BRICK.length)],h=tall?25+Math.floor(c*3)*3:15,trim='#efe6d3',u0=-6.5,u1=6.5,v=8;
+  const brick=bricks[Math.floor(a*bricks.length)],h=tall?25+Math.floor(c*3)*3:15,trim='#efe6d3',u0=-6.5,u1=6.5,v=8;
   walls(r,u0,u1,-7,v,h,brick);saddle(r,u0,u1,-7,v-1.4,h,12,roof,null,false,.4);
   const steps=[[6.5,3.2],[5,6.2],[3.4,9.2],[1.9,12.4]];let from=h;for(const [w,up] of steps){r.poly([at(-w,v,from),at(w,v,from),at(w,v,h+up),at(-w,v,h+up)],brick);r.poly([at(w,v,from),at(w,v-1.4,from),at(w,v-1.4,h+up),at(w,v,h+up)],tint(brick,.8));r.line([at(-w,v,h+up),at(w,v,h+up)],trim,1);from=h+up;}
   for(let y=8;y<h;y+=8.5)for(const u of [-4.6,-1.2,2.2]){if(y+5<h+2)paneLeft(r,u,v,y,2.4,4.6,glass);}
@@ -4534,7 +4587,7 @@ function drawHome(r,t,shape,look){
   // Three narrow houses that lean on each other, each with its own colour and top.
   const base=tall?23:13,v=7.5;
   for(let i=0;i<3;i++){
-   const u0=-10+i*6.7,u1=u0+6.7,n=homeHash(t.x*5+i,t.y*3-i),wall=n<.5?BRICK[Math.floor(n*2*BRICK.length)]:PLASTER[Math.floor((n-.5)*2*PLASTER.length)],h=base+Math.floor(homeHash(t.x+i*3,t.y*7)*4)*2.4,cap=TILES[Math.floor(homeHash(t.y+i,t.x)*TILES.length)],top=Math.floor(homeHash(t.x*7,t.y+i*5)*3);
+   const u0=-10+i*6.7,u1=u0+6.7,n=homeHash(t.x*5+i,t.y*3-i),wall=n<.5?bricks[Math.floor(n*2*bricks.length)]:plasters[Math.floor((n-.5)*2*plasters.length)],h=base+Math.floor(homeHash(t.x+i*3,t.y*7)*4)*2.4,cap=tiles[Math.floor(homeHash(t.y+i,t.x)*tiles.length)],top=Math.floor(homeHash(t.x*7,t.y+i*5)*3);
    walls(r,u0,u1,-6,v,h,wall);
    if(top===0){r.poly([at(u0,-6,h),at(u1,-6,h),at(u1,v,h),at(u0,v,h)],tint(cap,.95));r.poly([at(u0-.3,v+.4,h-.6),at(u1+.3,v+.4,h-.6),at(u1+.3,v+.4,h+1.8),at(u0-.3,v+.4,h+1.8)],'#efe8d8');}
    else{saddle(r,u0,u1,-6,v,h,top===1?8:6,cap,wall,false,.3);if(top===2){const m=(u0+u1)/2;r.poly([at(u0+.4,v+.2,h-.5),at(u1-.4,v+.2,h-.5),at(m+1.8,v+.2,h+4),at(m+1.6,v+.2,h+7.4),at(m-1.6,v+.2,h+7.4),at(m-1.8,v+.2,h+4)],wall);r.line([at(m-1.8,v+.2,h+7.6),at(m+1.8,v+.2,h+7.6)],'#efe8d8',1);}}
@@ -4570,7 +4623,7 @@ function drawHome(r,t,shape,look){
   r.line([at(6.6,-.6,1.4),at(6.6,3.4,1.4)],'#94784f',1.3);bush(r,-1.6,7.4,.8);bush(r,7.6,7.6,.7,'#95ab6b');for(let i=0;i<4;i++){const [fx,fy]=at(-1.8+i*2.4,8.2);r.ellipse(fx,fy-1,.9,.8,['#d58f7a','#e2c26a','#c98fb0','#f1ead4'][i]);}
  }else if(shape==='twin'){
   // Two homes under one roof: one door each, and opinions about the paint.
-  const other=PLASTER[Math.floor(c*PLASTER.length)],h=tall?17:11;walls(r,-10,10,-5.5,6,h,plaster);r.poly([at(0,6,0),at(10,6,0),at(10,6,h),at(0,6,h)],other);r.poly([at(10,6,0),at(10,-5.5,0),at(10,-5.5,h),at(10,6,h)],tint(other,.84));
+  const other=plasters[Math.floor(c*plasters.length)],h=tall?17:11;walls(r,-10,10,-5.5,6,h,plaster);r.poly([at(0,6,0),at(10,6,0),at(10,6,h),at(0,6,h)],other);r.poly([at(10,6,0),at(10,-5.5,0),at(10,-5.5,h),at(10,6,h)],tint(other,.84));
   doorLeft(r,-3.6,6,door,2.4);doorLeft(r,1.4,6,['#c98f55','#5f7a6c','#8a4f42'][Math.floor(a*3)],2.4);
   for(let y=2.2;y+4<h+1;y+=7){paneLeft(r,-8.4,6,y,3,3.8,glass);paneLeft(r,5.6,6,y,3,3.8,glass);paneRight(r,10,2.2,y,3,3.6,glass);}
   if(tall)for(const u of [-3.6,1.4])paneLeft(r,u,6,9.2,2.4,3.8,glass);
@@ -4593,6 +4646,303 @@ function drawHome(r,t,shape,look){
   for(const [u,v,s] of [[-5,-3.6,1.1],[-1.4,-4.2,.9],[-5.2,2.6,.8]]){const [x,y]=roofAt(u,v);r.ellipse(x,y-2.4*s,3*s,2.6*s,'#7f9a5c');r.ellipse(x-.8*s,y-3.4*s,1.6*s,1.3*s,'#a0b775');}
   const [px,py]=roofAt(2.8,1.6),parasol=['#d58f7a','#e2c26a','#8fb0b8'][Math.floor(b*3)];if((r.light?.winter||0)<=.6){r.line([[px,py],[px,py-8]],'#9b8760',.8);r.poly([[px-5,py-6.6],[px,py-10],[px+5,py-6.6],[px,py-4.8]],parasol);r.poly([[px,py-10],[px+5,py-6.6],[px,py-4.8]],tint(parasol,.86));}
   r.poly([at(-8.5,7.5,h),at(8.5,7.5,h),at(8.5,7.5,h+1.6),at(-8.5,7.5,h+1.6)],tint(wall,1.03));r.poly([at(8.5,7.5,h),at(8.5,-7,h),at(8.5,-7,h+1.6),at(8.5,7.5,h+1.6)],tint(wall,.88));
+ }
+}
+
+// The first twelve centuries: huts, villas and timbered houses, each with a shape you recognise from the air.
+// What an island is good at decides which shapes it likes best and which paint it buys.
+const cotHash=(x,y=0)=>{const n=Math.sin(x*91.3+y*257.9)*28571.7;return n-Math.floor(n);};
+const SHAPES_OF_OLD={
+ early:{any:['roundhut','longhall','turf','stilts','aframe'],low:['turf','longhall','aframe'],harbor:['stilts','longhall','stilts'],garden:['turf','roundhut','turf'],inventor:['aframe','stilts','roundhut'],builder:['longhall','roundhut','longhall']},
+ classical:{any:['atrium','terrace','trullo','porch','vine'],low:['atrium','vine','trullo'],harbor:['terrace','trullo','terrace'],garden:['vine','atrium','vine'],inventor:['trullo','terrace','porch'],builder:['porch','atrium','porch']},
+ medieval:{any:['timber','stair','stork','smithy','keep','row'],low:['stork','smithy','stork'],harbor:['row','stair','row'],garden:['stork','timber','stork'],inventor:['smithy','keep','timber'],builder:['keep','row','timber']}
+};
+const OLD_SHAPES=new Set(Object.values(SHAPES_OF_OLD).flatMap(set=>set.any));
+const HOME_PALETTES={
+ harbor:{plaster:['#f4f1e6','#eef2ee','#e3ecee','#f6f3ea','#d9e6ea','#f1ead8'],tiles:['#5f7f92','#6f8fa0','#577286','#8397a0','#a8704f'],brick:['#c9b7a0','#b98d78','#c7a78f'],shutter:['#3f7391','#5b8fae','#2f5f7c'],thatch:['#d3c08d','#bfae83','#a9a488']},
+ garden:{plaster:['#f1e7c9','#e9dfb9','#dfe3c0','#f0dcc0','#e6e6cc','#f3ead2'],tiles:['#b5694a','#c07a4e','#7f9358','#93a063','#a85f48'],brick:['#c9936e','#c58a70','#d0a47c'],shutter:['#5f8a4c','#7a9a55','#4e7a52'],thatch:['#c9b56e','#b7a35a','#a3a158']},
+ inventor:{plaster:['#ecdcb4','#e4cfa6','#d6ddd0','#e8d5c4','#dcd3c0','#efe0bd'],tiles:['#4f8a83','#5f9a8c','#8a5f7c','#b0803f','#6a6f96'],brick:['#b98363','#a9785f','#c49a6c'],shutter:['#b0803f','#7a5f96','#3f7f78'],thatch:['#c2a765','#a98d5a','#8a7a5c']},
+ builder:{plaster:['#e9ddc6','#dcd2bf','#e2cdb4','#d5cbbb','#e6d8cc','#cfc9ba'],tiles:['#9c4f42','#8a4a40','#a65a45','#6e6a6c','#7d5548'],brick:['#b0634c','#a85a46','#bd7257','#9f5f4e'],shutter:['#7a4a3c','#5f5a58','#8a6242'],thatch:['#b89a5c','#a98d5a','#8a6a4c']}
+};
+const homePalette=s=>HOME_PALETTES[s.character]||null;
+const rawShape=(s,x,y,set)=>{
+ const own=cotHash(x*3+s.seed%89,y*7+1),liking=set[s.character],list=liking&&cotHash(x+s.seed%53,y*5-3)<.55?liking:set.any,shape=list[Math.floor(own*list.length)];
+ return shape==='smithy'&&cotHash(y*11,x*3+s.seed%31)<.45?'timber':shape;
+};
+// Which shape a home has. The first twelve centuries live here, everything after that in homes.js.
+function dwellingShape(s,t){
+ const age=t.building==='hut'?'early':t.architecture||s.age.id,set=SHAPES_OF_OLD[age];
+ if(!set||!['hut','house','townhouse'].includes(t.building))return homeShape(s,t);
+ if(t.foundingHome)return'plain';
+ if(keepsView(s,t))return set.low[Math.floor(cotHash(t.x*3+s.seed%89,t.y*7+1)*set.low.length)];
+ const shape=rawShape(s,t.x,t.y,set),next=s.tile(t.x-1,t.y),beside=s.tile(t.x,t.y-1),same=n=>n&&n.building===t.building&&(n.building==='hut'||n.architecture===t.architecture)&&rawShape(s,n.x,n.y,set)===shape;
+ return same(next)||same(beside)?set.any[(set.any.indexOf(shape)+1+Math.floor(cotHash(t.x,t.y)*(set.any.length-1)))%set.any.length]:shape;
+}
+const cotArc=(x,y,rad,from,to,n=8)=>Array.from({length:n+1},(_,i)=>{const a=from+(to-from)*i/n;return[x+Math.cos(a)*rad,y+Math.sin(a)*rad/2];}),FRONT=Math.PI/2;
+function drum(r,x,y,rad,h,color){
+ r.poly([...cotArc(x,y,rad,FRONT,Math.PI),...cotArc(x,y-h,rad,Math.PI,FRONT)],color);r.poly([...cotArc(x,y,rad,0,FRONT),...cotArc(x,y-h,rad,FRONT,0)],tint(color,.85));
+}
+function cone(r,x,y,rad,rise,color,rings=0){
+ const left=[...cotArc(x,y,rad,FRONT,Math.PI),[x,y-rise]],right=[...cotArc(x,y,rad,0,FRONT),[x,y-rise]];r.poly(left,color);r.poly(right,tint(color,.85));
+ for(let i=1;i<=rings;i++){const f=1-i/(rings+1);r.line(cotArc(x,y-rise*(1-f),rad*f,.1,Math.PI-.1),tint(color,.74),.8);}
+ r.snow(left);r.snow(right,true);
+}
+const doorRight=(r,u,v,color,w=3,h=5.6,from=0)=>r.poly([at(u,v,from),at(u,v-w,from),at(u,v-w,from+h),at(u,v,from+h)],color);
+// Smoke straight from a hole in the roof.
+const wisp=(r,x,y,strong=1)=>r.live(()=>{for(let i=0;i<3;i++){const f=r.reduced?.3+i*.2:(r.time*.26+i*.33)%1,push=r.wind?.push||0;r.ellipse(x+Math.sin(f*3+i)*2+push*f*(9+f*15),y-2-f*(18-push*5),(1.5+f*3.6)*strong,(1.3+f*2.4)*strong,`rgba(240,240,230,${((1-f)*.46).toFixed(3)})`);}});
+function beams(r,side,fixed,a,b,h0,h1,parts,color,cross=true){
+ const spot=(k,h)=>side==='left'?at(a+(b-a)*k,fixed,h):at(fixed,a+(b-a)*k,h);
+ for(let i=0;i<=parts;i++)r.line([spot(i/parts,h0),spot(i/parts,h1)],color,1.1);
+ r.line([spot(0,h0),spot(1,h0)],color,1.3);r.line([spot(0,h1),spot(1,h1)],color,1.3);
+ if(cross){r.line([spot(0,h0),spot(1/parts,h1)],color,.9);r.line([spot(1,h0),spot(1-1/parts,h1)],color,.9);}
+}
+function drawCottage(r,t,shape){
+ const s=r.sim,pal=homePalette(s)||HOME_PALETTES.garden,a=cotHash(t.x,t.y),b=cotHash(t.y+31,t.x-17),c=cotHash(t.x*3+7,t.y*5-2),of=(list,n)=>list[Math.floor(n*list.length)];
+ const wall=of(pal.plaster,a),roof=of(pal.tiles,b),thatch=of(pal.thatch,b),glass=of(pal.shutter,c),door=['#7a5a44','#5f7a6c','#8a4f42','#56697a'][Math.floor(c*4)],wood='#8e7857',clay=['#d9c29a','#cfb48a','#dccba6','#c9b692'][Math.floor(a*4)],winter=(r.light?.winter||0)>.6;
+ r.ellipse(5,4,18,6,'#58654413');
+ if(shape==='roundhut'){
+  const [x,y]=at(0,1),big=1+b*.12;drum(r,x,y,10*big,8,clay);r.poly([[x+2,y+4.7],[x+6.6,y+3.4],[x+6.6,y-4],[x+2,y-2.8]],'#6f5a40');
+  cone(r,x,y-7,14.5*big,21,thatch,3);r.line([[x-1.6,y-29.5],[x+1.4,y-25]],'#8a7048',1.2);r.line([[x+1.6,y-29.5],[x-1.4,y-25]],'#8a7048',1.2);wisp(r,x,y-28);
+ }else if(shape==='longhall'){
+  // A hall like a boat turned over, with crossed beams at both ends.
+  walls(r,-12,12,-5.5,5.5,5,clay);if(s.character==='harbor')for(let i=0;i<5;i++){const [x,y]=at(-10+i*3.4,5.6,3);r.ellipse(x,y,1.7,1.9,['#c8573f','#f1e6cc','#4f7f96'][i%3]);r.ellipse(x,y,.5,.5,'#d8b45c');}
+  doorRight(r,12,2,'#6f5a40',4,5);saddle(r,-12,12,-5.5,5.5,5,15,thatch,clay,true,2);
+  for(const u of [-14,14]){const [x,y]=at(u,0,20);r.line([[x-3.4,y-4.4],[x+2,y+2.4]],'#7d6440',1.5);r.line([[x+3.4,y-4.4],[x-2,y+2.4]],'#7d6440',1.5);}
+  for(let i=0;i<4;i++)r.line([at(-10+i*6.6,7.2,4.7),at(-10+i*6.6,0,20)],tint(thatch,.84),.7);const [x,y]=at(-3,0,20);wisp(r,x,y);
+ }else if(shape==='turf'){
+  // Nobody mows this roof. The goat does.
+  const green=winter?'#e6ebe2':(r.light?.autumn||0)>.6?'#a9a45e':'#8fb060';walls(r,-9.5,9.5,-6,7,6,'#b89b72');for(const h of [2,4])r.line([at(-9.5,7,h),at(9.5,7,h)],'#9a7f5a',.6);
+  doorLeft(r,-1.4,7,'#6f5a40',3.2);paneLeft(r,4.4,7,1.8,3,2.8,glass);saddle(r,-9.5,9.5,-6,7,6,10,green,'#a88b64',true,1.8);
+  for(let i=0;i<9;i++){const u=-9+cotHash(i,t.x)*18,v=2+cotHash(t.y,i)*5.4,[x,y]=at(u,v,6+10*(1-(v-.5)/7.6));if(!winter){r.line([[x,y],[x,y-2]],'#6f9148',.8);r.ellipse(x,y-2.6,1.1,.9,['#f6f1df','#e8c74f','#dc8fa4'][i%3]);}}
+  if(b<.45&&!winter){const [x,y]=at(-2,.5,16);r.line([[x-2.6,y],[x-2.6,y-3]],'#d9d2c2',1);r.line([[x+2,y],[x+2,y-3]],'#d9d2c2',1);r.ellipse(x-.3,y-4.4,3.9,2.1,'#f6f2e6');r.ellipse(x+3.9,y-7,1.7,1.4,'#f6f2e6');r.line([[x+3.4,y-8.2],[x+2.2,y-10.4]],'#8a7a5c',.9);r.line([[x+4.6,y-5.8],[x+4.6,y-4.4]],'#e6dfcc',.9);}
+  else{const [x,y]=at(5,0,16);r.chimney(x,y+3);}
+ }else if(shape==='stilts'){
+  // High and dry, whatever the sea is planning.
+  for(const [u,v] of [[-8,8],[1,8],[9,8],[9,0],[9,-7]])r.line([at(u,v,0),at(u,v,9)],'#80684a',1.7);
+  r.poly([at(-9.5,-8.5,9),at(10.5,-8.5,9),at(10.5,9.5,9),at(-9.5,9.5,9)],'#cdb285');r.line([at(-9.5,9.5,8.4),at(10.5,9.5,8.4),at(10.5,-8.5,8.4)],'#a48a60',1.8);
+  walls(r,-7.5,7,-7.5,4.5,17,clay,undefined,9);r.poly([at(-1.5,4.5,9),at(1.8,4.5,9),at(1.8,4.5,14.6),at(-1.5,4.5,14.6)],'#6f5a40');paneRight(r,7,1.4,11.6,3.2,3,glass);
+  saddle(r,-7.5,7,-7.5,4.5,17,11,thatch,clay,true,2);
+  r.line([at(4.6,9.6,9),at(4.6,14,0)],'#8a7048',1);r.line([at(7,9.6,9),at(7,14,0)],'#8a7048',1);for(let i=1;i<5;i++)r.line([at(4.6,9.6+i*.88,9-i*1.8),at(7,9.6+i*.88,9-i*1.8)],'#8a7048',.8);
+ }else if(shape==='aframe'){
+  saddle(r,-8,8,-8.5,8,1,23,thatch,'#8a6d49',false,1);r.poly([at(-3.2,8.2,0),at(3.2,8.2,0),at(0,8.2,12)],'#54432f');
+  for(const v of [-9.5,9]){const [x,y]=at(0,v,24);r.line([[x-3,y-5],[x+1.2,y+2]],'#7d6440',1.4);r.line([[x+3,y-5],[x-1.2,y+2]],'#7d6440',1.4);}
+  for(let i=1;i<4;i++)r.line([at(8.4-i*2.1,9,1+i*5.6),at(8.4-i*2.1,-9.5,1+i*5.6)],tint(thatch,.72),.7);
+ }else if(shape==='atrium'){
+  // Four low wings around a pool, so the roof has somewhere to put the rain.
+  const tile=of(['#c0714f','#b5694a','#c98257'],b),h=8;walls(r,-10.5,10.5,-10.5,-4.5,h,wall);saddle(r,-10.5,10.5,-10.5,-4.5,h,5,tile,wall,true,.7);walls(r,-10.5,-4.5,-10.5,10.5,h,wall);
+  r.poly([at(-4.5,-4.5),at(10.5,-4.5),at(10.5,10.5),at(-4.5,10.5)],'#e3d6b8');r.poly([at(-.6,-.8),at(6.8,-.8),at(6.8,6.6),at(-.6,6.6)],winter?'#dfe9ec':'#86bcc4');r.line([at(-.6,6.6),at(-.6,-.8),at(6.8,-.8)],'#6d9ea6',.9);r.line([at(1.4,2),at(3.4,2)],'#d3e8e8',.8);
+  saddle(r,-10.5,-4.5,-10.5,10.5,h,5,tile,wall,false,.7);for(const u of [-2.4,1.8,6,10])r.line([at(u,-3.6,0),at(u,-3.6,7.6)],'#f6efdd',1.7);for(const v of [1,5.4,9.8])r.line([at(-3.4,v,0),at(-3.4,v,7.6)],'#f6efdd',1.7);
+  doorLeft(r,-8.8,10.5,door,2.6);for(const [u,v] of [[9,8.8],[-1.6,8.8]]){const [x,y]=at(u,v);r.poly([[x-1.4,y],[x+1.4,y],[x+1.9,y-3],[x-1.9,y-3]],'#b5694a');r.ellipse(x,y-5,2.4,2.4,'#7f9f58');}
+ }else if(shape==='terrace'){
+  // White blocks with the stairs on the outside and the laundry on the roof.
+  const white=tint(wall,1.04),flat=tint(wall,.94);walls(r,-8.5,8,-8,6,12,white);r.poly([at(-8.5,-8,12),at(8,-8,12),at(8,6,12),at(-8.5,6,12)],winter?'#eef1ef':flat);
+  walls(r,-8.5,-.5,-8,0,20,white,undefined,12);r.poly([at(-8.5,-8,20),at(-.5,-8,20),at(-.5,0,20),at(-8.5,0,20)],winter?'#eef1ef':tint(flat,1.02));paneRight(r,-.5,-2,14.4,3,3.8,glass);r.poly([at(-7,0,12),at(-4,0,12),at(-4,0,17.4),at(-7,0,17.4)],glass);
+  for(let i=0;i<6;i++){const u=7.4-i*2.5,h=2+i*2;r.poly([at(u-2.5,9,0),at(u,9,0),at(u,9,h),at(u-2.5,9,h)],tint(white,.97));r.poly([at(u-2.5,6,h),at(u,6,h),at(u,9,h),at(u-2.5,9,h)],tint(white,1.03));r.poly([at(u,9,Math.max(0,h-2)),at(u,6,Math.max(0,h-2)),at(u,6,h),at(u,9,h)],tint(white,.84));}
+  doorRight(r,8,2.4,glass,3.4);for(let i=0;i<4;i++)r.poly([at(8,4-i*1.7,8),at(8,2.3-i*1.7,8),at(11.4,2.3-i*1.7,6.2),at(11.4,4-i*1.7,6.2)],i%2?'#f4efe2':['#d58f7a','#6f9fb4','#e2c26a'][Math.floor(c*3)]);
+  r.line([at(.8,-6.6,12),at(.8,-6.6,18)],wood,.8);r.line([at(7,-6.6,12),at(7,-6.6,18)],wood,.8);r.line([at(.8,-6.6,17.6),at(7,-6.6,17.4)],'#f2ecdc',.6);for(let i=0;i<3;i++)r.poly([at(1.4+i*1.9,-6.6,17.4),at(2.9+i*1.9,-6.6,17.4),at(2.9+i*1.9,-6.6,14.2),at(1.4+i*1.9,-6.6,14.2)],['#c96f8b','#5f8fae','#e2b74a'][i]);
+  for(const [u,v] of [[6.4,4.4],[3.8,4.6]]){const [x,y]=at(u,v,12);r.ellipse(x,y-1.8,1.6,2,'#b5694a');r.rect(x-.8,y-4.4,1.6,1,'#9a5640');}
+ }else if(shape==='trullo'){
+  const stone=of(['#a9a596','#9c9a90','#b0a48e'],b),white=tint(wall,1.05);
+  for(const [u,v,rad,h,up] of [[-5.5,-4,7.6,9,14],[4.5,-3.5,6.6,8,12],[-1,5,7.8,8,14]]){const [x,y]=at(u,v);drum(r,x,y,rad,h,white);cone(r,x,y-h+.6,rad+1.4,up,stone,4);r.ellipse(x,y-h-up+.4,1.6,1.6,'#fbf8ee');r.rect(x-.7,y-h-up-2.6,1.4,2.2,'#fbf8ee');}
+  const [x,y]=at(-1,5);r.poly([[x-3.4,y+3.6],[x+.4,y+4.1],[x+.4,y-2.4],[x-1.5,y-3.8],[x-3.4,y-2.9]],door);r.window([[x+3,y+.8],[x+5.4,y-.1],[x+5.4,y-3.3],[x+3,y-2.4]],glass);bush(r,8.6,8.4,.9);
+ }else if(shape==='porch'){
+  // A house that would rather have been a temple.
+  const tile=of(['#c0714f','#a95c46','#b98a57'],b);r.poly([at(-10,-9),at(10,-9),at(10,11),at(-10,11)],'#ded3ba');r.line([at(-10,11,-.4),at(10,11,-.4),at(10,-9,-.4)],'#bdb197',1.2);
+  walls(r,-8,8,-8,5,12,wall);doorLeft(r,-1.8,5,door,3.6);paneLeft(r,-6.6,5,3,2.6,4,glass);paneLeft(r,4,5,3,2.6,4,glass);for(const v of [3,-2])paneRight(r,8,v,3.6,3,4,glass);
+  for(const u of [-8.4,-2.9,2.9,8.4]){r.line([at(u,9.6,0),at(u,9.6,12)],'#f8f2e2',2.2);r.line([at(u+.7,9.6,0),at(u+.7,9.6,12)],'#d9cfb8',.7);}
+  saddle(r,-8.6,8.6,-8.4,10,12.4,7,tile,'#f3ead6',false,1);const [x,y]=at(0,10.1,15.4);r.ellipse(x,y,1.7,1.7,['#5f8fae','#c98a3f','#7f9f58'][Math.floor(a*3)]);
+ }else if(shape==='vine'){
+  // More garden than house, and nobody minds.
+  const tile=of(['#b5694a','#a9704f','#93a063'],b);r.poly([at(-11,-10),at(11,-10),at(11,11),at(-11,11)],winter?'#e6ebe4':'#b3c486');walls(r,-10.5,3,-9.5,-1,9,wall);doorLeft(r,-5,-1,door);paneLeft(r,-9,-1,2.6,2.4,3.2,glass);paneLeft(r,-.8,-1,2.6,2.4,3.2,glass);paneRight(r,3,-3.6,2.8,2.8,3.2,glass);hipped(r,-10.5,3,-9.5,-1,9,8,tile);
+  for(const [u,v] of [[-9.6,8.6],[-1.6,8.6],[-1.6,1.6]])r.line([at(u,v,0),at(u,v,8)],wood,1.1);for(let i=0;i<4;i++)r.line([at(-10.4,1.4+i*2.4,8.2),at(-.8,1.4+i*2.4,8.2)],'#a08a62',1);
+  if(!winter)for(let i=0;i<12;i++){const [x,y]=at(-9.6+cotHash(i,t.x)*8.6,1.4+cotHash(t.y,i)*7.4,8.6);r.ellipse(x,y,2.5,1.5,['#7f9f58','#93b068','#6f8f50'][i%3]);if(i%3===0)r.ellipse(x+.6,y+2,1,1.5,'#8a5f8c');}
+  const [x,y]=at(7,3);r.line([[x,y],[x-.6,y-6]],'#8d7a5a',1.8);r.ellipse(x-1.6,y-9,4.6,4,winter?'#cfd6c4':'#9fae78');r.ellipse(x+2,y-8,3.4,3,winter?'#c2cab8':'#8a9c66');for(let i=0;i<4;i++){const [fx,fy]=at(9.4,-7+i*2.6);r.ellipse(fx,fy-1.4,1.3,1.1,['#d58f7a','#e2c26a','#c98fb0','#f1ead4'][i]);}
+ }else if(shape==='timber'){
+  // The upper floor sticks out, because the tax is counted on the ground.
+  const beam=['#6f553c','#7d5f42','#5f4c3c'][Math.floor(c*3)];walls(r,-7.4,7.4,-7,6.6,8,'#c9bda4');doorLeft(r,-5,6.6,door);paneLeft(r,1,6.6,2.4,3.6,3.6,glass);paneRight(r,7.4,3,2.4,3.6,3.6,glass);
+  walls(r,-9,9,-8,8.2,18,wall,undefined,8);beams(r,'left',8.2,-9,9,8.4,18,4,beam);beams(r,'right',9,8.2,-8,8.4,18,3,beam);for(const u of [-3.4,1.2])paneLeft(r,u,8.2,11,2.4,4.2,glass);paneRight(r,9,1.8,11,3,4.2,glass);
+  saddle(r,-9,9,-8,8.2,18,14,roof,wall,false,1.2);r.line([at(0,8.4,18),at(0,8.4,30)],beam,1);r.line([at(-5,8.4,24),at(5,8.4,24)],beam,1);paneLeft(r,-1.3,8.5,20,2.6,3.2,glass);const [x,y]=at(5.4,-3,26);r.chimney(x,y+2);
+ }else if(shape==='stair'){
+  // Living upstairs, storing cabbages downstairs.
+  const stone=of(['#c4bba6','#b9b3a3','#cdbfa3'],b);walls(r,-9,8,-7.5,5.5,10,stone);for(let i=0;i<5;i++){const [x,y]=at(-7+i*3.4,5.5,3+(i%2)*3.4);r.ellipse(x,y,1.2,.8,tint(stone,.88));}r.poly([at(3.4,5.5,0),at(7,5.5,0),at(7,5.5,5),at(5.2,5.5,6.6),at(3.4,5.5,5)],'#6b5640');paneRight(r,8,2.4,3.4,2.4,2.6,glass);
+  walls(r,-9,8,-7.5,5.5,19,wall,undefined,10);r.poly([at(-7.8,5.5,10),at(-4.6,5.5,10),at(-4.6,5.5,16),at(-7.8,5.5,16)],door);for(const u of [-2,3])paneLeft(r,u,5.5,12.4,2.6,3.8,glass);for(const v of [3.4,-2])paneRight(r,8,v,12.4,3,3.8,glass);
+  for(let i=0;i<7;i++){const u=5.8-i*1.7,h=8.6-(6-i)*1.35;r.poly([at(u-1.7,5.6,h),at(u,5.6,h),at(u,8.8,h),at(u-1.7,8.8,h)],'#b3946a');r.line([at(u-1.7,8.8,h-.5),at(u,8.8,h-.5)],'#8a7048',1);}r.poly([at(-9,5.6,10),at(-4.6,5.6,10),at(-4.6,9,10),at(-9,9,10)],'#b3946a');r.line([at(-8.8,9,0),at(-8.8,9,14)],'#8a7048',1.2);r.line([at(-4.8,9,1),at(-4.8,9,14)],'#8a7048',1.2);r.line([at(-8.8,9,13.6),at(-4.8,9,13.6),at(5.8,9,4.6)],'#8a7048',.9);
+  hipped(r,-9,8,-7.5,5.5,19,11,roof,1.6);const [x,y]=at(3.6,-1,27);r.chimney(x,y+2);
+ }else if(shape==='stork'){
+  // One enormous roof. The best room is taken by storks.
+  walls(r,-11.4,11,-7.5,6.5,7,'#b9966b');for(let i=0;i<8;i++)r.line([at(-10+i*2.8,6.5,0),at(-10+i*2.8,6.5,7)],'#9b7b54',.6);r.poly([at(-3.4,6.5,0),at(3,6.5,0),at(3,6.5,6.4),at(-3.4,6.5,6.4)],'#6b5238');r.line([at(-3.4,6.5,0),at(3,6.5,6.4)],'#8f7350',.9);r.line([at(3,6.5,0),at(-3.4,6.5,6.4)],'#8f7350',.9);paneRight(r,11,1.4,2,3,3,glass);
+  hipped(r,-11.4,11,-7.5,6.5,7,17,thatch,2);const [x,y]=at(-3.4,-.5,24.6);r.ellipse(x,y+.6,5.4,2.3,'#8a7048');r.ellipse(x,y-.4,4.6,1.7,'#a98d5a');for(const k of [-4,-1.6,1,3.6])r.line([[x+k,y+1.4],[x+k*1.5,y-1.2]],'#7a6240',.8);
+  if((r.light?.winter||0)<.45)r.live(()=>{const clap=r.reduced?0:Math.max(0,Math.sin(r.time*.5+a*9))**6*Math.sin(r.time*22)*.9,up=y-1;r.line([[x-.8,up],[x-.8,up-5]],'#d8694a',.9);r.line([[x+.8,up],[x+.8,up-5]],'#d8694a',.9);r.ellipse(x,up-6.6,3.7,2.1,'#fbf9f1');r.ellipse(x-2.4,up-6.4,2.4,1.4,'#3f4246');r.line([[x+2.6,up-7.4],[x+3.6,up-11.4]],'#fbf9f1',1.6);r.ellipse(x+3.9,up-12.2,1.4,1.2,'#fbf9f1');r.line([[x+5,up-12.2],[x+9,up-11.4-clap]],'#d8694a',.9);r.line([[x+5,up-12],[x+9,up-11+clap]],'#d8694a',.9);});
+ }else if(shape==='smithy'){
+  const stone='#a59b8a';walls(r,-10,8,-7.5,4.5,10,stone);r.poly([at(-8.4,4.5,0),at(1.6,4.5,0),at(1.6,4.5,8),at(-8.4,4.5,8)],'#3b302b');
+  r.live(()=>{const f=r.reduced?.8:.72+.18*Math.sin(r.time*9+a*7)+.1*Math.sin(r.time*17),[x,y]=at(-3.4,3.6,2.4);r.ellipse(x,y,5.6*f,3.4*f,'#e2763a99');r.ellipse(x,y+.4,3.4*f,2.3*f,'#f4a63f');r.ellipse(x,y+.8,1.7*f,1.3*f,'#fdeaa4');if(!r.reduced)for(let i=0;i<3;i++){const q=(r.time*.9+i*.35)%1;r.ellipse(x-2+i*2+Math.sin(q*7+i)*1.6,y-q*9,.6,.6,`rgba(255,196,92,${(1-q).toFixed(2)})`);}});
+  const [lx,ly]=at(-3.4,5,3);r.lampLight?.(lx,ly,t);paneRight(r,8,1.6,3.4,3.4,3.4,glass);saddle(r,-10,8,-7.5,4.5,10,9,of(['#6d7b86','#7a7585','#86705a'],b),stone,true,1.6);
+  const [cx,cy]=at(4.6,-2,17);r.poly([[cx-3.6,cy+2],[cx,cy+3.8],[cx,cy-9],[cx-3.6,cy-10.8]],'#97897a');r.poly([[cx,cy+3.8],[cx+3.6,cy+2],[cx+3.6,cy-10.8],[cx,cy-9]],'#7d7064');wisp(r,cx,cy-10,1.35);
+  const [ax,ay]=at(2.4,9);r.rect(ax-1.8,ay-2.4,3.6,2.8,'#7a6142');r.poly([[ax-3.6,ay-4.6],[ax+3,ay-4.6],[ax+1.8,ay-2.6],[ax-1.6,ay-2.6]],'#55595c');r.poly([at(4.6,4.7,9),at(7.4,4.7,9),at(7.4,4.7,6),at(4.6,4.7,6)],'#d8b45c');
+ }else if(shape==='keep'){
+  // Somebody was expecting enemies, or at least visitors.
+  const stone=of(['#b9b2a2','#c4b89f','#aaa89c'],a);walls(r,2,10.5,-6.5,6,8,wall);saddle(r,2,10.5,-6.5,6,8,7,roof,wall,true,.8);paneLeft(r,5.4,6,2.6,2.8,3,glass);
+  walls(r,-8.5,3.5,-7,5.5,25,stone);for(let i=0;i<7;i++){const [x,y]=at(-7+cotHash(i,t.y)*9,5.5,3+i*3);r.ellipse(x,y,1.3,.8,tint(stone,.88));}doorLeft(r,-4,5.5,door);for(const h of [11,18]){paneLeft(r,-5.4,5.5,h,1.6,4,glass);paneLeft(r,-.6,5.5,h,1.6,4,glass);paneRight(r,3.5,.6,h,1.8,4,glass);}
+  r.poly([at(-9.3,-7.8,25),at(4.3,-7.8,25),at(4.3,6.3,25),at(-9.3,6.3,25)],tint(stone,.9));
+  if(b<.5){for(let i=0;i<4;i++){const u=-9.3+i*3.9;r.poly([at(u,6.3,24.4),at(u+2.1,6.3,24.4),at(u+2.1,6.3,28.6),at(u,6.3,28.6)],stone);const v=6.3-i*4;r.poly([at(4.3,v,24.4),at(4.3,v-2.1,24.4),at(4.3,v-2.1,28.6),at(4.3,v,28.6)],tint(stone,.82));}const [x,y]=at(-2.4,-1,26);r.line([[x,y],[x,y-13]],wood,1);r.live(()=>{const w=r.reduced?0:Math.sin(r.time*3+a*8)*1.2;r.poly([[x,y-13],[x+8,y-11.4+w],[x,y-8.6]],of(pal.tiles,c));});}
+  else hipped(r,-8.5,3.5,-7,5.5,25,12,roof,1.4);
+ }else if(shape==='row'){
+  // Two houses that lean on each other after a long day.
+  for(const [i,u0,u1] of [[0,-10.5,-.4],[1,-.4,10.5]]){const h=[17,21][(i+(a<.5?0:1))%2],paint=of(pal.plaster,cotHash(t.x*5+i,t.y*3-i)),beam=['#6f553c','#5f4c3c'][i],cap=of(pal.tiles,cotHash(t.y+i,t.x));walls(r,u0,u1,-6.5,6.8,h,paint);beams(r,'left',6.8,u0,u1,8,h,3,beam,i===0);if(i)beams(r,'right',u1,6.8,-6.5,8,h,3,beam);saddle(r,u0,u1,-6.5,6.8,h,11,cap,paint,false,.6);
+   doorLeft(r,u0+(i?6.6:1.4),6.8,['#5f7a6c','#8a4f42'][i],2.6);paneLeft(r,u0+(i?1.6:5.4),6.8,2,3.4,3.8,glass);paneLeft(r,(u0+u1)/2-1.3,6.8,10.6,2.6,4,glass);paneLeft(r,(u0+u1)/2-1,7,h+2,2,2.8,glass);}
+  for(const v of [3.4,-1.8])paneRight(r,10.5,v,10.8,2.6,4,glass);const [x,y]=at(6,-3,28);r.chimney(x,y+3);
+ }
+}
+
+// Who lives where. You can see it from the street: nets, a pretzel, a pile of books, and an extra room when there are children.
+// All of it follows from the plot and the year, so it never touches the dice of the island.
+const dwellHash=(x,y=0)=>{const n=Math.sin(x*61.7+y*173.3)*19373.1;return n-Math.floor(n);};
+const LIVED_IN=new Set(['hut','house','townhouse']);
+const HOME_TRADES={
+ fisher:{since:1,line:'Aan de netten zie je het al: hier woont een visser. Aan de geur ook.'},
+ gardener:{since:1,line:'Hier woont een tuinder. De pompoenen hebben voorrang.'},
+ potter:{since:1,line:'Hier woont een pottenbakker. Er ontbreekt altijd één kopje.'},
+ weaver:{since:1,line:'Hier woont een wever. De was hangt nooit alleen voor de was.'},
+ carpenter:{since:30,line:'Hier woont een timmerman. De eigen deur klemt al jaren.'},
+ baker:{since:120,line:'Hier woont een bakker. De straat staat graag vroeg op.'},
+ teacher:{since:120,line:'Hier woont een onderwijzer. De uil doet de moeilijke vakken.'},
+ musician:{since:200,line:'Hier woont een muzikant. De buren kennen alle toonladders.'},
+ painter:{since:600,line:'Hier woont een schilder. Het schilderij is bijna af, al sinds de lente.'},
+ inventor:{since:600,line:'Hier woont een uitvinder. Niemand weet wat het ding doet, ook het ding niet.'}
+};
+const LIKES={harbor:['fisher','fisher','weaver'],garden:['gardener','gardener','baker'],inventor:['inventor','teacher','painter'],builder:['carpenter','carpenter','potter']};
+const lifeOf=(s,t)=>Math.floor((s.year+dwellHash(t.x,t.y*3)*90)/90);
+// The trade of a home: the surroundings count first, then what this island is good at. A new family brings a new trade.
+function tradeOf(s,t){
+ if(!LIVED_IN.has(t.building)||t.foundingHome||s.year<14)return'';
+ const life=lifeOf(s,t),chance=dwellHash(t.x*5+life,t.y*7+s.seed%41);if(chance>.56)return'';
+ const near=(...kinds)=>{for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){const n=s.tile(t.x+dx,t.y+dy);if(n&&kinds.includes(n.building)||n&&kinds.includes(n.kind)&&Math.abs(dx)+Math.abs(dy)<2)return true;}return false;};
+ const pick=dwellHash(t.y*3+life,t.x*11),choice=near('water')&&pick<.62?'fisher':near('school','library','campus-square')&&pick<.55?'teacher':near('bakery','market')&&pick<.4?'baker':near('farm','garden')&&pick<.42?'gardener':pick>.72?(LIKES[s.character]||[])[Math.floor(dwellHash(t.x,t.y+life)*3)]:null;
+ const open=Object.keys(HOME_TRADES).filter(id=>HOME_TRADES[id].since<=s.year),trade=choice&&HOME_TRADES[choice].since<=s.year?choice:open[Math.floor(dwellHash(t.x*13+life,t.y)*open.length)];
+ return trade==='fisher'&&!near('water')?'weaver':trade;
+}
+const NARROW=new Set(['plain','timber','stair','keep','smithy','porch','terrace','trullo','roundhut','turf','vine','stepped','mansard','corner','roofgarden']);
+// A family with children builds a room on; the hobby horse outside goes again when they have grown up.
+function familyRoom(s,t,shape){
+ if(!LIVED_IN.has(t.building)||t.extensionLevel||s.year<35)return{annex:false,kids:false};
+ const phase=(s.year+dwellHash(t.y*3,t.x)*64)%64,kids=phase<24&&dwellHash(t.x*7,t.y*5+Math.floor((s.year+dwellHash(t.y*3,t.x)*64)/64))<.42;
+ return{annex:NARROW.has(shape)&&s.year-(t.builtYear||1)>20+dwellHash(t.x,t.y)*50&&dwellHash(t.x*17,t.y*3)<.4,kids};
+}
+function drawFamilyRoom(r,t,room){
+ const a=dwellHash(t.x*3,t.y),winter=(r.light?.winter||0)>.6;
+ if(room.annex){
+  // Planks, a crooked little roof and a stovepipe: somebody measured once.
+  const wood=['#c9a673','#bd9a72','#d3b389','#b58f66'][Math.floor(a*4)],cap=['#7f8a62','#9c5a4c','#6f7c86','#a8704f'][Math.floor(dwellHash(t.y,t.x)*4)];
+  walls(r,7.5,13.6,-8.4,-.6,7.6,wood);for(const v of [-2.6,-4.6,-6.6])r.line([at(13.6,v,0),at(13.6,v,7.6)],tint(wood,.72),.5);
+  paneRight(r,13.7,-2.6,2.8,3.6,3.4,'#7d8f8a');const front=[at(14.6,.4,6.8),at(14.6,-9.4,6.8),at(7,-9.4,11.6),at(7,.4,11.6)];r.poly(front,cap);r.snow(front);r.poly([at(7.5,-.6,7.6),at(13.6,-.6,7.6),at(7.5,-.6,11.2)],tint(wood,.96));
+  const [x,y]=at(11,-6.4,9.4);r.line([[x,y],[x,y-5]],'#6f6a64',1.6);r.line([[x-1.6,y-5.4],[x+1.6,y-5.4]],'#55514c',1.2);
+ }
+ if(room.kids){
+  const [x,y]=at(9,11.4);if(winter){r.ellipse(x+1,y-1.4,2.8,2.4,'#f7faf9');r.ellipse(x+1,y-4.8,2,1.8,'#f7faf9');r.line([[x+2.2,y-4.9],[x+4.6,y-4.4]],'#e08a3f',1);r.rect(x-.4,y-8.6,2.8,2.4,'#4f5f80');r.line([[x-1.2,y-6.3],[x+3.2,y-6.3]],'#4f5f80',.9);return;}
+  if(a<.5){r.line([[x-3,y],[x-1.8,y-3.4]],'#a5563f',1);r.line([[x+2.6,y],[x+1.4,y-3.4]],'#a5563f',1);r.ellipse(x,y-4,3.2,1.6,'#d9795a');r.line([[x+2.2,y-4.6],[x+3.6,y-8]],'#d9795a',2);r.ellipse(x+4.4,y-8.2,1.7,1.1,'#d9795a');r.line([[x+2.4,y-7.6],[x+1.4,y-5.4]],'#f0d9a0',1);r.line([[x-4,y+.6],[x+4,y+.6]],'#8a5a3c',.9);}
+  else{r.line([[x-4.4,y+1],[x-3,y-9],[x-1.6,y+.6]],'#8a7048',1);r.line([[x+4.6,y-1],[x+4,y-10.6],[x+6.4,y-1.6]],'#8a7048',1);r.line([[x-3,y-9],[x+4,y-10.6]],'#8a7048',1.2);r.live(()=>{const swing=r.reduced?0:Math.sin(r.time*1.8+a*9)*2.4;r.line([[x-.6,y-9.6],[x-.6+swing,y-3]],'#d9cba8',.6);r.line([[x+1.8,y-10.1],[x+1.8+swing,y-3.5]],'#d9cba8',.6);r.line([[x-1.2+swing,y-2.9],[x+2.4+swing,y-3.6]],'#c8573f',1.3);});}
+ }
+}
+function drawTrade(r,t,trade){
+ const a=dwellHash(t.x*3+1,t.y),[x,y]=at(-10.4,11.2),[u,v]=at(4,11.6),winter=(r.light?.winter||0)>.6;
+ if(trade==='fisher'){
+  r.line([[x-6,y-3],[x-6,y-15]],'#7d6440',1.3);r.line([[x+6,y+3],[x+6,y-9]],'#7d6440',1.3);const net=(p,q)=>[x-6+12*p,y-14+6*p+(p*(1-p)*8+9*q)*(1-.12*Math.abs(p-.5))];
+  r.poly([net(0,0),net(.25,0),net(.5,0),net(.75,0),net(1,0),net(1,1),net(.75,1),net(.5,1),net(.25,1),net(0,1)],'#5f8b9455');for(let i=0;i<=4;i++)r.line([net(i/4,0),net(i/4,1)],'#4f7680',.6);for(let i=0;i<=3;i++)r.line([net(0,i/3),net(.25,i/3),net(.5,i/3),net(.75,i/3),net(1,i/3)],'#4f7680',.6);
+  for(const p of [.15,.5,.85]){const [fx,fy]=net(p,0);r.ellipse(fx,fy,1.3,1.2,'#d8694a');}
+  r.poly([[u-8,v-1.4],[u-5,v-4.6],[u+4,v-4.8],[u+8,v-1.6],[u+4,v+.4],[u-5,v+.6]],a<.5?'#c8573f':'#3f8290');r.line([[u-7.4,v-1.6],[u,v-3],[u+7.4,v-1.8]],'#f4ecd8',.9);
+ }else if(trade==='gardener'){
+  if(winter){r.ellipse(u,v-1.4,4,2,'#eef2ef');return;}
+  for(const [dx,h] of [[-6,15],[-1.6,18],[3,14]]){r.line([[x+dx,y+dx*.4],[x+dx,y+dx*.4-h]],'#6f8f48',1.2);r.ellipse(x+dx-1.8,y+dx*.4-h*.5,2,1,'#7fa052');r.ellipse(x+dx,y+dx*.4-h,3.4,3.3,'#efc13f');r.ellipse(x+dx,y+dx*.4-h,1.6,1.6,'#7a5232');}
+  for(const [dx,s] of [[-3,1.1],[3.4,.8]]){r.ellipse(u+dx,v-2*s,3.6*s,2.8*s,'#e08a3f');r.ellipse(u+dx,v-2*s,1.4*s,2.8*s,'#eda257');r.rect(u+dx-.5,v-5.6*s,1,1.8,'#6f8f48');}
+ }else if(trade==='potter'){
+  for(const h of [0,6]){r.poly([[x-6,y-4-h],[x+6,y+2-h],[x+6,y+3-h],[x-6,y-3-h]],'#a88a5e');for(let i=0;i<3;i++){const px=x-4+i*4,py=y-3.6+i*2-h;r.ellipse(px,py-1.6,1.6,1.8,['#c0714f','#d9a45f','#6f9fb4','#b5694a'][(i+h)%4]);r.rect(px-.8,py-4,1.6,.9,'#8f5238');}}
+  r.line([[x-6,y-1],[x-6,y-12]],'#8a7048',1);r.line([[x+6,y+5],[x+6,y-6]],'#8a7048',1);r.ellipse(u,v-2.6,3.2,3.2,'#c0714f');r.ellipse(u,v-5,1.9,.9,'#7a4532');r.ellipse(u-1,v-3.4,1,1.2,'#d98f6c');
+ }else if(trade==='weaver'){
+  r.line([[x-8,y-4],[x-8,y-17]],'#7d6440',1.2);r.line([[x+7,y+3.5],[x+7,y-9.5]],'#7d6440',1.2);
+  r.live(()=>{const w=r.reduced?0:r.wind?.push||0,wave=i=>r.reduced?0:Math.sin(r.time*2.4+i+a*7)*.8+w*2.4;r.line([[x-8,y-16.4],[x+7,y-9]],'#e9dfc8',.7);['#c8573f','#e2b74a','#4f7f96'].forEach((color,i)=>{const px=x-7+i*4.8,py=y-15.9+i*2.36;r.poly([[px,py],[px+4,py+2],[px+4+wave(i),py+11],[px+wave(i),py+9]],color);r.line([[px+wave(i)*.6,py+5.6],[px+4+wave(i)*.6,py+7.6]],'#f6eedb',.9);});});
+ }else if(trade==='carpenter'){
+  for(let i=0;i<4;i++)r.poly([[x-7,y-4-i*1.8],[x+5,y+2-i*1.8],[x+7,y+1-i*1.8],[x-5,y-5-i*1.8]],i%2?'#d8b684':'#c49c68');
+  r.line([[u-4,v+.6],[u-2,v-4.4],[u,v+1]],'#8a6242',1.3);r.line([[u+4,v-1],[u+6,v-5.6],[u+8,v-.6]],'#8a6242',1.3);r.line([[u-5,v-4],[u+9,v-6]],'#d8b684',2.2);r.poly([[u,v-5.4],[u+1,v-11.6],[u+4,v-10.6],[u+1.6,v-5]],'#c9ced0');r.line([[u+1,v-12],[u+4.2,v-11]],'#a5563f',1.6);
+ }else if(trade==='baker'){
+  r.line([[x,y+1],[x,y-19]],'#7d6440',1.4);r.line([[x,y-18],[x+8,y-18]],'#7d6440',1.1);const c=r.ctx,px=x+5,py=y-12.6;c.save();c.lineWidth=2;c.strokeStyle='#b5712f';for(const [dx,dy,w,h] of [[-2,0,2.2,2.4],[2,0,2.2,2.4],[0,2,3.4,2.2]]){c.beginPath();c.ellipse(px+dx,py+dy,w,h,0,0,Math.PI*2);c.stroke();}c.lineWidth=.6;c.strokeStyle='#e9b264';for(const [dx,dy,w,h] of [[-2,0,2.2,2.4],[2,0,2.2,2.4]]){c.beginPath();c.ellipse(px+dx,py+dy,w,h,0,Math.PI,Math.PI*1.8);c.stroke();}c.restore();
+  r.poly([[u-5,v-3],[u+5,v-3],[u+3.8,v+1],[u-3.8,v+1]],'#a8804e');for(const [dx,dy] of [[-2.8,-3.6],[.4,-4.4],[3,-3.6]])r.ellipse(u+dx,v+dy,2.2,1.4,'#d99a4e');r.line([[u-1.4,v-5],[u+2,v-4.2]],'#f0c680',.7);
+ }else if(trade==='teacher'){
+  const books=['#c8573f','#e2b74a','#4f7f96','#7f9f58','#8a5b95'];books.forEach((color,i)=>{const o=(i%2?1:-1)*.7;r.poly([[x-5+o,y-2-i*2.4],[x+1+o,y+1-i*2.4],[x+1+o,y-1.2-i*2.4],[x-5+o,y-4.2-i*2.4]],color);r.poly([[x+1+o,y+1-i*2.4],[x+6+o,y-1.5-i*2.4],[x+6+o,y-3.7-i*2.4],[x+1+o,y-1.2-i*2.4]],'#f4ecd8');r.poly([[x-5+o,y-4.2-i*2.4],[x+o,y-6.6-i*2.4],[x+6+o,y-3.7-i*2.4],[x+1+o,y-1.2-i*2.4]],tint(color,1.1));});
+  const oy=y-15.6;r.ellipse(x+.4,oy-2.6,2.4,3,'#9a7a56');r.ellipse(x-.6,oy-4,1.1,1.1,'#fdf6e2');r.ellipse(x+1.4,oy-4,1.1,1.1,'#fdf6e2');r.ellipse(x-.5,oy-4,.45,.5,'#2f2a27');r.ellipse(x+1.5,oy-4,.45,.5,'#2f2a27');r.poly([[x+.1,oy-3.4],[x+.8,oy-3.4],[x+.4,oy-2.5]],'#e08a3f');r.line([[x-1.6,oy-5],[x-2,oy-6.4]],'#9a7a56',1);r.line([[x+2.4,oy-5],[x+2.8,oy-6.4]],'#9a7a56',1);
+  r.line([[u-4,v+1],[u-2.4,v-9]],'#7d6440',1);r.line([[u+5,v-.6],[u+3.4,v-10]],'#7d6440',1);r.poly([[u-4.6,v-3],[u+5,v-4.6],[u+5,v-11.6],[u-4.6,v-10]],'#3f5a4e');r.line([[u-3,v-5],[u-2,v-8.6],[u-1,v-5.4]],'#f4f1e4',.7);r.line([[u+.4,v-5.8],[u+3.4,v-6.4]],'#f4f1e4',.7);r.line([[u+.4,v-8],[u+3.4,v-8.6]],'#f4f1e4',.7);
+ }else if(trade==='musician'){
+  r.ellipse(x,y-3.4,4.4,4.2,'#b5693a');r.ellipse(x+.2,y-8.4,3.2,3.2,'#b5693a');r.ellipse(x,y-3.4,3.2,3,'#cc8148');r.line([[x+.4,y-10],[x+1.6,y-20]],'#5f4030',1.6);r.ellipse(x+1.8,y-20.6,1.4,1.2,'#5f4030');r.line([[x+.2,y-2],[x+1.5,y-19]],'#f4ecd8',.5);r.line([[x-3.6,y-5.4],[x+6.4,y-8]],'#e9dfc8',.8);
+  r.live(()=>{if(r.reduced)return;for(let i=0;i<2;i++){const q=(r.time*.3+i*.5+a)%1,nx=x+4+i*4+Math.sin(q*6+i)*2.4,ny=y-14-q*18;r.ctx.globalAlpha*=1-q;r.ellipse(nx,ny,1.5,1.1,'#4f5f80');r.line([[nx+1.3,ny],[nx+1.3,ny-5],[nx+3.4,ny-4]],'#4f5f80',.8);r.ctx.globalAlpha/=1-q||1;}});
+ }else if(trade==='painter'){
+  r.line([[x-5,y+1],[x,y-17]],'#8a6242',1.2);r.line([[x+6,y+3],[x+1,y-17]],'#8a6242',1.2);r.poly([[x-6,y-5.4],[x+6,y-1.4],[x+6,y-11.4],[x-6,y-15.4]],'#fbf7ea');r.poly([[x-5,y-6],[x+5,y-2.7],[x+5,y-6.7],[x-5,y-10]],'#8fb3bd');r.poly([[x-3,y-8],[x-.6,y-12],[x+2.4,y-6.4]],'#8aa765');r.ellipse(x+3,y-9.2,1.1,1.1,'#efc13f');
+  for(const [dx,dy,color] of [[-4,0,'#c8573f'],[0,1.4,'#e2b74a'],[4,-.4,'#4f7f96']]){r.rect(u+dx-1.4,v+dy-3,2.8,3,'#e6e0d2');r.ellipse(u+dx,v+dy-3,1.5,.8,color);}
+ }else if(trade==='inventor'){
+  r.poly([[x-5,y-3],[x+5,y+2],[x+5,y-6],[x-5,y-11]],'#8f7a5c');r.poly([[x+5,y+2],[x+9,y],[x+9,y-8],[x+5,y-6]],'#75634a');r.line([[x-2,y-10],[x-2,y-19],[x+4,y-19]],'#b98a45',1.8);
+  r.live(()=>{const turn=r.reduced?0:r.time*1.4;for(const [gx,gy,rad,dir,color] of [[x-1,y-5.6,3.4,1,'#d8b45c'],[x+4.2,y-8,2.5,-1.4,'#5f9a8c']]){for(let i=0;i<6;i++){const q=turn*dir+i*Math.PI/3;r.line([[gx,gy],[gx+Math.cos(q)*rad,gy+Math.sin(q)*rad]],color,1.4);}r.ellipse(gx,gy,rad*.62,rad*.62,color);r.ellipse(gx,gy,.8,.8,'#5a4632');}const puff=r.reduced?.4:(r.time*.7)%1;r.ellipse(x+5+puff*3,y-20-puff*7,1.4+puff*2.4,1.2+puff*2,`rgba(245,240,226,${(.8*(1-puff)).toFixed(2)})`);});
+ }
+}
+// Once in every age somebody builds a home that nobody had approved.
+const ODD_HOMES={
+ boat:{title:'Het huis dat een boot was',description:'Een omgekeerde boot met een voordeur. Bij regen kloppen de vissen aan.',hint:'Niet elke boot wil de zee op.'},
+ treehouse:{title:'Het huis in de boom',description:'De boom stond er eerst. Dus kwam het huis erbovenop.',hint:'Kijk eens omhoog waar anderen zouden kappen.'},
+ crooked:{title:'Het scheve huis',description:'Scheef gebouwd, met twee balken ertegenaan. De bewoners lopen er recht van.',hint:'Een waterpas is ook maar een mening.'},
+ mushroom:{title:'Het huis in de paddenstoel',description:'Het rook er naar herfst, maar de huur was laag.',hint:'Na veel regen groeit er soms een woning.'},
+ upside:{title:'Het huis ondersteboven',description:'De tekening lag verkeerd om. Niemand durfde er iets van te zeggen.',hint:'Leg een bouwtekening nooit zomaar neer.'},
+ balloon:{title:'Het huis aan een ballon',description:'Geen last van muizen. Wel van de wind.',hint:'Iemand vond de begane grond te druk.'},
+ teapot:{title:'De theepot',description:'Een huis in de vorm van een theepot. Uit de tuit komt echte stoom.',hint:'Sommige architecten hebben altijd dorst.'},
+ boot:{title:'Het huis in de laars',description:'Eén grote laars, drie verdiepingen. De andere laars is nooit gevonden.',hint:'Ergens op een eiland mist een reus iets.'}
+};
+const ODD_PLANS={classical:['boat','mushroom'],medieval:['treehouse','crooked'],renaissance:['crooked','mushroom','boat'],industrial:['balloon','upside'],modern:['teapot','upside'],contemporary:['boot','teapot','balloon']};
+const ODD_CATALOG=Object.entries(ODD_HOMES).map(([id,odd])=>({id:`odd:${id}`,group:'odd',...odd}));
+function advanceOddHomes(s){
+ const age=s.age,plan=ODD_PLANS[age.id];s.oddHomes??={};if(!plan||s.oddHomes[age.id]||s.year<age.year+25)return null;
+ const used=new Set(Object.values(s.oddHomes).map(o=>o.id)),id=plan.map((id,i)=>[id,dwellHash(s.seed%997+i,age.year)]).filter(([id])=>!used.has(id)).sort((a,b)=>a[1]-b[1])[0]?.[0];if(!id)return null;
+ const homes=s.houses.filter(t=>['house','townhouse'].includes(t.building)&&!t.foundingHome&&!t.fire&&!t.quakeDamage&&!t.landmark&&!keepsView(s,t)&&!Object.values(s.oddHomes).some(o=>o.x===t.x&&o.y===t.y));
+ // A spot at the front, so you can find it.
+ const spot=homes.map(t=>[t,(t.x+t.y)*.05+dwellHash(t.x*7+s.seed%61,t.y*11)]).sort((a,b)=>b[1]-a[1])[0]?.[0];if(!spot)return null;
+ s.oddHomes[age.id]={id,x:spot.x,y:spot.y,year:s.year};s.log(`${ODD_HOMES[id].title}: ${ODD_HOMES[id].description}`,'life',{x:spot.x,y:spot.y});return s.oddHomes[age.id];
+}
+const oddHomeAt=(s,t)=>LIVED_IN.has(t.building)&&Object.values(s.oddHomes||{}).find(o=>o.x===t.x&&o.y===t.y)?.id||'';
+const roundWindow=(r,x,y,rad)=>{r.ellipse(x,y,rad+.8,rad+.8,'#e9dcc0');r.window([[x-rad*.8,y+rad*.7],[x+rad*.8,y+rad*.7],[x+rad,y-rad*.3],[x,y-rad],[x-rad,y-rad*.3]],'#7f9aa0');};
+function drawOddHome(r,t,id){
+ const a=dwellHash(t.x,t.y),c=r.ctx;r.ellipse(5,4,19,6.5,'#58654422');
+ if(id==='boat'){
+  const paint='#c8604a',low='#4f7f96',keel=[[-16,3],[-13.6,8.6],[-10,12.6],[-5,15.2],[0,16],[5,15.2],[10,12.6],[13.6,8.6],[16,3]].map(([u,h])=>at(u,.6,h)),rim=[[15,0],[9,0],[-9,0],[-15,0]].map(([u],i)=>at(u,i===0||i===3?2:6.8,i===0||i===3?1.4:0));
+  r.poly([at(16,.6,3),at(9,-5.4,0),at(9,6.8,0)],tint(low,.8));r.poly([...keel,...rim],paint);r.poly([...rim,...[[-14.6,3,4],[-9.4,6,5.4],[9.4,6,5.4],[14.6,3,4]].map(p=>at(...p))],low);
+  r.line([[-14.6,3,4],[-9.4,6,5.4],[9.4,6,5.4],[14.6,3,4]].map(p=>at(...p)),'#f4ecd8',1.4);r.line([[-13.6,2.4,7],[-8.6,4,10],[8.6,4,10],[13.6,2.4,7]].map(p=>at(...p)),tint(paint,.82),.7);r.line(keel,'#7a4a35',2);r.snow([at(-10,.6,12.6),at(0,.6,16),at(10,.6,12.6),at(6,4,9.6),at(-6,4,9.6)]);
+  doorLeft(r,-3.6,6.7,'#6f5a40',4);const p=at(-3.6,6.7),q=at(4.6,5.6,4);r.ellipse(p[0]+2,p[1]-4.8,2.1,1.7,'#6f5a40');roundWindow(r,q[0],q[1],1.9);const z=at(-7.4,5.4,4);roundWindow(r,z[0],z[1],1.7);const k=at(5,0,16);r.line([k,[k[0],k[1]-7]],'#6f6a64',2);wisp(r,k[0],k[1]-7);
+  const [x,y]=at(10,10);r.line([[x,y-7],[x,y-.6]],'#55595c',1.3);r.line([[x-3,y-2.4],[x-1.6,y-.4],[x,y],[x+1.6,y-.4],[x+3,y-2.4]],'#55595c',1.2);r.line([[x-2,y-5.6],[x+2,y-5.6]],'#55595c',1);
+ }else if(id==='treehouse'){
+  const green=(r.light?.autumn||0)>.5?['#c98f45','#d8a552','#b87b3f']:(r.light?.winter||0)>.6?['#d9e0d6','#e6ebe4','#c7d0c4']:['#7f9f58','#93b068','#6b8a4c'];r.ellipse(-10,-36,11,9,green[2]);r.ellipse(9,-41,12,10,green[0]);r.ellipse(-1,-48,11,9,green[1]);
+  r.poly([[-3.6,3],[3.6,3],[2.6,-24],[-2.6,-24]],'#8a6a4c');r.poly([[.6,3],[3.6,3],[2.6,-24],[.6,-24]],'#75583e');r.line([[-2,-14],[-12,-24]],'#8a6a4c',2.4);r.line([[2,-14],[12,-24]],'#75583e',2.4);r.line([[-3,3],[-8,5]],'#8a6a4c',2);r.line([[3,3],[8,5]],'#75583e',2);
+  r.poly([at(-9,-9,21),at(9,-9,21),at(9,9,21),at(-9,9,21)],'#cdb285');r.line([at(-9,9,20.4),at(9,9,20.4),at(9,-9,20.4)],'#a48a60',1.7);walls(r,-6.5,6.5,-6.5,5.5,31,'#dcc08e',undefined,21);r.poly([at(-1.8,5.5,21),at(1.6,5.5,21),at(1.6,5.5,27),at(-1.8,5.5,27)],'#6f5a40');paneRight(r,6.5,1.6,23.4,3.4,3.6,'#7f9aa0');saddle(r,-6.5,6.5,-6.5,5.5,31,10,'#a8604a','#dcc08e',false,1.6);
+  r.ellipse(-13,-29,7,6,green[0]);r.ellipse(14,-31,6.4,5.6,green[1]);const [x,y]=at(5.6,9.4,20);r.line([[x,y],[x-1,y+20]],'#d9c9a0',.9);r.line([[x+3.4,y-1.6],[x+2.6,y+18.6]],'#d9c9a0',.9);for(let i=1;i<7;i++)r.line([[x-.1*i,y+i*3-.4],[x+3.2-.1*i,y+i*3-1.8]],'#b89a6c',1);
+  r.live(()=>{const s=r.reduced?0:Math.sin(r.time*1.5+a*8)*2.6;r.line([[-12,-22],[-12+s,-5]],'#d9c9a0',.6);r.line([[-9,-21],[-9+s,-4]],'#d9c9a0',.6);r.line([[-12.8+s,-5],[-8.4+s,-3.6]],'#c8573f',1.6);});
+ }else if(id==='crooked'){
+  r.line([at(12,2,0),at(5,1,19)],'#8a6242',2);r.line([at(13,-6,0),at(6,-6,15)],'#75583e',2);c.save();c.translate(1,2);c.rotate(.19);drawCottage(r,t,'timber');c.restore();r.ellipse(-12,0,2.4,1.6,'#b7ad98');r.ellipse(-9,1.6,1.8,1.2,'#a59b86');
+ }else if(id==='mushroom'){
+  drum(r,0,0,9,15,'#f3ead2');r.poly([[-3.4,4.2],[1.4,4.6],[1.4,-3],[-1,-5],[-3.4,-3.4]],'#8a4f42');roundWindow(r,5.4,-4.4,1.7);const x=0,y=-15,W=18,cap=[];for(let i=0;i<=16;i++){const q=Math.PI+i/16*Math.PI;cap.push([x+Math.cos(q)*W,y+Math.sin(q)*19]);}
+  r.ellipse(x,y,W,6.6,'#e2d3b4');r.poly([...cap,...cotArc(x,y,W,0,Math.PI,12)],'#d0563f');r.poly([[x+4,y-18],[x+12,y-14],[x+17.4,y-5],[x+W,y],...cotArc(x,y,W,0,1.2,6)],'#b9462f');for(const [dx,dy,s] of [[-9,-6,2.9],[1,-12.6,2.5],[8,-3.4,3],[-2,-1.6,2.3],[-13.4,.6,1.8],[13.6,-8,1.8]])r.ellipse(x+dx,y+dy,s,s*.8,'#fdf6e6');r.snow([[-17,-17],[-10,-31],[0,-34],[10,-31],[17,-17],[0,-24]]);
+  r.line([[7,-28],[7,-37]],'#6f6a64',2);wisp(r,7,-37);r.ellipse(-14,2.6,2.2,3,'#f3ead2');r.poly([[-18,1],[-14,-4],[-10,1]],'#d0563f');
+ }else if(id==='upside'){
+  const wall='#efe2c4',roof='#6f8fa0';r.poly([at(-9.6,8.6,14),at(9.6,8.6,14),at(6,.4,0),at(-6,.4,0)],roof);r.poly([at(9.6,8.6,14),at(9.6,-8.2,14),at(6,.4,0)],tint(roof,.78));walls(r,-8.6,8.6,-7.4,7.6,28,wall,undefined,14);
+  r.poly([at(-3,7.6,28),at(.6,7.6,28),at(.6,7.6,21.4),at(-3,7.6,21.4)],'#8a4f42');r.ellipse(...at(-.1,7.6,23.4),.6,.6,'#d8b45c');for(const u of [-7.4,3.6])paneLeft(r,u,7.6,17.6,3.2,4.2,'#6c8f96');for(const v of [4.6,-1.4])paneRight(r,8.6,v,17.6,3.4,4.2,'#6c8f96');
+  r.poly([at(-9.4,-8.2,28),at(9.4,-8.2,28),at(9.4,8.4,28),at(-9.4,8.4,28)],'#8f7350');r.line([at(-9.4,8.4,27.4),at(9.4,8.4,27.4),at(9.4,-8.2,27.4)],'#6f573b',1.6);for(let i=0;i<6;i++){const p=at(-7+i*2.8,-4+dwellHash(i,3)*9,28);r.line([p,[p[0]+(i%2?1.6:-1.4),p[1]-4-i%3*1.6]],'#7d6440',.9);}r.ellipse(...at(2,1,29),3.6,1.8,'#93b068');
+  r.poly([at(9.8,2,8),at(9.8,-1,8),at(8,-1,1),at(8,2,1)],'#a8664f');const [x,y]=at(0,7.8,28);r.poly([[x-7,y-2],[x-3,y],[x-3,y+3],[x-7,y+1]],'#a5563f');
+ }else if(id==='balloon'){
+  const [gx,gy]=at(6,8);r.poly([[gx-2.4,gy],[gx+2.4,gy],[gx+1.6,gy-3],[gx-1.6,gy-3]],'#8f8a80');
+  r.live(()=>{const lift=r.reduced?0:Math.sin(r.time*.8+a*9)*1.6,side=(r.reduced?0:Math.sin(r.time*.5+a*5)*1.2)+(r.wind?.push||0)*3;r.line([[gx,gy-3],[gx*.6+side*.5,gy-8],[side+1,-11-lift]],'#d9c9a0',.8);c.save();c.translate(side,-9-lift);
+   for(const dx of [-8,0,8])r.line([[dx*.9,-14],[dx*1.1,-26]],'#c9b88c',.7);walls(r,-7,7,-6,6,9,'#e9d6ae');doorLeft(r,-4.6,6,'#5f7a6c');paneLeft(r,1.4,6,2.6,3.4,3.6,'#7f9aa0');paneRight(r,7,2,2.6,3.6,3.6,'#7f9aa0');saddle(r,-7,7,-6,6,9,7,'#a8604a','#e9d6ae',true,1.2);
+   for(let i=0;i<7;i++){const u=i/7,v=(i+1)/7,X=q=>Math.cos(Math.PI*(1-q)),color=['#e2674c','#f6ecd2','#5aa0b4','#f6ecd2','#efc13f','#f6ecd2','#7fa052'][i],curve=[];for(let k=0;k<=8;k++){const q=-Math.PI/2+k/8*Math.PI;curve.push([X(u)*15*Math.cos(q),-38+Math.sin(q)*13]);}for(let k=8;k>=0;k--){const q=-Math.PI/2+k/8*Math.PI;curve.push([X(v)*15*Math.cos(q),-38+Math.sin(q)*13]);}r.poly(curve,color);}
+   r.poly([[-5,-26.4],[5,-26.4],[3.4,-23.6],[-3.4,-23.6]],'#8a5a3c');c.restore();});
+ }else if(id==='teapot'){
+  const pot='#9fc3c9',shade='#7fa6ae';r.line([[13,-16],[19,-18],[20,-10],[14,-5]],shade,3);r.poly([[-10,-5],[-15,-8],[-21,-19],[-18.4,-20],[-13,-14],[-9,-15]],shade);r.ellipse(0,-10,15.5,13.5,pot);r.poly([[4,2.6],[10,-.4],[14.4,-6],[15.4,-12],[13,-18],[9,-21.6],[11,-12],[9,-4]],shade);r.ellipse(0,2.6,9,2.6,'#6f929a');
+  r.ellipse(0,-22.6,8.4,3,'#e9dcc0');r.ellipse(0,-24.4,6.6,3,pot);r.ellipse(0,-28,2.2,2,'#d8694a');for(let i=0;i<5;i++){const x=-9+i*4.4;r.ellipse(x,-13.6+Math.abs(i-2)*.8,1.6,1.4,['#e58aa0','#f6ecd2'][i%2]);r.ellipse(x,-13.6+Math.abs(i-2)*.8,.6,.6,'#efc13f');}
+  r.poly([[-4.4,2.4],[.6,2.8],[.6,-5],[-1.8,-7],[-4.4,-5.4]],'#8a4f42');r.ellipse(-.4,-1.6,.5,.5,'#efc13f');roundWindow(r,5.8,-4.6,2);roundWindow(r,-9.4,-5,1.6);wisp(r,-20,-20,.9);
+ }else if(id==='boot'){
+  const hide='#b5784a',shade='#96603a';r.poly([[-12,2],[15,5],[19,1],[19,-1],[-12,-2]],'#5a4632');r.poly([[-12,-1],[16,1.6],[18.4,-3],[15,-9.6],[7,-13],[3,-18],[3,-34],[-12,-36]],hide);r.poly([[7,-13],[15,-9.6],[18.4,-3],[16,1.6],[8,1],[9,-6]],shade);r.ellipse(12,-6.4,4.4,3,'#c98c5c');r.poly([[-13,-34],[4,-32],[4,-37],[-13,-39]],'#d9a877');r.ellipse(-4.4,-38,8.4,2.6,'#6b4a30');
+  for(let i=0;i<4;i++){r.line([[-1.4,-14-i*5],[4.4,-16-i*5]],'#f4ecd8',1);r.line([[-1.4,-16-i*5],[4.4,-14-i*5]],'#f4ecd8',1);}
+  cone(r,-4.4,-37,8.6,11,'#a5483c',2);r.poly([[-10.6,-.6],[-6,-.2],[-6,-8],[-8.2,-9.6],[-10.6,-8.4]],'#5f7a6c');for(const [x,y] of [[-8,-15],[-8,-26],[9.4,-3]])roundWindow(r,x,y,1.7);r.line([[1.6,-40],[1.6,-46]],'#6f6a64',1.9);wisp(r,1.6,-46);
  }
 }
 
@@ -4984,9 +5334,10 @@ const COLLECTION_CATALOG=[
  ...TREASURE_CATALOG.map(t=>({id:`treasure:${t.id}`,group:'treasures',title:t.title,description:t.description,hint:t.hint})),
  ...QUIET_CATALOG.map(({id,title,description,hint})=>({id:`quiet:${id}`,group:'quiet',title,description,hint})),
  ...CENTURY_CATALOG,
+ ...ODD_CATALOG,
  ...CHALLENGE_CATALOG.map(goal=>({id:`challenge:${goal.id}`,group:'challenges',title:goal.title,description:goal.description,hint:goal.experiment?'Een ongewoon idee van een eiland wacht op uitvoering.':'Sommige eilanden hebben een klein extra idee. Zoek hun uitdagingen op.'}))
 ];
-const COLLECTION_GROUPS={endings:'Eindes',moments:'Bijzondere momenten',interventions:'Jouw ingrepen',challenges:'Uitdagingen',secrets:'Geheimen',treasures:'Schatten',quiet:'Stille gasten',centuries:'Eeuwmomenten'};
+const COLLECTION_GROUPS={endings:'Eindes',moments:'Bijzondere momenten',interventions:'Jouw ingrepen',challenges:'Uitdagingen',secrets:'Geheimen',treasures:'Schatten',quiet:'Stille gasten',centuries:'Eeuwmomenten',odd:'Rare huizen'};
 const validCollectionRecord=r=>r&&Number.isInteger(r.seed)&&r.seed>=0&&r.seed<=0xffffffff&&Number.isInteger(r.year)&&r.year>=1;
 function readCollection(raw){
  const result={version:1,entries:{}};let parsed;
@@ -5011,6 +5362,7 @@ function advanceCollection(s){
   const evidence=s.land.find(t=>Number.isInteger(t[field]));
   remember(`secret:${secret.discovery}`,s.discoveryRecords?.[secret.discovery]?.year||evidence?.[field]);
  }
+ for(const odd of Object.values(s.oddHomes||{}))if(ODD_CATALOG.some(c=>c.id===`odd:${odd.id}`))remember(`odd:${odd.id}`,odd.year);
  for(const t of s.coast?.treasures||[])if(TREASURE_CATALOG.some(c=>c.id===t.id))remember(`treasure:${t.id}`,t.year);
  const home=s.tile(-1,1),building=home?.building==='ruins'?home.rebuildFrom:home?.building;
  if(['manor','palace'].includes(building))remember('moment:manor',s.snapshots.find(p=>p.label==='The first manor')?.year||(building==='manor'?home.builtYear:s.year));
@@ -5039,7 +5391,7 @@ function missedThings(collection,seed=0){
  const open=group=>COLLECTION_CATALOG.filter(e=>e.group===group&&!collection.entries[e.id]),picked=[];
  const take=(group,salt)=>{const list=open(group).filter(e=>!picked.includes(e));if(list.length)picked.push(list[((Math.imul((seed>>>0)+salt*977,2654435761)>>>0)>>>7)%list.length]);};
  take('endings',1);take('centuries',2);take('centuries',3);take('quiet',4);
- for(const [i,group] of ['secrets','treasures','centuries','challenges'].entries())if(picked.length<5)take(group,5+i);
+ for(const [i,group] of ['odd','secrets','treasures','centuries','challenges'].entries())if(picked.length<5)take(group,5+i);
  return{list:picked,seen:COLLECTION_CATALOG.filter(e=>collection.entries[e.id]).length,all:COLLECTION_CATALOG.length};
 }
 // Silhouettes on a 24 by 24 field: just enough to wonder about.
@@ -5053,7 +5405,7 @@ const SHADOWS={
  'quiet:deer':'M7 11h9l3-4V2l2 3 2-2-1 5-3 5v8h-2v-6H9v6H7l-1-7zM6 11l-3 1','quiet:fox':'M3 5l4 3h6l4-3 1 7-8 8-8-8z','quiet:seals':'M2 19c3-8 9-6 12-11 1-3 6-3 6 1 0 5-4 10-9 10z','quiet:whale':'M2 14c1-5 6-7 11-6 4 1 6 3 6 6l3-3 1 1-3 6c-6 3-15 3-18-4z',
  'quiet:aurora':'M2 18C5 6 8 20 11 8s5 8 7-2l4 0v14H2z','quiet:meteors':'M3 3l9 9-2 2zM12 2l8 8-2 2zM3 13l7 7-2 2z',
  endings:'M2 17c3-4 17-4 20 0-3 4-17 4-20 0zM11 3h2v11h-2zM13 3l7 3-7 3z',centuries:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',quiet:'M12 11c4 0 7 4 6 7s-4 2-6 2-5 1-6-2 2-7 6-7zM5 7h3v4H5zM9 3h3v5H9zM14 4h3v5h-3z',
- secrets:'M8 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 10l10 9-2 2-2-2-2 1-1-3-5-5z',treasures:'M3 10c0-6 18-6 18 0zM3 11h18v9H3zM10 9h4v5h-4z',challenges:'M5 2h2v20H5zM8 3h12l-3 5 3 5H8z'
+ odd:'M4 21V10H2L12 2l4 3V3h3v5l3 2h-2v11h-6v-6h-4v6z',secrets:'M8 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 10l10 9-2 2-2-2-2 1-1-3-5-5z',treasures:'M3 10c0-6 18-6 18 0zM3 11h18v9H3zM10 9h4v5h-4z',challenges:'M5 2h2v20H5zM8 3h12l-3 5 3 5H8z'
 };
 const shadowOf=entry=>SHADOWS[entry.id]||SHADOWS[entry.group]||SHADOWS.centuries;
 
@@ -6742,7 +7094,7 @@ class Civilization {
     this.advanceEndgame();
     this.tryLastDrop();
     advanceChallenges(this);
-    advanceCollection(this);
+    advanceOddHomes(this);advanceCollection(this);
   }
   develop() {
     if(this.wood < 7 || this.food < 3) return;
@@ -8743,6 +9095,125 @@ function drawDancer(r,x,y,index,figure,right=true){
 // The hat that somebody just lost, in the air.
 function drawLooseHat(r,figure,x,y,turn){const c=r.ctx;r.lifesize(x,y,()=>{c.save();c.translate(x,y);c.rotate(turn);headwear(r,{hx:0,hy:1.6,head:2.1},figure.head,r.sim.year,(r.light?.winter||0)>.6,figure.coat);c.restore();});}
 
+// Tap a home and its roof goes up for a moment. One room, seventeen things that could be going on in there.
+const peekHash=(x,y=0)=>{const n=Math.sin(x*53.9+y*197.1)*23719.7;return n-Math.floor(n);};
+const PEEK_SECONDS=8;
+const PEEK_HOMES=new Set(['hut','house','townhouse']),W=13,H=21;
+const ROOMS={
+ dinner:'Het eten staat op tafel. Al een uur, want ze zijn nog aan het praten.',
+ bath:'Daar zit iemand in bad. Die eend was er eerst.',
+ stove:'De kat ligt op het fornuis. Er wordt vandaag niet gekookt.',
+ meeting:'Er wordt vergaderd over wie de vergadering heeft bedacht.',
+ bed:'Hier slaapt iemand uit. Sinds dinsdag.',
+ sheep:'Het schaap heeft de stoel. De bewoner heeft de grond.',
+ knit:'Het bolletje wol was in de aanbieding.',
+ music:'Eén speelt, één luistert, één zoekt de deur.',
+ plants:'Het begon met één stekje.',
+ paint:'De muur is bijna af. De kat ook.',
+ dance:'Ze oefenen voor het feest. Welk feest, dat zien ze nog wel.',
+ hide:'Verstoppertje. Niemand zegt iets over die voeten.',
+ boat:'De boot is klaar. Nu de deur nog.',
+ nothing:'Hier doet iemand helemaal niets. Vakwerk.',
+ leak:'Het dak lekt op drie plekken. Samen klinkt het best aardig.',
+ cake:'Er is taart. Er was meer taart.',
+ books:'Nog één bladzijde. Dat was vier hoofdstukken geleden.'
+};
+const ROOM_IDS=Object.keys(ROOMS),TRADE_ROOMS={musician:'music',painter:'paint',weaver:'knit',gardener:'plants',carpenter:'boat',teacher:'books',baker:'cake',fisher:'bath'};
+// Steps of 5 and 3 through seventeen rooms: next door it is always something else.
+function roomOf(s,t){
+ const turn=Math.floor(s.year/25),trade=tradeOf(s,t);if(trade&&TRADE_ROOMS[trade]&&peekHash(t.x*3+turn,t.y)<.4)return TRADE_ROOMS[trade];
+ return ROOM_IDS[(((t.x*5+t.y*3+turn+s.seed%17)%17)+17)%17];
+}
+const canPeek=(s,t)=>!!t&&PEEK_HOMES.has(t.building)&&!t.buildSite&&!t.fire&&!t.quakeDamage&&t.kind==='land';
+function openPeek(r,t){
+ if(!canPeek(r.sim,t))return null;const now=r.lastFrame/1000,old=r.peek;
+ if(old&&old.sim===r.sim&&old.x===t.x&&old.y===t.y&&now-old.since<PEEK_SECONDS-.6){old.since=Math.min(old.since,now-PEEK_SECONDS+.6);return null;}
+ const room=roomOf(r.sim,t);r.peek={sim:r.sim,x:t.x,y:t.y,room,since:now,folk:companyOf(r.sim,Math.floor(r.sim.year/25)*25+t.x*3+t.y,6)};r.needsDraw=true;return room;
+}
+const peekEase=u=>{const v=Math.max(0,Math.min(1,u));return v*v*(3-2*v);};
+const eraOf=y=>y<120?0:y<600?1:y<1250?2:y<1750?3:y<1900?4:5;
+const STYLES=[
+ {wall:'#cdb48a',floor:'#b99c72',board:'#a5875e',wood:'#8a6a48',cloth:'#b5694a',light:'fire'},
+ {wall:'#efe3c8',floor:'#d9b48e',board:'#c0714f',wood:'#a07a50',cloth:'#5f8fae',light:'oil'},
+ {wall:'#e6d9bd',floor:'#b98f62',board:'#9c744c',wood:'#75583e',cloth:'#a5483c',light:'candle'},
+ {wall:'#dfe0cc',floor:'#efe8d6',board:'#5f6f78',wood:'#7d5f42',cloth:'#3f7391',light:'candle'},
+ {wall:'#c9d3b8',floor:'#b5875c',board:'#96693f',wood:'#6b4a34',cloth:'#8a5b72',light:'lamp'},
+ {wall:'#f3ecdc',floor:'#d9b98c',board:'#c4a070',wood:'#b08a5c',cloth:'#5aa0a4',light:'pendant'}
+];
+// A box on the floor: from (u0,v0) to (u1,v1), standing h high from height z.
+function crate(r,u0,u1,v0,v1,h,color,z=0,top=tint(color,1.1)){
+ r.poly([at(u0,v1,z),at(u1,v1,z),at(u1,v1,z+h),at(u0,v1,z+h)],color);r.poly([at(u1,v1,z),at(u1,v0,z),at(u1,v0,z+h),at(u1,v1,z+h)],tint(color,.84));r.poly([at(u0,v0,z+h),at(u1,v0,z+h),at(u1,v1,z+h),at(u0,v1,z+h)],top);
+}
+function table(r,u0,u1,v0,v1,h,color){for(const [u,v] of [[u0+.6,v1-.6],[u1-.6,v1-.6],[u1-.6,v0+.6]])r.line([at(u,v,0),at(u,v,h)],tint(color,.76),1.2);crate(r,u0,u1,v0,v1,1.1,color,h-1.1);}
+const steam=(r,x,y,n=3)=>{for(let i=0;i<n;i++){const q=r.reduced?.4:(r.lastFrame/1000*.5+i/n)%1;r.ellipse(x+Math.sin(q*6+i*2)*1.6,y-q*8,1+q*1.6,.9+q*1.3,`rgba(255,255,250,${(.7*(1-q)).toFixed(2)})`);}};
+function catOn(r,x,y,color,flip=1){r.ellipse(x,y-1.8,3.6,2.1,color);r.ellipse(x+3.2*flip,y-3.6,1.8,1.6,color);r.poly([[x+1.9*flip,y-4.4],[x+2.3*flip,y-6.6],[x+3.2*flip,y-5]],color);r.poly([[x+3.4*flip,y-5],[x+4.4*flip,y-6.4],[x+4.8*flip,y-4.2]],color);const tail=r.reduced?0:Math.sin(r.lastFrame/600)*1.6;r.line([[x-3*flip,y-1.4],[x-5.6*flip,y-2.4],[x-6.2*flip,y-5-tail]],color,1.2);r.line([[x+2.7*flip,y-3.6],[x+3.5*flip,y-3.5]],'#3a332c',.5);}
+function chair(r,u,v,color){crate(r,u-1.7,u+1.7,v-1.7,v+1.7,3.4,color);r.poly([at(u-1.7,v-1.7,3.4),at(u-1.7,v+1.7,3.4),at(u-1.7,v+1.7,9),at(u-1.7,v-1.7,9)],tint(color,1.06));}
+function drawRoomShell(r,style,era,a){
+ const {wall,floor,board}=style;r.poly([at(-W,-W),at(W,-W),at(W,W),at(-W,W)],floor);
+ if(era===3)for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i+j)%2){const k=W/3;r.poly([at(-W+i*k,-W+j*k),at(-W+(i+1)*k,-W+j*k),at(-W+(i+1)*k,-W+(j+1)*k),at(-W+i*k,-W+(j+1)*k)],board);}
+ if(era>3||era===2)for(let i=1;i<7;i++)r.line([at(-W,-W+i*W*2/7),at(W,-W+i*W*2/7)],tint(floor,.88),.6);
+ if(era===1){r.line([at(-W+2,-W+2),at(W-2,-W+2),at(W-2,W-2),at(-W+2,W-2),at(-W+2,-W+2)],board,1.3);}
+ // The two walls at the back, with their thickness on top.
+ r.poly([at(-W,-W),at(-W,W),at(-W,W,H),at(-W,-W,H)],tint(wall,.9));r.poly([at(-W,-W),at(W,-W),at(W,-W,H),at(-W,-W,H)],wall);
+ if(era===4)for(let i=1;i<9;i++){r.line([at(-W+i*W*2/9,-W,2.4),at(-W+i*W*2/9,-W,H)],tint(wall,.93),1);r.line([at(-W,-W+i*W*2/9,2.4),at(-W,-W+i*W*2/9,H)],tint(wall,.84),1);}
+ if(era===2)for(const u of [-W+.6,-4,4.6,W-.6]){r.line([at(u,-W,0),at(u,-W,H)],'#75583e',1.3);if(u<W-1)r.line([at(-W,u,0),at(-W,u,H)],'#6b4f38',1.3);}
+ r.line([at(-W,W,.8),at(-W,-W,.8),at(W,-W,.8)],tint(wall,.74),1.3);
+ r.poly([at(-W-1.2,-W-1.2,H),at(W,-W-1.2,H),at(W,-W,H),at(-W,-W,H),at(-W,W,H),at(-W-1.2,W,H)],tint(wall,1.12));r.poly([at(W,-W),at(W,-W-1.2),at(W,-W-1.2,H),at(W,-W,H)],tint(wall,.78));r.poly([at(-W-1.2,W),at(-W,W),at(-W,W,H),at(-W-1.2,W,H)],tint(wall,.96));
+ r.poly([at(-W,W,-1.8),at(W,W,-1.8),at(W,W),at(-W,W)],tint(floor,.76));r.poly([at(W,W,-1.8),at(W,-W,-1.8),at(W,-W),at(W,W)],tint(floor,.64));
+ // A window with weather in it, and something on the other wall.
+ const dark=(r.light?.darkness||0)>.4,sky=dark?'#3f4f6e':'#a9d3de',u=a<.5?-1:4.4;r.poly([at(u-3.2,-W,7),at(u+3.2,-W,7),at(u+3.2,-W,15.6),at(u-3.2,-W,15.6)],style.wood);r.poly([at(u-2.4,-W,7.8),at(u+2.4,-W,7.8),at(u+2.4,-W,14.8),at(u-2.4,-W,14.8)],sky);r.line([at(u,-W,7.8),at(u,-W,14.8)],style.wood,.8);r.line([at(u-2.4,-W,11.3),at(u+2.4,-W,11.3)],style.wood,.7);if(!dark)r.ellipse(...at(u+1.2,-W,13),.9,.9,'#fff6d2');else r.ellipse(...at(u+1.2,-W,13),.8,.8,'#f6f0d8');
+ r.poly([at(u-4.4,-W,16.4),at(u-1.9,-W,16.4),at(u-3.3,-W,6.4),at(u-4.4,-W,6.4)],style.cloth);r.poly([at(u+4.4,-W,16.4),at(u+1.9,-W,16.4),at(u+3.3,-W,6.4),at(u+4.4,-W,6.4)],style.cloth);
+ if(era>=3){const v=1.5;r.poly([at(-W,v-2.6,8.6),at(-W,v+2.6,8.6),at(-W,v+2.6,14.8),at(-W,v-2.6,14.8)],'#b98a45');r.poly([at(-W,v-1.9,9.4),at(-W,v+1.9,9.4),at(-W,v+1.9,14),at(-W,v-1.9,14)],'#8fb3bd');r.ellipse(...at(-W,v,11),1.5,1.7,'#e8c9a4');r.ellipse(...at(-W,v,12.6),1.6,.9,'#6b4a2f');}
+ else{r.line([at(-W,-3,11),at(-W,7,11)],style.wood,1.4);for(const [v,color] of [[-2,'#c0714f'],[1,'#d9a45f'],[4.2,'#6f9fb4'],[6.4,'#c0714f']])r.ellipse(...at(-W,v,12.6),1.3,1.6,color);}
+}
+function lampOf(r,style,era){
+ const now=r.lastFrame/1000,f=r.reduced?1:.9+Math.sin(now*9)*.06+Math.sin(now*17)*.04;
+ if(style.light==='pendant'){const p=at(0,0,H+2),q=at(0,0,H-4);r.line([p,q],'#6b625a',.6);r.poly([[q[0]-4,q[1]+1.6],[q[0]+4,q[1]+1.6],[q[0]+2,q[1]-1.6],[q[0]-2,q[1]-1.6]],'#efc13f');r.ellipse(q[0],q[1]+1.8,3.8,1.2,'#fff3c4');}
+ else{const [x,y]=at(-W+1,-W+3,12);r.line([[x,y+2],[x+1.6,y+2]],'#6b5a44',1);r.rect(x+.9,y-1.6,1.5,3.4,'#f4ecd8');r.ellipse(x+1.6,y-2.8,1.1*f,1.7*f,'#f4a63f');r.ellipse(x+1.6,y-2.4,.6*f,1*f,'#fff0b8');r.ellipse(x+1.6,y-2.6,7*f,6*f,'rgba(255,214,130,.13)');}
+}
+const DRAW_ROOM={
+ dinner(r,k,s,folk,who){who(0,-5.6,-5.4);who(1,3.6,-6.4,false);table(r,-5,5.4,-3,3.6,6,s.wood);r.ellipse(...at(0,0,6.6),2.6,1.6,'#8a4f42');r.ellipse(...at(0,0,7.6),2.2,1,'#e2b74a');steam(r,...at(0,0,8));for(const [u,v] of [[-3.4,-1.4],[3.6,-1.2],[-2.6,2.4],[3.4,2.2]])r.ellipse(...at(u,v,6),1.5,.8,'#fbf7ea');who(2,8.6,3.4,false);who(3,-4,8.4);},
+ bath(r,k,s,folk,who){const [x,y]=at(0,0),bob=r.reduced?0:Math.sin(r.lastFrame/500);r.ellipse(x,y+2.6,12,4.2,'#00000018');r.poly([[x-11,y-6],[x+11,y-6],[x+8.6,y+3],[x-8.6,y+3]],'#fbf8f0');r.poly([[x+2,y-6],[x+11,y-6],[x+8.6,y+3],[x+2,y+3]],'#e6e2d6');r.ellipse(x,y-6,11,3.6,'#fffdf6');r.ellipse(x,y-6,9.6,2.8,'#9fd0dc');r.ellipse(x-4,y-11,2.7,2.8,folk[1].skin);r.ellipse(x-4.2,y-13.2,2.9,1.7,'#e07a96');r.line([[x-6.8,y-7.4],[x-9.8,y-9.4]],folk[1].skin,1.5);
+  for(const [dx,dy,q] of [[-6,-6.6,2],[-2.4,-7,2.3],[1,-6.2,1.8],[-4.4,-5,1.7],[4,-7,1.4]])r.ellipse(x+dx,y+dy,q,q*.8,'#ffffffe6');r.ellipse(x+6.4,y-7.6+bob*.4,2,1.4,'#efc13f');r.ellipse(x+7.6,y-9.6+bob*.4,1.2,1.1,'#efc13f');r.poly([[x+8.6,y-9.8+bob*.4],[x+10.2,y-9.3+bob*.4],[x+8.6,y-8.9+bob*.4]],'#e08a3f');steam(r,x-1,y-10,4);r.line([[x-7,y+3],[x-8,y+5.4]],'#c9a24e',1.4);r.line([[x+7,y+3],[x+8,y+5.4]],'#c9a24e',1.4);
+  r.line([at(8,-9.6,0),at(8,-9.6,12)],s.wood,1);r.poly([at(8,-9.6,12),at(12,-9.6,12),at(12,-9.6,4),at(8,-9.6,4)],s.cloth);},
+ stove(r,k,s,folk,who){crate(r,-10.4,-3,-11,-4.6,9,'#5f6468');r.poly([at(-9,-4.5,2),at(-5,-4.5,2),at(-5,-4.5,6.4),at(-9,-4.5,6.4)],'#2f2b2a');const f=r.reduced?1:.85+Math.sin(r.lastFrame/90)*.15;r.ellipse(...at(-7,-4.4,3.4),2*f,1.7*f,'#f4a63f');r.line([at(-9,-10,9),at(-9,-10,H+1)],'#4f5458',2.6);const [x,y]=at(-6,-7.6,9);catOn(r,x,y,'#d98f4a');table(r,2.4,10,-10,-4,6,s.wood);r.ellipse(...at(5,-7,7.6),2,1.8,'#c0714f');r.ellipse(...at(8.4,-7,7),1.6,1.2,'#7f9f58');who(1,2,3,false);const z=at(2,3,17);r.line([[z[0]-3,z[1]-3],[z[0]-1.6,z[1]-6]],'#6b5a4a',.6);},
+ meeting(r,k,s,folk,who){for(const [i,u,v] of [[0,-7,-5],[1,-1,-7.4],[2,5.6,-6.6]])who(i,u,v,i<2);table(r,-6,6.4,-3.4,3.4,6,s.wood);for(const [u,v] of [[-3,-1],[1.4,.6],[4,-1.4]])r.poly([at(u-1.2,v-.9,6.1),at(u+1.2,v-.9,6.1),at(u+1.2,v+.9,6.1),at(u-1.2,v+.9,6.1)],'#fdfaf0');who(3,8.8,2.6,false);who(4,-3,8);const now=r.lastFrame/1000,i=Math.floor(now/1.3)%3,[x,y]=at([-7,-1,5.6][i],[-5,-7.4,-6.6][i],20);r.poly([[x-6,y-7],[x+6,y-7],[x+6,y-1],[x+1,y-1],[x-1,y+1.6],[x-2,y-1],[x-6,y-1]],'#fffdf4');for(let j=0;j<3;j++)r.ellipse(x-3+j*3,y-4,.8,.8,'#8a7d6c');},
+ bed(r,k,s,folk,who){crate(r,-9.6,3.4,-9.6,-1,3.4,s.wood);r.poly([at(-9.6,-9.6,3.4),at(-9.6,-1,3.4),at(-9.6,-1,9.6),at(-9.6,-9.6,9.6)],tint(s.wood,.9));crate(r,-9,3,-9.2,-1.4,1.8,'#fbf7ec',3.4);const breath=r.reduced?0:Math.sin(r.lastFrame/900)*.6,[x,y]=at(-6.6,-5.3,6);r.ellipse(x,y,3.8,2.2,'#ffffff');r.ellipse(x+.4,y-1.6,2.4,2.3,folk[1].skin);r.poly([[x-2.2,y-2.4],[x+2.8,y-2.6],[x-3.6,y-7.6]],s.cloth);r.ellipse(x-3.8,y-7.6,1.1,1.1,'#fbf7ec');r.poly([at(-4.4,-9.4,5.2),at(3.2,-9.4,5.2),at(3.2,-1.2,5.2),at(-4.4,-1.2,5.2)],s.cloth);const m=at(-.6,-5.3,6);r.ellipse(m[0],m[1],6.4,3.4+breath,tint(s.cloth,1.1));r.poly([at(-4.4,-1.2,5.2),at(3.2,-1.2,5.2),at(3.2,-1.2,1.6),at(-4.4,-1.2,1.6)],tint(s.cloth,.86));
+  const now=r.lastFrame/1000,c=r.ctx;c.save();c.fillStyle='#6f7c86';for(let i=0;i<3;i++){const q=r.reduced?.4:(now*.3+i/3)%1;c.globalAlpha=Math.sin(q*Math.PI);c.font=`${(3.4+q*3.6).toFixed(1)}px Georgia`;c.fillText('z',x+4+q*7+Math.sin(q*5)*1.4,y-6-q*13);}c.restore();crate(r,6.4,10.4,-9.6,-6,5,s.wood);r.ellipse(...at(8.4,-7.8,6.2),1.3,1.6,'#6f9fb4');for(const [u,v] of [[4,4],[6,3]])r.ellipse(...at(u,v),1.8,.9,'#a5563f');const [cx,cy]=at(-3,7);catOn(r,cx,cy,'#8a8a86',-1);},
+ sheep(r,k,s,folk,who){crate(r,-7,3.4,-9.4,-3.4,4.4,s.cloth);r.poly([at(-7,-9.4,4.4),at(3.4,-9.4,4.4),at(3.4,-9.4,12),at(-7,-9.4,12)],tint(s.cloth,1.08));crate(r,-8.6,-7,-9.4,-3.4,7,tint(s.cloth,.94));crate(r,3.4,5,-9.4,-3.4,7,tint(s.cloth,.94));const [x,y]=at(-1.8,-5.4,5);r.ellipse(x,y-3.6,6.2,4.2,'#f7f3e8');for(const [dx,dy] of [[-4,-6],[-1,-7.4],[2.4,-6.6],[4.6,-4]])r.ellipse(x+dx,y+dy,2.2,1.8,'#fffdf5');r.ellipse(x+6,y-7,2.2,2.5,'#4a4542');r.ellipse(x+5.6,y-9.4,2.2,1.2,'#f7f3e8');r.ellipse(x+6.8,y-7.4,.5,.5,'#fff');r.line([[x-3,y],[x-3,y+2.6]],'#4a4542',1.2);r.line([[x+2,y+.4],[x+2,y+3]],'#4a4542',1.2);who(1,2.6,5.6,false);const [mx,my]=at(-6,4);r.ellipse(mx,my-1.6,2,1.7,'#fbf7ec');steam(r,mx,my-3,2);},
+ knit(r,k,s,folk,who){chair(r,-7,-7,s.wood);who(5,-5,-5.4);const roll=r.reduced?0:Math.sin(r.lastFrame/700)*.5,[x,y]=at(3.4,1.6);r.ellipse(x,y+.6,10,3.4,'#00000018');r.ellipse(x+roll,y-8,10,9.4,s.cloth);for(let i=0;i<5;i++){r.ctx.save();r.ctx.beginPath();r.ctx.ellipse(x+roll,y-8,9.4-i*1.8,3.4+i*1.4,.5+i*.35,0,Math.PI*2);r.ctx.strokeStyle=tint(s.cloth,i%2?1.18:.82);r.ctx.lineWidth=.8;r.ctx.stroke();r.ctx.restore();}r.line([[x-8,y-3],[x-13,y-1],at(-6,-1.4),at(-5,-4,6)],s.cloth,1.1);const [cx,cy]=at(8.6,8);catOn(r,cx,cy,'#efe8d8',-1);},
+ music(r,k,s,folk,who){who(3,-6.6,-5.6);const [x,y]=at(-4,-4.4);r.ellipse(x+2.4,y-3.6,3.8,3.8,'#b5693a');r.ellipse(x+2.6,y-8,2.8,2.8,'#b5693a');r.line([[x+2.6,y-9],[x+4,y-18]],'#5f4030',1.5);const bow=r.reduced?0:Math.sin(r.lastFrame/220)*3.4;r.line([[x-3+bow,y-5.6],[x+8+bow,y-8]],'#efe4c8',.9);who(1,5,-3.6,false);const e=at(5,-3.6);r.ellipse(e[0]-3,e[1]-11,1.3,1.3,'#fbf7ec');r.ellipse(e[0]+3,e[1]-11,1.3,1.3,'#fbf7ec');who(4,6.4,7.6);for(let i=0;i<3;i++){const q=r.reduced?.4:(r.lastFrame/1000*.4+i/3)%1,nx=x+6+i*3+Math.sin(q*6+i)*2,ny=y-16-q*13;r.ctx.globalAlpha=1-q;r.ellipse(nx,ny,1.5,1.1,'#4f5f80');r.line([[nx+1.3,ny],[nx+1.3,ny-5],[nx+3.2,ny-4]],'#4f5f80',.8);}r.ctx.globalAlpha=1;},
+ plants(r,k,s,folk,who){const leaf=(u,v,h,n,color)=>{const [x,y]=at(u,v);r.poly([[x-2,y],[x+2,y],[x+2.6,y-3.6],[x-2.6,y-3.6]],'#b5694a');for(let i=0;i<n;i++){const q=-Math.PI*(.12+.76*i/(n-1)),sway=r.reduced?0:Math.sin(r.lastFrame/900+i+u)*.05,l=h*(.75+.3*peekHash(i,u+v));r.line([[x,y-3.6],[x+Math.cos(q+sway)*l*.6,y-3.6+Math.sin(q+sway)*l*.7],[x+Math.cos(q+sway)*l,y-3.6+Math.sin(q+sway)*l*.86]],color,2.2);}};leaf(-10,-10,17,7,'#6f9148');leaf(-3,-10.4,13,6,'#86a85a');leaf(8.4,-9.6,16,7,'#5f8a4c');who(1,1.4,-1.4);const [wx,wy]=at(4,-.4,6);r.poly([[wx-2,wy],[wx+2,wy],[wx+2,wy-3],[wx-2,wy-3]],'#6f9fb4');r.line([[wx+2,wy-1],[wx+5,wy-3.4]],'#6f9fb4',1);if(!r.reduced)for(let i=0;i<3;i++){const q=(r.lastFrame/500+i/3)%1;r.ellipse(wx+5.4+q*1.6,wy-3+q*7,.5,.8,'#9fd0dc');}leaf(9,2,10,6,'#93b068');leaf(-8,4,14,7,'#7fa052');leaf(1,9.4,11,6,'#6f9148');},
+ paint(r,k,s,folk,who){const spread=r.reduced?.7:.45+.3*Math.min(1,(r.lastFrame/1000-r.peek.since)/6);r.poly([at(-W,W,1.6),at(-W,W-W*2*spread,1.6),at(-W,W-W*2*spread+1.6,H-1),at(-W,W,H-1)],s.cloth);who(3,-7.4,W-W*2*spread+1);const [x,y]=at(-10.6,W-W*2*spread,12+(r.reduced?0:Math.sin(r.lastFrame/300)*2.4));r.line([[x,y],[x+5,y+4]],s.wood,1);r.rect(x-1.6,y-2.4,3,4.6,tint(s.cloth,1.15));const [px,py]=at(-1,2);r.rect(px-2.2,py-4,4.4,4,'#d9d2c2');r.ellipse(px,py-4,2.2,1,s.cloth);for(const [u,v,q] of [[2,5,1.4],[-3,6,1],[4,1,.9],[6.6,6,1.2]])r.ellipse(...at(u,v),q*1.6,q*.8,s.cloth);const [cx,cy]=at(5.6,-3.4);catOn(r,cx,cy,'#f1ead8');r.ellipse(cx-1,cy-2.6,1.5,1,s.cloth);for(let i=0;i<3;i++)r.ellipse(...at(7+i*1.7,-1.4+i*1.8),.7,.4,s.cloth);},
+ dance(r,k,s,folk,who){r.ellipse(...at(0,0),12,6,tint(s.cloth,1.15));r.ellipse(...at(0,0),9.4,4.6,s.cloth);drawDancer(r,...at(-5.4,4.6),1,folk[1],true);drawDancer(r,...at(4.6,-4),2,folk[2],false);who(5,-9,-7);crate(r,6,10.6,-11,-7,6,s.wood);r.ellipse(...at(8.3,-9,7.4),1.8,1.8,'#c0714f');for(let i=0;i<3;i++){const q=r.reduced?.5:(r.lastFrame/1000*.45+i/3)%1,[x,y]=at(8.3,-9,9);r.ctx.globalAlpha=1-q;const nx=x-q*9+Math.sin(q*7+i)*2,ny=y-q*9;r.ellipse(nx,ny,1.4,1,'#8a5b95');r.line([[nx+1.2,ny],[nx+1.2,ny-4.6]],'#8a5b95',.8);}r.ctx.globalAlpha=1;},
+ hide(r,k,s,folk,who){const giggle=r.reduced?0:Math.sin(r.lastFrame/110)*Math.max(0,Math.sin(r.lastFrame/900))*.7;crate(r,-11,-5,-11.6,-7,15,s.wood);r.line([at(-8,-6.9,0),at(-8,-6.9,15)],tint(s.wood,.7),.8);r.ellipse(...at(-7.2,-6.9,7),.6,.6,'#d8b45c');const p=at(5,-10.6);r.poly([[p[0]-6+giggle,p[1]-1.6],[p[0]+6+giggle,p[1]+4],[p[0]+5,p[1]-17],[p[0]-5,p[1]-22]],s.cloth);for(const q of [-3,0,3])r.line([[p[0]+q,p[1]-19+q*.5],[p[0]+q+giggle,p[1]+1+q*.5]],tint(s.cloth,.82),.7);r.ellipse(p[0]-1.8,p[1]+3,1.9,1,'#5a4632');r.ellipse(p[0]+2,p[1]+4.8,1.9,1,'#5a4632');who(2,-7.6,5.4,false);const [x,y]=at(-7.6,5.4,18);r.poly([[x-5,y-6],[x+9,y-6],[x+9,y],[x+2,y],[x,y+2.4],[x-1,y],[x-5,y]],'#fffdf4');const c=r.ctx;c.save();c.fillStyle='#5a5148';c.font='4.4px Georgia';c.fillText(`${1+Math.floor((r.lastFrame/1000-r.peek.since)*1.3)} …`,x-2.6,y-1.6);c.restore();crate(r,3,8,3,8,4,s.wood);r.line([at(4,8.1,2),at(7,8.1,2)],tint(s.wood,.7),.7);},
+ boat(r,k,s,folk,who){const [x,y]=at(0,-1);for(const dx of [-7,7])r.line([[x+dx-1.8,y+3+dx*.3],[x+dx,y-1+dx*.3],[x+dx+1.8,y+3+dx*.3]],s.wood,1.2);r.poly([[x-17,y-14],[x-9,y-2],[x+8,y+3],[x+18,y-3],[x+15,y-6],[x,y-9]],'#c8604a');r.poly([[x-17,y-14],[x,y-9],[x+15,y-6],[x+18,y-3],[x+17,y-7],[x+2,y-12],[x-12,y-15]],'#8f5a3c');r.line([[x-17,y-14],[x,y-8.6],[x+15,y-5.6]],'#f4ecd8',1.2);r.line([[x,y-9],[x,y-24]],s.wood,1.3);r.poly([[x+1,y-24],[x+10,y-12],[x+1,y-11]],'#fbf7ec');who(1,-6,7.4);const h=r.reduced?0:Math.abs(Math.sin(r.lastFrame/190))*3,[hx,hy]=at(-3,6,7);r.line([[hx,hy+2],[hx+3.6,hy-1-h]],s.wood,1);r.line([[hx+2.6,hy-2.4-h],[hx+5.4,hy-.6-h]],'#55595c',1.8);r.poly([at(W,3.4,0),at(W,-.6,0),at(W,-.6,9),at(W,3.4,9)],'#6f5a4066');},
+ nothing(r,k,s,folk,who){r.ellipse(...at(0,0),9,4.5,tint(s.cloth,1.2));chair(r,-1,-1,s.wood);const [x,y]=at(-.4,-.2,3.4),f=folk[1],breath=r.reduced?0:Math.sin(r.lastFrame/1100)*.3;r.poly([[x-2.4,y+.4],[x+2.4,y+.4],[x+2,y-6-breath],[x-2,y-6-breath]],f.coat);r.line([[x-1,y],[x+3,y+1.2],[x+3.2,y+4.6]],f.legs,1.6);r.line([[x+.8,y-.4],[x+4.8,y+.8],[x+5,y+4]],f.legs,1.6);r.ellipse(x,y-8-breath,2.2,2.3,f.skin);r.ellipse(x-.2,y-9.6-breath,2.3,1.3,f.hair);r.line([[x-1.8,y-5],[x+1,y-2]],f.shade,1.4);crate(r,4.6,8,-4.6,-1.4,4.6,s.wood);r.ellipse(...at(6.2,-3,5.6),1.3,1.1,'#fbf7ec');steam(r,...at(6.2,-3,6.6),2);},
+ leak(r,k,s,folk,who){const spots=[[-5,-4,'#c0714f'],[3.6,-6,'#6f9fb4'],[2,4,'#d9a45f']];spots.forEach(([u,v,color],i)=>{const q=r.reduced?.5:(r.lastFrame/1000*(.8+i*.17)+i*.4)%1,[x,y]=at(u,v),top=at(u,v,H)[1];r.poly([[x-3,y-3.4],[x+3,y-3.4],[x+2.2,y+.8],[x-2.2,y+.8]],color);r.ellipse(x,y-3.4,3,1.3,tint(color,1.1));r.ellipse(x,y-3.4,2.3,.9,'#9fd0dc');if(q<.7)r.ellipse(x,top+(y-4-top)*(q/.7)**2,.7,1.2,'#7fb8c9');else{const w=(q-.7)/.3;for(const d of [-1,1])r.ellipse(x+d*w*3.4,y-4-Math.sin(w*Math.PI)*3,.5,.5,'#7fb8c9');}});who(1,-8,5.4);who(0,8,2,false);},
+ cake(r,k,s,folk,who){who(0,-6,-5);table(r,-4.6,4.6,-4,3.6,5.6,s.wood);const [x,y]=at(0,-.2,5.6);r.ellipse(x,y,6,2.8,'#fbf7ec');for(const [w,h,z,color] of [[5,4,0,'#f1c9b4'],[3.6,3.6,4,'#fbf0dc'],[2.2,3,7.6,'#f1c9b4']]){r.rect(x-w,y-z-h,w*2,h,color);r.ellipse(x,y-z,w,w*.42,color);r.ellipse(x,y-z-h,w,w*.42,'#fffaf0');for(let i=0;i<4;i++)r.ellipse(x-w+w*2*(i+.5)/4,y-z-h+1.1,.8,1.1,'#d8694a');}r.poly([[x+1.6,y-3.8],[x+5.4,y-3],[x+5,y+.8],[x+2,y+1.4]],'#c98c5c');r.ellipse(x,y-12.4,1,1,'#c8573f');who(4,8,4,false);const m=at(8,4);r.ellipse(m[0]-.8,m[1]-9,1.1,.8,'#fffaf0');who(5,-3.4,8.6);},
+ books(r,k,s,folk,who){for(let j=0;j<3;j++)for(let i=0;i<8;i++){const u=-11+i*1.5,h=3+peekHash(i,j)*1.4,z=2+j*5.4;r.poly([at(u,-W+.1,z),at(u+1.3,-W+.1,z),at(u+1.3,-W+.1,z+h),at(u,-W+.1,z+h)],['#c8573f','#e2b74a','#4f7f96','#7f9f58','#8a5b95'][Math.floor(peekHash(i*3,j)*5)]);}for(let j=0;j<4;j++)r.line([at(-11.6,-W+.2,1.8+j*5.4),at(1.2,-W+.2,1.8+j*5.4)],s.wood,1);chair(r,2,-1,s.cloth);who(2,4,.6);const [x,y]=at(5.4,1.6,8.4);r.poly([[x-3.4,y-1],[x,y],[x,y-3.4],[x-3.4,y-4.4]],'#fbf7ec');r.poly([[x,y],[x+3.4,y-1],[x+3.4,y-4.4],[x,y-3.4]],'#efe6d0');for(let i=0;i<5;i++){const [bx,by]=at(-5+(i%2)*.7,5,i*1.8);r.poly([[bx-3.4,by],[bx+3.4,by],[bx+3.4,by-1.8],[bx-3.4,by-1.8]],['#4f7f96','#c8573f','#e2b74a','#7f9f58','#8a5b95'][i]);}const [cx,cy]=at(-4.8,5,9);catOn(r,cx,cy,'#4a4542');}
+};
+// The room floats a little above its own plot, as large as the screen needs to read it.
+function drawPeek(r){
+ const k=r.peek;if(!k)return;if(k.sim!==r.sim||r.farewell||r.posing){r.peek=null;return;}
+ const age=r.lastFrame/1000-k.since;if(age>PEEK_SECONDS){r.peek=null;return;}const t=r.sim.tile(k.x,k.y);if(!canPeek(r.sim,t)){r.peek=null;return;}
+ r.needsDraw=true;
+ const open=r.reduced?1:peekEase(age/.55)*peekEase((PEEK_SECONDS-age)/.5);if(open<=0)return;
+ const wide=Math.min(230,Math.max(168,r.width*.2)),size=Math.max(1,wide/(W*4)/r.zoom),scale=.5+(size-.5)*open,lift=r.reduced?1:peekEase((age-.25)/.7)*peekEase((PEEK_SECONDS-age-.15)/.5),p=r.p(k.x,k.y),c=r.ctx,a=peekHash(k.x,k.y),era=eraOf(r.sim.year),style=STYLES[era],pal=homePalette(r.sim),roof=(era<1?['#c9b27a','#b89a5c']:pal?.tiles||['#a8604a'])[Math.floor(a*(era<1?2:pal?.tiles.length||1))];
+ // Keep the whole room on the screen, also for a home at the edge.
+ const half=W*2*scale*r.zoom+10,sx=r.origin.x+p.x*r.zoom,sy=r.origin.y+p.y*r.zoom,up=62*scale*r.zoom,dx=(Math.max(half,Math.min(r.width-half,sx))-sx)/r.zoom,dy=(Math.max(up+8,Math.min(r.height-22*scale*r.zoom-(r.width<700?120:64),sy+6*scale*r.zoom))-sy)/r.zoom;
+ c.save();c.translate(p.x+dx*open,p.y+dy*open);c.scale(scale,scale);c.globalAlpha=Math.min(1,open*1.6);r.ellipse(1,5,33,17,'#2f3d3630');r.ellipse(0,2,29,15,'#2f3d3626');
+ const sized=r.sized;r.sized=true;
+ try{
+  drawRoomShell(r,style,era,a);lampOf(r,style,era);
+  const who=(i,u,v,right=true)=>{const [x,y]=at(u,v);drawFolk(r,x,y+1.4,i,{...k.folk[i],kind:k.folk[i].kind==='child'?'plain':k.folk[i].kind,tool:'',umbrella:false},right,false);};
+  c.save();c.scale(1,1);DRAW_ROOM[k.room](r,k,style,k.folk,who);c.restore();
+  if((r.light?.darkness||0)>.4){c.save();c.globalAlpha*=.16;r.poly([at(-W,W),at(-W,W,H),at(-W,-W,H),at(W,-W,H),at(W,-W),at(W,W)],'#ffcf7a');c.restore();}
+  // Up goes the roof, and it hangs there until everybody has had a look.
+  const bob=r.reduced?0:Math.sin(age*2.2)*.8;c.save();c.translate(0,-lift*(25+bob));c.globalAlpha*=1-.12*lift;if(lift<.4){c.save();c.globalAlpha*=1-lift/.4;walls(r,-W,W,-W,W,H,style.wall);c.restore();}hipped(r,-W,W,-W,W,H,13,roof,2);const [x,y]=at(5,-2,H+8);r.chimney(x,y+2,false);c.restore();
+ }finally{r.sized=sized;c.restore();}
+}
+
 // A day you can feel: mist at dawn, long shadows, a busy market, and windows that go out one by one.
 const timeHash=(a,b)=>{const n=Math.sin(a*41.3+b*173.9)*15731.7;return n-Math.floor(n);};
 const ease=(a,b,v)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return f*f*(3-2*f);};
@@ -9169,7 +9640,7 @@ class LayerCache{
  building(t){
   const r=this.r,box=KEPT_BUILDINGS[t.building],year=r.sim.year;
   if(!box||t.kind!=='land'||t.quakeDamage||t.builtYear&&year-t.builtYear<3)return false;
-  const look=`${t.building}|${t.material||''}|${t.architecture||r.sim.age.id}|${t.extensionLevel||0}|${t.inspired?1:0}|${t.retrofitted?1:0}|${t.gardenStyle||''}|${r.shapeOf(t)}`;
+  const look=`${t.building}|${t.material||''}|${t.architecture||r.sim.age.id}|${r.sim.character}|${t.extensionLevel||0}|${t.inspired?1:0}|${t.retrofitted?1:0}|${t.gardenStyle||''}|${r.shapeOf(t)}|${r.homeOf(t).key}`;
   return this.sprite('b',t,look,t.extensionLevel?[box[0],box[1],42,box[3]]:box,()=>r.drawBuilding(t),LEAFY.has(t.building)?t.variant:null);
  }
  yard(t){return keepsYard(t)&&this.sprite('y',t,`${t.yardOf.type}|${t.yardOf.i}`,YARD_BOX,()=>this.r.delightYard(t),null);}
@@ -9271,13 +9742,14 @@ const HOUSE_SHUTTERS=['#6c806c','#7b8c79','#8a6f5c','#6f7f95','#9a7a56','#7d6b84
 const shadeColor=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(Math.max(0,Math.min(255,parseInt(hex.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');
 const SPECIAL_BIG=new Set(['cathedral','museum','circus','station','pool','spaceport','zoo','theme-park','petting-farm','observatory','ice-cream','greenhouse','watermill','watchtower','rose-garden','grand-fountain','carillon','tea-house','bandstand','book-boat','bee-garden','bathhouse','fire-bell','allotment','kite-field','monument','lighthouse']);
 const DEFAULT_LOOK={wall:'#d7cdb0',side:'#b9b99b',roof:null,gable:null,shutter:'#6c806c',shutterSide:'#7b8c79',sx:1,sy:1,extra:0,flowers:null,chimney:null};
-function houseLook(t){
+function houseLook(t,palette=null){
  const a=hash(t.x,t.y),b=hash(t.y+31,t.x-17),c=hash(t.x*3+7,t.y*5-2);
  const wall=HOUSE_WALLS[Math.floor(a*HOUSE_WALLS.length)],roof=HOUSE_ROOFS[Math.floor(b*HOUSE_ROOFS.length)],shutter=HOUSE_SHUTTERS[Math.floor(c*HOUSE_SHUTTERS.length)];
- return{wall,side:shadeColor(wall,.86),roof,gable:shadeColor(roof,1.12),shutter,shutterSide:shadeColor(shutter,1.1),sx:.86+b*.3,sy:.9+c*.24,extra:Math.floor(a*3)*3,flowers:c<.35?['#d58f7a','#e2c26a','#c98fb0'][Math.floor(a*3)]:null,chimney:b>.25};
+ return{wall,side:shadeColor(wall,.86),roof,gable:shadeColor(roof,1.12),shutter,shutterSide:shadeColor(shutter,1.1),sx:.86+b*.3,sy:.9+c*.24,extra:Math.floor(a*3)*3,flowers:c<.35?['#d58f7a','#e2c26a','#c98fb0'][Math.floor(a*3)]:null,chimney:b>.25,palette};
 }
 
 const STATUE_MATERIALS=[['#718e7a','#a5baa2','#526b5a','#d2ddc5'],['#a28560','#c6ae83','#7d664b','#e4d4af'],['#a3acaa','#d0d6ce','#7b8986','#e6e9df'],['#c4bba7','#e3dbc8','#9b9281','#f4efdf']];
+const NO_HOME={shape:'plain',room:{annex:false,kids:false},trade:'',odd:'',key:''};
 class IslandRenderer {
   constructor(canvas,simulation) {
     this.canvas=canvas;
@@ -9500,6 +9972,8 @@ class IslandRenderer {
     drawDaylight(this,this.light);
     drawNightLife(this);drawCenturySky(this);
     drawFestivities(this);drawIdleEvent(this);if(this.farewell)drawFarewellSky(this);
+    // The lit room comes after the evening light, so you can always see what goes on inside.
+    if(this.peek){c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);drawPeek(this);c.restore();}
     if(!this.quiet&&!this.farewell)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
     if(!this.quiet&&!cinemaVisible(this.sim)){this.drawLandmarkLabels(now);const mail=!this.posing&&bottlePoint(this);if(mail)this.landmarkLabel('POST VOOR JOU',this.origin.x+mail.x*this.zoom,this.origin.y+(mail.y-13)*this.zoom-14);}
@@ -10069,7 +10543,7 @@ class IslandRenderer {
     const growth=buildingGrowthScale(this.sim.year,t);if(growth!==1)c.scale(growth,growth);
     if(t.kind==='flooded')c.globalAlpha=.78;
     const b=t.building;this.currentTile=t;
-    this.look=['hut','house','townhouse'].includes(b)?houseLook(t):null;
+    this.look=['hut','house','townhouse'].includes(b)?houseLook(t,homePalette(this.sim)):null;
     if(this.look)c.scale(this.look.sx,this.look.sy);
     // Special places are drawn larger so they stand out between the houses.
     if(SPECIAL_BIG.has(b)){const scale=b==='lighthouse'?LIGHTHOUSE_SCALE:1.4;c.scale(scale,scale);}
@@ -10082,9 +10556,9 @@ class IslandRenderer {
     else if(['shop','bakery','cafe'].includes(b))this.commercial(b,t.variant);
     else if(b==='playground')this.playground();
     else if(b==='fairground')this.fairground();
+    else if(this.look&&this.homeOf(t).odd)drawOddHome(this,t,this.homeOf(t).odd);
     else if((b==='hut'||b==='house')&&this.sim.year>=150&&this.nearFields(t))this.farmhouse(t);
-    else if(b==='hut')this.house(t.variant,t.material==='stone'?1:0);
-    else if(b==='house'||b==='townhouse'){const shape=this.shapeOf(t);if(shape==='plain')this.house(t.variant,b==='house'?1:2);else drawHome(this,t,shape,this.look);}
+    else if(this.look){const {shape,room,trade}=this.homeOf(t);if(room.annex)drawFamilyRoom(this,t,{annex:true});if(shape==='plain')this.house(t.variant,b==='hut'?t.material==='stone'?1:0:b==='house'?1:2);else if(OLD_SHAPES.has(shape))drawCottage(this,t,shape);else drawHome(this,t,shape,this.look);if(trade)drawTrade(this,t,trade);if(room.kids)drawFamilyRoom(this,t,{kids:true});}
     else if(b==='tower')this.tower(t.variant);
     else if(b==='lighthouse')this.lighthouse();
     else if(b==='town-square')this.townSquare(t);
@@ -10154,9 +10628,13 @@ class IslandRenderer {
   // The shape of a home is worked out once and kept until its plot, age or surroundings change.
   shapeOf(t){
     if(t.building==='farm'){const f=this.fieldAt(t);return f.crop+f.sides.map(Number).join('');}
-    if(t.building!=='house'&&t.building!=='townhouse')return'plain';
-    this.shapes??=new WeakMap();const kept=this.shapes.get(t),stamp=`${this.sim.year>>3}|${t.building}|${t.architecture}|${t.material}`;if(kept?.stamp===stamp)return kept.shape;
-    const shape=homeShape(this.sim,t);this.shapes.set(t,{stamp,shape});return shape;
+    return this.homeOf(t).shape;
+  }
+  // Everything you can see about a home from the street: its shape, who lives there and whether there are children.
+  homeOf(t){
+    if(!['hut','house','townhouse'].includes(t.building))return NO_HOME;
+    this.shapes??=new WeakMap();const kept=this.shapes.get(t),stamp=`${this.sim.year>>2}|${this.sim.character}|${t.building}|${t.architecture}|${t.material}|${t.extensionLevel||0}|${t.builtYear||0}`;if(kept?.stamp===stamp)return kept;
+    const shape=dwellingShape(this.sim,t),room=familyRoom(this.sim,t,shape),trade=tradeOf(this.sim,t),odd=oddHomeAt(this.sim,t),home={stamp,shape,room,trade,odd,key:odd||`${shape}|${trade}|${room.annex?1:0}${room.kids?1:0}`};this.shapes.set(t,home);return home;
   }
   fieldAt(t){
     this.fields??=new WeakMap();const kept=this.fields.get(t),stamp=this.sim.year;if(kept?.stamp===stamp)return kept.field;
@@ -11736,7 +12214,7 @@ function renderCollection(){
   const total=COLLECTION_CATALOG.length,found=Object.keys(collection.entries).length;
   $('collection-progress').textContent=`${found} van ${total} vondsten`;
   $('collection-storage').textContent=collectionStorageAvailable?'Bewaard in deze browser, over al je eilanden heen. Nieuw eiland en Herstel vorig eiland wissen je vondsten niet.':'Bewaren lukt hier niet. Deze verzameling blijft tijdens dit bezoek in het geheugen.';
-  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21',centuries:'M6 3 H18 M6 21 H18 M7 3 V7 L12 12 7 17 V21 M17 3 V7 L12 12 17 17 V21'};
+  const silhouettes={endings:'M3 17 Q3 11 7 12 L10 5 14 11 Q21 10 21 17 Z',moments:'M3 20 V10 L12 3 21 10 V20 Z',challenges:'M8 2 H16 V9 L12 14 8 9 Z M12 12 L17 21 12 18 7 21 Z',secrets:'M12 2 L15 8 22 12 15 16 12 22 9 16 2 12 9 8 Z',treasures:'M3 10 H21 V20 H3 Z M3 10 Q12 2 21 10 M10 13 H14 V16 H10 Z',quiet:'M5 21 V13 L9 11 H14 L16 6 L14 2 M16 6 L19 2 M16 6 L21 9 L17 11 V21',odd:'M4 21 V11 H2 L11 3 16 8 V3 H19 V11 H22 V21 Z',centuries:'M6 3 H18 M6 21 H18 M7 3 V7 L12 12 7 17 V21 M17 3 V7 L12 12 17 17 V21'};
   $('collection-groups').replaceChildren(...Object.entries(COLLECTION_GROUPS).map(([group,label])=>{
     const section=document.createElement('section'),heading=document.createElement('h3'),list=document.createElement('ol'),items=COLLECTION_CATALOG.filter(item=>item.group===group);
     heading.textContent=`${label} · ${items.filter(item=>collection.entries[item.id]).length} / ${items.length}`;list.className='collection-grid';
@@ -12506,7 +12984,7 @@ function chooseMode(mode,{toggle=false}={}){
 }
 for(const button of document.querySelectorAll('[data-interference]'))button.addEventListener('click',()=>chooseMode(button.dataset.interference,{toggle:true}));
 function inspectTile(tile){
-  const panel=$('tile-inspector');panel.hidden=!tile;
+  const panel=$('tile-inspector');panel.hidden=!tile||!!renderer.peek;
   if(tile)panel.textContent=interferenceMode==='help'?describePlot(sim,tile):describePlot(sim,tile).split('\n')[0];
 }
 function showIntervention(x,y){
@@ -12527,7 +13005,8 @@ let drag=null,keyCursor=null;
 // Looking around tickles a little: leaves rustle, a bell rings, a fish jumps. It never counts as an intervention.
 const AWAKE_LINES=['Hier is nog iemand wakker. Het boek is te spannend.','Hier brandt nog licht. Iemand bakt alvast het brood van morgen.','Hier is nog iemand wakker. Er moest nog één brief af.','Hier brandt nog licht. Er wordt geluisterd naar de zee.'];
 function tickle(at,x,y){
-  const tile=sim.tile(at.x,at.y),sound=react(renderer,tile,{x:(x-renderer.origin.x)/renderer.zoom,y:(y-renderer.origin.y)/renderer.zoom},t=>isPasture(t)&&grazerOn(t,sim.year));
+  const tile=sim.tile(at.x,at.y),room=openPeek(renderer,tile);if(room){$('tile-inspector').hidden=true;showToast(ROOMS[room],5200);soundscape?.play('knock');return;}
+  const sound=react(renderer,tile,{x:(x-renderer.origin.x)/renderer.zoom,y:(y-renderer.origin.y)/renderer.zoom},t=>isPasture(t)&&grazerOn(t,sim.year));
   if(tile&&(renderer.light?.darkness||0)>.6&&awakeHome(renderer)===tile)showToast(AWAKE_LINES[Math.floor(renderer.dayClock/150)%AWAKE_LINES.length],4200);
   if(!sound)return;renderer.needsDraw=true;soundscape?.play(sound);if(sound==='splash')renderer.ripple(x,y);
 }
