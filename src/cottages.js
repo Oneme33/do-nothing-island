@@ -5,7 +5,7 @@ import {homeShape,keepsView,at,walls,tint,saddle,hipped,paneLeft,paneRight,doorL
 const cotHash=(x,y=0)=>{const n=Math.sin(x*91.3+y*257.9)*28571.7;return n-Math.floor(n);};
 const SHAPES_OF_OLD={
  early:{any:['roundhut','longhall','turf','stilts','aframe'],low:['turf','longhall','aframe'],harbor:['stilts','longhall','stilts'],garden:['turf','roundhut','turf'],inventor:['aframe','stilts','roundhut'],builder:['longhall','roundhut','longhall']},
- classical:{any:['atrium','terrace','trullo','porch','vine'],low:['atrium','vine','trullo'],harbor:['terrace','trullo','terrace'],garden:['vine','atrium','vine'],inventor:['trullo','terrace','porch'],builder:['porch','atrium','porch']},
+ classical:{any:['atrium','trullo','porch','vine'],low:['atrium','vine','trullo'],harbor:['porch','trullo','atrium'],garden:['vine','atrium','vine'],inventor:['trullo','porch','vine'],builder:['porch','atrium','porch']},
  medieval:{any:['timber','stair','stork','smithy','keep','row'],low:['stork','smithy','stork'],harbor:['row','stair','row'],garden:['stork','timber','stork'],inventor:['smithy','keep','timber'],builder:['keep','row','timber']}
 };
 export const OLD_SHAPES=new Set(Object.values(SHAPES_OF_OLD).flatMap(set=>set.any));
@@ -84,14 +84,6 @@ export function drawCottage(r,t,shape){
   r.poly([at(-4.5,-4.5),at(10.5,-4.5),at(10.5,10.5),at(-4.5,10.5)],'#e3d6b8');r.poly([at(-.6,-.8),at(6.8,-.8),at(6.8,6.6),at(-.6,6.6)],winter?'#dfe9ec':'#86bcc4');r.line([at(-.6,6.6),at(-.6,-.8),at(6.8,-.8)],'#6d9ea6',.9);r.line([at(1.4,2),at(3.4,2)],'#d3e8e8',.8);
   saddle(r,-10.5,-4.5,-10.5,10.5,h,5,tile,wall,false,.7);for(const u of [-2.4,1.8,6,10])r.line([at(u,-3.6,0),at(u,-3.6,7.6)],'#f6efdd',1.7);for(const v of [1,5.4,9.8])r.line([at(-3.4,v,0),at(-3.4,v,7.6)],'#f6efdd',1.7);
   doorLeft(r,-8.8,10.5,door,2.6);paneRight(r,10.5,-6,3,2.6,3,glass);for(const [u,v] of [[9,8.8],[-1.6,8.8]]){const [x,y]=at(u,v);r.poly([[x-1.4,y],[x+1.4,y],[x+1.9,y-3],[x-1.9,y-3]],'#b5694a');r.ellipse(x,y-5,2.4,2.4,'#7f9f58');}
- }else if(shape==='terrace'){
-  // White blocks with the stairs on the outside and the laundry on the roof.
-  const white=tint(wall,1.04),flat=tint(wall,.94);walls(r,-8.5,8,-8,6,12,white);r.poly([at(-8.5,-8,12),at(8,-8,12),at(8,6,12),at(-8.5,6,12)],winter?'#eef1ef':flat);
-  walls(r,-8.5,-.5,-8,0,20,white,undefined,12);r.poly([at(-8.5,-8,20),at(-.5,-8,20),at(-.5,0,20),at(-8.5,0,20)],winter?'#eef1ef':tint(flat,1.02));paneRight(r,-.5,-2,14.4,3,3.8,glass);r.poly([at(-7,0,12),at(-4,0,12),at(-4,0,17.4),at(-7,0,17.4)],glass);
-  for(let i=0;i<6;i++){const u=7.4-i*2.5,h=2+i*2;r.poly([at(u-2.5,9,0),at(u,9,0),at(u,9,h),at(u-2.5,9,h)],tint(white,.97));r.poly([at(u-2.5,6,h),at(u,6,h),at(u,9,h),at(u-2.5,9,h)],tint(white,1.03));r.poly([at(u,9,Math.max(0,h-2)),at(u,6,Math.max(0,h-2)),at(u,6,h),at(u,9,h)],tint(white,.84));}
-  doorRight(r,8,2.4,glass,3.4);for(let i=0;i<4;i++)r.poly([at(8,4-i*1.7,8),at(8,2.3-i*1.7,8),at(11.4,2.3-i*1.7,6.2),at(11.4,4-i*1.7,6.2)],i%2?'#f4efe2':['#d58f7a','#6f9fb4','#e2c26a'][Math.floor(c*3)]);
-  r.line([at(.8,-6.6,12),at(.8,-6.6,18)],wood,.8);r.line([at(7,-6.6,12),at(7,-6.6,18)],wood,.8);r.line([at(.8,-6.6,17.6),at(7,-6.6,17.4)],'#f2ecdc',.6);for(let i=0;i<3;i++)r.poly([at(1.4+i*1.9,-6.6,17.4),at(2.9+i*1.9,-6.6,17.4),at(2.9+i*1.9,-6.6,14.2),at(1.4+i*1.9,-6.6,14.2)],['#c96f8b','#5f8fae','#e2b74a'][i]);
-  for(const [u,v] of [[6.4,4.4],[3.8,4.6]]){const [x,y]=at(u,v,12);r.ellipse(x,y-1.8,1.6,2,'#b5694a');r.rect(x-.8,y-4.4,1.6,1,'#9a5640');}
  }else if(shape==='trullo'){
   const stone=of(['#a9a596','#9c9a90','#b0a48e'],b),white=tint(wall,1.05);
   for(const [u,v,rad,h,up] of [[-5.5,-4,7.6,9,14],[4.5,-3.5,6.6,8,12],[-1,5,7.8,8,14]]){const [x,y]=at(u,v);drum(r,x,y,rad,h,white);cone(r,x,y-h+.6,rad+1.4,up,stone,4);r.ellipse(x,y-h-up+.4,1.6,1.6,'#fbf8ee');r.rect(x-.7,y-h-up-2.6,1.4,2.2,'#fbf8ee');}

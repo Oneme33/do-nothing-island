@@ -11,7 +11,7 @@ export function flairOf(r){
  const list=[],open=n=>!n||n.kind==='water'&&!n.building,far=new Map();
  if(s.character&&s.year>=20)for(const t of s.land){
   const h=flairHash(t.x+s.seed%53,t.y);
-  if(plainMeadow(t)){if(h<.42)list.push({t,kind:'field',pick:Math.floor(flairHash(t.y+3,t.x)*3)});}
+  if(plainMeadow(t)){const pick=Math.floor(flairHash(t.y+3,t.x)*3);if(h<.42&&FIELD_FLAIR[s.character]?.[pick])list.push({t,kind:'field',pick});}
   else if(LIVED.has(t.building)&&!t.foundingHome&&!t.fire){if(h<(s.character==='garden'?.55:s.character==='builder'?.2:.24))list.push({t,kind:'home',pick:Math.floor(flairHash(t.y+9,t.x)*2)});}
   if(s.character==='harbor'&&!t.landform&&!['harbor','dock','warehouse','lighthouse','airfield','spaceport'].includes(t.building)&&h>.45)for(const [dx,dy] of SEAWARD)if(open(s.tile(t.x+dx,t.y+dy))&&open(s.tile(t.x+dx*2,t.y+dy*2))&&[...far.values()].every(q=>Math.hypot(q.x-t.x,q.y-t.y)>2.4)){far.set(`${t.x},${t.y}`,t);list.push({t,kind:'quay',dx,dy,pick:Math.floor(h*97)%3});break;}
  }
@@ -22,9 +22,8 @@ export function flairOf(r){
 const blockOf=(r,x,y,w,h,top,left,right)=>{r.poly([[x-w,y],[x,y+w/2],[x,y+w/2-h],[x-w,y-h]],left);r.poly([[x,y+w/2],[x+w,y],[x+w,y-h],[x,y+w/2-h]],right);r.poly([[x-w,y-h],[x,y+w/2-h],[x+w,y-h],[x,y-w/2-h]],top);};
 const FIELD_FLAIR={
  harbor:[
-  // Nets hung out to dry, a boat upside down, and a rack of fish.
+  // Nets hung out to dry and a rack of fish. Boats belong at the jetty; on the grass they were as big as a house.
   (r,t,w)=>{for(const x of [-13,0,13])r.line([[x,x*.3+3],[x,x*.3-13]],'#8a6a4c',1.5);const sway=w*2;for(const i of [0,1]){const a=-13+i*13;r.poly([[a,a*.3-12],[a+13,(a+13)*.3-12],[a+11+sway,(a+13)*.3-1],[a+2+sway,a*.3-2]],'#5f8a9966');for(let k=1;k<4;k++){r.line([[a+k*3.2,(a+k*3.2)*.3-12],[a+k*2.7+1+sway,(a+k*3)*.3-1.6]],'#e9e4d2',.6);r.line([[a+sway*k/4,a*.3-12+k*2.6],[a+13+sway*k/4,(a+13)*.3-12+k*2.6]],'#e9e4d2',.6);}}for(const x of [-9,-2,6])r.ellipse(x+sway,x*.3-1,1.4,1.4,'#e07a4a');},
-  r=>{r.ellipse(1,2,16,5,'#3d4a3a22');r.poly([[-15,1],[-9,-7],[7,-9],[15,-2],[9,4],[-8,6]],'#c9584a');r.poly([[-15,1],[-9,-7],[7,-9],[15,-2]],'#dc7a63');r.line([[-14,0],[14,-3]],'#f6f1e2',1.4);r.line([[-2,8],[14,2]],'#b38f63',1.5);},
   (r,t,w)=>{r.line([[-12,0],[-12,-14]],'#8a6a4c',1.5);r.line([[12,4],[12,-10]],'#8a6a4c',1.5);r.line([[-13,-14],[13,-10]],'#8a6a4c',1.2);for(let i=0;i<6;i++){const x=-9+i*3.7,y=-13.2+i*.6;r.poly([[x-1.3,y],[x+1.3,y],[x+1+w,y+6],[x+2+w,y+8],[x-1+w,y+8],[x-.4+w,y+6]],i%2?'#b9ccd0':'#9db4ba');}}
  ],
  garden:[

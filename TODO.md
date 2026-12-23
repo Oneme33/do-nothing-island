@@ -153,7 +153,7 @@ Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algem
 
 - [x] **12.12 ★ Oude dorpen met eigen huizen.** *(groot)* De eerste 16 minuten bestaat het dorp uit een paar huisvormen die overal terugkomen. Nieuw voor de vroege tijd: rieten hut, langhuis, vakwerkhuis, huis met buitentrap, schuur met ooievaarsnest, smidse met gloeiend vuur.
   *Klaar als:* een schermbeeld van jaar 300 en van jaar 900 duidelijk anders oogt dan nu.
-  *Gemaakt:* zestien nieuwe vormen in `cottages.js`: vijf voor de eerste eeuw, vijf voor de oudheid en zes voor de middeleeuwen. Buren krijgen niet dezelfde.
+  *Gemaakt:* zestien nieuwe vormen in `cottages.js`: vijf voor de eerste eeuw, vijf voor de oudheid en zes voor de middeleeuwen. Buren krijgen niet dezelfde. *Na feedback van Coen:* de witte terrashuizen zijn eruit, want die waren te fel en te druk; er zijn er nu vijftien.
 - [x] **12.13 ★ Elk eiland een eigen gezicht.** *(groot)* Het karakter van een eiland (zeevaarders, tuiniers, uitvinders of bouwers) verandert nu vooral de cijfers. Voortaan zie je het ook: het zeevarende eiland heeft witte huisjes, netten en scheve steigers, het tuineiland boomgaarden en bloemendaken, het uitvinderseiland rare molens en buizen, het bouwerseiland torens en steigers.
   *Klaar als:* je bij vier eilanden naast elkaar in een oogopslag ziet dat ze verschillen.
   *Gemaakt:* `flair.js`: zeevaarders krijgen scheve steigers, netten en omgekeerde boten, tuiniers fruitbomen, tulpen en rozenbogen, uitvinders rare molens, buizen en telescopen, bouwers kranen, steigers en stapels. De kleuren van de huizen passen erbij.

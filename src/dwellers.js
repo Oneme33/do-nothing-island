@@ -27,7 +27,7 @@ export function tradeOf(s,t){
  const open=Object.keys(HOME_TRADES).filter(id=>HOME_TRADES[id].since<=s.year),trade=choice&&HOME_TRADES[choice].since<=s.year?choice:open[Math.floor(dwellHash(t.x*13+life,t.y)*open.length)];
  return trade==='fisher'&&!near('water')?'weaver':trade;
 }
-const NARROW=new Set(['plain','timber','stair','keep','smithy','porch','terrace','trullo','roundhut','turf','vine','stepped','mansard','corner','roofgarden']);
+const NARROW=new Set(['plain','timber','stair','keep','smithy','porch','trullo','roundhut','turf','vine','stepped','mansard','corner','roofgarden']);
 // A family with children builds a room on; the hobby horse outside goes again when they have grown up.
 export function familyRoom(s,t,shape){
  if(!LIVED_IN.has(t.building)||t.extensionLevel||s.year<35)return{annex:false,kids:false};
