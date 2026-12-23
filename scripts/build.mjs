@@ -5,11 +5,13 @@ for (const file of ['index.html','styles.css','favicon.svg','share.jpg']) await 
 await cp('src','dist/src',{recursive:true});
 await cp('fonts','dist/fonts',{recursive:true});
 // A self-contained entry point also runs directly from disk, without a server.
-const sources = await Promise.all(['language','english','localization','family','resident','wishes','challenges','balance','whispers','finale','inspection','consequences','spectacle','story','coast','quiet','bottle','homes','cottages','dwellers','filmlog','fields','centuries','collection','away','square','river','identity','origin','commissions','delights','monuments','weather','wind','whale','visitors','islets','famous','medieval','hazards','simulation','chronicle','museum','credits','postcard','feel','pageants','daylight','sea','fx','animals','gifts','constellations','ambient','festive','weatherfx','sound','react','people','peek','daytime','pranks','shore','farewell','layers','renderer','timelapse','crossing','album','app'].map(name=>readFile(`src/${name}.js`,'utf8')));
+const sources = await Promise.all(['language','english','localization','family','resident','wishes','challenges','balance','whispers','finale','inspection','consequences','spectacle','story','coast','quiet','bottle','homes','cottages','dwellers','filmlog','fields','centuries','collection','away','square','river','identity','origin','commissions','delights','monuments','weather','wind','whale','stages','visitors','islets','famous','medieval','hazards','simulation','chronicle','museum','credits','postcard','feel','pageants','daylight','sea','fx','animals','gifts','constellations','ambient','festive','weatherfx','sound','react','people','peek','daytime','edges','pranks','shore','farewell','layers','renderer','timelapse','crossing','album','app'].map(name=>readFile(`src/${name}.js`,'utf8')));
 const script = sources.map(source=>source.replace(/^import .*;\n/gm,'').replace(/\bexport /g,'')).join('\n');
 // All modules share one scope in start.html, so the same top-level name in two files would break it.
 const names=[...script.matchAll(/^(?:async )?(?:const|let|function\*?|class) ([\w$]+)/gm)].map(m=>m[1]),twice=names.filter((n,i)=>names.indexOf(n)!==i);
 if(twice.length)throw new Error(`Dubbele naam in de bundel: ${[...new Set(twice)].join(', ')}`);
+// Names further down a list (const a=1,b=2) only show up when the whole script is read at once.
+try{new Function(script);}catch(error){throw new Error(`De bundel klopt niet: ${error.message}`);}
 const css = await readFile('styles.css','utf8');
 const pkg=JSON.parse(await readFile('package.json','utf8'));
 const built=new Intl.DateTimeFormat('nl-NL',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Amsterdam'}).format(new Date());

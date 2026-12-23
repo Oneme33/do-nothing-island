@@ -121,9 +121,11 @@ Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algem
 
 - [x] **12.1 ★ De walvis neemt de tijd.** *(middel)* Eerst een donkere schaduw onder water, dan een rug die langzaam bovenkomt en een fontein. Hij zwemt een stuk langs de kust, ademt een paar keer, en duikt met zijn staart omhoog weg in een kring van schuim. Bootjes deinen mee. Soms zwemt er een kalf naast. → *Klaar: `src/whale.js`. De walvis is ruim 40 seconden te volgen, op echte tijd en dus op elke snelheid gelijk. Hij zoekt open water dat in beeld is; soms zwemt er een kalf mee. Overdag, de eerste keer na zo'n veertig seconden kijken. De verdwaalde walvis zwemt nu eerst vanaf zee aan, blijft minstens 34 seconden en duikt daarna weg, ook op 10×.*
   *Klaar als:* hij van schaduw tot staart minstens 30 seconden te volgen is, op elke snelheid.
-- [ ] **12.2 ★ Elk groot moment krijgt een begin, een midden en een eind.** *(groot)* Eeuwmomenten duren voortaan echte seconden in plaats van speljaren. De olifant loopt van het schip af, de pompoen groeit in stappen en krijgt dan pas een deur, de ganzen komen van één kant en gaan aan de andere kant weg. Bewoners lopen erheen, kijken en gaan weer naar huis.
+- [x] **12.2 ★ Elk groot moment krijgt een begin, een midden en een eind.** *(groot)* Eeuwmomenten duren voortaan echte seconden in plaats van speljaren. De olifant loopt van het schip af, de pompoen groeit in stappen en krijgt dan pas een deur, de ganzen komen van één kant en gaan aan de andere kant weg. Bewoners lopen erheen, kijken en gaan weer naar huis.
   *Klaar als:* elk van de veertien momenten minstens 30 seconden duurt, met een zichtbare aankomst en vertrek.
-- [ ] **12.3 Niets missen.** *(klein)* Gebeurt er iets groots buiten beeld, dan verschijnt er een klein teken aan de rand. In de raamstand zweeft de camera er rustig naartoe en weer terug.
+  *Gemaakt:* alle veertien eeuwmomenten en de jaarmarkten, toernooien, pelgrims en de vlieger lopen op echte seconden (`stages.js`): opkomst, een halve minuut kijken en een afscheid. Op hoge snelheid wacht het volgende moment op zijn beurt.
+- [x] **12.3 Niets missen.** *(klein)* Gebeurt er iets groots buiten beeld, dan verschijnt er een klein teken aan de rand. In de raamstand zweeft de camera er rustig naartoe en weer terug.
+  *Gemaakt:* een teken aan de rand voor een groot moment, feest of brand (`edges.js`); tik erop en je bent er. In de raamstand zweeft de camera er zelf heen, ook op de telefoon.
 
 ### B. Karakters die je herkent
 

@@ -13,7 +13,8 @@ import {drawWeather} from './weatherfx.js';
 import {drawOverseas} from './visitors.js';
 import {drawIslets,drawCauseway} from './islets.js';
 import {drawFamous} from './famous.js';
-import {centuryLight,centuryNow,seaFrozen,drawSeaIce,drawCenturies,drawCenturySky} from './centuries.js';
+import {drawEdges} from './edges.js';
+import {centuryLight,momentOn,seaFrozen,drawSeaIce,drawCenturies,drawCenturySky} from './centuries.js';
 import {drawMedieval,tulipTime,CATHEDRAL_YEARS} from './medieval.js';
 import {drawHazards} from './hazards.js';
 import {squareRole} from './square.js';
@@ -283,7 +284,7 @@ export class IslandRenderer {
     if(!this.quiet&&!this.farewell)this.drawEffectLabels();
     this.trackLandmarkReveals(now);
     if(!this.quiet&&!cinemaVisible(this.sim)){this.drawLandmarkLabels(now);const mail=!this.posing&&bottlePoint(this);if(mail)this.landmarkLabel('POST VOOR JOU',this.origin.x+mail.x*this.zoom,this.origin.y+(mail.y-13)*this.zoom-14);}
-    if(!this.farewell){drawComicBubbles(this);this.drawWishResident();}
+    if(!this.farewell){drawComicBubbles(this);this.drawWishResident();if(!cinemaVisible(this.sim))drawEdges(this);}
   }
   // Everything that lies flat: shallow water, beaches, ground, river and roads. The waves move, so they are drawn
   // live between the two kept pictures; the ground then covers them where the land is in front.
@@ -1997,7 +1998,7 @@ export class IslandRenderer {
     this.ellipse(x,y-8.2*k,1.8,2,skin);this.ellipse(x,y-9.1*k,2,1.05,hair);if(n===3||n===5)this.poly([[x-1.5,y-7.7*k],[x+1.5,y-7.7*k],[x,y-5.9*k]],hair);
   }
   // At night most people are home; whoever you walk along with simply keeps going.
-  indoors(index){return this.follow?.index!==index&&(centuryNow(this.sim)==='nothing-day'||hash(index*3+1,17)>streetLife(this.light?.phase??.5));}
+  indoors(index){return this.follow?.index!==index&&(momentOn(this)==='nothing-day'||hash(index*3+1,17)>streetLife(this.light?.phase??.5));}
   // How a resident looks is settled for as long as they live here.
   figureAt(index){
     const life=Math.floor((this.sim.year-1)/48);if(this.figureSim!==this.sim||this.figureLife!==life){this.figureSim=this.sim;this.figureLife=life;this.figures=new Map();}

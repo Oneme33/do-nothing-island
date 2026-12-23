@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {Civilization} from '../src/simulation.js';
 import {IslandRenderer} from '../src/renderer.js';
 import {windForce,windAt,gustAt,washingSpots,hatTour} from '../src/wind.js';
-import {whaleRise,WHALE_VISIT,GUEST_STAY,GUEST_LEAVE} from '../src/whale.js';
+import {whaleRise,WHALE_VISIT} from '../src/whale.js';
+import {GUEST_STAY,GUEST_LEAVE} from '../src/stages.js';
 import {figureOf,paceOf} from '../src/people.js';
 
 globalThis.matchMedia=()=>({matches:false});

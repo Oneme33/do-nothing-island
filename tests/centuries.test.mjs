@@ -6,6 +6,7 @@ import { MEDIEVAL } from '../src/medieval.js';
 import { CENTURY_MOMENTS, CENTURY_YEARS, centuryPlan, centuryPlace, centuryNow, seaFrozen } from '../src/centuries.js';
 import { COLLECTION_CATALOG, COLLECTION_GROUPS, readCollection } from '../src/collection.js';
 import { englishCatalog } from '../src/english.js';
+import { edgeSigns, pickEdge } from '../src/edges.js';
 
 globalThis.matchMedia=()=>({matches:false});globalThis.window={devicePixelRatio:1};globalThis.ResizeObserver=class{observe(){} disconnect(){}};
 const canvas=()=>{const context=new Proxy({createRadialGradient:()=>({addColorStop(){}}),measureText:text=>({width:text.length*5}),getTransform:()=>({a:1,b:0,c:0,d:1,e:0,f:0})},{get:(t,k)=>k in t?t[k]:()=>{},set:(t,k,v)=>{t[k]=v;return true;}});return{clientWidth:900,clientHeight:560,getContext:()=>context,addEventListener(){},style:{},getBoundingClientRect:()=>({left:0,top:0,width:900,height:560})};};
@@ -47,18 +48,35 @@ test('all scenes find a place and draw with real numbers, without touching the i
   id=m.id;const at=centuryPlace(s,m.where,3);assert.ok(at,m.id);
   s.centuries={seen:[m.id],active:{id:m.id,year:s.year-5,until:s.year+9,x:at.x,y:at.y,dir:at.dir,shore:at.shore,length:at.length}};
   if(m.where==='sea')assert.equal(s.tile(at.x,at.y).kind,'water');
-  r.moodSim=null;for(let i=0;i<14;i++){r.time=i*2.7;r.draw(1000+i*900);}
+  r.moodSim=null;r.guest=null;for(let i=0;i<14;i++){r.time=i*2.7;r.draw(1000+i*900);}
+  assert.equal(r.moment.a.id,m.id);
   if(m.id==='frozen-sea'){assert.equal(seaFrozen(r),true);assert.ok(r.light.winter>.9);assert.equal(r.light.seasonName,'winter');}
   if(m.id==='no-lanterns'){assert.equal(r.lightsOut,true);assert.ok(r.light.darkness>.9);}
   if(m.id==='nothing-day')assert.ok([...Array(20).keys()].every(i=>r.indoors(i)));
   // With night switched off it stays light.
   if(m.id==='comet'){r.dayNight=false;for(let i=0;i<60;i++)r.draw(20000+i*900);assert.ok(r.light.darkness<.05);r.dayNight=true;}
  }
- s.centuries={seen:[],active:null};for(let i=0;i<60;i++)r.draw(90000+i*900);assert.equal(r.lightsOut,false);assert.equal(seaFrozen(r),false);assert.ok(r.mood.dark<.01&&r.mood.winter<.01&&r.mood.mist<.01);
+ // Every scene also ends: it takes real seconds, and then the village is itself again.
+ s.centuries={seen:[],active:null};let left=0;for(let i=0;i<700;i++){r.draw(90000+i*900);if(r.moment)left++;}assert.equal(r.moment,null);assert.ok(left>60);assert.equal(r.lightsOut,false);assert.equal(seaFrozen(r),false);assert.ok(r.mood.dark<.01&&r.mood.winter<.01&&r.mood.mist<.01);
  s.centuries=keep;assert.deepEqual([...bad],[]);assert.equal(s.serialize(),before);
 });
 test('the collection has a page for them, in both languages',()=>{
  const items=COLLECTION_CATALOG.filter(i=>i.group==='centuries');assert.equal(items.length,CENTURY_MOMENTS.length);assert.ok(COLLECTION_GROUPS.centuries);
  assert.deepEqual(readCollection({version:1,entries:{'century:geese':{seed:3,year:640}}}).entries['century:geese'],{seed:3,year:640});
  for(const m of CENTURY_MOMENTS)for(const text of [m.label,m.title,m.text,m.hint,m.text.split(/(?<=[.?!]) /)[0]])assert.ok(englishCatalog[text],text);
+});
+
+test('at high speed a new moment waits for the old one, and somebody who asked for calm sees it finished',()=>{
+ const r=new IslandRenderer(canvas(),s),keep=s.centuries,at=centuryPlace(s,'open',3),on=(id,year)=>s.centuries={seen:[id],active:{id,year,until:year+18,x:at.x,y:at.y}};
+ on('nothing-day',700);r.draw(16);assert.equal(r.moment.a.id,'nothing-day');for(let i=1;i<40;i++)r.draw(16+i*80);
+ on('cheese-quarrel',800);r.draw(4000);assert.equal(r.moment.a.id,'nothing-day');let steps=0;while(r.moment?.a.id==='nothing-day'&&steps<1000){steps++;r.draw(4000+steps*80);}
+ assert.equal(r.moment.a.id,'cheese-quarrel');assert.ok(r.moment.age<1);assert.ok(steps*.08<30,`${steps*.08}`);
+ r.reduced=true;r.draw(400000);assert.equal(r.moment,null);r.reduced=false;s.centuries=keep;
+});
+test('what happens outside the picture gets a sign at the edge, and a tap takes you there',()=>{
+ const r=new IslandRenderer(canvas(),s),keep=s.centuries,at=centuryPlace(s,'open',3);s.centuries={seen:['nothing-day'],active:{id:'nothing-day',year:700,until:718,x:at.x,y:at.y}};
+ for(let i=0;i<20;i++)r.draw(16+i*80);assert.deepEqual(edgeSigns(r),[]);
+ r.userZoom=2.4;r.pan={x:1200,y:0};for(let i=20;i<60;i++){r.pan={x:900,y:0};r.draw(16+i*80);}
+ const [sign]=edgeSigns(r);assert.ok(sign,'a sign');assert.ok(sign.x>=0&&sign.x<=r.width&&sign.y>=0&&sign.y<=r.height);assert.equal(pickEdge(r,sign.x+3,sign.y).kind,sign.kind);assert.equal(pickEdge(r,r.width/2,r.height/2),null);
+ r.posing=true;assert.deepEqual(edgeSigns(r),[]);s.centuries=keep;
 });

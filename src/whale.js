@@ -4,7 +4,7 @@ const whaleHash=(a,b=0)=>{const n=Math.sin(a*77.1+b*31.7)*15731.7;return n-Math.
 const clampOne=n=>Math.max(0,Math.min(1,n));
 const glide=(a,b,x)=>{const t=clampOne((x-a)/(b-a));return t*t*(3-2*t);};
 const SKIN='#5b7a8c',LIGHT='#86a0ad',DEEP='#46606f',FOAM='#f3f8f4';
-export const WHALE_VISIT=48,GUEST_STAY=34,GUEST_LEAVE=12;
+export const WHALE_VISIT=48;
 const SWIM=6.4;
 // Breaths: when it comes up and when it goes under again. The last one ends in the dive.
 const BREATHS=[[6,15],[18.5,27],[30.5,37.5]],DIVE=37.5;
@@ -80,18 +80,6 @@ export function drawWhale(r,layout){
 }
 // How much the water rocks at a spot while a whale is near.
 export function swellAt(r,x,y){const v=r.whale?.visit;if(!v||r.reduced)return 0;const t=r.time-v.at,d=Math.hypot(v.x+v.dx*t*SWIM-x,(v.y+v.dy*t*SWIM-y)*1.6);return d>190?0:(1-d/190)*Math.sin(r.time*2.6-d*.05)*3.4;}
-// The whale that lost its way comes swimming in, stays a while, and leaves again when the year is over and it has been seen.
-export function guestStage(r,active){
- if(r.reduced)return null;let g=r.guest;const now=r.time;
- if(g&&(g.sim!==r.sim||now<g.at||r.sim.ending))g=r.guest=null;
- const here=active?.id==='lost-whale'?active:null;
- if(here&&!g&&r.guestSeen!==`${r.sim.seed}|${here.year}`){r.guestSeen=`${r.sim.seed}|${here.year}`;g=r.guest={sim:r.sim,at:now,a:here,leave:null};}
- if(!g)return null;
- const water=r.sim.tile(g.a.x,g.a.y);if(water&&(water.kind!=='water'||water.building))return r.guest=null;
- if(g.leave==null&&!here&&now-g.at>=GUEST_STAY)g.leave=now;
- if(g.leave!=null&&now-g.leave>GUEST_LEAVE)return r.guest=null;
- return{a:g.a,age:now-g.at,going:g.leave==null?null:now-g.leave};
-}
 // Swimming in or away along the line between the coast and the open sea.
 export function drawPassing(r,x,y,out,far,t,leaving){
  const px=x+out.x*far,py=y+out.y*far,side=(leaving?1:-1)*(out.x>=0?1:-1);
