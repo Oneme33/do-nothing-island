@@ -4,6 +4,81 @@ Werkwijze: **één onderdeel per wijziging**, controleren, apart committen en pu
 
 Een vinkje betekent: geïmplementeerd en gepusht. Het betekent niet dat Coens test al is afgerond.
 
+## Ronde 13 — In balans, en een einde dat blijft hangen (23-12-2026)
+
+Aanleiding, feedback van Coen: meer leuks samen met de huizen, cadeaus standaard vanzelf laten neerzetten, meer cadeaugebouwen die elk iets doen voor de score, en niet te veel en niet te weinig in plaats van “meer is beter”. Het einde mag mooier en inspirerender: meteen zin in het volgende eiland, én zin om het nog een keer te zien, in de stijl van de rest van het spel.
+
+**Zo werkt het nu** (drie of vier eilanden per speelwijze helemaal uitgespeeld):
+
+| Speelwijze | Cadeaus | Keur |
+| --- | --- | --- |
+| Niets doen | 0 | 62 tot 73 |
+| Ongeveer de helft van de wensen helpen | 5 of 6 verdiend | 89 tot 92 |
+| Alle wensen helpen, geen cadeau neerzetten | 16 verdiend, 0 gebouwd | 92 |
+| Alle wensen helpen, alle cadeaus neerzetten | 16 gebouwd | 91 tot 93 |
+
+- **Zestien cadeaus leveren per saldo niets op.** Alleen de eerste twee tellen mee in de lijst, samen anderhalve punt, en ze gaan af en toe ten koste van iets anders op die lijst.
+- **Wie niets doet, krijgt nooit een cadeau,** terwijl de bewoners ongeveer de helft van hun wensen zelf oplossen.
+- **Zestien keer springt het boek open** om te kiezen, de eerste keer al na een minuut. Er zijn maar vier soorten, dus je krijgt alles vier keer.
+- **Te veel bestaat niet.** De keur telt 26 dingen die er wel of niet staan.
+- **Wie alles helpt, mist de ruimtehaven:** het verhaal eindigt dan in 2050 en de ruimtehaven komt pas vanaf 2060.
+
+### A. Het einde
+
+- [ ] **13.1 ★ Het laatste licht.** *(groot)* Eén doorlopend slot in plaats van een rondleiding, een film en een lang formulier. Het eiland groeit in twintig seconden nog één keer op, van de eerste hut tot nu. Dan wordt het avond: de bewoners lopen met lantaarns naar het strand, het laatste kind van de familie van het eerste huis zwaait, en er verschijnt één zin over wat jij deed, of juist niet deed. Warm avondlicht in plaats van de grijze waas van nu.
+  *Klaar als:* het slot ongeveer een minuut duurt, nergens stilvalt en zonder uitleg te begrijpen is.
+- [ ] **13.2 ★ Daar ligt er nog een.** *(middel)* In het laatste beeld ligt er een klein leeg eiland aan de horizon, met één boom. Eén grote knop: “Kijk wat hier gebeurt”. De camera glijdt over zee, zonder tussenscherm, en je bent er. De flessenpost van je oude eiland drijft mee.
+  *Klaar als:* je met één klik van het oude eiland op het nieuwe staat.
+- [ ] **13.3 ★ Dit heb je nog niet gezien.** *(middel)* Een klein kaartje dat nieuwsgierig maakt: welke eeuwmomenten, bezoekers en eindes je op dit eiland miste, als schaduwen met een hint. Plus “Zelfde eiland, ander leven”: opnieuw beginnen op dezelfde grond en kijken wat er dan gebeurt.
+- [ ] **13.4 De eindkaart in de stijl van het spel.** *(middel)* Eén rustig scherm dat zonder scrollen past, met een echt plaatje van je eiland in plaats van gekleurde vierkantjes. Drie keuzes: het volgende eiland, nog een keer kijken, nog even blijven. De rest (keur, kroniek, kaart bewaren) zit achter “Meer over dit eiland”.
+- [ ] **13.5 Letters uit eigen huis.** *(klein)* De letters komen nu bij elk bezoek van Google. Gaat dat traag, dan zie je eerst een ander lettertype. Ze horen op de eigen server; dat is ook beter voor de privacy van bezoekers.
+
+### B. Cadeaus en balans
+
+- [ ] **13.6 ★ Cadeaus komen vanzelf.** *(klein)* De bewoners kiezen zelf wat het eiland mist en zetten het op een mooie plek. Je ziet het pakje zweven en krijgt één regel tekst; het boek springt niet meer open. Zelf kiezen blijft mogelijk, met een vinkje in het boek. Ook wensen die ze zelf oplossen tellen mee, dus wie niets doet krijgt ook cadeaus, alleen minder. Hooguit zes per eiland, nooit twee dezelfde.
+  *Klaar als:* een onaangeraakt eiland aan het eind twee of drie cadeaus heeft en je nergens op hoeft te klikken.
+- [ ] **13.7 ★ Acht nieuwe cadeaus.** *(groot)* Elk cadeau is goed voor één ding, kost een beetje van iets anders, en beweegt zichtbaar.
+
+  | Cadeau | Goed voor | Kost een beetje | Wat je ziet |
+  | --- | --- | --- | --- |
+  | Theehuis | rust | werk | stoom, en mensen die blijven zitten |
+  | Muziekkoepel | plezier | rust | een orkestje en een dansend stel |
+  | Boekenboot | kennis | een ligplaats | vaart langs de kust van steiger naar steiger |
+  | Bijentuin | natuur en oogst | rust (de buren horen gezoem) | bijen boven de bloemen |
+  | Badhuis | welzijn | zoet water | damp, en natte voetstappen |
+  | Brandklok | veerkracht: branden zijn sneller uit | rust | luidt bij brand, iedereen rent met emmers |
+  | Buurtmoestuin | eten in krappe jaren | ruimte | groeit mee met de seizoenen |
+  | Vliegerweide | plezier | ruimte | vliegers die de wind volgen |
+
+  De vier van nu krijgen ook een keerzijde: de klokkentoren kost rust, de fontein water, de rozentuin ruimte, en de uitkijktoren trekt drukte.
+- [ ] **13.8 ★ Niet te veel, niet te weinig.** *(groot)* Elk gebouw hoort bij een behoefte: rust, plezier, kennis of werk. Hoeveel er nodig is, groeit mee met het aantal bewoners. Precies goed geeft alle punten, te weinig minder, en te veel kost ook: drie pretparken naast een klooster is geen feest. De lijst van 26 dingen blijft als verzameling, maar telt nauwelijks meer voor de keur. Eerst uitrekenen op acht eilanden, dan pas inbouwen.
+  *Klaar als:* niets doen 65 tot 80 oplevert, de helft helpen 85 tot 100, en alles volbouwen of alles helpen duidelijk lager uitkomt dan het midden. Bewaarde eindscores van oude eilanden veranderen niet.
+- [ ] **13.9 Je ziet de balans aan het eiland.** *(middel)* Geen extra meters. Te weinig plezier: mensen zitten verveeld op een muurtje. Te veel: slingers op de grond en iemand met watten in de oren. In het boek staat er één zin per behoefte: “Er is genoeg te doen. Meer hoeft echt niet.”
+- [ ] **13.10 De ruimtehaven voor iedereen.** *(klein)* Wie veel helpt, haalt nu het einde vóór de ruimtehaven. Het einde wacht daar voortaan op.
+
+### C. Huizen
+
+Hoort bij de open punten **12.12 ★ Oude dorpen met eigen huizen** en **12.13 ★ Elk eiland een eigen gezicht** hieronder.
+
+- [ ] **13.11 ★ Kijkje binnen.** *(groot)* Tik op een huis en het dak gaat een paar tellen omhoog. Je ziet één kamer: een familie aan tafel, iemand in bad, een kat op het fornuis, een vergadering die nergens over gaat. Elke tijd heeft een eigen inrichting.
+  *Klaar als:* er minstens tien kamers zijn en je bij buren niet hetzelfde ziet.
+- [ ] **13.12 ★ Huizen die laten zien wie er woont.** *(middel)* Netten aan de muur bij de visser, een krakeling bij de bakker, boeken voor het raam bij de meester. Krijgt een familie kinderen, dan komt er een stukje aan het huis.
+- [ ] **13.13 Het rare huis.** *(middel)* Elk eiland krijgt per tijd één huis dat niemand had goedgekeurd: een omgekeerde boot, een huis in een boom, een huis dat precies achterstevoren staat. Goed voor de verzameling.
+
+### Meteen gerepareerd (23-12-2026)
+
+- [x] **Dieren verdwijnen niet meer.** Weidedieren en herten gingen bij schemer en in de winter in één klap uit; het konijn sprong terug naar zijn beginpunt; het losse schaap versprong bij elke nieuwbouw; ingezoomd verdwenen dieren aan de rand; op de telefoon gingen ze uit tijdens het slepen. Nu blijven ze het hele jaar, gaan ’s nachts liggen, en komen en gaan geleidelijk (`tests/animals.test.mjs`).
+- [x] **Filmbalken zwart, met een leesbaar logo.** De balken schuiven in beeld, de knoppenbalk is weg tijdens de film (op de telefoon lag hij over de tekst), en de slotfilm vult het hele scherm.
+- [x] **Eén lettertype.** Teksten in de film, op ansichtkaarten en in het filmpje gebruikten andere letters dan de rest.
+- [x] **Kaartje van het eiland** op de eindkaart: zonder zwart raster, en het hele eiland past erop.
+
+### Voorgestelde volgorde
+
+1. **Cadeaus en balans:** 13.6 en 13.10, dan 13.8 en 13.7 samen, zodat de nieuwe gebouwen meteen in de balans passen.
+2. **Het einde:** 13.1 tot en met 13.5.
+3. **Huizen:** 12.12 en 13.12, dan 13.11.
+4. **De rest:** 13.9, 13.3 uitbreiden, 13.13 en de open punten van ronde 12.
+
 ## Ronde 12 — Je moet het kunnen zien (23-12-2026)
 
 Aanleiding, feedback van Coen: de walvis is meteen weer weg, er mag in het algemeen meer bewegen, de karakters lijken te veel op elkaar, en het verschil met de oude versie valt nauwelijks op.
