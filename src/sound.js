@@ -43,8 +43,8 @@ export class Soundscape{
  }
  sea(){
   const c=this.ctx,src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain(),lfo=c.createOscillator(),depth=c.createGain();
-  src.buffer=this.brown;src.loop=true;filter.type='lowpass';filter.frequency.value=450;gain.gain.value=.22;this.seaGain=gain;
-  lfo.frequency.value=.13;depth.gain.value=.055;lfo.connect(depth).connect(gain.gain);src.connect(filter).connect(gain).connect(this.sfx);src.start();lfo.start();
+  src.buffer=this.brown;src.loop=true;filter.type='lowpass';filter.frequency.value=420;gain.gain.value=.11;this.seaGain=gain;
+  lfo.frequency.value=.13;depth.gain.value=.028;lfo.connect(depth).connect(gain.gain);src.connect(filter).connect(gain).connect(this.sfx);src.start();lfo.start();
  }
  async start(){await this.ctx.resume();this.enabled=true;}
  async stop(){await this.ctx.suspend();this.enabled=false;}
@@ -80,12 +80,12 @@ export class Soundscape{
   const m=ERA_MUSIC[Math.max(0,Math.min(ERA_MUSIC.length-1,era))],chord=m.chords[this.musicStep%m.chords.length],length=(7.5+Math.random()*2.5)*m.gap;
   this.next.music=now+length;this.musicStep++;
   const quiet=night?.45:1;
-  for(const n of chord)this.pad(semis(m.root,n),length+2.5,{type:m.pad,volume:.011*quiet});
+  for(const n of chord)this.pad(semis(m.root,n),length+2.5,{type:m.pad,volume:.016*quiet});
   if(Math.random()<(night?.2:.62)){
    const notes=3+Math.floor(Math.random()*3),step=(.42+Math.random()*.3)*m.gap;
    for(let i=0;i<notes;i++){this.melody=Math.max(0,Math.min(m.scale.length*2-1,this.melody+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));
     const degree=this.melody%m.scale.length,octave=Math.floor(this.melody/m.scale.length)+m.octave;
-    this.lead(m.lead,semis(m.root,m.scale[degree]+12*(octave-1)),{delay:1.2+i*step,volume:.018*quiet});}
+    this.lead(m.lead,semis(m.root,m.scale[degree]+12*(octave-1)),{delay:1.2+i*step,volume:.026*quiet});}
   }
  }
  // Called a few times a second with the island's state; each layer keeps its own loose rhythm.
@@ -96,24 +96,24 @@ export class Soundscape{
   const now=this.ctx.currentTime,quiet=night?.4:1,due=(key,gap)=>{if((this.next[key]||0)>now)return false;this.next[key]=now+gap*(.6+Math.random()*.8);return true;};
   // What you look at is what you hear: near the beach more sea, in the woods more birds, at the market more people.
   const {beach=0,woods=0,market=0,fields=0,town=0,water=0}=place,near=.35+close*.65,shore=Math.max(beach,water);
-  this.master.gain.setTargetAtTime(night?.42:.9,now,2.5);this.seaGain?.gain.setTargetAtTime(.22*(1-.65*close*(1-shore))*(night?.8:1)*(1+shore*.35),now,1.2);
+  this.master.gain.setTargetAtTime(night?.42:.9,now,2.5);this.seaGain?.gain.setTargetAtTime(.11*(1-.65*close*(1-shore))*(night?.8:1)*(1+shore*.35),now,1.2);
   if(!night&&!storm&&due('birds',(winter?11:4.5)-close*2-woods*1.6))this.bird(close,woods,shore);
-  if(beach>.1&&due('wash',5.2)){this.hiss(3.4,{volume:.05*beach*near*quiet,filter:'bandpass',frequency:620,attack:1.3});this.hiss(2.2,{volume:.022*beach*near*quiet,filter:'highpass',frequency:1900,attack:.5,delay:1.5});}
+  if(beach>.1&&due('wash',5.2)){this.hiss(3.4,{volume:.027*beach*near*quiet,filter:'bandpass',frequency:620,attack:1.3});this.hiss(2.2,{volume:.011*beach*near*quiet,filter:'highpass',frequency:1900,attack:.5,delay:1.5});}
   if(beach>.2&&!night&&summer&&due('play',9))for(let i=0;i<3;i++)this.tone(640+Math.random()*260,.16,{volume:.008*near,delay:i*.21+Math.random()*.08,to:520+Math.random()*320});
-  if(woods>.15&&due('leaves',4.6))this.hiss(2.6,{volume:.026*woods*near*quiet,filter:'bandpass',frequency:winter?900:2100,attack:1.1});
-  if(market>.08&&!night&&due('murmur',1.5)){for(let i=0;i<3;i++)this.hiss(.5+Math.random()*.5,{volume:.024*market*near,delay:i*.34+Math.random()*.2,filter:'bandpass',frequency:320+Math.random()*420,attack:.12});if(Math.random()<.4)this.tone(1700+Math.random()*500,.14,{volume:.007*market*near,delay:.4});}
+  if(woods>.15&&due('leaves',4.6))this.hiss(2.6,{volume:.013*woods*near*quiet,filter:'bandpass',frequency:winter?900:2100,attack:1.1});
+  if(market>.08&&!night&&due('murmur',1.5)){for(let i=0;i<3;i++)this.hiss(.5+Math.random()*.5,{volume:.012*market*near,delay:i*.34+Math.random()*.2,filter:'bandpass',frequency:320+Math.random()*420,attack:.12});if(Math.random()<.4)this.tone(1700+Math.random()*500,.14,{volume:.007*market*near,delay:.4});}
   if(fields>.18&&!night&&due('herd',10)){const low=Math.random()<.5;this.tone(low?165:300,low?.9:.42,{type:'triangle',volume:.02*fields*near,to:low?128:262});if(!low)this.tone(292,.36,{type:'triangle',volume:.016*fields*near,delay:.5,to:258});}
   if(fields>.18&&summer&&!night&&due('bees',6))this.tone(196,1.8,{type:'triangle',volume:.006*fields*near,to:214});
   if(town>.25&&!night&&year>=1880&&close>.35&&due('bicycle',17)){this.tone(1865,.3,{volume:.011*near});this.tone(1865,.4,{volume:.011*near,delay:.17});}
   if(night&&due('owl',26-woods*10)){this.tone(350,.45,{volume:.02,to:330});this.tone(350,.7,{volume:.02,delay:.7,to:306});}
-  if(close>.25&&!night&&due('voices',2.2))this.hiss(1.6,{volume:.025*close*quiet,filter:'bandpass',frequency:500+Math.random()*500,attack:.4});
+  if(close>.25&&!night&&due('voices',2.2))this.hiss(1.6,{volume:.012*close*quiet,filter:'bandpass',frequency:500+Math.random()*500,attack:.4});
   if(close>.3&&!night&&due('steps',1.4+(1-town)*1.2)){if(year>=600&&year<1920){for(let i=0;i<4;i++)this.hiss(.04,{volume:.05*close,delay:i*.18,filter:'bandpass',frequency:1100,attack:.002});}else for(let i=0;i<3;i++)this.hiss(.03,{volume:.03*close,delay:i*.25,filter:'highpass',frequency:2400,attack:.002});}
-  if(close>.3&&year>=1955&&due('cars',3))this.hiss(1.8,{volume:.04*close*quiet,frequency:200,attack:.7});
+  if(close>.3&&year>=1955&&due('cars',3))this.hiss(1.8,{volume:.02*close*quiet,frequency:200,attack:.7});
   if(building&&!night&&due('hammer',3))for(let i=0;i<2;i++)this.hiss(.06,{volume:.07,delay:i*.32,filter:'bandpass',frequency:1800,attack:.003});
   if(year>=600&&due('bell',50))for(const [f,v] of [[523,.05],[1046,.02],[784,.015]])this.tone(f,3,{volume:v*quiet});
   if(year>=1860&&year<1990&&!night&&due('tram',35)){this.tone(880,.35,{volume:.035});this.tone(1175,.35,{volume:.03,delay:.18});}
-  if(year>=1920&&due('traffic',7))this.hiss(2.4,{volume:.03*quiet,frequency:260,attack:.9});
-  if(storm&&due('wind',3))this.hiss(3.4,{volume:.05,filter:'bandpass',frequency:380+Math.random()*200,attack:1.2});
+  if(year>=1920&&due('traffic',7))this.hiss(2.4,{volume:.014*quiet,frequency:260,attack:.9});
+  if(storm&&due('wind',3))this.hiss(3.4,{volume:.026,filter:'bandpass',frequency:380+Math.random()*200,attack:1.2});
   if(night&&!winter&&due('crickets',4.5))for(let i=0;i<3;i++)this.tone(3900,.05,{type:'triangle',volume:.0045,delay:i*.09});
  }
  // A cheerful little tune, once at the start of each party.

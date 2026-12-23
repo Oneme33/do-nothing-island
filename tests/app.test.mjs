@@ -114,6 +114,7 @@ test('the family tree is opened deliberately, pauses time and points back to the
 });
 test('resident wishes stay compact, dismiss permanently and pause only when deliberately opened',async()=>{
  const sim=new Civilization(31);sim.wishes.active={id:'wish-ui',kind:'rain',mode:'rain',speaker:'Mo Visser',text:'De boeren hopen op regen.',x:1,y:-1,issuedAt:1,deadline:100,hidden:false};
+ const still=await appHarness(Civilization.restore(sim.serialize()));assert.equal(still.elements.get('wish-bubble').hidden,true,'a question mark is enough, unless you ask for the clouds');sim.config.wishBubbles=true;
  const a=await appHarness(sim),e=a.elements;assert.equal(e.get('wish-bubble').hidden,false);assert.equal(e.get('book-dialog').open,false);
  a.advance(2);assert.ok(e.get('year').textContent>1);assert.equal(e.get('tile-inspector').hidden,true);
  e.get('wish-dismiss').handlers.click();assert.equal(e.get('wish-bubble').hidden,true);assert.equal(a.saved().wishes.active.hidden,true);

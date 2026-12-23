@@ -1,4 +1,4 @@
-import {initLocalization,setLanguage,refreshLocalization} from './localization.js';
+import {initLocalization,setLanguage,refreshLocalization,translate} from './localization.js';
 import {nl} from './language.js';
 import { advanceCinema, startCinema } from './spectacle.js';
 import {FAREWELL_FILM,farewellAt,farewellSeconds,farewellWords,farewellWave,farewellShot,openFarewell,pickFarewellIsle,RELEASE} from './farewell.js';
@@ -228,12 +228,12 @@ function updateWishBubble(){
   // A soft ping when someone starts asking for something.
   if(wish&&!wish.hidden&&wish.id!==wishHeard){if(wishHeard!==null)soundscape?.play('wish');wishHeard=wish.id;hintOnce('wish','Iemand heeft een vraag. Klik op het vraagteken of het wolkje als je wilt helpen; het mag ook niet.');}else if(!wish&&wishHeard===null)wishHeard='';
   $('book-tab-wishes').dataset.pending=String(!!wish&&!sim.ending);
-  $('wish-bubble').hidden=!wish||wish.hidden||sim.config.wishBubbles===false||!!sim.ending||bubbleQuiet===wish.id;
+  $('wish-bubble').hidden=!wish||wish.hidden||sim.config.wishBubbles!==true||!!sim.ending||bubbleQuiet===wish.id;
   if(wish){$('wish-speaker').textContent=wish.speaker;$('wish-text').textContent=wish.text;}
 }
 function renderWishes(){
   const state=ensureWishes(sim),wish=state.active;
-  $('wish-bubbles').checked=sim.config.wishBubbles!==false;
+  $('wish-bubbles').checked=sim.config.wishBubbles===true;
   const heading=document.createElement('strong'),line=document.createElement('p');
   heading.textContent=wish?wish.speaker:'Voorlopig geen wensen';line.textContent=wish?`“${wish.text}” · jaar ${wish.issuedAt}–${wish.deadline}`:'De inwoners gaan rustig hun gang. Af en toe vraagt iemand iets.';
   $('wish-current').replaceChildren(heading,line);$('wish-find').hidden=!wish;
@@ -358,7 +358,7 @@ function watchQuiet(now,modal){
   const still=sim.ending||cinemaActive()?0:(now-idleSince)/1000;
   for(const id of advanceQuiet(renderer,still))if(meetQuietly(id))quietSeen.push(id);
   // What you missed by looking away is told afterwards, once.
-  if(quietSeen.length&&still<1&&!modal){const guest=QUIET_CATALOG.find(q=>q.id===quietSeen.at(-1));quietSeen=[];if(guest?.seen)showToast(guest.seen,5200);}
+  if(quietSeen.length&&still<1&&!modal){const guest=QUIET_CATALOG.find(q=>q.id===quietSeen.at(-1));quietSeen=[];if(guest?.seen&&sim.config.storyCards===true)showToast(guest.seen,5200);}
 }
 // Walk along with one resident: the camera keeps up and a small card tells who it is and what they are thinking.
 let companion=null;
@@ -463,7 +463,8 @@ function updateUI(){
   $('mobility-status').textContent=sim.population<12?'Te voet over het eiland':`${ride}${sim.bikeCount?` · ${sim.bikeCount} fietsen`:''}`;
   const moods=["Een behoorlijk rustig begin","Een klein dorp. Een paar grote ideeën.","De kustlijn staat ter discussie","Een kleine wereld met heel grote plannen","Aardrijkskunde is meer een suggestie"];
   $('island-mood').textContent=sim.ending?nl(sim.outcome.consequence):sim.volcanoActiveUntil>sim.year?"De vulkaan heeft een mening":sim.storm?"De oceaan heeft iets te melden":sim.endgameStarted?"Het eiland maakt zijn laatste grote plannen":moods[sim.era];
-  $('weather').querySelector('span').textContent=sim.storm?"Hoogwater. Bezorgde commissies.":sim.pumpBroken?"Een pomp neemt onverwacht vrij.":ambienceLine();
+  // One word next to the picture; the whole sentence is there for whoever points at it.
+  const mood=translate(sim.storm?"Hoogwater. Bezorgde commissies.":sim.pumpBroken?"Een pomp neemt onverwacht vrij.":ambienceLine());$('weather').querySelector('span').textContent=mood.split(/(?<=[.!])\s/)[0].replace(/\.$/,'');$('weather').title=mood;
   const p=sim.project;$('project-overlay').hidden=!p||sim.ending||cinemaActive();
   if(sim.ending)$('moment-card').hidden=true;
   if(p&&!sim.ending){
@@ -485,6 +486,8 @@ function momentTarget(entry){
 function focusPlace(tile){if(!tile)return;renderer.focusTile(tile);inspectTile(tile);}
 let chipAt=-Infinity,chipTimer=null,chipEntry=null;
 function surfaceStory(entries){
+  // Look, do not read: the stories wait in the book, unless you asked for them.
+  if(sim.config.storyCards!==true)return;
   // A quiet start: no story notes in the first 150 years, and on a phone not while a wish is showing.
   const now=performance.now();if(now-chipAt<75000||sim.ending||sim.year<150||typeof window!=='undefined'&&window.innerWidth<700&&!$('wish-bubble').hidden)return;
   const pick=entries.find(e=>e.type==='family')||entries.find(e=>['famous','treasure','delight','palace'].includes(e.type));if(!pick)return;
@@ -660,7 +663,7 @@ function frame(now){
   // Doing truly nothing for ten minutes is rewarded with something rare.
   if(!idleShown&&now-idleSince>600000&&!paused&&!modal&&!document.hidden&&!sim.ending){idleShown=true;renderer.idleEvent={kind:renderer.light?.darkness>.4?(sim.year%2?'aurora':'meteors'):'whale',start:renderer.time};meetQuietly(renderer.idleEvent.kind);showToast(renderer.light?.darkness>.4?'Omdat je zo heerlijk niets deed: kijk eens naar de lucht.':'Omdat je zo heerlijk niets deed: kijk eens naar zee.',6000);soundscape?.play('chime');}
   if(soundscape?.enabled&&now-soundAt>400){soundAt=now;const middle=renderer.screenToTile(renderer.width/2,renderer.height/2),L=renderer.light||{};soundscape.update({place:soundPlaces((x,y)=>sim.tile(x,y),middle.x,middle.y,Math.max(2,Math.min(6,Math.round(4.5/renderer.zoom)))),winter:L.winter>.6,summer:L.summer>.5,era:sim.era,storm:!!sim.storm,night:!!renderer.light?.night,year:sim.year,building:sim.land.some(t=>t.buildSite),close:Math.max(0,Math.min(1,(renderer.zoom/Math.max(.3,renderer.fitZoom||1)-1)/1.1))});}
-  if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type!=='gift'&&signal.moment)maybeDive(signal.x,signal.y,true,18);if(signal.moment){soundscape?.play(signal.moment.sound);showToast(signal.moment.text,5200);}}sim.signals=[];}
+  if(sim.signals.length){const ordered=sim.signals.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));for(const signal of ordered.slice(0,8)){renderer.addEffect(signal);if(/^Een schat/.test(signal.label||''))soundscape?.play('treasure');if(signal.type==='flood')soundscape?.play('flood');if(/^(Een schat|Opening|Onthulling|Inhuldiging)/.test(signal.label||''))maybeDive(signal.x,signal.y);if(/^(Opening|Onthulling|Inhuldiging)/.test(signal.label||''))soundscape?.play('fanfare');if(signal.type!=='gift'&&signal.moment)maybeDive(signal.x,signal.y,true,18);if(signal.moment){soundscape?.play(signal.moment.sound);if(sim.config.storyCards===true)showToast(signal.moment.text,5200);}}sim.signals=[];}
   presentMoment(now);
   if(paused||modal||photoOn||commissionChoice||document.hidden||sim.ending||cinemaActive()){windowSince=now;setWindowMode(false);}
   else if(now-windowSince>=WINDOW_MODE_MS)setWindowMode(true);
@@ -838,7 +841,7 @@ function readLetter(){
 function waveAcross(){renderer.waveAt=renderer.time;soundscape?.play('chime-soft');showToast(`Je zwaait. Op ${sim.neighbour.name} knippert iemand met een lamp.`,4200);}
 $('letter-wave').addEventListener('click',()=>{$('letter-dialog').close();renderer.recenter();waveAcross();});
 // Once a bottle is bobbing along the coast, mention it a single time.
-function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;showToast('Er spoelt een fles aan met post van je vorige eiland. Tik erop om de brief te lezen.',5200);}}
+function watchBottle(){if(bottleWaiting(sim)&&!sim.neighbour.announced&&!otherDialogOpen()&&!windowMode){sim.neighbour.announced=true;}}
 function newIsland(next=null){
   archipelagoBefore=archipelago;keepArchipelago(addToArchipelago(archipelago,sim));
   previousIsland=sim.serialize();endFarewell();next||=freshIsland();meetNeighbour(next,archipelago);

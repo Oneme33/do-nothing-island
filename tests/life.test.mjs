@@ -5,7 +5,7 @@ import { IslandRenderer } from '../src/renderer.js';
 import { englishCatalog } from '../src/english.js';
 import { COLLECTION_CATALOG, COLLECTION_GROUPS } from '../src/collection.js';
 import { REGULARS, regularPerson, pickRegular, REGULAR_INDEX } from '../src/regulars.js';
-import { actsOf, stretchesOf, strainOf, STRAINS } from '../src/together.js';
+import { actsOf, stretchesOf, strainOf, STRAINS, whileQuiet } from '../src/together.js';
 import { flairOf } from '../src/flair.js';
 import { needLines } from '../src/finale.js';
 import { NEEDS } from '../src/balance.js';
@@ -59,4 +59,12 @@ test('every new age arrives as a wave and is over within twenty seconds',()=>{
 test('all new words exist in English',()=>{
  for(const def of REGULARS)for(const text of [def.title,def.line,def.hint,...def.thoughts])assert.ok(englishCatalog[text],text);
  for(const text of ['Bekende gezichten','De eerste van een lange rij.','Al de {0}e op rij.'])assert.ok(englishCatalog[text],text);
+});
+test('an island, not a city: few people out, and during something big nearly everybody is there',()=>{
+ const count=r=>{let n=0,deep=0;const own=r.lifesize.bind(r);r.lifesize=(x,y,d)=>{if(!deep)n++;deep++;try{own(x,y,d);}finally{deep--;}};return()=>{const v=n;n=0;return v;};};
+ const {r}=watched(s,4),people=count(r);r.dayClock=75;r.draw(9000);const calm=people();assert.ok(calm>=6&&calm<=60,`${calm}`);assert.ok(r.walkerCount()<=14);assert.equal(r.gathered,0);
+ const spot=s.land.find(t=>!t.building&&!t.landform&&!t.river&&!t.road&&Math.hypot(t.x,t.y)>2),old=s.medieval?.active;s.medieval??={};s.medieval.active={kind:'tournament',x:spot.x,y:spot.y,year:s.year,until:s.year+40};
+ for(let i=0;i<40;i++){r.dayClock=75;r.time+=.3;r.draw(9100+i*50);}assert.ok(r.gathered>.95);assert.ok(r.crowdSpots.list.length>=6);for(const q of r.crowdSpots.list)assert.ok(Number.isFinite(q.x)&&Number.isFinite(q.y));
+ let ordinary=0;whileQuiet(r,()=>{ordinary++;});assert.equal(ordinary,0,'the rest of the village is empty');
+ s.medieval.active=old??null;for(let i=0;i<150;i++){r.dayClock=75;r.time+=.3;r.draw(12000+i*50);}assert.equal(r.gathered,0);whileQuiet(r,()=>{ordinary++;});assert.equal(ordinary,1);assert.equal(s.serialize(),saved);
 });

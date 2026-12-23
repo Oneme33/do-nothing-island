@@ -19,8 +19,7 @@ const ANIMAL_PLANS={
   r.enqueueActor(p.y+3,()=>planFade(r,a,()=>planFlip(r,p.x,right,()=>heifer(r,p.x,p.y-(still?0:Math.abs(Math.sin(t*5))*.8),Math.sin(t*3)*.8))));
   if(t<9||t>27)return;const g=companyOf(r.sim,600+(q.x*3+q.y&31),10),there=between(9,11.5,t)*(1-between(25,27,t)),d=right?-1:1,push=t>13&&t<24?Math.sin(t*4)*1.2:0;
   for(const [i,k] of [[0,14],[1,22]]){const x=p.x+d*(k+(1-there)*22),y=p.y+d*(k+(1-there)*22)*.5*Math.sign((n.y-p.y)*(n.x-p.x)||1);r.enqueueActor(y+3,()=>planFade(r,there,()=>drawFolk(r,x+(i?0:-d*push),y,195+i,{...g[i*3+1],kind:'plain',build:i?'round':'broad',gait:'stride',tool:''},d<0,there<1||i===0&&t>13&&t<24)));}
-  if(t>14&&t<23&&t%3<1.7)r.enqueueActor(p.y+40,()=>{const c=r.ctx,x=p.x+d*20,y=p.y-30;r.ellipse(x,y,6.4,5,'#fffdf2');r.poly([[x-3,y+3.6],[x-2,y+8.4],[x+2,y+4.4]],'#fffdf2');c.fillStyle='#4a5f66';c.font='bold 8px Georgia, serif';c.textAlign='center';c.fillText('?!',x,y+2.8);});}},
-};
+ }},};
 const ROOF_TOPS={hut:19,house:31,townhouse:45,shop:29,bakery:29};
 // From roof to roof. The street is for other animals.
 function roofCat(r){

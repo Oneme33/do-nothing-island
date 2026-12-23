@@ -21,7 +21,7 @@ const lifeOf=(s,t)=>Math.floor((s.year+dwellHash(t.x,t.y*3)*90)/90);
 // The trade of a home: the surroundings count first, then what this island is good at. A new family brings a new trade.
 export function tradeOf(s,t){
  if(!LIVED_IN.has(t.building)||t.foundingHome||s.year<14)return'';
- const life=lifeOf(s,t),chance=dwellHash(t.x*5+life,t.y*7+s.seed%41);if(chance>.56)return'';
+ const life=lifeOf(s,t),chance=dwellHash(t.x*5+life,t.y*7+s.seed%41);if(chance>.24)return'';
  const near=(...kinds)=>{for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){const n=s.tile(t.x+dx,t.y+dy);if(n&&kinds.includes(n.building)||n&&kinds.includes(n.kind)&&Math.abs(dx)+Math.abs(dy)<2)return true;}return false;};
  const pick=dwellHash(t.y*3+life,t.x*11),choice=near('water')&&pick<.62?'fisher':near('school','library','campus-square')&&pick<.55?'teacher':near('bakery','market')&&pick<.4?'baker':near('farm','garden')&&pick<.42?'gardener':pick>.72?(LIKES[s.character]||[])[Math.floor(dwellHash(t.x,t.y+life)*3)]:null;
  const open=Object.keys(HOME_TRADES).filter(id=>HOME_TRADES[id].since<=s.year),trade=choice&&HOME_TRADES[choice].since<=s.year?choice:open[Math.floor(dwellHash(t.x*13+life,t.y)*open.length)];
@@ -31,7 +31,7 @@ const NARROW=new Set(['plain','timber','stair','keep','smithy','porch','trullo',
 // A family with children builds a room on; the hobby horse outside goes again when they have grown up.
 export function familyRoom(s,t,shape){
  if(!LIVED_IN.has(t.building)||t.extensionLevel||s.year<35)return{annex:false,kids:false};
- const phase=(s.year+dwellHash(t.y*3,t.x)*64)%64,kids=phase<24&&dwellHash(t.x*7,t.y*5+Math.floor((s.year+dwellHash(t.y*3,t.x)*64)/64))<.42;
+ const phase=(s.year+dwellHash(t.y*3,t.x)*64)%64,kids=phase<24&&dwellHash(t.x*7,t.y*5+Math.floor((s.year+dwellHash(t.y*3,t.x)*64)/64))<.22;
  return{annex:NARROW.has(shape)&&s.year-(t.builtYear||1)>20+dwellHash(t.x,t.y)*50&&dwellHash(t.x*17,t.y*3)<.4,kids};
 }
 export function drawFamilyRoom(r,t,room){

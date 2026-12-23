@@ -149,9 +149,9 @@ test('floating labels are capped, bounded and separated, including an interventi
  for(const width of [390,1200]){
   const sim=new Civilization(31),{canvas}=canvasHarness(width,600),r=new IslandRenderer(canvas,sim),labels=[];
   r.ctx.fillText=(text)=>{assert.notEqual(text,undefined);assert.notEqual(text,'undefined');labels.push(text);};
-  for(let i=0;i<15;i++)r.addEffect({type:'fire',x:0,y:1,title:`Brand ${i}`,priority:i});
+  for(let i=0;i<15;i++)r.addEffect({type:i%2?'gift':'fire',x:0,y:1,title:`${i%2?'Cadeau':'Brand'} ${i}`,priority:i});
   for(let i=0;i<20;i++)r.draw(i*16+100);
-  assert.ok(labels.some(t=>String(t).startsWith('Brand')));assert.ok(r.labelBoxes.length<=3);
+  assert.ok(labels.some(t=>String(t).startsWith('Cadeau')));assert.ok(!labels.some(t=>String(t).startsWith('Brand')),'look, do not read');assert.ok(r.labelBoxes.length<=3);
   for(const [i,a]of r.labelBoxes.entries()){
    assert.ok(a.x>=0&&a.y>=0&&a.x+a.w<=width&&a.y+a.h<=600);
    for(const b of r.labelBoxes.slice(i+1))assert.ok(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y);

@@ -28,7 +28,6 @@ function regularSpotsOf(r){
  const fisher=pick(1,old.fisher),painter=pick(2,old.painter,fisher),bench=s.buildings.find(t=>t.building==='town-square')||s.tile(0,2);
  return r.regularSpots={sim:s,key,fisher,painter,bench};
 }
-const larger=(r,x,y,draw)=>{const c=r.ctx;c.save();c.translate(x,y);c.scale(1.2,1.2);c.translate(-x,-y);draw();c.restore();};
 function leadGoose(r,x,y,right,step){const d=right?1:-1;r.ellipse(x+.6,y+.8,3.8,1.3,'#3d4a3a26');r.line([[x-.8,y-1.4],[x-.8-step,y+.9]],'#e08b3e',.9);r.line([[x+.9,y-1.4],[x+.9+step,y+.9]],'#e08b3e',.9);r.ellipse(x,y-3,3.9,2.4,'#fbfaf2');r.poly([[x-d*2.8,y-4],[x-d*6,y-5.2],[x-d*2.8,y-2.2]],'#e9e6d8');r.line([[x+d*2.6,y-3.6],[x+d*3.6,y-8.8]],'#fbfaf2',1.8);r.ellipse(x+d*4,y-9.2,1.5,1.3,'#fbfaf2');r.poly([[x+d*5,y-9.8],[x+d*7.6,y-8.9],[x+d*5,y-8.4]],'#e08b3e');r.line([[x+d*2.8,y-5.4],[x+d*4,y-5.6]],'#c8503f',1.2);}
 function trailCat(r,x,y,right,color,step){const d=right?1:-1;r.ellipse(x,y+.5,3,.9,'#3d4a3a22');for(const [q,f] of [[-1.8,1],[1.6,-1]])r.line([[x+q,y-1.6],[x+q+step*f,y+.4]],color,.9);r.ellipse(x,y-2.4,2.9,1.5,color);r.ellipse(x+d*3,y-4,1.6,1.5,color);r.poly([[x+d*2.2,y-4.8],[x+d*2.2,y-6.4],[x+d*3,y-5.3]],color);r.poly([[x+d*3.4,y-5.3],[x+d*4.2,y-6.4],[x+d*4.2,y-4.6]],color);r.line([[x-d*2.6,y-2.8],[x-d*4.4,y-6-step*.6]],color,1);}
 // What makes them who they are, drawn around the figure. `right` is where they are going.
@@ -48,16 +47,16 @@ export function drawRegulars(r){
   if(s.year<def.from)return;const index=REGULAR_INDEX+i;
   if(!def.walks){
    const tile=place[def.id];if(!tile||s.storm>0||dark>.6)return;const p=r.p(tile.x,tile.y),sea=[[1,0],[0,1]].find(([x,y])=>s.tile(tile.x+x,tile.y+y)?.kind!=='land'),d=sea[0]?1:-1,x=p.x+d*7,y=p.y+4;if(r.origin&&!inSight(r,p))return;
-   seen.set(def.id,{x,y});r.enqueueActor(y+4,()=>larger(r,x,y,()=>def.id==='fisher'?drawFisher(r,x,y,d,t,def):drawPainter(r,x,y,d,t,def)));return;
+   seen.set(def.id,{x,y});r.enqueueActor(y+4,()=>def.id==='fisher'?drawFisher(r,x,y,d,t,def):drawPainter(r,x,y,d,t,def));return;
   }
   // The night watch sleeps by day, on the bench in the square, where everybody can see it.
   if(def.id==='watch'&&dark<.32){
    if(!place.bench||s.storm>0)return;const p=r.p(place.bench.x,place.bench.y),x=p.x-26,y=p.y+3;seen.set(def.id,{x,y});
-   r.enqueueActor(y+6,()=>larger(r,x,y,()=>{napBench(r,x,y);r.lifesize(x-2,y-2,()=>{const X=x-2,Y=y-2;r.line([[X-4.4,Y-3],[X+4.6,Y+1.4]],def.figure.coat,4.6);r.ellipse(X-6,Y-4.6,2.1,2.1,def.figure.skin);r.ellipse(X-6.4,Y-5.6,2.4,1.4,'#574a68');});const c=r.ctx;for(let k=0;k<2;k++){const f=(t*.2+k/2)%1;c.save();c.globalAlpha*=(1-f)*.9;c.fillStyle='#4a5f66';c.font=`italic ${(6+f*4).toFixed(1)}px Georgia, serif`;c.fillText('z',x-8-f*5,y-14-f*13);c.restore();}}));return;
+   r.enqueueActor(y+6,()=>{napBench(r,x,y);r.lifesize(x-2,y-2,()=>{const X=x-2,Y=y-2;r.line([[X-4.4,Y-3],[X+4.6,Y+1.4]],def.figure.coat,4.6);r.ellipse(X-6,Y-4.6,2.1,2.1,def.figure.skin);r.ellipse(X-6.4,Y-5.6,2.4,1.4,'#574a68');});});return;
   }
   const p=r.sampleWalker(index);if(!p||p.stage==='inside'||!Number.isFinite(p.x)||r.origin&&!inSight(r,p))return;
   const right=r.facing(index,p),walk=p.stage!=='visiting'&&!r.reduced,c=r.ctx,x=p.x,y=p.y,step=walk?Math.sin(t*9)*.9:0;seen.set(def.id,{x,y,index});
-  r.enqueueActor(y+3.2,()=>{c.save();c.globalAlpha*=p.alpha;larger(r,x,y,()=>{drawFolk(r,x,y,index,def.figure,right,walk);HABITS_OF[def.id]?.(r,x,y,right,t,walk);});c.restore();});
+  r.enqueueActor(y+3.2,()=>{c.save();c.globalAlpha*=p.alpha;drawFolk(r,x,y,index,def.figure,right,walk);HABITS_OF[def.id]?.(r,x,y,right,t,walk);c.restore();});
   if(def.id==='goose'){const ahead=(right?1:-1)*17;r.enqueueActor(y+5,()=>{c.save();c.globalAlpha*=p.alpha;const X=x+ahead,Y=y+(p.b&&p.a?Math.abs(ahead)*.5*Math.sign((p.b.x+p.b.y)-(p.a.x+p.a.y)||1)*(p.t!=null?1:0)*.6:0);leadGoose(r,X,Y,right,step);r.line([[X-(right?1:-1)*1,Y-5],[x+(right?1:-1)*3,y-8]],'#c8503f',.6);c.restore();});}
   if(def.id==='cats'){const trail=trailOf(r,def.id,x,y);CAT_COATS.forEach((color,k)=>{const q=trail[Math.min(trail.length-1,14+k*11)]||{x:x-(right?1:-1)*(11+k*8),y};r.enqueueActor(q.y+2,()=>{c.save();c.globalAlpha*=p.alpha;trailCat(r,q.x,q.y+(k%2?1.4:-1),right,color,walk?Math.sin(t*10+k)*1:0);c.restore();});});}
  });

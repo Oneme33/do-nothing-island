@@ -50,15 +50,13 @@ const STALLS=new Set(['market','shop','bakery','cafe']);
 // Shoppers and talkers around the shops, most of them around noon.
 export function drawBustle(r,folk){
  const phase=r.light?.phase??.5,busy=ease(.33,.45,phase)*(1-ease(.6,.72,phase)),s=r.sim;if(busy<.05||s.storm||s.population<14)return;
- let left=Math.round(Math.min(r.width<700?10:18,s.population/7)*busy);
+ let left=Math.round(Math.min(r.width<700?2:4,s.population/40)*busy);
  for(const t of r.visibleTiles||[]){
   if(left<=0)break;if(!STALLS.has(t.building)||t.fire||t.buildSite)continue;
-  const p=r.p(t.x,t.y),n=Math.min(left,t.building==='market'?5:2);left-=n;
+  const p=r.p(t.x,t.y),n=Math.min(left,t.building==='market'?3:1);left-=n;
   for(let i=0;i<n;i++){
    const id=200+(t.x*31+t.y*17+i*7&63),x=p.x-13+i*(t.building==='market'?7.5:9)+timeHash(id,i)*3,y=p.y+8.5+timeHash(i,id)*2.4+Math.abs(i-2)*-.7;
    r.enqueueActor(y+3,()=>folk(x,y,id,i%2===0));
-   // Two people, one opinion: now and then a tiny speech mark.
-   if(!r.reduced&&i%2===0&&Math.sin(r.time*.7+id)>.72)r.enqueueActor(y+4,()=>{r.ellipse(x+3,y-17,3.3,2.2,'#fffdf2');r.poly([[x+1.2,y-15.6],[x+3,y-15.4],[x+.8,y-13.4]],'#fffdf2');for(const d of [-1.3,0,1.3])r.ellipse(x+3+d,y-17,.4,.4,'#8c9a78');});
   }
  }
 }

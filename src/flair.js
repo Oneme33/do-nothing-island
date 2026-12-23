@@ -16,7 +16,7 @@ export function flairOf(r){
   if(s.character==='harbor'&&!t.landform&&!['harbor','dock','warehouse','lighthouse','airfield','spaceport'].includes(t.building)&&h>.45)for(const [dx,dy] of SEAWARD)if(open(s.tile(t.x+dx,t.y+dy))&&open(s.tile(t.x+dx*2,t.y+dy*2))&&[...far.values()].every(q=>Math.hypot(q.x-t.x,q.y-t.y)>2.4)){far.set(`${t.x},${t.y}`,t);list.push({t,kind:'quay',dx,dy,pick:Math.floor(h*97)%3});break;}
  }
  // The most striking ones first, and never so many that the island turns into a shop.
- const cap={field:16,home:26,quay:9},count={};const kept=list.sort((a,b)=>flairHash(a.t.x,a.t.y+5)-flairHash(b.t.x,b.t.y+5)).filter(e=>(count[e.kind]=(count[e.kind]||0)+1)<=cap[e.kind]);
+ const cap={field:5,home:8,quay:4},count={};const kept=list.sort((a,b)=>flairHash(a.t.x,a.t.y+5)-flairHash(b.t.x,b.t.y+5)).filter(e=>(count[e.kind]=(count[e.kind]||0)+1)<=cap[e.kind]);
  return r.flair={sim:s,key,list:kept};
 }
 const blockOf=(r,x,y,w,h,top,left,right)=>{r.poly([[x-w,y],[x,y+w/2],[x,y+w/2-h],[x-w,y-h]],left);r.poly([[x,y+w/2],[x+w,y],[x+w,y-h],[x,y+w/2-h]],right);r.poly([[x-w,y-h],[x,y+w/2-h],[x+w,y-h],[x,y-w/2-h]],top);};

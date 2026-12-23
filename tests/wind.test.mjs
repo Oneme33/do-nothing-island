@@ -36,7 +36,7 @@ test('trades have their own shape and their own pace',()=>{
  const r=new IslandRenderer(canvas(),s),paces=new Set();for(let i=0;i<r.walkerCount();i++){r.sampleWalker(i,0);paces.add(r.walkerTrips.get(i)?.pace);}assert.ok(paces.size>4);
 });
 test('people are drawn larger when the camera is far away, and only once',()=>{
- calm();const r=new IslandRenderer(canvas(),s);r.draw(16);assert.ok(r.lifeScale>=1.15&&r.lifeScale<=1.5);
+ calm();const r=new IslandRenderer(canvas(),s);r.draw(16);assert.ok(r.lifeScale>=.95&&r.lifeScale<=1.2,'nobody is as tall as a house');
  let deep=0,most=0;r.sized=false;r.lifesize(5,5,()=>{deep++;r.lifesize(5,5,()=>{deep++;most=r.sized?1:0;});});assert.equal(deep,2);assert.equal(most,1);assert.equal(r.sized,false);
 });
 test('a whale takes at least half a minute, from shadow to tail, on the wall clock',()=>{

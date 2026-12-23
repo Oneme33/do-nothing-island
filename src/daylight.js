@@ -87,6 +87,14 @@ export function drawDaylight(r,light){
     glow(x,y,20,14,`rgba(255,225,150,${(.22*d).toFixed(3)})`);glow(x,y,5,5,`rgba(255,245,200,${(.6*d).toFixed(3)})`);continue;
    }
    if(lightHidden(r.sim,t))continue;
+   // Two small spotlights in the grass, crossed over whoever stands on the plinth. Before electricity they are oil lamps, and softer.
+   if((t.building==='statue'||t.building==='monument')&&!r.lightsOut&&!t.fire){
+    const k=d*(r.sim.power>0?1:.7),tall=t.building==='statue'?78:60;
+    for(const side of [-1,1]){const x=p.x+side*21,y=p.y+7;
+     for(const [near,wide,a] of [[2.5,11,.13],[1.5,6.5,.12]]){c.beginPath();c.moveTo(x-near,y);c.lineTo(p.x-side*3-wide,p.y-tall);c.lineTo(p.x-side*3+wide,p.y-tall);c.lineTo(x+near,y);c.closePath();c.fillStyle=`rgba(255,226,160,${(a*k).toFixed(3)})`;c.fill();}
+     glow(x,y,5,2.6,`rgba(255,232,180,${(.45*k).toFixed(3)})`);glow(x,y,2,1.4,`rgba(255,248,222,${(.8*k).toFixed(3)})`);}
+    glow(p.x,p.y-2,25,11,`rgba(255,220,150,${(.12*k).toFixed(3)})`);continue;
+   }
    if(FIRES.has(t.building)||t.fire){glow(p.x,p.y-8,34,17,`rgba(255,150,70,${(.13*d).toFixed(3)})`);glow(p.x,p.y-8,12,7,`rgba(255,190,110,${(.22*d).toFixed(3)})`);continue;}
   }
   // Only real windows and real lamp posts light up: their shapes were recorded while the island was drawn.

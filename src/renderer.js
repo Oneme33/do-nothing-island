@@ -16,7 +16,7 @@ import {drawFamous} from './famous.js';
 import {drawEdges} from './edges.js';
 import {drawFlair,flairTaken} from './flair.js';
 import {drawRegulars} from './regulars.js';
-import {drawTogether} from './together.js';
+import {drawTogether,drawCrowd,whileQuiet} from './together.js';
 import {drawAntics} from './antics.js';
 import {drawSurf} from './surf.js';
 import {advanceRisings,drawSite,drawRisen,drawWaveFront,drawWave} from './risings.js';
@@ -229,8 +229,8 @@ export class IslandRenderer {
     }
     this.origin={x:baseX+this.pan.x+quake,y:baseY+this.pan.y};
     // Zoomed out, people are drawn a good deal larger than life, so you can tell them apart; up close they shrink back.
-    this.lifeScale=Math.max(1.15,Math.min(1.5,1.4/this.zoom));
-    if(this.farewell)this.lifeScale=1.5;
+    this.lifeScale=Math.max(.95,Math.min(1.2,1.12/this.zoom));
+    if(this.farewell)this.lifeScale=1.3;
     advanceWind(this,dt);
     if(!this.cutout){this.drawWater();drawNightSky(this);}
     c.save();c.translate(this.origin.x,this.origin.y);c.scale(this.zoom,this.zoom);
@@ -259,12 +259,12 @@ export class IslandRenderer {
     // Only the land itself, on a see-through sheet: the island as it looks from the next one over.
     if(this.cutout){this.scene.sort((a,b)=>a.depth-b.depth);for(const item of this.scene)item.draw();this.scene=null;c.restore();return;}
     // On small screens, zooming or dragging lets the decoration wait; desktop keeps the people and animals in view.
-    if(!this.interacting){this.drawWorkers();drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
-    if(!this.interacting){drawFlair(this);if(!this.farewell){drawRegulars(this);drawTogether(this);drawAntics(this);}}
+    if(!this.interacting){this.drawWorkers();whileQuiet(this,()=>drawBustle(this,(x,y,id,right)=>inSight(this,{x,y})&&drawFolk(this,x,y,id,this.figureAt(id),right,false)));drawPranks(this);drawWashing(this);drawCoastExtras(this);}
+    if(!this.interacting){drawFlair(this);if(!this.farewell){drawRegulars(this);whileQuiet(this,()=>drawTogether(this));drawAntics(this);}}
     drawInterventionFx(this);
     drawAnimals(this);drawBookBoats(this);if(!this.interacting)drawSeasonal(this);drawFestive(this);
-    drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);drawWave(this);drawHazards(this);this.giftMarkers();
-    if(!this.interacting)this.drawVisitors();drawLifeWorld(this);if(this.farewell)drawFarewellFolk(this);
+    drawOverseas(this);drawFamous(this);drawMedieval(this);drawCenturies(this);if(!this.farewell)drawCrowd(this);drawWave(this);drawHazards(this);this.giftMarkers();
+    if(!this.interacting)whileQuiet(this,()=>this.drawVisitors());drawLifeWorld(this);if(this.farewell)drawFarewellFolk(this);
     drawQuiet(this);
     this.scene.sort((a,b)=>a.depth-b.depth);
     for(const item of this.scene)item.draw();
@@ -357,7 +357,8 @@ export class IslandRenderer {
     }
     return best;
   }
-  walkerCount(){return Math.min(64,Math.max(6,Math.floor(this.sim.population*.65)));}
+  // It stays an island: even a big village has only a handful of people out and about.
+  walkerCount(){return Math.max(4,Math.min(14,Math.round(2+Math.sqrt(Math.max(0,this.sim.population))*.45)));}
   followWalker(index){this.stopCamera();this.focus=null;this.flight=null;this.follow={index,lost:0};}
   // Where the followed resident is now. Indoors the camera waits at the door.
   followed(dt){
@@ -421,13 +422,14 @@ export class IslandRenderer {
     if(!trip||clock>=trip.start+trip.cycle){
       // Keep a resident on the same trip while the town grows and reorders its destinations.
       const count=this.walkerCount();
-      const route=trip&&routes.find(r=>r[0]===trip.route[0]&&r.at(-1)===trip.route.at(-1))||
-        routes[Math.floor(index*routes.length/count)%routes.length];
+      // Back on their own doorstep they pick another place to go, so a handful of people still sees the whole island.
+      const turn=trip?trip.turn+1:0,own=trip?routes.filter(r=>r[0]===trip.route[0]):[];
+      const route=own.length?own[Math.floor(hash(index+turn*7,turn+31)*own.length)]:routes[Math.floor(index*routes.length/count)%routes.length];
       if(!route||route.length<2)return null;
       // Everybody has their own pace, and keeps it until the trip is done.
       const pace=paceOf(this.figureAt(index)),cycle=((route.length-1)*2+6.2)/pace;
       const phase=trip?((clock-trip.start)%trip.cycle)%cycle:hash(index,79)*cycle;
-      trip={route:route.slice(),cycle,pace,start:clock-phase,lastTime:time};
+      trip={route:route.slice(),cycle,pace,turn,start:clock-phase,lastTime:time};
       this.walkerTrips.set(index,trip);
     }
     trip.lastTime=time;
@@ -2005,10 +2007,12 @@ export class IslandRenderer {
     const count=this.walkerCount(),tour=this.wind?hatTour(this,this.time):null;let chosen=null;
     for(let i=0;i<count;i++){
       const p=this.sampleWalker(i);if(!p||p.stage==='inside'||this.indoors(i)||this.origin&&!inSight(this,p))continue;
+      // During something big nearly everybody is there, except for the two who never heard about it.
+      const here=i<2||this.follow?.index===i?1:1-(this.gathered||0);if(here<=.02)continue;
       // The wind picks one hat per tour, from somebody who is out on the street the whole time.
       if(tour&&this.figureAt(i).head&&p.alpha===1&&(this.wind.hatTurn===tour.turn?this.wind.hat===i:!chosen&&tour.u<.1&&inSight(this,p,-60)))chosen={i,p};
       this.enqueueActor(p.y+3,()=>{
-        this.ctx.save();this.ctx.globalAlpha=p.alpha;drawFolk(this,p.x,p.y,i,this.figureAt(i),this.facing(i,p),p.stage!=='visiting');this.ctx.restore();
+        this.ctx.save();this.ctx.globalAlpha=p.alpha*here;drawFolk(this,p.x,p.y,i,this.figureAt(i),this.facing(i,p),p.stage!=='visiting');this.ctx.restore();
         // After dark some of them carry a lantern.
         if(this.light.darkness>.35&&i%3===0){this.line([[p.x+2.4,p.y-5],[p.x+4,p.y-4]],'#6b5a4a',.6);this.ellipse(p.x+4,p.y-3,1.1,1.4,'#f7dd96');this.lampLight(p.x+4,p.y-3);}
       });
@@ -2029,7 +2033,7 @@ export class IslandRenderer {
   // Vehicles follow history: handcarts, horse and cart, coaches, then oldtimers and finally modern cars.
   drawTraffic(){
     const routes=this.sim.routes.filter(r=>r.length>2),kind=this.sim.vehicleKind,motor=kind==='oldtimer'||kind==='car';
-    const count=motor?Math.max(1,this.sim.carCount):this.sim.population>=12?Math.min(4,Math.floor(this.sim.population/18)+1):0;
+    const count=motor?Math.min(5,Math.max(1,this.sim.carCount)):this.sim.population>=12?Math.min(2,Math.floor(this.sim.population/90)+1):0;
     const speed={handcart:.35,horse:.5,coach:.62,oldtimer:.8,car:1.15}[kind];
     for(let i=0;i<count;i++){
       const route=routes[(i*3)%Math.max(1,routes.length)];if(!route)continue;
@@ -2080,7 +2084,7 @@ export class IslandRenderer {
   }
   drawBicycles(){
     const routes=this.sim.routes.filter(r=>r.length>2);
-    for(let i=0;i<this.sim.bikeCount;i++){
+    for(let i=0;i<Math.min(3,this.sim.bikeCount);i++){
       const route=routes[(i*5+1)%Math.max(1,routes.length)];if(!route)continue;
       const span=(route.length-1)*2,travel=this.reduced?.5:(this.activityTime*.85+i*1.7)%span;
       const distance=travel<=route.length-1?travel:span-travel,segment=Math.min(route.length-2,Math.floor(distance));
@@ -2185,7 +2189,7 @@ export class IslandRenderer {
     this.landmarkReveals=this.landmarkReveals.filter(r=>r.until>now);
   }
   drawLandmarkLabels(now){
-    if(this.width<700&&!this.showDetails)return;
+    if(!this.showDetails)return;
     for(const r of this.landmarkReveals){
       if(r.until<=now)continue;
       const p=this.point(r.tile.x,r.tile.y);
@@ -2201,7 +2205,7 @@ export class IslandRenderer {
   }
   drawVisitors(){
     if(this.sim.storm)return;
-    let budget=Math.min(40,Math.max(2,Math.floor(this.sim.population*.35)));
+    let budget=Math.min(8,Math.max(2,Math.round(Math.sqrt(Math.max(0,this.sim.population))*.3)));
     const available=this.sim.land.filter(t=>t.walkable&&['forest','park','beach','bonfire','festival-ground','playground','fairground','shop','bakery','cafe'].includes(t.building)&&(t.building!=='fairground'||this.sim.power>0)).sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));
     const count=Math.min(available.length,Math.floor(budget/2));
     const places=Array.from({length:count},(_,i)=>available[Math.floor((i+.5)*available.length/count)]);
@@ -2256,9 +2260,9 @@ export class IslandRenderer {
   }
   drawEffectLabels(){
     const c=this.ctx;
-    // Only real moments get a label in the picture: no 'new home' or 'open for business' for every building.
-    const worth=e=>e.moment||['rumble','flood','gift','ending','endgame','crisis'].includes(e.type)||(e.priority||0)>=80||e.title;
-    for(const effect of this.effects.filter(e=>e.label&&e.elapsed<1.9&&worth(e)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.elapsed-b.elapsed).slice(0,this.width<700?1:2)){
+    // Look, do not read: only a present for you and the moment of the century get a few words.
+    const worth=e=>e.moment||['gift','ending','endgame','crisis'].includes(e.type);
+    for(const effect of this.effects.filter(e=>e.label&&e.elapsed<1.9&&worth(e)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.elapsed-b.elapsed).slice(0,1)){
       const p=this.point(effect.x,effect.y),rise=this.reduced?0:Math.min(12,effect.elapsed*4);
       c.save();c.globalAlpha=Math.max(0,Math.min(1,effect.elapsed*5,(1.9-effect.elapsed)/.6));c.font='500 11px "DM Sans", sans-serif';
       const translated=nl(effect.label),label=translated.length>46?translated.slice(0,43)+'…':translated,width=Math.round(Math.min(this.width-24,c.measureText(label).width+16));

@@ -50,7 +50,8 @@ export function drawLifeWorld(r){
  }
 }
 export function drawComicBubbles(r){
- if(cinemaVisible(r.sim))return;
+ // The jokes are in the book; on the island they only appear for whoever asked for story cards.
+ if(cinemaVisible(r.sim)||r.sim.config?.storyCards!==true)return;
  const lines=[];const s=r.sim;
  if(s.liveJoke&&s.liveJoke.until>=s.year)lines.push({...s.liveJoke});
  if(s.festival&&s.festival.until>=s.year&&lines.length<2){const f=s.festival;lines.push({x:f.x,y:f.y,text:f.quips[Math.floor(r.activityTime/4)%f.quips.length]});}

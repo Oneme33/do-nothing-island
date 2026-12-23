@@ -8,7 +8,7 @@ const SKINS=['#eccba6','#dcae84','#b98560','#8d5f40','#f2d8ba','#c99a72'],HAIRS=
 const darker=(color,f=.8)=>'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
 // How somebody is built: length of the legs, width at the hips and chest, height of the shoulders, size of the head.
 const BUILDS={
- tall:{leg:5,hip:1.4,chest:1.9,top:12.2,head:1.9,shade:3},
+ tall:{leg:4.3,hip:1.4,chest:1.8,top:10.2,head:1.9,shade:3},
  slim:{leg:3.6,hip:1.5,chest:1.5,top:8.8,head:2,shade:3},
  round:{leg:2.2,hip:3.7,chest:3.7,top:8.4,head:2.1,shade:4.4},
  broad:{leg:3,hip:2,chest:3.6,top:9,head:2.1,shade:4},

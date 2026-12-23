@@ -48,10 +48,11 @@ export function avalanche(s,near){
  s.signal('rumble',path.at(-1),'Een lawine!');
  return path;
 }
-// The waterfall sits in the hills; after a lot of rain it overflows and the water runs down into the village.
+// The waterfall sits in green hills, never next to a volcano; after a lot of rain it overflows and the water runs down into the village.
+const fallsFit=(s,t)=>t?.landform==='hill'&&!s.land.some(n=>n.landform==='volcano'&&Math.hypot(n.x-t.x,n.y-t.y)<3.6);
 export function waterfallSite(s){
- const h=ensureHazards(s);if(h.falls&&s.tile(h.falls.x,h.falls.y)?.landform==='hill')return h.falls;
- const hill=s.land.filter(t=>t.landform==='hill').sort((a,b)=>(b.relief||0)-(a.relief||0))[0];
+ const h=ensureHazards(s);if(h.falls&&fallsFit(s,s.tile(h.falls.x,h.falls.y)))return h.falls;
+ const hill=s.land.filter(t=>fallsFit(s,t)).sort((a,b)=>(b.relief||0)-(a.relief||0))[0];
  h.falls=hill?{x:hill.x,y:hill.y}:null;return h.falls;
 }
 export function overflow(s,byHand=false){
@@ -89,10 +90,13 @@ export function drawHazards(r){
  const s=r.sim,h=s.hazards;if(!h)return;const t=r.reduced?0:r.time,L=r.light||{};
  if(h.falls){
   const hill=s.tile(h.falls.x,h.falls.y);
-  if(hill?.landform==='hill'){
+  if(fallsFit(s,hill)){
    const p=r.p(hill.x,hill.y),top=-(hill.relief||40)*.55,over=h.events.some(e=>e.kind==='flood'&&s.year<=e.until),frozen=L.winter>.6;
    r.enqueueActor(p.y+11,()=>{
-    const w=over?5:3;r.poly([[p.x+2-w,p.y+top],[p.x+2+w,p.y+top],[p.x+3+w*1.3,p.y+2],[p.x+3-w*1.3,p.y+2]],frozen?'#e6eef2':'#9fcfdc');
+    // Narrow at the lip and a little wider below; in winter only icicles are left.
+    const w=over?3.4:2.2,x=p.x+2;r.poly([[x-w-2,p.y+top+1.4],[x-w*.4,p.y+top-1.6],[x+w*.6,p.y+top-1.4],[x+w+2,p.y+top+1.6]],'#8d8c80');
+    if(frozen)for(const [dx,len,width] of [[-2.4,.5,1.5],[-.6,.8,1.9],[1.4,.62,1.6],[3,.4,1.2]])r.poly([[x+dx-width/2,p.y+top],[x+dx+width/2,p.y+top],[x+dx,p.y+top*(1-len)]],dx<0?'#e6eef2':'#d3e2ea');
+    else r.poly([[x-w*.7,p.y+top],[x+w*.7,p.y+top],[x+1+w*1.3,p.y+2],[x+1-w*1.3,p.y+2]],'#9fcfdc');
     if(!frozen)for(let k=0;k<4;k++){const f=(t*1.4+k*.25)%1;r.line([[p.x+1+k*1.3-w*.6,p.y+top+f*(-top)*.9],[p.x+1+k*1.3-w*.6,p.y+top+f*(-top)*.9+4]],'rgba(255,255,255,.8)',.7);}
     r.ellipse(p.x+3,p.y+3,8+w,3,frozen?'#dfe8ec':'#8fc0cc');r.ellipse(p.x+3,p.y+2,5,1.6,'rgba(255,255,255,.55)');
    });
