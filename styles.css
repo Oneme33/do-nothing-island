@@ -493,3 +493,29 @@ body.in-film:has(.at-rest) :is(.brand,.sound-toggle){opacity:0!important;pointer
 @media(prefers-reduced-motion:reduce){.ending-dialog{animation:none}}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(min-width:701px) and (max-height:820px){.ending-photo{aspect-ratio:1000/390;object-fit:cover}.ending-dialog h2{margin-top:10px}.ending-dialog .ending-quote{margin-bottom:8px}.ending-dialog .keur-medal{width:84px}.ending-dialog .keur-head{margin-bottom:8px}.missed{padding:8px 0 6px;margin-bottom:11px}}
+
+/* The intro's close button is a round button like everywhere else, with the cross inside it. */
+.intro-dialog .dialog-close{padding:0;width:44px;height:44px;border-radius:50%;line-height:1;background:#f7f7eff5;margin:-20px -20px 0 8px}
+/* While the closing scene runs (also after a reload) nothing lies over it. */
+body.in-film .title-card,.title-card[hidden]{display:none}
+/* Names stay readable when houses pass underneath: a soft paper backing, on wide screens only as large as the text. */
+@media(min-width:701px){
+ .timeline-track::before{content:'';position:absolute;inset:-4px -9px -5px;z-index:-1;background:rgba(250,249,240,.82);border-radius:9px}
+ .timeline-now{margin-top:9px!important}
+ .timeline-track .age{opacity:1!important;color:#5a6b52}
+ .island-window.is-night .timeline-track .age{color:#4b5a45}
+ .site-header .brand{background:rgba(250,249,240,.82);border-radius:12px;padding:4px 11px 4px 6px}
+}
+/* On a phone "Nieuw" is a word, apart from the book, and while the previous island can come back that button takes its place. */
+@media(max-width:700px),(pointer:coarse){
+ #new-island span{display:none!important}
+ #new-island{margin-left:9px!important}
+ #new-island::before{content:'Nieuw';font-size:10px}
+ #undo-reset{font-size:0!important;margin-left:9px!important;text-decoration:none!important;background:#f3e3b8!important;border:1px solid #dcc588!important}
+ #undo-reset::before{content:'Terug';font-size:10px}
+ html[lang=en] #canvas-journal::before{content:'Book'}
+ html[lang=en] #open-ending::before{content:'End'}
+ html[lang=en] #new-island::before{content:'New'}
+ html[lang=en] #undo-reset::before{content:'Undo'}
+ .island-toolbar:has(#undo-reset:not([hidden])) #new-island{display:none!important}
+}

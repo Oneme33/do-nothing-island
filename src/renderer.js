@@ -89,10 +89,16 @@ export class IslandRenderer {
     // Only a real change of size resets the canvas, and then the next frame is drawn straight away (no blank flash).
     if(Math.abs(r.width-this.width)<.5&&Math.abs(r.height-this.height)<.5&&this.canvas.width)return;
     this.width=r.width;this.height=r.height;this.needsDraw=true;
-    // Phones draw with a little fewer pixels: barely visible, much faster.
-    const dpr=Math.min(r.width<700?1.25:2,window.devicePixelRatio||1);
-    this.canvas.width=Math.round(r.width*dpr);this.canvas.height=Math.round(r.height*dpr);
-    this.dpr=dpr;
+    this.dpr=Math.min(this.sharpest||2,window.devicePixelRatio||1);
+    this.canvas.width=Math.round(r.width*this.dpr);this.canvas.height=Math.round(r.height*this.dpr);
+  }
+  // Every device starts sharp. A phone that then stays below 25 pictures a second gets a slightly softer one, in small
+  // steps. A long pause (another tab, a dialog) says nothing about speed and is skipped.
+  keepUp(now){
+    const gap=now-(this.pacedAt??now);this.pacedAt=now;if(this.width>=700||this.dpr<=1.25||gap<=0||gap>400)return;
+    (this.pace||=[]).push(gap);if(this.pace.length<60)return;
+    const slow=[...this.pace].sort((a,b)=>a-b)[30]>40;this.pace=[];if(!slow)return;
+    this.sharpest=Math.max(1.25,this.dpr-.375);const {width,height}=this;this.width=0;this.resize();this.width=width;this.height=height;
   }
   p(x,y,z=0){return{x:(x-y)*23,y:(x+y)*11.5-z};}
   point(x,y,z=0){const p=this.p(x,y,z);return{x:this.origin.x+p.x*this.zoom,y:this.origin.y+p.y*this.zoom};}
@@ -192,7 +198,9 @@ export class IslandRenderer {
     for(const t of land){const p=this.p(t.x,t.y);minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y-Math.max(52,t.landform?(t.relief||55)*1.9:0));maxY=Math.max(maxY,p.y+25);}
     const mobile=this.width<600;
     const availW=this.width*(mobile?.85:.66), availH=this.height*.65;
-    let target=Math.max(mobile?.74:.86,Math.min(mobile?1.08:1.55,availW/(maxX-minX+80),availH/(maxY-minY+75)));
+    // A young island stays close by; only one that has grown far into the sea is shown from a little further away.
+    const nearest=mobile?.74:.86-.1*Math.min(1,Math.max(0,(maxX-minX-840)/420));
+    let target=Math.max(nearest,Math.min(mobile?1.08:1.55,availW/(maxX-minX+80),availH/(maxY-minY+75)));
     // The usual view, whatever the camera is following: the far islands take their place by it.
     const grownUp=Math.min(1,Math.max(0,(this.sim.year-1)/350));this.wide={zoom:Math.max(target,mix(mobile?1.3:1.5,target,grownUp)),grown:grownUp};
     // The rare finale moves gently into the engineered city as the last basins disappear.
@@ -705,7 +713,7 @@ export class IslandRenderer {
     const terrain={'town-square':this.sim.year>=120?'#d9d1b3':'#cdbf96','palace-square':'#d4d0b0','campus-square':'#d6d6bc',beach:'#e0d2a2',forest:'#91a574',park:'#acc28a',playground:'#c8bc8c',fairground:'#c7bc93',factory:'#b7bba3',powerplant:'#b7bba3','science-center':'#c1d0b8',school:'#c8d2b3'};
     top(terrain[t.building]||(this.showDistricts&&t.building&&t.district?districtColors[t.district]:null)||(t.reservedFor==='bridge-approach'?'#d3c9aa':t.reservedFor==='monument'?'#d6cfb4':t.reclaimed?'#b2bc86':palette[Math.floor(t.variant*palette.length)]));
     if(this.light.autumn>0&&t.building!=='beach')top(`rgba(206,150,80,${(this.light.autumn*.13).toFixed(3)})`);
-    if(this.light.winter>0)top(`rgba(244,246,247,${(this.light.winter*.5).toFixed(3)})`);
+    if(this.light.winter>0)top(`rgba(244,246,247,${(this.light.winter*.64).toFixed(3)})`);
     if(t.reclaimed){
       const edge=neighbors(t).some(([x,y])=>this.sim.tile(x,y)?.kind==='water');
       if(edge&&!worn)this.line([[x-23,y-1],[x,y+10],[x+23,y-1]],'#a59c7a',2.2);
@@ -973,17 +981,18 @@ export class IslandRenderer {
       this.live(()=>{const d=this.p(water.x-tile.x,water.y-tile.y),wave=this.reduced?0:Math.sin(this.time*1.2+tile.x)*1.3;
       this.line([[d.x*.55-7,d.y*.55+wave-2],[d.x*.55+5,d.y*.55+wave+3]],'#f3edc9',1.7);});
     }
-    this.poly([[-12,-2],[-5,1],[-8,5],[-15,2]],'#cfaa8c');
-    this.line([[-12,-1],[-6,2]],'#e9d6b3',1);
-    const look=hash(tile.x*7+3,tile.y*11-5);
+    const look=hash(tile.x*7+3,tile.y*11-5),winter=(this.light?.winter||0)>.5;
+    // Towels, parasols and loungers go indoors for the winter; only the beach huts stay out.
+    if(!winter){this.poly([[-12,-2],[-5,1],[-8,5],[-15,2]],'#cfaa8c');this.line([[-12,-1],[-6,2]],'#e9d6b3',1);}
     if(look<.18)for(const [x,y] of [[-16,-4],[-11,-6],[14,3]])this.line([[x,y],[x-1,y-5]],'#a7ae7a',1);
     if(this.sim.year>=1250&&look>.72){
       // A striped beach hut, each in its own colour.
       const stripe=['#c97b6b','#7fa3a8','#e2c26a','#93a77b'][Math.floor(hash(tile.y,tile.x*3)*4)];
       this.poly([[1,-1],[9,3],[9,-9],[1,-13]],'#f1ebd8');this.poly([[9,3],[15,0],[15,-12],[9,-9]],'#d8d0ba');
       for(let i=0;i<3;i++)this.line([[2+i*3,-12+i*1.5],[2+i*3,0+i*1.5]],stripe,1.4);
-      this.poly([[0,-13],[9,-9],[16,-12],[7,-17]],stripe);
-    }else if(this.sim.era>=1){
+      this.poly([[0,-13],[9,-9],[16,-12],[7,-17]],winter?'#f1f3f2':stripe);
+    }else if(winter)return;
+    else if(this.sim.era>=1){
       const shade=['#d3ad8a','#c97b6b','#7fa3a8','#e2c26a'][Math.floor(look*4)];
       this.line([[7,0],[7,-17]],'#a2946b',1);
       this.ellipse(7,-17,9,4,shade);
@@ -1083,13 +1092,13 @@ export class IslandRenderer {
   // Castle gardens differ per island: a formal parterre, roses, an orchard or a hedge maze.
   castleGarden(t){
     const style=t.gardenStyle||'formal',L=this.light||{},flower=L.autumn>.5?'#d9822b':L.winter>.6?'#eef1f3':L.spring>.5?'#f1c6d0':'#d4644f';
-    this.diamond(0,0,22,11,'#8fae6a');
+    this.diamond(0,0,22,11,this.lawn('#8fae6a'));
     if(style==='formal'){this.diamond(0,0,18,9,'#5f7d4a');this.diamond(0,0,15.5,7.7,'#d8cfae');this.line([[-15,0],[15,0]],'#d8cfae',2.4);this.line([[0,-7.5],[0,7.5]],'#d8cfae',2.4);for(const [x,y] of [[-8,-3],[8,-3],[-8,3],[8,3]]){this.diamond(x,y,5,2.5,'#6f8f4f');this.ellipse(x,y-2,1.4,1.4,flower);}this.poly([[-1.6,0],[0,-9],[1.6,0]],'#4f6b3e');}
     else if(style==='roses'){for(let i=0;i<16;i++){const x=(hash(i,t.x)-.5)*32,y=(hash(t.y,i)-.5)*15;this.ellipse(x,y-1.5,2.4,1.9,'#5f7d4a');this.ellipse(x,y-2.4,1.3,1.1,i%3?flower:'#f3e9c8');}this.line([[-3,4],[-3,-7]],'#8a7552',1);this.line([[3,4],[3,-7]],'#8a7552',1);this.ctx.beginPath();this.ctx.ellipse(0,-7,3,2.4,0,Math.PI,0);this.ctx.strokeStyle='#5f7d4a';this.ctx.lineWidth=1.6;this.ctx.stroke();}
     else if(style==='orchard'){for(let i=0;i<4;i++){const x=-10+(i%2)*20-(i>1?0:0),y=(i<2?-3:3);this.ctx.save();this.ctx.translate(x+(i>1?5:-5),y);this.ctx.scale(.42,.42);this.tree(false,.7+i*.05);this.ctx.restore();this.ellipse(x+(i>1?5:-5)+2,y-14,1.2,1.2,L.autumn>.5||L.summer>.5?'#d4644f':'#f1c6d0');}}
     else if(style==='park'){
       // The outer castle park: lawn, a clipped hedge, a few old trees and now and then a pond with a swan.
-      const h=hash(t.x*3,t.y*7);this.diamond(0,0,20,10,'#9cbb76');this.line([[-20,0],[0,10],[20,0]],'#5f7d4a',1.4);
+      const h=hash(t.x*3,t.y*7);this.diamond(0,0,20,10,this.lawn('#9cbb76'));this.line([[-20,0],[0,10],[20,0]],'#5f7d4a',1.4);
       if(h<.3){this.ellipse(2,1,9,3.6,'#a9cbc6');this.ellipse(2,.4,7,2.6,'#bcd9d3');this.ellipse(4,-.6,1.6,1,'#fbfaf4');this.line([[5.2,-.8],[5.6,-2.6]],'#fbfaf4',.8);}
       else{for(let i=0;i<2;i++){const x=(hash(i,t.x+t.y)-.5)*22,y=(hash(t.y-i,t.x)-.5)*8;this.ctx.save();this.ctx.translate(x,y);this.ctx.scale(.5,.5);this.tree(false,.85+i*.1);this.ctx.restore();}}
       if(h>.85){this.rect(-6,3,7,1.2,'#8a6a4c');this.rect(-6,4.2,1,1.6,'#6c5038');this.rect(0,4.2,1,1.6,'#6c5038');}
@@ -1261,7 +1270,7 @@ export class IslandRenderer {
     this.ellipse(6,1,2,1,'#c9b77d');
   }
   garden(){
-    this.diamond(0,-2,21,10,'#a1b47a');this.line([[-17,-3],[0,5],[17,-3]],'#d6c69d',2);
+    this.diamond(0,-2,21,10,this.lawn('#a1b47a'));this.line([[-17,-3],[0,5],[17,-3]],'#d6c69d',2);
     for(let i=0;i<8;i++){const x=(hash(i,4)-.5)*28,y=(hash(i,8)-.5)*10;this.ellipse(x,y,2.2,1.3,i%3?'#bca5a1':'#e6d09b');}
     this.ellipse(0,-5,5,2,'#b8c4a0');this.ellipse(0,-6,3.3,1.3,'#8fb5a2');
     this.line([[10,2],[15,-1]],'#a2936a',2.5);
@@ -1352,6 +1361,8 @@ export class IslandRenderer {
   // How far a crown leans: the wind, and whoever just shook the tree. The old tree has seen worse and bends half as much.
   bendAt(t,v=0){if(this.reduced)return 0;const p=t?this.p(t.x,t.y):{x:v*400,y:v*150};return windAt(this,p.x,p.y)*TREE_BEND*(t?.building==='original-tree'?.5:1)+shakeOf(this,t);}
   leaf(color){return seasonalLeaf(color,this.light);}
+  // Lawns of gardens and parks disappear under the same snow as the meadows around them.
+  lawn(color){const w=(this.light?.winter||0)>.25?Math.round(this.light.winter*8)/8*.82:0;if(!w)return color;return'#'+[[1,232],[3,237],[5,232]].map(([i,snow])=>{const v=parseInt(color.slice(i,i+2),16);return Math.round(v+(snow-v)*w).toString(16).padStart(2,'0');}).join('');}
   // Record a window or lamp in screen pixels, so the night layer can light exactly that shape.
   screenPoint(x,y){const m=this.ctx.getTransform?.();if(!m||typeof m.a!=='number')return null;return[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];}
   window(points,color){
@@ -1498,7 +1509,7 @@ export class IslandRenderer {
     this.poly([[-11.5,-53.5],[0,-48.6],[0,-63]],'#b8574a');this.poly([[0,-48.6],[11.5,-53.5],[0,-63]],'#97402f');this.snow([[-11.5,-53.5],[0,-63],[11.5,-53.5],[0,-57]]);this.islandFlag(0,-62,.6);
   }
   roseGarden(){
-    this.diamond(0,0,22,11,'#9fb47a');for(const [a,b] of [[[-20,0],[0,-10]],[[0,-10],[20,0]],[[20,0],[0,10]],[[0,10],[-20,0]]])this.line([a,b],'#5f7d4a',3);
+    this.diamond(0,0,22,11,this.lawn('#9fb47a'));for(const [a,b] of [[[-20,0],[0,-10]],[[0,-10],[20,0]],[[20,0],[0,10]],[[0,10],[-20,0]]])this.line([a,b],'#5f7d4a',3);
     for(let i=0;i<14;i++){const x=(hash(i,3)-.5)*30,y=(hash(i,5)-.5)*14;this.ellipse(x,y-2,2.2,1.8,'#6f8f4f');this.ellipse(x,y-3,1.3,1.1,['#e48aa0','#d4644f','#f1c6d0','#f3e9c8'][i%4]);}
     this.line([[-4,4],[-4,-10]],'#8a7552',1);this.line([[4,4],[4,-10]],'#8a7552',1);this.ctx.beginPath();this.ctx.ellipse(0,-10,4,3,0,Math.PI,0);this.ctx.strokeStyle='#6f8f4f';this.ctx.lineWidth=2;this.ctx.stroke();for(let i=0;i<5;i++)this.ellipse(-4+i*2,-12+Math.abs(i-2)*.8,1,1,'#e48aa0');
   }
@@ -1520,7 +1531,7 @@ export class IslandRenderer {
   }
   zoo(){
     const t=this.reduced?0:this.time;
-    this.diamond(0,0,22,11,'#b9c58f');for(const [a,b] of [[[-22,0],[0,-11]],[[0,-11],[22,0]],[[22,0],[0,11]],[[0,11],[-22,0]]])this.line([a,b],'#8a7552',.9);
+    this.diamond(0,0,22,11,this.lawn('#b9c58f'));for(const [a,b] of [[[-22,0],[0,-11]],[[0,-11],[22,0]],[[22,0],[0,11]],[[0,11],[-22,0]]])this.line([a,b],'#8a7552',.9);
     this.line([[-11,-5.5],[11,5.5]],'#8a7552',.8);
     // Giraffe, elephant and a pool of penguins.
     const gx=-10+Math.sin(t*.3)*2;this.ellipse(gx,-6,4,2.4,'#d9a858');this.line([[gx+3,-7],[gx+6,-19]],'#d9a858',2.2);this.ellipse(gx+6.6,-19.5,2,1.3,'#d9a858');for(const lx of [-2,2])this.line([[gx+lx,-4],[gx+lx,0]],'#b88a45',1);this.ellipse(gx-1,-6.5,1,.8,'#9c6d36');this.ellipse(gx+1.6,-5.4,.9,.7,'#9c6d36');
@@ -1694,7 +1705,7 @@ export class IslandRenderer {
       this.castleGarden({x:t.x,y:t.y,gardenStyle:'park'});
     }else if(i===7){
       // Around the zoo the ring stays low: lawn, a hedge and flowers, so nothing blocks the view of the animals.
-      const L=this.light||{},flower=L.autumn>.5?'#d9822b':L.winter>.6?'#eef1f3':'#f1c6d0';this.diamond(0,0,20,10,'#a9c482');this.line([[-20,0],[0,10],[20,0]],'#6f8f4f',1.6);
+      const L=this.light||{},flower=L.autumn>.5?'#d9822b':L.winter>.6?'#eef1f3':'#f1c6d0';this.diamond(0,0,20,10,this.lawn('#a9c482'));this.line([[-20,0],[0,10],[20,0]],'#6f8f4f',1.6);
       for(let k=0;k<6;k++)this.ellipse((hash(k,t.x)-.5)*28,(hash(t.y,k)-.5)*10,1.1,.9,k%2?flower:'#f2e6b8');
     }else{
       // A small paved plaza with benches, flower tubs and a lamp.
@@ -2135,7 +2146,7 @@ export class IslandRenderer {
     }
   }
   formalGarden(){
-    this.diamond(0,-1,22,11,'#a9b582');
+    this.diamond(0,-1,22,11,this.lawn('#a9b582'));
     this.line([[-21,-1],[0,9],[21,-1]],'#e1d7b2',3);
     this.line([[0,-11],[0,9]],'#d9cfaa',2.5);
     this.line([[-20,-1],[20,-1]],'#d9cfaa',2);

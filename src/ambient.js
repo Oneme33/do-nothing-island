@@ -3,14 +3,20 @@ import {constellationsFor} from './constellations.js';
 import {isPasture} from './fields.js';
 import {companyOf,drawDancer} from './people.js';
 const ambHash=(a,b)=>{const n=Math.sin(a*73.1+b*19.7)*31415.9;return n-Math.floor(n);};
+// A snowman needs somebody to build it: a small village has one, a town at most eight. Picked once a year.
+function snowmenOf(r){
+ const s=r.sim;if(r.snowmen?.sim===s&&r.snowmen.year===s.year)return r.snowmen.spots;
+ const spots=new Set(s.land.filter(t=>!t.building&&!t.road&&!t.buildSite&&!t.landform&&!t.river&&ambHash(t.x,t.y)<.05).sort((a,b)=>ambHash(a.x,a.y)-ambHash(b.x,b.y)).slice(0,Math.min(8,1+Math.floor(s.population/60))));
+ r.snowmen={sim:s,year:s.year,spots};return spots;
+}
 export function drawSeasonal(r){
- const L=r.light||{},still=r.reduced,t=still?0:r.time;
+ const L=r.light||{},still=r.reduced,t=still?0:r.time,snowmen=L.winter>.6&&r.sim.land?snowmenOf(r):null;
  for(const tile of r.visibleTiles||[]){
   if(tile.kind!=='land')continue;const p=r.p(tile.x,tile.y),h=ambHash(tile.x,tile.y);
   if(L.autumn>.5&&tile.building==='farm'&&h<.5&&!isPasture(tile)){
    // Harvest time: a haystack and a few pumpkins.
    r.enqueueActor(p.y+2,()=>{r.ellipse(p.x+9,p.y-1,6,2.4,'#5a5a3d22');r.poly([[p.x+3,p.y-1],[p.x+9,p.y-12],[p.x+15,p.y-1]],'#d8b45c');r.line([[p.x+6,p.y-5],[p.x+12,p.y-5]],'#b8943c',.8);for(let i=0;i<3;i++)r.ellipse(p.x-10+i*5,p.y+3-i,2.2,1.6,'#d9822b');});
-  }else if(L.winter>.6&&!tile.building&&!tile.road&&!tile.buildSite&&!tile.landform&&h<.05){
+  }else if(snowmen?.has(tile)){
    r.enqueueActor(p.y+2,()=>{r.ellipse(p.x,p.y-2,4,3,'#f6f7f8');r.ellipse(p.x,p.y-7,3,2.6,'#f6f7f8');r.ellipse(p.x+1.6,p.y-7.2,1.4,.5,'#e08a3c');r.line([[p.x-4,p.y-4],[p.x-7,p.y-7]],'#6f5a40',.7);});
   }else if(L.spring>.5&&!tile.building&&!tile.road&&!tile.buildSite&&!tile.landform&&h<.35){
    for(let i=0;i<4;i++)r.ellipse(p.x+(ambHash(i,tile.x)-.5)*30,p.y+(ambHash(tile.y,i)-.5)*10,1.1,1,['#f2efe4','#f1c6d0','#e2c26a','#c9b6e4'][i]);

@@ -5,7 +5,7 @@ import {FAREWELL_FILM,farewellAt,farewellSeconds,farewellWords,farewellWave,fare
 import {islePicture,isleStamp,islandPortrait,nextSeed} from './crossing.js';
 import {medalOn} from './medal.js';
 import { eventPriority, resumeSandbox, ENDINGS } from './story.js';
-import { Civilization, ERAS, PROJECT_STAGES, AGES } from './simulation.js';
+import { Civilization, ERAS, PROJECT_STAGES, AGES, FULL_GROWN } from './simulation.js';
 import { IslandRenderer } from './renderer.js';
 import {describePlot} from './inspection.js';
 import {openPeek,closePeek,ROOMS} from './peek.js';
@@ -60,6 +60,8 @@ const renderer=new IslandRenderer(canvas,sim);renderer.mode='help';canvas.datase
 let paused=false,speed=[1,2,3,10].includes(sim.config.speedMultiplier)?sim.config.speedMultiplier:1,accumulator=0,lastTime=performance.now(),saveTimer=0,toastTimer,dirtyHistory=true;
 let soundscape=null,soundAt=0;
 let interferenceMode='help',interventionTimer,lastRemarkAt=0,shownRemark='';
+// A wrong tap on a phone is easily made, so there is a whole minute to take it back.
+const UNDO_MS=60000;
 let previousIsland=null,undoTimer;
 let introStep=0,inspectionPinned=false,nightShown=false,drawTick=0;
 const introKey='do-nothing-island-intro-v1';
@@ -576,7 +578,7 @@ function cinemaActive(){return !!sim.cinematic&&!sim.cinematic.completed;}
 let farewell=null,waiting=null;
 function freshIsland(seed){
   if(seed==null){try{seed=crypto.getRandomValues(new Uint32Array(1))[0];}catch{seed=(Date.now()^Math.floor(Math.random()*0xffffffff))>>>0;}if(!seed||seed===sim.seed)seed=(sim.seed+1)>>>0||1;}
-  return new Civilization(seed,{...sim.config,maxTiles:[480,560].includes(sim.config.maxTiles)?720:sim.config.maxTiles});
+  return new Civilization(seed,{...sim.config,maxTiles:[480,560,720].includes(sim.config.maxTiles)?FULL_GROWN:sim.config.maxTiles});
 }
 function prepareNext(seed=nextSeed(sim.seed)){
   const next=freshIsland(seed);let picture=null;try{picture=islePicture(next,renderer.width,renderer.height,renderer.dpr);}catch{/* Without a second canvas the isle is a simple sandbank. */}
@@ -718,6 +720,7 @@ function frame(now){
   renderer.paused=paused||modal||sim.ending&&!farewell||now<beatHoldUntil;
   // A paused island only needs half the frames, and so does a device that struggles to keep up.
   // While you touch, drag or zoom, every frame is drawn.
+  if(!paused&&!modal&&!document.hidden)renderer.keepUp(now);
   drawTick=(drawTick+1)%2;const slow=(renderer.drawCost||0)>22,interacting=now-lastUserActivity<1500;
   // Whether a drag hides the small details is settled when it starts, and only on a phone that cannot keep up.
   const moving=now-lastCameraMove<500;if(moving&&!wasMoving)lighten=lowDetailWhileMoving()&&(renderer.drawCost||0)>14;wasMoving=moving;
@@ -908,11 +911,13 @@ function newIsland(next=null){
   previousIsland=sim.serialize();endFarewell();next||=freshIsland(nextSeed(sim.seed));meetNeighbour(next,archipelago);
   switchIsland(next,"Een nieuwe kust. Nieuwe bergen. De bewoners weten van niets.");
   $('undo-reset').hidden=false;clearTimeout(undoTimer);
-  undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},10000);
+  undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},UNDO_MS);
 }
 $('new-island').addEventListener('click',()=>newIsland());
 $('story-chip').addEventListener('click',()=>{$('story-chip').hidden=true;openBook(chipEntry?.type==='family'?'family':'journal');});
 try{const id=islandIdentity(sim);$('title-island').textContent=sim.year>1?`${id.name} · jaar ${sim.year}`:`${id.name} · een nieuw begin`;}catch{}
+// Somebody who comes back in the middle of the closing scene does not need to be told which island this is.
+if(sim.ending)$('title-card').hidden=true;
 // Minimal interface: the few buttons that used to live around the island join the bar at the bottom.
 $('island-toolbar').append($('new-island'),$('undo-reset'),$('open-ending'));
 $('confirm-restart').addEventListener('click',()=>newIsland());
@@ -1068,7 +1073,7 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('pagehide',save);
 let firstVisit=true;try{firstVisit=localStorage.getItem(introKey)!=='done';}catch{}
 if(firstVisit)showIntro();
-if(sharedFrom){previousIsland=sharedFrom;$('undo-reset').hidden=false;undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},10000);showToast(`Je speelt een gedeeld eiland (seed ${sim.seed}). Ingrijpen mag, anders dan je vriend.`,5000);try{history.replaceState(null,'',location.pathname);}catch{}}
+if(sharedFrom){previousIsland=sharedFrom;$('undo-reset').hidden=false;undoTimer=setTimeout(()=>{previousIsland=null;$('undo-reset').hidden=true;},UNDO_MS);showToast(`Je speelt een gedeeld eiland (seed ${sim.seed}). Ingrijpen mag, anders dan je vriend.`,5000);try{history.replaceState(null,'',location.pathname);}catch{}}
 updateUI();updatePause();save();
 if(!storageAvailable)$('save-status').textContent="Opslaan lukt hier niet. Je kunt dit bezoek wel gewoon verder spelen.";
 requestAnimationFrame(frame);

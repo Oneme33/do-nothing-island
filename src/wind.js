@@ -37,7 +37,7 @@ const lawn=t=>meadow(t)||DWELLINGS.has(t.building)&&!t.fire&&!t.buildSite;
 export function drawWindyGrass(r){
  if(r.reduced||!r.wind)return;const c=r.ctx,L=r.light||{},winter=(L.winter||0)>.5,sheen=[[],[],[]],rough=[],few=r.width<700?2:1;let any=false;
  for(const t of r.visibleTiles||[])if(t.kind==='land'&&(lawn(t)||t.building==='farm'&&!t.fire)){const p=r.p(t.x,t.y);if(!inSight(r,p))continue;const g=gustAt(r,p.x,p.y);if(g>.05&&(t.building!=='farm'||isPasture(t)))rough.push([t,p]);if(g>.14)sheen[g>.75?2:g>.4?1:0].push({...p,w:DWELLINGS.has(t.building)?19:23.2});}
- for(const [i,list] of sheen.entries()){if(!list.length)continue;c.beginPath();for(const {x,y,w} of list){c.moveTo(x-w,y);c.lineTo(x,y-w/2);c.lineTo(x+w,y);c.lineTo(x,y+w/2);c.closePath();}c.fillStyle=winter?`rgba(255,255,255,${[.12,.22,.32][i]})`:`rgba(244,246,196,${[.07,.14,.21][i]})`;c.fill();}
+ for(const [i,list] of sheen.entries()){if(!list.length)continue;c.beginPath();for(const {x,y,w} of list){c.moveTo(x-w,y);c.lineTo(x,y-w/2);c.lineTo(x+w,y);c.lineTo(x,y+w/2);c.closePath();}c.fillStyle=winter?`rgba(255,255,255,${[.05,.09,.13][i]})`:`rgba(244,246,196,${[.07,.14,.21][i]})`;c.fill();}
  c.beginPath();
  for(const [t,p] of rough){
   const home=DWELLINGS.has(t.building);
@@ -46,7 +46,7 @@ export function drawWindyGrass(r){
    const k=Math.min(1.25,g),f=Math.sin(r.wind.clock*9+i+x)*.6*k;c.moveTo(x-k*2.4,y);c.quadraticCurveTo(x,y-3.4*k,x+k*5.4+f,y-2.2*k);
   }
  }
- if(!any)return;c.strokeStyle=winter?'rgba(255,255,255,.95)':(L.autumn||0)>.5?'rgba(226,212,150,.85)':'rgba(214,228,158,.85)';c.lineWidth=1.15;c.lineCap='round';c.stroke();
+ if(!any)return;c.strokeStyle=winter?'rgba(255,255,255,.34)':(L.autumn||0)>.5?'rgba(226,212,150,.85)':'rgba(214,228,158,.85)';c.lineWidth=1.15;c.lineCap='round';c.stroke();
 }
 export const inSight=(r,p,m=24+32*r.zoom)=>{const x=r.origin.x+p.x*r.zoom,y=r.origin.y+p.y*r.zoom;return x>-m&&x<r.width+m&&y>-m&&y<r.height+m*2;};
 const EARS={wheat:'#fbf0b8',rape:'#fdf3a0',flax:'#dcd3ee',cabbage:'#c5dba4',beet:'#bcd39a'};

@@ -49,7 +49,7 @@ test('renderer draws every era, completed projects and flooded districts at desk
     assert.ok(calls.includes('ellipse'));assert.ok(calls.includes('fill'));
     assert.ok(renderer.zoom>=.68);assert.ok(renderer.zoom<=1.55);
     assert.ok(sim.buildings.some(t=>t.building==='tower'));
-    assert.equal(canvas.width,Math.round(width*(width<700?1.25:2)),'phones draw with a slightly lower pixel ratio');
+    assert.equal(canvas.width,Math.round(width*2),'phones start as sharp as a desktop');
   }
 });
 test('tile selection remains accurate through adaptive zoom, panning and recentering',()=>{
@@ -224,4 +224,11 @@ test('plaza paving is painted below residents, never over their heads',()=>{
  r.drawBuilding=t=>{if(t===plaza){r.currentTile=t;r.townSquare(t);}};
  const diamond=r.diamond.bind(r);r.diamond=(x,y,w,h,color,...rest)=>{if(order.includes('resident')&&['#d9d1b3','#cdbf96'].includes(color))assert.fail('plaza floor covered a resident');return diamond(x,y,w,h,color,...rest);};
  r.draw(100);assert.ok(order.indexOf('paving')<order.indexOf('resident'));
+});
+test('a phone that cannot keep up gets a softer picture in steps, a smooth one stays sharp',()=>{
+  const {canvas}=canvasHarness(390,600),r=new IslandRenderer(canvas,new Civilization(31));assert.equal(r.dpr,2);
+  for(let i=0;i<200;i++)r.keepUp(i*16);assert.equal(r.dpr,2,'smooth stays sharp');
+  r.keepUp(90000);for(let i=1;i<=62;i++)r.keepUp(90000+i*55);assert.equal(r.dpr,1.625);assert.equal(canvas.width,Math.round(390*1.625));assert.equal(r.width,390);
+  for(let i=0;i<400;i++)r.keepUp(100000+i*55);assert.equal(r.dpr,1.25,'never softer than it used to be');
+  const wide=canvasHarness(1000,600),d=new IslandRenderer(wide.canvas,new Civilization(31));for(let i=0;i<300;i++)d.keepUp(i*55);assert.equal(d.dpr,2,'a desktop keeps its picture');
 });

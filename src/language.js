@@ -356,6 +356,7 @@ export const dutchText={
  "A waterfront pump breaks down. Its maintenance crew begins a nine-year overhaul.": "Een kustgemaal gaat kapot. De onderhoudsploeg begint aan een negenjarige revisie.",
  "This pumping station needs repairs": "Dit gemaal heeft herstel nodig",
  "A housing block became emergency farmland": "Een woonblok werd noodakker",
+ "A street that became a green": "Een straat die een plantsoen werd",
  "A hungry district makes room for fields. Food takes precedence over another floor.": "Een hongerige wijk maakt plaats voor akkers. Eten gaat voor een extra verdieping.",
  "A field takes shape": "Een akker krijgt vorm",
  "Builders at work": "Bouwers aan het werk",

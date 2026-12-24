@@ -38,7 +38,7 @@ export class LayerCache{
   const epoch=`${s.year}|${s.interferences}|${s.history.length}|${s.tiles.size}`;
   this.fresh=epoch!==this.epoch;this.epoch=epoch;
   this.season=[L.autumn,L.winter,L.spring,L.summer].map(n=>Math.round((n||0)*32)).join('|')+(tulips(s)?'|t':'')+(seaFrozen(r)?'|i':'');
-  this.limit=(r.width<700?48:120)*MEGABYTE;
+  this.limit=(r.width<700?72:120)*MEGABYTE;
   if(this.frame%180===0)this.evict(180);
  }
  evict(age){for(const [id,e] of this.sprites)if(this.frame-e.seen>age){this.bytes-=e.bytes;e.canvas.width=e.canvas.height=0;this.sprites.delete(id);}}
