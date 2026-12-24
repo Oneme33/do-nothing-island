@@ -13,18 +13,20 @@ Aanleiding, feedback van Coen op de inventarisatie: een groter eiland met minder
 - [x] **15.3 Niets doen is een voldoende.** Minstens 55 en brons. Een onvoldoende komt alleen van te veel doen.
 - [x] **15.4 Scherper op de telefoon.** Dubbele scherpte; een toestel dat het niet bijhoudt, gaat vanzelf iets omlaag.
 - [x] **15.5 Kleine fouten.** Kruisje van de intro in zijn knop, geen parasols in de sneeuw, hooguit acht sneeuwpoppen, sneeuw ook op tuinen, logo en tijdlijn leesbaar boven de huizen, “Nieuw” en “Terug” in plaats van ↻ op de telefoon met een minuut bedenktijd, en geen titelkaart over de slotfilm na herladen.
+- [x] **15.6 Honderd is haalbaar.** Met perfect spel bleef het steken op 95 tot 99, omdat het groenere eiland te veel rust gaf. De maat voor rust is aangepast en wie vooral op 1× kijkt krijgt drie punten voor zijn geduld.
 
-Balans na 15.1 tot 15.3 (niets doen: ongeveer zestig eilanden; de rest: seeds 7, 31, 42 en 2024):
+Balans na 15.1 tot 15.6 (niets doen: ongeveer zestig eilanden; de rest: seeds 7, 31, 42 en 2024):
 
 | Speelwijze | Cadeaus | Keur |
 | --- | --- | --- |
 | Niets doen | 3 tot 5 | 55 tot 65 |
-| De eerste 10 wensen helpen | 9 | 74 tot 88 |
-| Verspreid | 10 | 70 tot 87 |
-| Pas laat, 14 keer | 8 of 9 | 76 tot 83 |
-| Alles helpen | 16 | 46 tot 59 |
-| Alleen chaos | 3 of 4 | 41 tot 45 |
-| Alles helpen en chaos | 16 | 32 tot 45 |
+| De eerste 10 wensen helpen | 9 | 76 tot 90 |
+| Verspreid | 10 | 74 tot 90 |
+| Pas laat, 14 keer | 8 of 9 | 81 tot 88 |
+| Alles helpen | 16 | 52 tot 63 |
+| Alleen chaos | 3 of 4 | 45 tot 49 |
+| Alles helpen en chaos | 16 | 34 tot 52 |
+| Met mate, alle geheimen, op 1× | 6 tot 9 | 100 (32 van 32 eilanden) |
 
 Nog niet gedaan: gemeten op een echte telefoon.
 

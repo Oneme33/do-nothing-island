@@ -20,7 +20,7 @@ De [afvinkbare planning en het werklogboek](TODO.md) hebben de nieuwste ronde bo
 
 **Getallen met gevoel.** Voorraden, water, landschap en gemeentekas staan er in woorden: ‘De schuren puilen uit’, ‘Een stapel hout’, ‘De gemeente telt haar munten’. Het echte getal staat in de tooltip; tik op de voorraad, of zet ‘Exacte getallen’ aan in de instellingen, om alles weer in cijfers te zien.
 
-**De eilandkeur: het midden wint.** Alleen toekijken is altijd een voldoende: minstens 55 punten en brons. Een onvoldoende krijg je pas als je het echt verpest, met te veel hulp of te veel chaos. Wie af en toe helpt, een paar cadeaus kiest en de bewoners verder hun gang laat gaan, komt op zilver of goud. Voor het hoogste cijfer moet je ook geheimen vinden. Het spel legt de rekensom niet uit en geeft hooguit hints.
+**De eilandkeur: het midden wint.** Alleen toekijken is altijd een voldoende: minstens 55 punten en brons. Een onvoldoende krijg je pas als je het echt verpest, met te veel hulp of te veel chaos. Wie af en toe helpt, een paar cadeaus kiest en de bewoners verder hun gang laat gaan, komt op zilver of goud. Honderd punten kan ook, op elk eiland dat we hebben nagespeeld: met mate helpen, alle vijf de geheimen vinden en vooral op 1× meekijken. Dat laatste geeft drie punten voor je geduld. Mis je één geheim, dan blijf je op hoogstens 99. Het spel legt de rekensom niet uit en geeft hooguit hints.
 
 **Foto en eindkaart.** De knop **Foto** (of de toets F) verbergt alle knoppen en zet de tijd stil. Zoom en sleep vrij, kies dag of nacht en druk op de rode ontspanner; niets op het eiland praat, vraagt of wijst dan. Aan het eind bewaar je een eindkaart met foto, medaille, prijzen, score en seed. ‘Kopieer link naar dit eiland’ geeft een link met `?seed=`: wie hem opent, speelt hetzelfde eiland en kan anders ingrijpen. Het eigen eiland is daarna een minuut lang terug te halen.
 
@@ -163,7 +163,7 @@ Rond 2100 kan het laatste hoofdstuk beginnen. Een eiland dat je met rust laat ei
 
 **De kaart om te bewaren.** Onder ‘Meer over dit eiland’ staan de eilandkeur, de geheimen, de kroniek en een eindkaart als plaatje: een foto van het eiland, de score als badge, drie prijzen zoals ‘langste vergadering’ en ‘mooiste dak’, maffe cijfers, de seed en een stempel: ‘Goedgekeurd door de oude boom’. ‘Zelfde eiland, ander leven’ begint opnieuw op dezelfde grond.
 
-De **eilandkeur van 0–100** is opgebouwd uit balans (25), band (20), geheimen (20), natuur (12), welzijn (10), veerkracht (8) en verzameling (5). Te veel helpen kost net zo goed punten als te weinig, en elk eiland heeft een eigen smaak. De scores volgen de werkelijke toestand en geschiedenis en blijven bewaard wanneer je vrij verder speelt. De ondergrens van 55 voor wie de bewoners met rust laat staat in `finale.js` (`PASS_MARK`).
+De **eilandkeur van 0–100** is opgebouwd uit balans (25), band (20), geheimen (20), natuur (12), welzijn (10), veerkracht (8) en verzameling (5). Te veel helpen kost net zo goed punten als te weinig, en elk eiland heeft een eigen smaak. De scores volgen de werkelijke toestand en geschiedenis en blijven bewaard wanneer je vrij verder speelt. De ondergrens van 55 voor wie de bewoners met rust laat staat in `finale.js` (`PASS_MARK`), net als de drie punten voor geduld (`PATIENCE`).
 
 ## Ontwikkelen
 

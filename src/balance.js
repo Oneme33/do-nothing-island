@@ -26,7 +26,7 @@ const GIVES={
 };
 const GIVEN=new Map();for(const need of NEEDS)for(const [type,amount] of Object.entries(GIVES[need]))GIVEN.set(type,{...GIVEN.get(type),[need]:amount});
 // How much a grown island of 3400 residents asks for, and how fast that grows along with it.
-const ASKED={rust:[28.5,.6],plezier:[21,.45],kennis:[16,.55],werk:[36.5,.72]};
+const ASKED={rust:[41,.6],plezier:[21,.45],kennis:[16,.55],werk:[36.5,.72]};
 export function needsOf(s,gifts={}){
  const have={rust:0,plezier:0,kennis:0,werk:0},taste=tasteOf(s).needs,crowd=Math.max(20,s.population)/3400;
  for(const t of s.tiles.values()){

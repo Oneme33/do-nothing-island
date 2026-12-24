@@ -1,7 +1,7 @@
 import {wishTally,helpWeighed} from './wishes.js';
 import {COMMISSIONS} from './commissions.js';
 import {NEEDS,needsOf,tasteOf,justRight} from './balance.js';
-import {whisperStates,SECRET_WORTH} from './whispers.js';
+import {whisperStates,SECRET_WORTH,tookTime} from './whispers.js';
 const score100=n=>Math.round(Math.max(0,Math.min(100,n)));
 const scoreCap=v=>Math.min(1,Math.max(0,v));
 // The island inspection ('de eilandkeur'): seven parts, 100 points. Living well together is worth 80; the last 20 are secrets. Nearly everything has a middle: too little help
@@ -46,6 +46,8 @@ export function scoreInputs(s){
 export const SCORE_MAX={balans:25,band:20,welzijn:10,natuur:12,veerkracht:8,verzameling:5,geheimen:20};
 export const SCORE_RECIPE='De keurmeester legt niet uit hoe er gerekend wordt. Wel zuchtte die een keer: “Alles met mate. Ook het met mate.” En elk eiland denkt daar anders over.';
 export const PASS_MARK=55;
+// Whoever watched at 1x gets a little leeway, so that a perfect island does not ask for perfect arithmetic.
+export const PATIENCE=3;
 export const SCORE_LEVELS=[
  {min:100,id:'perfect',title:'Het Perfecte Eiland',line:'Alles erop en eraan, en iedereen tevreden. Dit eiland wordt in verre landen op ansichtkaarten gezet.',color:'#c98fb0'},
  {min:85,id:'gold',title:'Een geweldig eiland',line:'Bijna alles wat een eiland kan hebben, en een gelukkig volk.',color:'#e2b84a'},
@@ -59,7 +61,7 @@ export function islandScores(s){
  const done=checklist.filter(i=>i.done).length,taste=tasteOf(s),tilt={};
  // Balance: four needs that grow along with the town, and a number of presents that still feels like presents.
  const needs=needsOf(s,COMMISSIONS),presents=s.commissions?.built?.length||0;
- const fits=NEEDS.reduce((sum,need)=>sum+justRight(needs[need].ratio,1,.15,.8,.55),0)/NEEDS.length;
+ const fits=NEEDS.reduce((sum,need)=>sum+justRight(needs[need].ratio,1,.2,.8,.55),0)/NEEDS.length;
  const modest=presents<taste.gifts?.15+.85*justRight(presents,taste.gifts,1,taste.gifts-1,1):justRight(presents,taste.gifts,1,1,6);
  const balance=14*fits+11*modest,over=NEEDS.filter(need=>needs[need].ratio>1.12).length-NEEDS.filter(need=>needs[need].ratio<.88).length;
  tilt.balans=presents>taste.gifts+1?1:presents<taste.gifts-1?-1:Math.sign(over);
@@ -81,9 +83,10 @@ export function islandScores(s){
  const values={balans:Math.round(balance),band:Math.round(bond),welzijn:Math.round(wellbeing),natuur:Math.round(nature),veerkracht:Math.round(resilience),verzameling:Math.round(collected),geheimen:whispered};
  // At the end, leaving people alone is always a pass. Failing takes effort: meddling, chaos, or far too much of a good thing.
  const gentle=s.ending&&excess===0&&k.tests<=6&&share<=taste.help+.07&&presents<=taste.gifts+1;
- const total=Math.max(gentle?PASS_MARK:0,score100(balance+bond+wellbeing+nature+resilience+collected+whispered));
+ const patience=tookTime(s)?PATIENCE:0;
+ const total=Math.max(gentle?PASS_MARK:0,score100(balance+bond+wellbeing+nature+resilience+collected+whispered+patience));
  const level=scoreLevel(total);
- return {values,maxes:SCORE_MAX,tilt,max:20,total,secrets,level:{id:level.id,title:level.title,line:level.line,color:level.color},checklist,done,items:checklist.length};
+ return {values,maxes:SCORE_MAX,tilt,max:20,total,patience,secrets,level:{id:level.id,title:level.title,line:level.line,color:level.color},checklist,done,items:checklist.length};
 }
 // While the island lives there are no numbers, only what people say about it. At most two complaints at a time.
 const MUMBLES={

@@ -167,12 +167,14 @@ test('actors behind a building are painted before it, and actors on its front st
 });
 test('the larger palace, history overlays and reserved campus render with smooth, temporary focus',()=>{
  const sim=new Civilization(31);while(sim.year<1300)sim.tick();
+ // The only name on the map belongs to a present that was finished just now.
+ const gift=sim.commissions.built.at(-1);
  for(const width of [1200,390]){
   const {canvas,calls}=canvasHarness(width,width<500?600:650),renderer=new IslandRenderer(canvas,sim);
-  renderer.reduced=width<500;renderer.showHistory=true;renderer.historySnapshot=sim.snapshots[0];renderer.focusTile(sim.tile(-1,1),.5);
+  renderer.reduced=width<500;renderer.showHistory=true;renderer.giftNews={x:gift.x,y:gift.y,until:Infinity};renderer.historySnapshot=sim.snapshots[0];renderer.focusTile(sim.tile(-1,1),.5);
   let previous=renderer.zoom;
   for(let i=0;i<70;i++){renderer.draw(100+i*16);assert.ok(Math.abs(renderer.zoom-previous)<.09,'camera never jumps');previous=renderer.zoom;}
-  assert.equal(renderer.focus,null,'focus also expires with reduced motion');if(width>=700)assert.ok(calls.includes('fillText'),'landmark names on larger screens');assert.ok(calls.includes('stroke'));
+  assert.equal(renderer.focus,null,'focus also expires with reduced motion');if(width>=700)assert.ok(calls.includes('fillText'),'the name of a new present on larger screens');assert.ok(calls.includes('stroke'));
  }
 });
 test('every open wish shows one clickable question mark at the requested place at either screen size',()=>{

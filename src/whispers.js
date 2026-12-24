@@ -2,8 +2,10 @@ import {wishTally} from './wishes.js';
 // What makes an island truly perfect is not on any list. Every island keeps five secrets out of eleven: two that ask you
 // to look, two that ask you to do something, and one about knowing when. The residents only whisper about them.
 export const SECRET_WORTH=4;
+// Mostly watched at the island's own pace, and for long enough to mean it.
+export const tookTime=s=>(s.watch?.total||0)>=600&&s.watch.slow/s.watch.total>=.75;
 export const WHISPERS=[
- {id:'patience',kind:'look',title:'Op het tempo van het eiland',told:'Je keek bijna altijd op 1×, zoals zij het zelf ook beleefden.',hint:'De klok op het plein loopt het mooist op zijn eigen tempo.',live:true,done:s=>(s.watch?.total||0)>=600&&s.watch.slow/s.watch.total>=.75},
+ {id:'patience',kind:'look',title:'Op het tempo van het eiland',told:'Je keek bijna altijd op 1×, zoals zij het zelf ook beleefden.',hint:'De klok op het plein loopt het mooist op zijn eigen tempo.',live:true,done:tookTime},
  {id:'guests',kind:'look',title:'Twee stille gasten',told:'Je bleef zo lang stil dat er twee schuwe dieren tevoorschijn kwamen.',hint:'Er wonen hier meer gasten dan op de lijst staan. Ze houden niet van klikken.',done:s=>Object.keys(s.collectionRecords||{}).filter(id=>id.startsWith('quiet:')).length>=2},
  {id:'company',kind:'look',title:'Een eindje mee',told:'Je liep met iemand mee, zonder haast en zonder reden.',hint:'Iemand zou best een eindje willen lopen. Samen is gezelliger.',done:s=>(s.whispers?.walked||0)>=40},
  {id:'portrait',kind:'look',title:'Voor op de schoorsteen',told:'Je maakte een ansichtkaart van het eiland.',hint:'Er hangt een leeg lijstje in het raadhuis. Niemand weet wat erin moet.',done:s=>!!s.whispers?.portrait},

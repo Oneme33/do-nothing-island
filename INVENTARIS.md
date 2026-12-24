@@ -38,16 +38,17 @@ Keur per speelwijze:
 | Speelwijze | Keur |
 |---|---|
 | Niets doen | 55 tot 65 |
-| De eerste 10 wensen helpen | 74 tot 88 |
-| Verspreid helpen | 70 tot 87 |
-| Pas laat helpen | 76 tot 83 |
-| Alles helpen | 46 tot 59 |
-| Alleen chaos | 41 tot 45 |
-| Alles helpen én chaos | 32 tot 45 |
+| De eerste 10 wensen helpen | 76 tot 90 |
+| Verspreid helpen | 74 tot 90 |
+| Pas laat helpen | 81 tot 88 |
+| Alles helpen | 52 tot 63 |
+| Alleen chaos | 45 tot 49 |
+| Alles helpen én chaos | 34 tot 52 |
+| Met mate helpen, alle vijf geheimen, op 1× | 100, op alle 32 nagespeelde eilanden |
 
-De computer zoekt niet gericht naar geheimen. Een speler die dat wel doet, kan tot 20 punten hoger uitkomen.
+Bij de laatste rij hielp de computer precies met mate en telden de geheimen om te kijken als gevonden. Of het een echte speler lukt, is niet getest.
 
-Techniek: 318 tests, 80 modules, geen afhankelijkheden, één bestand van 1,4 MB (ongeveer 480 kB ingepakt, letters inbegrepen).
+Techniek: 320 tests, 80 modules, geen afhankelijkheden, één bestand van 1,4 MB (ongeveer 480 kB ingepakt, letters inbegrepen).
 
 ## Per onderdeel
 

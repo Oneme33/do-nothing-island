@@ -90,7 +90,7 @@
 ## Ronde 15: lucht (24-12-2026)
 - Ruimte: `HOME_SHARE`, `TOWER_CAP`, `towerGround` en `openStreets` in `simulation.js` bepalen hoeveel huizen er staan en waar torens komen. Nieuwe eilanden groeien tot `FULL_GROWN` (840); bewaarde eilanden met 720 houden hun eigen stappen.
 - Het einde: `finishGround` (aangeroepen in `finishStory`) maakt polders en bouwplaatsen af of geeft ze terug. Iets nieuws dat jaren duurt, moet daar ook afgerond worden.
-- Keur: `PASS_MARK` (55) in `finale.js` is de ondergrens voor wie de bewoners met rust laat. Onder de 55 komt alleen wie te veel doet.
+- Keur: `PASS_MARK` (55) in `finale.js` is de ondergrens voor wie de bewoners met rust laat. Onder de 55 komt alleen wie te veel doet. 100 moet haalbaar blijven: `tests/perfect.test.mjs` speelt dat na. Komt er meer groen of zoiets bij, pas dan `ASKED` in `balance.js` aan.
 - Winter: gazons in tuinen en parken tekenen met `r.lawn(kleur)`, anders blijven ze groen in de sneeuw.
 - Telefoon: scherpte tot 2; `keepUp` in `renderer.js` gaat zelf omlaag als het beeld hapert.
 - Volledige suite sneller: draai de testbestanden met acht tegelijk (`ls tests/*.test.mjs | xargs -P 8 -n1 node --test`), ongeveer 2,5 minuut.
