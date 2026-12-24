@@ -6,7 +6,7 @@ Een kleine beschaving. Absoluut geen verantwoordelijkheid.
 
 Een eiland groeit vanzelf: van één huisje en een kleine akker naar een stad met haar eigen gewoonten, plannen en geschiedenis. Je mag kijken. Je kunt ook ingrijpen — en ontdekken wat daarvan blijft hangen.
 
-De [afvinkbare planning en het werklogboek](TODO.md) worden één onderdeel per commit en testmoment uitgevoerd. De laatste afgeronde rondes staan onderaan; openstaand werk staat in `INVENTARIS.md` en in de laatste paragraaf van `TODO.md`.
+De [afvinkbare planning en het werklogboek](TODO.md) hebben de nieuwste ronde bovenaan. Waar het spel nu staat en wat er nog beter kan, staat in [INVENTARIS.md](INVENTARIS.md).
 
 **Huizen verschillen van elkaar.** De eerste hutjes komen in drie vormen: ronde hutten met een kegeldak, lage langhuizen en houten huisjes met een steil puntdak, elk met een eigen tint stro, riet of hout. Latere huizen krijgen hun eigen gevelkleur, verhoudingen en een dak in leisteen, rood, groen, petrol, terracotta of donkergrijs. Sommige hebben bloembakken, andere geen schoorsteen. Hetzelfde huis houdt altijd hetzelfde uiterlijk.
 
@@ -20,9 +20,9 @@ De [afvinkbare planning en het werklogboek](TODO.md) worden één onderdeel per 
 
 **Getallen met gevoel.** Voorraden, water, landschap en gemeentekas staan er in woorden: ‘De schuren puilen uit’, ‘Een stapel hout’, ‘De gemeente telt haar munten’. Het echte getal staat in de tooltip; tik op de voorraad, of zet ‘Exacte getallen’ aan in de instellingen, om alles weer in cijfers te zien.
 
-**De eilandkeur en hoe je 100 haalt.** Vijf onderdelen samen 100 punten: compleet (20, alle bijzondere gebouwen, vondsten en beroemdheden), welzijn (15, eten, water en welvaart), natuur (15, groen en weinig vervuiling), veerkracht (15, herstel na rampen plus een paar beproevingen) en band (35, wensen waar je bij hielp en wensen die ze zelf oplosten). Alleen toekijken geeft een mooi eiland; het hoogste cijfer vraagt om het midden: ongeveer de helft van de wensen helpen en ze een paar keer op de proef stellen, zonder te vaak in te grijpen. Wie vooral op de langzaamste snelheid meekijkt, krijgt drie punten geduld. Het recept staat ook in het naschrift.
+**De eilandkeur: het midden wint.** Alleen toekijken is altijd een voldoende: minstens 55 punten en brons. Een onvoldoende krijg je pas als je het echt verpest, met te veel hulp of te veel chaos. Wie af en toe helpt, een paar cadeaus kiest en de bewoners verder hun gang laat gaan, komt op zilver of goud. Voor het hoogste cijfer moet je ook geheimen vinden. Het spel legt de rekensom niet uit en geeft hooguit hints.
 
-**Vrij zicht en eindkaart.** De knop **Vrij zicht** (of de toets F) verbergt alle knoppen en zet de tijd even stil. Kies dag of nacht, zoom en sleep vrij, en bewaar een ansichtkaart met naam, vlag, jaar en inwoners. In het naschrift bewaar je een eindkaart met titel, quote, de kaartjes van toen en nu, de familienaam, de score en de seed. ‘Kopieer link naar dit eiland’ geeft een link met `?seed=`: wie hem opent, speelt hetzelfde eiland en kan anders ingrijpen. Het eigen eiland is daarna tien seconden terug te halen.
+**Foto en eindkaart.** De knop **Foto** (of de toets F) verbergt alle knoppen en zet de tijd stil. Zoom en sleep vrij, kies dag of nacht en druk op de rode ontspanner; niets op het eiland praat, vraagt of wijst dan. Aan het eind bewaar je een eindkaart met foto, medaille, prijzen, score en seed. ‘Kopieer link naar dit eiland’ geeft een link met `?seed=`: wie hem opent, speelt hetzelfde eiland en kan anders ingrijpen. Het eigen eiland is daarna een minuut lang terug te halen.
 
 **Naam en vlag.** Elk eiland krijgt een naam en een vlag die bij zijn karakter passen: zeevaarders (anker, blauw), tuiniers (blad, groen), uitvinders (tandwiel, oker) of bouwers (toren, baksteenrood). Zolang het karakter nog niet vaststaat, voert het eiland een boompje. Naam en vlag staan linksonder op het eiland en in de titel van het tabblad, en de vlag wappert op het dorpsplein.
 
@@ -40,7 +40,7 @@ De [afvinkbare planning en het werklogboek](TODO.md) worden één onderdeel per 
 
 **Feesten met een reden.** Als je een vraagteken oplost, geven de bewoners een feestje als dank; ook bij de onthulling van een standbeeld, de inhuldiging van het paleis en soms bij een opening is er feest. Feesten duren een paar jaar, en daarna blijft het minstens dertig jaar rustig. Af en toe is er een groot feest zoals een eendenrace of dansavond. Er hangen slingers en lampionnen, een kring mensen danst, er staat een snoepkraam, en 's avonds is er vuurwerk. Zolang het feest duurt is iedereen ‘Feestelijk’, daalt de onrust en stijgt de welvaart een beetje, en er speelt geen deuntje meer. De knop **Feest** brengt je naar het feest, of vertelt wanneer het volgende is.
 
-**Dieren.** Op de akkers grazen schapen, koeien en vanaf 600 paarden. In het bos lopen herten, op lege grond huppelen konijnen, langs de stranden zwemmen eenden en staan meeuwen, en bij sommige huizen zit een kat. 's Winters en 's nachts zijn de weidedieren binnen.
+**Dieren.** In de weides grazen een paar schapen, een koe en vanaf 600 paarden, met ruimte ertussen. In het bos lopen herten, op lege grond huppelen konijnen, langs de stranden zwemmen eenden en staan meeuwen, en bij sommige huizen zit een kat. Dieren komen en gaan geleidelijk, en sommige hebben een eigen plan.
 
 **Schatten in beeld.** Bij een vondst gaat er een kist open met draaiende gouden stralen, en munten vliegen op en vallen terug.
 
@@ -48,13 +48,13 @@ De [afvinkbare planning en het werklogboek](TODO.md) worden één onderdeel per 
 
 **Voertuigen gaan mee met de tijd.** Eerst duwen bewoners handkarren, vanaf 600 rijden er paard en wagen, vanaf 1750 koetsen, vanaf 1900 oldtimers en pas vanaf 1955 moderne auto's. Fietsen komen vanaf 1860.
 
-**Minder huizen, meer eiland.** Woningen nemen hooguit ongeveer een kwart van de grond in (later iets meer); daarna groeit de bevolking via herenhuizen en torenflats, en wordt vrije grond park of tuin. Speciale gebouwen worden groter getekend, zodat ze tussen de huizen opvallen. Niet alle ramen branden 's avonds: elk huis heeft zijn eigen gewoontes, en later op de nacht gaan er meer lichten uit. De regenboog hangt boven het eiland en beweegt mee als je zoomt.
+**Minder huizen, meer eiland.** Woningen nemen hooguit een kwart van de grond in, en later zelfs minder dan een vijfde. De bevolking groeit dan verder in torenflats, die samen een skyline achteraan vormen of op nieuw land staan. Vanaf 1920 maakt een volle straat af en toe plaats voor gras, een parkje of bomen. Niet alle ramen branden ’s avonds: elk huis heeft zijn eigen gewoontes.
 
 **Altijd ruimte.** Vanaf het molentijdperk wint het eiland land zodra minder dan 30% van de grond vrij is (later 45%), in grotere stukken dan eerst en zonder op woningdruk te wachten. Huizen komen trager en laten altijd een paar plekken vrij, zodat speciale gebouwen, de dierentuin, het pretpark en jouw opdrachten een plek vinden; die mogen ook op een park, tuin of bos (opdrachten ook op een akker). Een regenboog verschijnt alleen af en toe na een bui.
 
 **Polderakkers.** Als de voedselbalans krap is, wordt een derde van nieuw gewonnen land meteen akker, zodat een groeiende bevolking te eten heeft.
 
-**Polders en torenflats.** Nieuwe eilanden liggen in een grotere zee (29×29 tegels; het eiland zelf begint even groot als vroeger). De standaardinstelling ‘Groeit mee · tot 720’ laat de grens oplopen als het goed gaat: 560 tegels, vanaf 1600 met welvaart 620, vanaf 1850 met welvaart en water 680, en vanaf 2000 tot 720. Een bereikte grens blijft staan. Met molens (vanaf 1250) begint het eiland land te winnen zodra minder dan een kwart van de grond vrij is; met gemalen vanaf de stoomtijd bij minder dan veertig procent vrij, of als het welvarend is. Moderne gemalen werken sneller en in grotere stukken, zodat een goed lopend eiland tegen het einde rond de 650 tot 700 tegels haalt. Vanaf de stoomtijd worden de oudste huizen geleidelijk herenhuizen, en vanaf 1960 krijgen de achterste wijken torenflats, tot ongeveer een derde van alle woningen.
+**Polders.** Nieuwe eilanden liggen in een zee van 33 × 33 tegels. De standaardinstelling ‘Groeit mee · tot 840’ laat de grens in stappen oplopen: 600, 680, 760 en 840 tegels, als het goed gaat met het eiland. Met molens (vanaf 1250) begint het landwinnen, met gemalen gaat het sneller en in grotere stukken. In het slothoofdstuk begint er geen nieuwe polder meer. Wat aan het eind nog half droog is, wordt afgemaakt en beplant of teruggegeven aan de zee, en er blijft geen bouwplaats liggen.
 
 **Rustig bouwen, veel groen en kleine pleziertjes.** Tot het molentijdperk (vanaf 1250, met een molen) bouwt het dorp één huis tegelijk en pas als het echt vol raakt; daarna gaat het sneller, en zodra er echt land op de zee gewonnen is nog sneller. Op lege grond staan losse bomen en struiken die plaatsmaken zodra er iets gebouwd wordt, en aan de rand van het eiland groeien af en toe nieuwe bomen en bosjes. Elk eiland krijgt op een passende plek één kinderboerderij (vanaf jaar 150), sterrenwacht bij de berg (1600), ijssalon bij het strand (1800) en glazen kas naast de akkers (1850); daarvoor mag hooguit een losse boom wijken.
 
@@ -88,13 +88,13 @@ De [afvinkbare planning en het werklogboek](TODO.md) worden één onderdeel per 
 
 Het tabblad **Familie** volgt de familie van het eerste huis. Elke 32 jaar gaat de sleutel naar een volgende generatie, met een vaste naam, tijdpassend beroep en eigenaardigheid. De generaties blijven in de save bewaard en laten berichten in het logboek achter. Bestaande eilanden krijgen een gereconstrueerde vroege familielijn, zonder dat hun kaart of voortgang wordt teruggezet. Wat er tijdens hun leven gebeurt, wordt een herinnering in hun eigen woorden: regen of een brand bij het eerste huis, een beving, hoog water, het huis dat een landhuis wordt, of een wens die wel of juist niet uitkwam. Iedere sleutelhouder bewaart maximaal vier herinneringen, de belangrijkste eerst. Bij de overdracht vertelt de vorige generatie nog over haar grootste herinnering (‘…die nog altijd vertelt over de brand in jaar 143’), en het tabblad toont welke verhalen aan tafel blijven terugkomen. Elke eigenaardigheid komt pas na 32 generaties terug.
 
-**Bouwwerken die je opdraagt.** Na elke drie geholpen wensen willen de bewoners iets voor je bouwen. In het Eilandboek bij Wensen kies je een uitkijktoren (toeristen, welvaart), een rozentuin (rust), een grote fontein (rust en welvaart) of een klokkentoren (muziek, minder onrust). Daarna klik je op een vrije plek, of een plek met alleen een boom, en de bouwers gaan gratis aan de slag.
+**Eerst een cadeau kiezen, dan helpen.** Bij een vraagteken kies je uit een paar cadeaus wat de bewoners als dank voor je bouwen; daarna help je. Er zijn er twaalf, zoals een uitkijktoren, rozentuin, theehuis, muziekkoepel, boekenboot en vliegerweide. Elk cadeau geeft iets en kost iets: rust, plezier, kennis of werk. De bewoners zoeken zelf de plek, en in het Eilandboek bij Wensen kun je instellen dat je die zelf aanwijst. Kies je niets, dan beslissen ze na zestig jaar zelf.
 
 **Vijfentwintig soorten vraagtekens met blijvende verbeteringen.** Er kwamen vijftien verzoeken bij: een mol onder de akker, de recordpompoen van boer Henk, marshmallows voor de scouts, een lege waterput, een dansvloer op het plein, een standbeeld met een hoed van meeuwenpoep, een haan die om drie uur kraait, een zandkastelenwedstrijd, opa's schatkaart, een openluchtconcert, verlegen tomaten in de kas, een bijenhotel, smeltend ijs, een bange circusleeuw en een buurtmoestuin. Een geholpen wens laat iets blijvends achter: vruchtbaardere akkers, extra voorraad, minder onrust, meer water, welvaart, een nieuwe moestuin of zelfs een schat. Wensen komen ongeveer twee keer zo vaak als eerst.
 
 **Vraagtekens.** Elke open wens heeft een zwevend **?** op de plek waar het om gaat, in elke modus. Klik op het vraagteken om de wens te lezen. Naast regen, een boomfeest, een vreugdevuur, een bron en blussen zijn er tien grappige verzoeken, elk op een willekeurige passende plek: schaap Bertha op het schuurdak (Bouw), smeltende kaas op de markt (Regen), een vastgelopen kar (Beving), bevroren soep (Vuur), verveelde kinderen (Bouw), een kei op de akker (Beving), niezende boeken in de bibliotheek (Regen), de honderdste verjaardag van oma Truus (Vuur), een patatmeeuw op het strand (Regen) en een lift voor de vuurtorenwachter (Bouw). Je lost ze op door het gevraagde gereedschap op het vraagteken te gebruiken. Een vreugdevuur komt altijd op een open plek waar geen huis voor staat.
 
-**Wensen** verschijnen af en toe als een klein wegklikbaar wolkje. In het tabblad Wensen lees je de vraag terug en kun je de plek opzoeken. Wolkjes zijn ook helemaal uit te zetten. Regen, een boomfeest, een vreugdevuur, hulp bij brand of een bron openen kunnen het vertrouwen vergroten; wie vaak helpt maakt het eiland ook afhankelijker. Afwachten laat ruimte voor eigen oplossingen. Wensen worden met je eiland opgeslagen.
+**Wensen** herken je aan het vraagteken op het eiland. In het tabblad Wensen lees je de vraag terug en kun je de plek opzoeken. Wie vaak helpt, maakt het eiland ook afhankelijker; afwachten laat ruimte voor eigen oplossingen. Tekst die uit zichzelf verschijnt staat standaard uit. Wensen worden met je eiland opgeslagen.
 
 Het tabblad **Uitdagingen** bevat één tot drie vrijblijvende doelen per seed. Ze worden stil bijgehouden en zijn alleen zichtbaar als je het tabblad zelf opent. Bijvoorbeeld: een vroeg landhuis, de Renaissance zonder ingreep, een bibliotheek of een vuurtraditie. Ze geven geen bonus of straf. Behaalde doelen blijven bewaard; een oudere save krijgt geen achteraf verzonnen uitslagen.
 
@@ -108,7 +108,7 @@ Het tabblad **Verzameling** bewaart eindes, bijzondere momenten, je eerste ingre
 
 ## Spelen
 
-Open **`start.html`** rechtstreeks in een moderne browser. Dit bestand bevat het volledige spel; installatie en een server zijn niet nodig. De interface is Nederlands. De eerste keer verschijnen drie korte introschermen, waarna het eiland op **1×** begint.
+Open **`start.html`** rechtstreeks in een moderne browser. Dit bestand bevat het volledige spel; installatie en een server zijn niet nodig. De interface is Nederlands of Engels. De eerste keer verschijnen drie korte introschermen, waarna het eiland op **1×** begint.
 
 - **Help:** klik op een vraagteken op het eiland of open Wensen in het eilandboek. Met de knop Help geef je precies de gevraagde hulp. Een klik op andere gebouwen toont hun bewoners en geschiedenis, zonder ingreep.
 - **Bouw:** help een bouwplaats, geef een huis een aanbouw of verbeter een akker.
@@ -124,11 +124,11 @@ Spatie pauzeert. Scroll of +/− zoomt; sleep om de rest van het eiland te verke
 
 De bewoners kunnen zonder wegen door het landschap lopen, ook naar het achterland en de zijkanten. Vlakke zandwegen verbinden echte bouwplaatsen en gebouwen. Later worden ze straten met een grijs wegdek en markering. Bos, strand en uitzichtpunten veroorzaken geen automatisch wegennet. Karren, fietsen en auto's gebruiken de aangelegde wegen.
 
-Je voortgang wordt lokaal bewaard. **Nieuw groot eiland** begint meteen opnieuw en biedt tien seconden lang **Herstel vorig eiland**. Nieuwe eilanden hebben ongeveer de helft meer natuurlijke landtegels en nieuwe huizen zoeken eerst plekken met ruimte tussen de buren. Ook geplande huizen tellen mee. Bestaande eilanden behouden hun kust en bebouwing; begin een nieuw eiland om de grotere kaart te zien.
+Je voortgang wordt lokaal bewaard. **Nieuw** begint meteen een nieuw eiland, en een minuut lang kun je met **Terug** het vorige herstellen. Bewaarde eilanden houden hun eigen maat, kust en bebouwing; de grotere zee en de ruimere wijken gelden voor nieuwe eilanden.
 
 ## Een wereld die iets onthoudt
 
-Het landschap bevat per eiland ongeveer 350–400 natuurlijke landtegels binnen een begrensde wereld van 25 × 25 tegels. Er zijn verschillende kusten, bossen, stranden, heuvels, bergen en vulkanen. Bouwen en landbouw gebruiken echte ruimte. Inpoldering volgt dijkbouw, omsluiting, droogmalen, modder en droging. Alleen droog land kan bebouwd worden. Instellingen begrenzen de groei op 320, 480 of 625 tegels.
+Het landschap bevat per eiland ongeveer 450 landtegels aan het begin, binnen een begrensde wereld van 33 × 33 tegels. Er zijn verschillende kusten, bossen, stranden, heuvels, bergen en vulkanen. Bouwen en landbouw gebruiken echte ruimte. Inpoldering volgt dijkbouw, omsluiting, droogmalen, modder en droging. Alleen droog land kan bebouwd worden. In de instellingen kun je een kleinere grens kiezen.
 
 Brand verdwijnt niet zonder gevolgen:
 
@@ -146,7 +146,7 @@ Bewoners onthouden branden, bevingen, regen, irrigatie, herstel en overstrominge
 
 Onderzoek kan de kalender niet overslaan. De architectuur doorloopt de eerste nederzetting, klassieke tijd, middeleeuwen, renaissance, stoomtijd, moderne tijd, hedendaagse tijd en nabije toekomst. Oudere gebouwen behouden hun stijl tot een verbouwing. De wereld krijgt onderwijs, handel, industrie, energie, openbaar groen en recreatie zodra tijd en middelen dat toelaten.
 
-Rond 2100 begint het laatste hoofdstuk; een gewoon eiland eindigt uiterlijk in 2240. Jouw invloed verandert de timing en uitkomst. Er zijn zeven eindes:
+Rond 2100 kan het laatste hoofdstuk beginnen. Een eiland dat je met rust laat eindigt meestal tussen 2185 en 2265; veel ingrijpen haalt het einde naar voren. Er zijn tien eindes:
 
 - **Ze hebben het zelf uitgevogeld:** een zelfstandige beschaving.
 - **Een beetje ruimte voor niets:** een groene samenleving die genoeg heeft.
@@ -155,12 +155,15 @@ Rond 2100 begint het laatste hoofdstuk; een gewoon eiland eindigt uiterlijk in 2
 - **De Feniksstad:** een stad die na branden steeds sterker terugkomt.
 - **De zee krijgt iets terug:** hogere grond, kleinere ambities en een veilige kust.
 - **De laatste druppel:** een zeldzame poging om de oceaan volledig op te heffen. Hiervoor zijn de maximale wereldruimte, toekomstige techniek en een ongewone ambitie nodig. Pas bij minstens 94,5% werkelijk droog land is het project geslaagd.
+- **Een eiland vol makers:** kunst op elke hoek.
+- **Een eiland dat graag feest:** een dierentuin, een pretpark en altijd nog één keer.
+- **Een eiland met vrienden overzee:** schepen, bezoekers en een veerboot.
 
 **Het laatste licht.** Als het verhaal klaar is, groeit het eiland in twintig seconden nog één keer op, van de eerste hut tot nu. Dan valt de avond: tien bewoners lopen met lantaarns een steiger op, de laatste nazaat van het eerste huis zwaait, en er verschijnt één zin over wat jij deed. De lantaarns gaan de lucht in en aan de horizon ligt het volgende eiland. De eindkaart toont een avondfoto van je eiland en vijf dingen die je nog niet zag. Met ‘Kijk wat daar gebeurt’ vaart de camera er zonder tussenscherm heen. Pauzeren en overslaan kan altijd.
 
 **De kaart om te bewaren.** Onder ‘Meer over dit eiland’ staan de eilandkeur, de geheimen, de kroniek en een eindkaart als plaatje: een foto van het eiland, de score als badge, drie prijzen zoals ‘langste vergadering’ en ‘mooiste dak’, maffe cijfers, de seed en een stempel: ‘Goedgekeurd door de oude boom’. ‘Zelfde eiland, ander leven’ begint opnieuw op dezelfde grond.
 
-De **eilandkeur van 0–100** is opgebouwd uit balans (25), band (20), geheimen (20), natuur (12), welzijn (10), veerkracht (8) en verzameling (5). Te veel helpen kost net zo goed punten als te weinig, en elk eiland heeft een eigen smaak. De scores volgen de werkelijke toestand en geschiedenis en blijven bewaard wanneer je vrij verder speelt.
+De **eilandkeur van 0–100** is opgebouwd uit balans (25), band (20), geheimen (20), natuur (12), welzijn (10), veerkracht (8) en verzameling (5). Te veel helpen kost net zo goed punten als te weinig, en elk eiland heeft een eigen smaak. De scores volgen de werkelijke toestand en geschiedenis en blijven bewaard wanneer je vrij verder speelt. De ondergrens van 55 voor wie de bewoners met rust laat staat in `finale.js` (`PASS_MARK`).
 
 ## Ontwikkelen
 
@@ -208,3 +211,9 @@ Deze afbeeldingen controleren de renderer. Ze vervangen geen volledige interacti
 - `language.js`: Nederlandse presentatie, ook voor de Engelse geschiedenis in oudere saves.
 - `renderer.js`: isometrisch canvas, camera, bebouwing, bewoners en begrensde labels.
 - `app.js`: intro, bediening, vensters, inspectie, geluid en lokale opslag.
+- `balance.js`, `commissions.js`, `gifts.js` en `whispers.js`: wat genoeg is, de cadeaus en de geheimen.
+- `farewell.js`, `timelapse.js`, `crossing.js` en `medal.js`: het slot, de film, het volgende eiland en de medaille.
+- `layers.js`: bewaarde tekeningen tussen beelden, zodat het vloeiend blijft.
+- `cottages.js`, `dwellers.js`, `together.js`, `regulars.js` en `antics.js`: huizen, bewoners, vaste figuren en dieren met een plan.
+- `fleet.js`, `whale.js`, `wind.js` en `centuries.js`: boten, de walvis, de wind en de eeuwmomenten.
+- `localization.js` en `english.js`: de Engelse versie. Controleer nieuwe teksten in beide talen.

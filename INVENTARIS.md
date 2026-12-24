@@ -1,196 +1,85 @@
 # Inventarisatie Do Nothing Island
 
-Stand van 23 oktober 2026, na ronde 5 en de nieuwe eilandkeur. Gebaseerd op metingen met acht complete, onaangeraakte eilanden en vier eilanden waarbij elke wens geholpen is. Daarnaast heb ik in de browser een vroeg eiland (jaar 90), een eiland rond 1900 en een laat eiland (jaar 2230) bekeken.
+Stand van 24 december 2026, na ronde 15. Gebaseerd op ongeveer zestig eilanden waar niemand aankwam, plus vier eilanden per andere speelwijze, allemaal helemaal uitgespeeld door de computer. In de browser bekeken: begin, 1950 en het einde, in zomer en winter, op bureaublad- en telefoonformaat.
 
 ## In het kort
 
-Het concept staat en de onderliggende systemen zijn rijk: familie, wensen, rampen, kroniek, museum, bezoekers en eindes. De eerste paar honderd jaar zijn al echt mooi en rustgevend. Wat een goede game nog van een leuke game scheidt, zit vooral in drie dingen:
+Het spel is af genoeg om te laten zien: een rustig eiland dat vanzelf een geschiedenis krijgt, met een begin, een midden en een slot dat zin geeft in het volgende. Coen gebruikt het als demo op zijn site en besteedt er voorlopig weinig aandacht aan. Er is niets dat dringend moet.
 
-1. **Het late eiland ziet er eentonig uit.** Vanaf zo'n jaar 1800 wordt het een tapijt van torens, rijtjeshuizen en akkers. De mooie dingen verdwijnen daartussen.
-2. **Het verloop is te voorspelbaar en te lang.** Elk onaangeraakt eiland start het slothoofdstuk in jaar 2100 en eindigt in 2240 (7 van de 8 keer). Op 1× duurt dat ongeveer een uur.
-3. **De interface voelt als een website, niet als een game.** Het eiland zit in een kader op een pagina, met veel kaartjes en knoppen eroverheen en eromheen.
-
-**Hoe ver zijn we?** Mijn inschatting: ongeveer **65%** van een echt leuke ervaring. Per onderdeel:
+Wat er nog tussen zit en een echt goed spel: het is nooit door iemand anders getest, en niet op een echte telefoon gemeten.
 
 | Onderdeel | Stand | Toelichting |
 |---|---|---|
-| Systemen en inhoud | 85% | Bijna alles wat erin moet, zit erin. |
-| Vroeg spel (beeld en sfeer) | 80% | Mooi, rustig en leesbaar. |
-| Score en eindresultaat | 80% | De eilandkeur met evenwicht staat; moet nog in echt spel blijken. |
-| Techniek en stabiliteit | 80% | 176 tests, geen afhankelijkheden, opslag werkt. |
-| Geluid | 55% | Werkt, maar het is dun en er is geen muziek. |
-| Tempo en opbouw | 50% | Te lang, te vaste momenten, rustig middenstuk. |
-| Interface en menu's | 50% | Netjes vormgegeven, maar te druk en niet game-achtig. |
-| Laat spel (beeld) | 45% | Huizentapijt, bijzondere gebouwen vallen weg. |
-
-**Hoe lang nog?** Ruwweg 15 tot 20 werksessies zoals deze, plus jouw testrondes. Bij een paar sessies per week is dat **3 tot 5 weken**. Met alleen de prioriteit-1-lijst heb je na ongeveer 7 sessies al een duidelijk leukere game.
+| Systemen en inhoud | Af | Wensen, twaalf cadeaus, geheimen, veertien eeuwmomenten, tien eindes. |
+| Vroeg spel | Af | Rustig, leesbaar, eigen huizen per eiland. |
+| Laat spel | Goed | Ruimer sinds ronde 15: minder huizen, een skyline, meer groen. |
+| Score | Goed | Het midden wint. Nog niet door echte spelers beproefd. |
+| Slot | Goed | Film, lantaarns, medaille en het volgende eiland aan de horizon. |
+| Interface | Goed | Schermvullend eiland met één balk; Nederlands en Engels. |
+| Geluid | Redelijk | Muziek per tijdperk en eigen geluiden, alles in de browser opgewekt. |
+| Telefoon | Redelijk | Scherp beeld en passende knoppen; snelheid op een echt toestel is niet gemeten. |
 
 ## Gemeten feiten
 
-Gemeten bij acht eilanden die je met rust laat, op maximaal 720 tegels:
+Eilanden waar niemand aankwam, met de standaardinstelling:
 
 | Wat | Waarde |
 |---|---|
-| Speelduur op 1× | ongeveer 58 minuten (één eiland 69) |
-| Slothoofdstuk begint | altijd jaar 2100 |
-| Einde | jaar 2240 (7×), één keer 2520 |
-| Soort einde | independent, sanctuary of last-drop, nooit een ander |
-| Inwoners aan het eind | 2.950 – 3.670 |
-| Landtegels aan het eind | 520 – 680 |
-| Huizen | 160 – 200, waarvan 50 – 60 torenflats |
-| Akkers | 70 – 120 |
-| Branden vanzelf | 12 – 20 per spel |
-| Feesten | 28 – 33 per spel |
-| Wensen | 24 per spel, die bij niks doen allemaal verlopen |
-| Oude score bij niks doen | 89 – 97 (jij zag 98) |
-| Eilandkeur bij niks doen | 72 – 78 |
-| Eilandkeur als je alle wensen helpt | 80 – 83 (te afhankelijk) |
-| Eilandkeur bij te veel ingrijpen | 79 – 81 |
-| Eilandkeur in het midden (helft helpen, 3 beproevingen) | 95 – 98 |
+| Einde | meestal jaar 2185 tot 2265 |
+| Land aan het einde | meestal 730 tot 840 tegels; een groen, rustig eiland stopt rond 560 |
+| Huizen | 98 tot 156, was ongeveer 200 |
+| Torenflats | 4 tot 28, was 1 tot 9 |
+| Inwoners | ongeveer 2.100 tot 4.000 |
+| Bouwplaatsen of kale nieuwe grond aan het einde | geen |
+| Keur | 55 tot 65, altijd minstens brons |
+
+Keur per speelwijze:
+
+| Speelwijze | Keur |
+|---|---|
+| Niets doen | 55 tot 65 |
+| De eerste 10 wensen helpen | 74 tot 88 |
+| Verspreid helpen | 70 tot 87 |
+| Pas laat helpen | 76 tot 83 |
+| Alles helpen | 46 tot 59 |
+| Alleen chaos | 41 tot 45 |
+| Alles helpen én chaos | 32 tot 45 |
+
+De computer zoekt niet gericht naar geheimen. Een speler die dat wel doet, kan tot 20 punten hoger uitkomen.
+
+Techniek: 318 tests, 80 modules, geen afhankelijkheden, één bestand van 1,4 MB (ongeveer 480 kB ingepakt, letters inbegrepen).
 
 ## Per onderdeel
 
 ### Concept en toon
-- **Goed:** "Niets doen" als speelstijl is origineel. De Nederlandse humor werkt goed (wensen, bezoekers, beroemdheden, aftiteling). Het eiland voelt als een eigen wereldje met een eigen geschiedenis.
-- **Minder:** Als je echt niets doet, gebeurt er wel veel, maar je *voelt* het weinig. De meeste verhalen staan alleen in de kroniek.
-- **Beter:** Grote momenten vaker en mooier in beeld brengen (camera, kaartje, geluid), zodat toekijken zelf spannend wordt.
+- **Goed:** niets doen als speelstijl is origineel, de humor is droog en het eiland voelt als een eigen wereldje.
+- **Kan beter:** wie nooit klikt, mist veel van de verhalen in het Eilandboek.
 
 ### Spelmechanica
-- **Goed:**
-  - Wensen als zachte uitnodiging om in te grijpen.
-  - Gevolgen die blijven, zoals stenen huizen na brand en sterkere funderingen na bevingen.
-  - Familie die generaties lang doorloopt.
-  - Rampen met echt herstel.
-  - Uitdagingen die je alleen ziet als je ze zoekt.
-  - Een verzameling over al je eilanden heen.
-  - De nieuwe eilandkeur geeft een doel.
-- **Minder:**
-  - Het slothoofdstuk en het einde vallen altijd op hetzelfde jaar.
-  - Er zijn maar drie eindes zonder ingreep.
-  - Voedsel loopt op tot het plafond van 4.000, dus voorraden betekenen laat in het spel niets meer.
-  - Onrust is aan het eind altijd 0.
-  - 12 tot 20 branden vanzelf en ruim 30 feesten is veel.
-  - Wensen zijn het enige echte "spel"; de andere ingrepen (regen, beving, vuur, bouw) hebben weinig doel.
-- **Beter:**
-  - Laat het einde afhangen van de toestand van het eiland, niet van een jaartal.
-  - Maak meer eindes bereikbaar zonder ingreep, bijvoorbeeld een kunstenaarseiland of een pretparkeiland.
-  - Laat ingrepen meetellen voor de keur (regen voor groen, blussen voor veerkracht).
-  - Minder branden en feesten.
-  - Geef het late spel weer spanning, met schaarste of keuzes.
+- **Goed:** eerst een cadeau kiezen, dan helpen. Elk cadeau geeft iets en kost iets, en elk eiland heeft een eigen smaak.
+- **Kan beter:** laat in het spel is er weinig schaarste; voedsel en geld doen er dan nauwelijks toe.
 
-### Tempo en lengte
-- **Goed:** Het begin is vlot en wordt later rustiger. Terugkomen na afwezigheid werkt. 10× maakt het snel.
-- **Minder:**
-  - Een uur op 1× is lang voor een spel waarin je niets doet.
-  - Het middenstuk (ongeveer jaar 500 tot 1700) verandert visueel weinig.
-  - Bij 10× stapelen effecten zich op; de regenboog is net gerepareerd.
-- **Beter:**
-  - Mik op 30 tot 40 minuten per eiland.
-  - Geef elke eeuw een duidelijk eigen moment.
-  - Een tijdlijn bovenin die laat zien waar je bent en wat er nog komt.
+### Beeld
+- **Goed:** geometrische pastelstijl, seizoenen, zacht licht in de nacht, eigen huizen per eiland, en nu ook lucht tussen de gebouwen.
+- **Kan beter:** op een klein scherm blijft een vol eiland in 1950 druk. Bijzondere gebouwen vallen pas op als je inzoomt.
 
-### Graphics
-- **Goed:**
-  - Het vroege eiland is charmant: bomen, rivier, dieren, seizoenen.
-  - Dag en nacht, willekeurige raamlichtjes en het weer.
-  - Het nieuwe kasteel met slotgracht en tuin.
-  - Bezoekers, buureilandjes en de veerboot.
-  - De eindfilm met keurstempel.
-- **Minder:**
-  - Laat in het spel een raster van ongeveer 60 dezelfde torenflats en 135 rijtjeshuizen. Bijzondere gebouwen (pretpark, dierentuin, circus) zijn moeilijk te vinden.
-  - Door de polders wordt het eiland een strakke ruit.
-  - De bergen worden klein naast de torens.
-  - Mensen en dieren zijn op de normale zoom nauwelijks te zien.
-  - De controle op perspectieffouten is nog niet helemaal klaar (mensen, dieren, bergen).
-  - Buureilandjes en bezoekers vallen pas op als je uitzoomt.
-- **Beter:**
-  - Wijken met karakter: een oude binnenstad, een villawijk, een havenkwartier en een groene gordel.
-  - Torens alleen in één centrum.
-  - Meer variatie in hoogte en kleur.
-  - Bijzondere gebouwen een eigen pleintje met label.
-  - Natuurlijkere kustlijnen bij polders.
-  - Een laatste perspectiefronde.
-
-### Interface en menu-stijl
-- **Goed:**
-  - Een consistente papierstijl: schreefletters en kleine kopjes in hoofdletters.
-  - Het Eilandboek met tabbladen.
-  - Fotomodus, deel-link en eindkaart.
-  - Een mobiele versie.
-- **Minder:**
-  - Het eiland staat als kader op een webpagina, met een kop erboven en lijsten eronder.
-  - Over het eiland liggen een bewonerskaart, een wenswolk, vier statuslabels, een weerlabel en een hinttekst. Op een normaal scherm is zo de helft van het eiland bedekt.
-  - Er zijn veel losse knoppen: vijf ingreep-modi, snelheden, Foto, Eilandboek en vijf zoekknoppen.
-  - Het Eilandboek heeft zeven tabbladen.
-- **Beter:**
-  - Het eiland schermvullend als speelveld, met één compacte balk.
-  - Statistieken inklapbaar en automatisch verbergen.
-  - Labels alleen tonen als je erop wijst.
-  - Het Eilandboek als centrale plek voor alles wat je leest.
-  - Een echt startscherm en een eindscherm met beleving.
+### Interface
+- **Goed:** één balk, geen tekst die uit zichzelf verschijnt, een minuut om een nieuw eiland terug te draaien.
+- **Kan beter:** het Eilandboek heeft veel tabbladen.
 
 ### Geluid
-- **Goed:**
-  - Alles wordt in de browser opgewekt, zonder bestanden.
-  - Zee, vogels, uil, krekels, stemmen, voetstappen, auto's, klokken en fanfare.
-  - Het geluid verandert met de zoom (meer stad als je inzoomt).
-- **Minder:**
-  - Opgewekte geluiden klinken soms dun en elektronisch.
-  - Er is geen muziek meer sinds het feestdeuntje eruit is.
-  - Elk tijdperk klinkt grotendeels hetzelfde.
-  - Er is geen volumeregelaar.
-  - Rampen, bezoekers en de keur hebben weinig eigen geluid.
-- **Beter:**
-  - Een rustige, zelf meegroeiende muziekbedding per tijdperk.
-  - Een handvol kleine echte geluidsopnames (golven, meeuwen, kerkklok), of beter opgewekte varianten.
-  - Een volumeregelaar.
-  - Eigen geluid voor grote momenten.
-
-### Verhalen en inhoud
-- **Goed:**
-  - Kroniek met hoofdstukken, familie, museum, verzameling en fotoalbum.
-  - Beroemde inwoners, opgravingen en bezoekers.
-  - Een aftiteling die uit de eigen geschiedenis van het eiland put.
-- **Minder:**
-  - Een deel van de broncode is nog Engels en wordt pas bij het tonen vertaald; nieuwe Engelse zinnen kunnen er onvertaald doorheen glippen.
-  - Veel inhoud zie je alleen als je het boek opent.
-- **Beter:** Alle teksten in het Nederlands in de bron. Een korte melding bij nieuwe stukken in het museum of album.
+- **Goed:** muziek per tijdperk en geluid dat met de zoom meeverandert, zonder losse bestanden.
+- **Kan beter:** opgewekte geluiden klinken soms dun. Een paar echte opnames zouden helpen.
 
 ### Techniek
-- **Goed:**
-  - Geen afhankelijkheden; één bestand dat ook zonder server werkt.
-  - 176 tests.
-  - Deterministische eilanden: dezelfde seed geeft hetzelfde eiland.
-  - Opslag werkt, ook met voortgang tijdens afwezigheid.
-- **Minder:**
-  - Oude saves krijgen de nieuwe dingen niet (rivier, kasteelplek, groter eiland).
-  - Het bestand is 600 kB.
-  - De tekensnelheid bij 700 tegels op oudere telefoons is niet gemeten.
-- **Beter:** Een korte prestatiemeting op mobiel. Een duidelijke melding dat een nieuw eiland de nieuwste versie heeft.
+- **Goed:** dezelfde seed geeft hetzelfde eiland, bewaarde eilanden blijven werken, en een trage telefoon zet zelf de scherpte iets lager.
+- **Kan beter:** de volledige testronde duurt ruim twee minuten, ook met acht delen tegelijk.
 
-## To-do lijst
+## Als er weer tijd is
 
-Inschatting in werksessies zoals deze. Na elke prioriteit wil ik jouw testronde.
+1. **Op een echte telefoon spelen** en kijken of het vloeiend blijft bij een vol eiland.
+2. **Eén iemand laten spelen die het niet kent**, en alleen kijken. Snapt die het vraagteken en het cadeau?
+3. **Een paar echte geluidsopnames**: golven, meeuwen, kerkklok.
+4. **Het late spel iets spannender**, bijvoorbeeld met een keuze in plaats van voorraden die toch vol zijn.
 
-### Prioriteit 1: van goed naar leuk (ongeveer 7 sessies)
-1. **Laat spel opnieuw opzetten.** Wijken met karakter, torens alleen in het centrum, ruimte en labels voor bijzondere gebouwen, natuurlijkere polderkusten. *(2 sessies)*
-2. **Interface opschonen.** Het eiland schermvullend, één compacte bedieningsbalk, inklapbare statistieken en minder kaartjes over het eiland. *(2 sessies)*
-3. **Einde op basis van de toestand.** Geen vast jaar 2100 en 2240, meer eindes zonder ingreep en een speelduur van ongeveer 30 tot 40 minuten op 1×. *(1,5 sessie)*
-4. **Eilandkeur fijnslijpen** na jouw test. Ingrepen laten meetellen en minder branden en feesten. *(0,5 sessie)*
-5. **Grote momenten in beeld.** Bezoekers, beroemdheden en vondsten krijgen een camerabeweging, een kaartje en geluid. *(1 sessie)*
-
-### Prioriteit 2: beleving (ongeveer 5 sessies)
-6. **Muziekbedding per tijdperk** en een volumeregelaar. *(1,5 sessie)*
-7. **Betere geluidseffecten** voor grote momenten, rampen en de keur. *(1 sessie)*
-8. **Tijdlijn of voortgangsbalk** met de tijdperken en wat er nog komt. *(0,5 sessie)*
-9. **Startscherm en eindbeleving** met een echt titelscherm en een feestelijkere keur bij een perfect eiland. *(1 sessie)*
-10. **Laatste perspectiefronde** voor mensen, dieren, bergen en bruggen. *(1 sessie)*
-
-### Prioriteit 3: afwerking (ongeveer 4 sessies)
-11. Alle Engelse brontekst naar het Nederlands. *(1 sessie)*
-12. Prestaties meten en verbeteren op mobiel. *(1 sessie)*
-13. Melding voor oude saves en een overstapknop. *(0,5 sessie)*
-14. Het middenstuk verrijken met een eigen moment per eeuw. *(1 sessie)*
-15. Laatste speltest op desktop en mobiel, met bugfixes. *(0,5 sessie)*
-
-**Totaal ongeveer 16 sessies.** Met jouw testrondes ertussen is dat realistisch 3 tot 5 weken.
+Bewust niet gedaan: tellers en testspelers, minigames.

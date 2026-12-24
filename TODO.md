@@ -4,6 +4,30 @@ Werkwijze: **één onderdeel per wijziging**, controleren, apart committen en pu
 
 Een vinkje betekent: geïmplementeerd en gepusht. Het betekent niet dat Coens test al is afgerond.
 
+## Ronde 15 — Lucht en een eerlijk cijfer (24-12-2026)
+
+Aanleiding, feedback van Coen op de inventarisatie: een groter eiland met minder huizen en meer torenflats, geen half stuk land aan het einde, niets doen is een voldoende, en een scherper beeld op de telefoon.
+
+- [x] **15.1 Groter en luchtiger.** Nieuwe eilanden groeien tot 840 tegels in een zee van 33 × 33. Huizen nemen aan het einde nog geen vijfde van de grond in; torenflats vormen een skyline achteraan of staan op nieuw land. Vanaf 1920 maakt een volle straat af en toe plaats voor groen. Minder vee per weide.
+- [x] **15.2 Een af einde.** In het slothoofdstuk begint geen nieuwe polder meer. Wat half droog is wordt afgemaakt of teruggegeven aan de zee, en er blijft geen bouwplaats staan.
+- [x] **15.3 Niets doen is een voldoende.** Minstens 55 en brons. Een onvoldoende komt alleen van te veel doen.
+- [x] **15.4 Scherper op de telefoon.** Dubbele scherpte; een toestel dat het niet bijhoudt, gaat vanzelf iets omlaag.
+- [x] **15.5 Kleine fouten.** Kruisje van de intro in zijn knop, geen parasols in de sneeuw, hooguit acht sneeuwpoppen, sneeuw ook op tuinen, logo en tijdlijn leesbaar boven de huizen, “Nieuw” en “Terug” in plaats van ↻ op de telefoon met een minuut bedenktijd, en geen titelkaart over de slotfilm na herladen.
+
+Balans na 15.1 tot 15.3 (niets doen: ongeveer zestig eilanden; de rest: seeds 7, 31, 42 en 2024):
+
+| Speelwijze | Cadeaus | Keur |
+| --- | --- | --- |
+| Niets doen | 3 tot 5 | 55 tot 65 |
+| De eerste 10 wensen helpen | 9 | 74 tot 88 |
+| Verspreid | 10 | 70 tot 87 |
+| Pas laat, 14 keer | 8 of 9 | 76 tot 83 |
+| Alles helpen | 16 | 46 tot 59 |
+| Alleen chaos | 3 of 4 | 41 tot 45 |
+| Alles helpen en chaos | 16 | 32 tot 45 |
+
+Nog niet gedaan: gemeten op een echte telefoon.
+
 ## Ronde 14 — Weer een eiland (23-12-2026)
 
 Aanleiding, feedback van Coen: het werd “bijna New York”. Te veel mensen en te veel tekstballonnen, dus: kijken, niet lezen.

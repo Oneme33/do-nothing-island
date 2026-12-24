@@ -81,8 +81,16 @@
 - Cadeaus: `giftOffer` → `aimGift` (keuze of `'none'`) → helpen → `settleGoal`. Alle hulp loopt via `openHelp` in `app.js`. Kiest niemand, dan beslissen de bewoners na 60 jaar.
 - Boten: alleen `fleet.js` laat boten varen. Een boot begint en eindigt altijd bij de kust; `tests/sea.test.mjs` controleert dat er niets verspringt of over land vaart.
 - `r.posing` is aan in de fotostand: wat praat, vraagt of wijst tekent dan niet.
-- Maten: nieuwe eilanden hebben 961 tegels, oudere bewaarde 625 of 841. Reken nooit met een vaste maat.
+- Maten: nieuwe eilanden hebben 1089 tegels, oudere bewaarde 625, 841 of 961. Reken nooit met een vaste maat.
 - De film in het slot gebruikt de schermscherpte en gaat in `keepUp` zelf omlaag als een toestel het niet bijhoudt. De medaille staat in `medal.js` (eindkaart én rapport).
 - Volgende eiland: `nextSeed(seed)` in `crossing.js` legt vast welk eiland hierna komt; het slot, de knop Nieuw en het verre eiland (`drawFarIsle` in `farewell.js`) gebruiken dat alle drie. `farPoint` in `bottle.js` bepaalt de plek: links het lege, rechts het bewoonde, uitgaande van het gewone zicht (`r.wide`), niet van waar de camera op dat moment naar kijkt.
 - Licht in de nacht: gebruik `softLight` in `daylight.js` (loopt zacht uit). Geen vlakken met een harde rand als lichtbundel. Iets verlichten doe je met `color-dodge`: dat geeft de eigen kleuren terug.
 - Plaatje van een cadeau: `giftPicture` in `gifts.js` gebruikt `drawBuilding`, meet eerst hoe groot het gebouw is en past het dan in het kader. Geen losse tekening voor het plaatje maken.
+
+## Ronde 15: lucht (24-12-2026)
+- Ruimte: `HOME_SHARE`, `TOWER_CAP`, `towerGround` en `openStreets` in `simulation.js` bepalen hoeveel huizen er staan en waar torens komen. Nieuwe eilanden groeien tot `FULL_GROWN` (840); bewaarde eilanden met 720 houden hun eigen stappen.
+- Het einde: `finishGround` (aangeroepen in `finishStory`) maakt polders en bouwplaatsen af of geeft ze terug. Iets nieuws dat jaren duurt, moet daar ook afgerond worden.
+- Keur: `PASS_MARK` (55) in `finale.js` is de ondergrens voor wie de bewoners met rust laat. Onder de 55 komt alleen wie te veel doet.
+- Winter: gazons in tuinen en parken tekenen met `r.lawn(kleur)`, anders blijven ze groen in de sneeuw.
+- Telefoon: scherpte tot 2; `keepUp` in `renderer.js` gaat zelf omlaag als het beeld hapert.
+- Volledige suite sneller: draai de testbestanden met acht tegelijk (`ls tests/*.test.mjs | xargs -P 8 -n1 node --test`), ongeveer 2,5 minuut.
