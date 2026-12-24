@@ -45,11 +45,12 @@ export function scoreInputs(s){
 }
 export const SCORE_MAX={balans:25,band:20,welzijn:10,natuur:12,veerkracht:8,verzameling:5,geheimen:20};
 export const SCORE_RECIPE='De keurmeester legt niet uit hoe er gerekend wordt. Wel zuchtte die een keer: “Alles met mate. Ook het met mate.” En elk eiland denkt daar anders over.';
+export const PASS_MARK=55;
 export const SCORE_LEVELS=[
  {min:100,id:'perfect',title:'Het Perfecte Eiland',line:'Alles erop en eraan, en iedereen tevreden. Dit eiland wordt in verre landen op ansichtkaarten gezet.',color:'#c98fb0'},
  {min:85,id:'gold',title:'Een geweldig eiland',line:'Bijna alles wat een eiland kan hebben, en een gelukkig volk.',color:'#e2b84a'},
  {min:70,id:'silver',title:'Een prachtig eiland',line:'Veel om trots op te zijn, met hier en daar een gemiste kans.',color:'#b9c2c4'},
- {min:50,id:'bronze',title:'Een fijn eiland',line:'Een goed leven, met hier en daar iets te veel of te weinig.',color:'#c58b5c'},
+ {min:PASS_MARK,id:'bronze',title:'Een fijn eiland',line:'Een goed leven, met hier en daar iets te veel of te weinig.',color:'#c58b5c'},
  {min:0,id:'plain',title:'Een eiland',line:'Het staat er nog, en dat is ook wat.',color:'#9aa88f'}
 ];
 export const scoreLevel=total=>SCORE_LEVELS.find(l=>total>=l.min);
@@ -73,12 +74,14 @@ export function islandScores(s){
  // The bond: enough wishes come right, and the residents still know how to tie their own shoelaces.
  // Help is weighed by when it came: early on it means the world, later they had the ladder out already.
  const asked=k.helped+k.missed,share=k.weighed,solved=asked?scoreCap((k.helped+k.independent)/(asked*.6)):0;
- const together=share<taste.help?.5+.5*justRight(share,taste.help,.04,taste.help-.04,1)**2:justRight(share,taste.help,.07,1,.42);
+ const together=share<taste.help?.56+.44*justRight(share,taste.help,.04,taste.help-.04,1)**2:justRight(share,taste.help,.07,1,.42);
  const excess=Math.max(0,k.unrequested-Math.max(12,k.tests));
  const bond=Math.max(0,20*(.7*together+.3*solved)-Math.min(12,excess));tilt.band=excess>0||share>taste.help?1:-1;
  const secrets=whisperStates(s).map(({id,title,told,hint,found})=>({id,title,told,hint,found})),whispered=SECRET_WORTH*secrets.filter(w=>w.found).length;
  const values={balans:Math.round(balance),band:Math.round(bond),welzijn:Math.round(wellbeing),natuur:Math.round(nature),veerkracht:Math.round(resilience),verzameling:Math.round(collected),geheimen:whispered};
- const total=score100(balance+bond+wellbeing+nature+resilience+collected+whispered);
+ // At the end, leaving people alone is always a pass. Failing takes effort: meddling, chaos, or far too much of a good thing.
+ const gentle=s.ending&&excess===0&&k.tests<=6&&share<=taste.help+.07&&presents<=taste.gifts+1;
+ const total=Math.max(gentle?PASS_MARK:0,score100(balance+bond+wellbeing+nature+resilience+collected+whispered));
  const level=scoreLevel(total);
  return {values,maxes:SCORE_MAX,tilt,max:20,total,secrets,level:{id:level.id,title:level.title,line:level.line,color:level.color},checklist,done,items:checklist.length};
 }

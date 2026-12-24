@@ -94,7 +94,7 @@ import {islandScores,scoreInputs,scoreLevel,ISLAND_CHECKLIST,SCORE_MAX} from '..
 import {ensureWishes,canHelpWish,helpActiveWish} from '../src/wishes.js';
 // Plays an island with a share of the wishes helped and a few trials of your own.
 function playStyle(seed,share,trials=[]){
- const s=new Civilization(seed,{maxTiles:720}),seen=new Set();let asked=0,helped=0;
+ const s=new Civilization(seed),seen=new Set();let asked=0,helped=0;
  while(!s.ending){s.tick();const w=ensureWishes(s).active;
   if(w&&!seen.has(w.id)){seen.add(w.id);asked++;if(helped<share*asked&&canHelpWish(s,w)){helped++;helpActiveWish(s,w.id);}}
   if(trials.includes(s.year)){const t=s.houses.find(t=>!t.foundingHome&&!t.fire);s.interfere(t.x,t.y,s.year%2?'fire':'rumble');}}
@@ -103,7 +103,7 @@ function playStyle(seed,share,trials=[]){
 test('the island inspection rewards the middle: helping with everything ends below doing nothing much',()=>{
  const watched=playStyle(7,0),helpful=playStyle(7,1),balanced=playStyle(7,.45,[400,901,1500]);
  const quiet=islandScores(watched),all=islandScores(helpful),middle=islandScores(balanced);
- assert.ok(quiet.total>=50&&quiet.total<82,`watching alone: ${quiet.total}`);assert.ok(quiet.values.band>0&&quiet.values.band<20,'wishes they solve themselves count too');
+ assert.ok(quiet.total>=55&&quiet.total<72,`watching alone: ${quiet.total}`);assert.ok(quiet.values.band>0&&quiet.values.band<20,'wishes they solve themselves count too');
  assert.ok(all.total<78&&all.values.band<quiet.values.band,`helping with everything is too much: ${JSON.stringify(all.values)}`);assert.equal(all.tilt.band,1);assert.equal(all.tilt.balans,1);
  assert.ok(middle.total>=74&&middle.total<96,`middle ground: ${JSON.stringify(middle.values)}`);assert.ok(middle.total>all.total+10&&middle.total>quiet.total+10);
  assert.equal(watched.commissions.available,0);assert.ok(watched.commissions.built.length>=1&&watched.commissions.built.length<=4,'a quiet island gets a few presents too');
@@ -115,7 +115,24 @@ test('the island inspection rewards the middle: helping with everything ends bel
  balanced.interventionLedger.push(...Array.from({length:10},(_,i)=>({type:'fire',asked:false,year:2000+i})));balanced.interferences+=24;
  const harsh=islandScores(balanced);assert.ok(harsh.values.veerkracht<middle.values.veerkracht&&harsh.values.band<middle.values.band&&harsh.total<middle.total);
  assert.equal(Object.values(SCORE_MAX).reduce((a,b)=>a+b,0),100);assert.equal(middle.checklist.length,ISLAND_CHECKLIST.length);
- for(const total of [0,49,50,70,85,99,100])assert.ok(scoreLevel(total).min<=total);
+ for(const total of [0,54,55,70,85,99,100])assert.ok(scoreLevel(total).min<=total);
+ assert.equal(scoreLevel(quiet.total).id,'bronze','doing nothing is always a pass');assert.equal(scoreLevel(54).id,'plain');
 });
 
 
+test('doing nothing passes, wrecking the island does not, and the story never ends on a building site',()=>{
+ for(const seed of [5,42]){
+  const quiet=playStyle(seed,0),land=quiet.land;assert.ok(islandScores(quiet).total>=55,`${seed}: ${islandScores(quiet).total}`);
+  assert.equal(quiet.project,null);assert.ok([...quiet.tiles.values()].every(t=>!['construction','flooded'].includes(t.kind)&&!(t.kind==='land'&&t.buildSite)),'no half-raised land and no scaffolding');
+  const fresh=land.filter(t=>t.reclaimed&&quiet.year-t.builtYear<40);assert.ok(fresh.filter(t=>!t.building&&!t.road&&!t.reservedFor).length<=fresh.length*.1,'the newest land is planted');
+  const homes=quiet.houses.length;assert.ok(homes<land.length*.21,`${homes} homes on ${land.length}`);assert.ok(quiet.houses.filter(t=>t.building==='tower').length>=6);
+ }
+ const wrecked=playStyle(42,0,Array.from({length:160},(_,i)=>100+i*12));assert.ok(islandScores(wrecked).total<55,`${islandScores(wrecked).total}`);
+});
+test('an unfinished polder is completed when it is nearly dry and given back to the sea when it is not',()=>{
+ for(const [stage,kind] of [[1,'water'],[3,'land']]){
+  const s=new Civilization(31);s.year=1500;s.era=1;const spots=[...s.tiles.values()].filter(t=>t.kind==='water'&&!t.building).slice(0,6);
+  for(const t of spots){t.kind='construction';t.progress=.4;t.building=null;}s.project={tiles:spots.map(t=>`${t.x},${t.y}`),stage,elapsed:1,started:1490,era:1,manual:true};
+  s.finishGround();assert.equal(s.project,null);assert.ok(spots.every(t=>t.kind===kind));if(kind==='land')assert.ok(spots.every(t=>t.building&&t.reclaimed));
+ }
+});

@@ -6,7 +6,7 @@ export function ensureIslets(s){
  if(s.islets)return s.islets;
  const first=Math.floor(isleHash(s.seed,1)*ISLET_NAMES.length),second=(first+1+Math.floor(isleHash(s.seed,2)*(ISLET_NAMES.length-1)))%ISLET_NAMES.length;
  // Placed by screen angle behind the island (left and right), at a fixed distance in tiles.
- const make=(name,phi,size,cap)=>{const r=(s.tiles.size>841?18.7:17.5)+size*1.5,a=phi-Math.PI/4;return{name,x:Math.cos(a)*r,y:Math.sin(a)*r,size,cap,houses:0};};
+ const make=(name,phi,size,cap)=>{const r=(s.tiles.size>961?20.2:s.tiles.size>841?18.7:17.5)+size*1.5,a=phi-Math.PI/4;return{name,x:Math.cos(a)*r,y:Math.sin(a)*r,size,cap,houses:0};};
  s.islets={list:[make(ISLET_NAMES[first],-.42-isleHash(s.seed,3)*.25,1,6),make(ISLET_NAMES[second],-2.72+isleHash(s.seed,4)*.25,.7,3)],ferry:null};
  return s.islets;
 }

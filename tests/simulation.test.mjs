@@ -55,7 +55,7 @@ test('reclamation forms a connected coastal project and land is usable only afte
     stages.add(sim.project.stage);sim.advanceProject();assert.equal(sim.land.length,original);
   }
   sim.advanceProject();assert.equal(stages.size,5);assert.equal(sim.project,null);
-  assert.equal(sim.land.length,original+14);assert.ok(sim.reclaimed.some(t=>t.building==='pump'));
+  assert.equal(sim.land.length,original+ids.length);assert.equal(ids.length,16);assert.ok(sim.reclaimed.some(t=>t.building==='pump'));
 });
 test('storms and broken pumps stop drainage, and completed districts add capacity through real homes',()=>{
   const sim=prepared();sim.tryExpansion();
@@ -283,7 +283,7 @@ test('districts preserve everyday buildings, put high homes in the back, and sup
   const sim=new Civilization(31);for(let i=0;i<2300;i++)sim.tick();sim.organizeDistricts();
   const bounds=sim.layoutBounds();
   assert.ok(sim.houses.some(t=>t.building==='tower'));
-  assert.ok(sim.houses.filter(t=>t.building==='tower').every(t=>sim.plotPosition(t,bounds).depth<.43));
+  const depths=sim.houses.filter(t=>t.building==='tower').map(t=>sim.plotPosition(t,bounds).depth).sort((a,b)=>a-b);assert.ok(depths.at(-1)<.68,`never in the foreground: ${depths.at(-1)}`);assert.ok(depths[Math.floor(depths.length/2)]<.5,'most of them stand at the back');
   assert.ok(sim.houses.filter(t=>t.building==='tower').length<sim.houses.length*.5);
   for(const type of ['farm','factory','school','science-center'])assert.ok(sim.buildings.some(t=>t.building===type),type);
   assert.ok(sim.carCount>0);assert.ok(sim.bikeCount>0);
@@ -351,10 +351,11 @@ test('historical blueprints do not overwrite a new civic use or the founding pal
   const home=sim.tile(-1,1);home.building='manor';home.futureBuilding='tower';sim.advanceFoundingHome();
   assert.equal(home.building,'manor');assert.equal(home.futureBuilding,undefined);assert.ok(sim.court,'the island builds its castle elsewhere');
 });
-test('new islands sit in a larger sea and the growing limit rises to 720 when things go well, never dropping again',()=>{
- const s=new Civilization(31);assert.equal(s.tiles.size,961);assert.equal(s.config.maxTiles,720);assert.ok(s.land.every(t=>Math.abs(t.x)<=12&&Math.abs(t.y)<=12),'the natural island stays well inside its sea');
+test('new islands sit in a larger sea and the growing limit rises to 840 when things go well, never dropping again',()=>{
+ const s=new Civilization(31);assert.equal(s.tiles.size,1089);assert.equal(s.config.maxTiles,840);assert.ok(s.land.every(t=>Math.abs(t.x)<=12&&Math.abs(t.y)<=12),'the natural island stays well inside its sea');
  const old=JSON.parse(s.serialize());old.tiles=old.tiles.filter(([,t])=>Math.abs(t.x)<=14&&Math.abs(t.y)<=14);const kept=Civilization.restore(JSON.stringify(old));assert.equal(kept.tiles.size,841,'an island from before keeps its own sea');for(let i=0;i<20;i++)kept.tick();assert.equal(kept.year,21);
- assert.equal(s.growthLimit,560);s.year=2010;s.prosperity=70;s.freshwater=80;assert.equal(s.growthLimit,720);s.prosperity=10;assert.equal(s.growthLimit,720,'an earned limit stays');
+ assert.equal(s.growthLimit,600);s.year=2010;s.prosperity=70;s.freshwater=80;assert.equal(s.growthLimit,840);s.prosperity=10;assert.equal(s.growthLimit,840,'an earned limit stays');
+ const before=new Civilization(31,{maxTiles:720});assert.equal(before.growthLimit,560);before.year=2010;before.prosperity=70;before.freshwater=80;assert.equal(before.growthLimit,720,'a saved island keeps the limit it had');
  const fixed=new Civilization(31,{maxTiles:480});fixed.year=2100;fixed.prosperity=90;assert.equal(fixed.growthLimit,480);
 });
 test('looking up a tile gives the same answer as the map, also outside the island and after a restore',()=>{

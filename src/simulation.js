@@ -24,8 +24,9 @@ import {keepsView} from './homes.js';
 import {recordFilm} from './filmlog.js';
 import { ensureStory, eventPriority, rememberIntervention, advanceEconomy, advanceEnvironment, growEstate, advanceCivicStory, advanceFinale, finishStory, captureSnapshot, districtFor } from './story.js';
 export const SAVE_VERSION = 1;
-// New islands sit in a 29×29 sea; the natural island stays within the original 25×25, so the extra sea is room for polders.
-export const WORLD_RADIUS = 15;
+// New islands sit in a 33×33 sea; the natural island stays within the original 25×25, so the extra sea is room for polders.
+export const WORLD_RADIUS = 16;
+export const FULL_GROWN=840;
 export const NATURAL_RADIUS = 13;
 export const ERAS = [
   {name:'The early days', threshold:0, year:1, housing:4, title:'Early civilization'},
@@ -80,7 +81,9 @@ export const isUsable = t => t.kind === 'land';
 // Early centuries pass briskly; later ages, which span fewer years, get more time per year.
 export const secondsPerYear = (year,era=0) => Math.min(1.4,.55+Math.max(0,year-1)/3200+era*.04);
 export const FIXED_SECONDS_PER_YEAR=1.5;
-export const TOWER_CAP=14,TOWER_RADIUS=2.7;
+export const TOWER_CAP=30,TOWER_RADIUS=4.6;
+// The largest part of the ground that homes may take, per era. Later towns build upwards, so fewer homes fill the island.
+const HOME_SHARE=[.24,.255,.25,.215,.185],TOWER_HOMES=3.2;
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const noise = (x,y) => { const n = Math.sin(x*127.1+y*311.7)*43758.5453; return n-Math.floor(n); };
 export function landscapeForSeed(seed) {
@@ -95,7 +98,7 @@ export class Civilization {
   constructor(seed=Date.now(), config={}) {
     this.seed = seed >>> 0 || 1;
     this.randomState = this.seed;
-    this.config = {maxTiles:720, rareEndings:true, accelerating:true, ...config};
+    this.config = {maxTiles:FULL_GROWN, rareEndings:true, accelerating:true, ...config};
     this.year = 1;
     this.population = 6;
     this.food = 28;
@@ -220,20 +223,22 @@ export class Civilization {
   get recreation() { return this.landWith(t=>RECREATION.includes(t.building)); }
   get endgameYear() { const i=this.influence||{};return this.endgameStarted?this.endgameAt:Math.max(2000,2085-Math.min(150,(i.fire||0)*5+(i.rumble||0)*9+(i.nudge||0)*4+(i.rain||0)*3+(i.rescues||0)*2)); }
   isCoast(tile) { return tile?.kind==='land' && neighbors(tile).some(([x,y])=>this.tile(x,y)?.kind==='water'&&!this.tile(x,y)?.building); }
-  get capacity() { return this.houses.reduce((sum,t)=>sum+ERAS[this.era].housing*(t.building==='palace'?4:t.building==='manor'?2:1)*(t.quakeDamage?.5:1)*(t.inspired?1.1:1)*(1+(t.extensionLevel||0)*.25),0); }
+  get capacity() { return this.houses.reduce((sum,t)=>sum+ERAS[this.era].housing*(t.building==='palace'?4:t.building==='tower'?TOWER_HOMES:t.building==='manor'?2:1)*(t.quakeDamage?.5:1)*(t.inspired?1.1:1)*(1+(t.extensionLevel||0)*.25),0); }
   get yearDuration() { const base=this.config.accelerating?secondsPerYear(this.year,this.era):FIXED_SECONDS_PER_YEAR;return Math.max(base,this.endgameStarted&&!this.sandbox?.65:this.year>=1920?.6:this.year>=1750?.38:0); }
   get age() { return [...AGES].reverse().find(age=>this.year>=age.year)||AGES[0]; }
   get temperament() { return CHARACTERS.find(p=>p.id===this.character)||{food:1,trade:1,science:1,growth:1}; }
   // 0: a slow village; 1: the windmill age from 1250; 2: land actually won from the sea.
   get housingBoom() { return this.reclaimed.length>0?2:this.year>=1250&&this.hasBuilding('windmill')?1:0; }
-  // With the 'grows along' setting (720) the limit rises as the island does well; lower settings are fixed.
+  // With the 'grows along' setting the limit rises as the island does well; lower settings are fixed. Islands saved before
+  // the sea grew keep their own limit of 720.
   get growthLimit() {
     const chosen=Math.min(this.config.maxTiles,this.tiles.size);if(chosen<720)return chosen;
     // A limit the island has earned is never taken away again.
-    let cap=Math.max(560,this.growthCap||0);
-    if(this.year>=1600&&this.prosperity>50)cap=Math.max(cap,620);
-    if(this.year>=1850&&this.prosperity>50&&this.freshwater>35)cap=Math.max(cap,680);
-    if(this.year>=2000&&this.prosperity>48)cap=Math.max(cap,720);
+    const steps=chosen>=FULL_GROWN?[600,680,760,FULL_GROWN]:[560,620,680,720];
+    let cap=Math.max(steps[0],this.growthCap||0);
+    if(this.year>=1600&&this.prosperity>50)cap=Math.max(cap,steps[1]);
+    if(this.year>=1850&&this.prosperity>50&&this.freshwater>35)cap=Math.max(cap,steps[2]);
+    if(this.year>=(chosen>=FULL_GROWN?1960:2000)&&this.prosperity>48)cap=Math.max(cap,steps[3]);
     this.growthCap=cap;return Math.min(chosen,cap);
   }
   get pressure() { return this.population / Math.max(1,this.capacity); }
@@ -285,13 +290,16 @@ export class Civilization {
   inOldTown(tile){return Math.hypot(tile.x+1,tile.y-1)<=3.2;}
   // Homes among the fields stay farmhouses rather than turning into townhouses.
   nearFarms(tile){let n=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]])if(this.tile(tile.x+dx,tile.y+dy)?.building==='farm')n++;return n>=2;}
+  // Towers stand together around the skyline, and in the new towns on land that was won from the sea after 1920.
+  towerGround(tile){
+    if(this.inOldTown(tile)||this.isCoast(tile)||keepsView(this,tile))return false;
+    const c=this.skylineCentre();if(Math.hypot(tile.x-c.x,tile.y-c.y)<=TOWER_RADIUS)return true;
+    return !!tile.newTown&&this.plotPosition(tile).depth<.58;
+  }
   homeTypeFor(tile) {
     if(this.era<3)return this.era===0?'hut':'house';
     if(this.inOldTown(tile)||this.isCoast(tile)||this.nearFarms(tile))return'house';
-    if(this.year>=1960){
-      const c=this.skylineCentre(),near=Math.hypot(tile.x-c.x,tile.y-c.y)<=TOWER_RADIUS;
-      if(near&&!keepsView(this,tile)&&(tile.building==='tower'||this.houses.filter(t=>t.building==='tower').length<TOWER_CAP))return'tower';
-    }
+    if(this.year>=1960&&this.towerGround(tile)&&(tile.building==='tower'||this.houses.filter(t=>t.building==='tower').length<TOWER_CAP))return'tower';
     return(((tile.x*73856093)^(tile.y*19349663))>>>0)%4===0?'house':'townhouse';
   }
   get energySource() { return this.power>0?(this.era>=4?'Advanced grid':this.hasBuilding('solar')?'Steam + sun + wind':'Wood-fired steam'):this.hasBuilding('windmill')?'Fire + wind power':'Campfires'; }
@@ -378,6 +386,8 @@ export class Civilization {
     if(age){captureSnapshot(this,age.name);this.log(`${age.name} begins. The builders have a new idea of what a proper home should look like.`,'age');this.signal('celebrate',this.tile(0,1),age.name);}
     this.advanceBuildings();
     if(this.year>=1750&&this.year%5===0)this.renewHomes();
+    if(this.year>=1920&&this.year%3===0)this.openStreets();
+    if(this.year>=1250&&this.year%4===2)this.settlePolders();
     this.advanceFoundingHome();
     if(this.year%Math.max(2,5-this.era)===0) this.develop();
     if(this.year%9===0)this.ensureInfrastructure();
@@ -462,7 +472,7 @@ export class Civilization {
     const boom=this.housingBoom,homeSites=planned.filter(t=>['hut','house','townhouse','tower'].includes(t.buildSite.type)).length;
     // Homes come slowly, and never take the last few free plots: that stays for parks, delights and your gifts.
     const buildableLand=this.land.filter(t=>!t.landform).length,homeShare=this.houses.length/Math.max(1,buildableLand);
-    const greenReserve=this.freeLand.length>6&&homeShare<.24+this.era*.015;
+    const greenReserve=this.freeLand.length>6&&homeShare<HOME_SHARE[this.era];
     const needHome=greenReserve&&this.population/(this.capacity+homeSites*ERAS[this.era].housing)>[.9,.82,.75][boom]&&homeSites<[1,1+this.era,2+this.era][boom];
     if(needHome || needFood) {
       if(needFood && planned.some(t=>t.buildSite.type==='farm'))return;
@@ -523,8 +533,7 @@ export class Civilization {
   organizeDistricts() {
     const bounds=this.layoutBounds();let changed=false,moves=0;
     // Foreground homes stay low; the skyline belongs behind everyday street life.
-    const centre=this.skylineCentre();
-    for(const home of this.houses)if(home.building==='tower'&&(Math.hypot(home.x-centre.x,home.y-centre.y)>TOWER_RADIUS||keepsView(this,home))){home.building='townhouse';changed=true;}
+    for(const home of this.houses)if(home.building==='tower'&&!this.towerGround(home)){home.building='townhouse';changed=true;}
     const movable=this.houses.filter(t=>!t.foundingHome&&!t.buildSite&&!t.quakeDamage&&t.district!=='heritage');
     for(const type of ['farm','factory','powerplant','school','science-center']){
       const misplaced=this.buildings.filter(t=>t.building===type).filter(t=>{
@@ -749,6 +758,44 @@ export class Civilization {
       t.building=next;t.architecture=this.age.id;t.builtYear=this.year;this.signal('built',t,next==='tower'?'Een torenflat!':'Een nieuw herenhuis');
     }
   }
+  // Once towers take in more people, streets that are packed too tightly make way for grass and trees. Nobody has to
+  // leave: they only move up. Old, famous and special homes stay, and so does anything the visitor built on to.
+  openStreets() {
+    const buildable=this.land.filter(t=>!t.landform).length,homes=this.houses,extra=homes.length-Math.ceil(buildable*HOME_SHARE[this.era]);
+    if(extra<=0)return;
+    const odd=new Set(Object.values(this.oddHomes||{}).map(o=>key(o.x,o.y)));
+    const crowd=t=>{let n=0;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if((dx||dy)&&HOME_KINDS.has(this.tile(t.x+dx,t.y+dy)?.building))n+=dx&&dy?1:2;return n;};
+    const plots=homes.filter(t=>['hut','house','townhouse'].includes(t.building)&&!t.foundingHome&&!t.landmark&&!t.buildSite&&!t.fire&&!t.extensionLevel&&!t.inspired&&!t.reservedFor&&t.district!=='heritage'&&!odd.has(key(t.x,t.y)))
+      .map(t=>[t,crowd(t)+t.variant]).sort((a,b)=>b[1]-a[1]).slice(0,Math.min(2,extra));
+    plots.forEach(([t],i)=>{t.building=(this.year+i)%4===0?null:(this.year+i)%4===1?'park':'tree';t.builtYear=this.year;delete t.architecture;t.civicLegacy='A street that became a green';});
+    if(plots.length)this.rebuildRoads();
+  }
+  // New land does not stay bare: what nobody needs becomes fields next to fields, and woods everywhere else.
+  plantPolder(t) {
+    const beside=type=>neighbors(t).some(([x,y])=>this.tile(x,y)?.building===type);
+    t.building=beside('farm')&&this.food<this.population*2?'farm':beside('forest')||t.variant<.4?'forest':t.variant<.86?'tree':'garden';t.builtYear=this.year;
+  }
+  settlePolders() {
+    if(this.freeLand.length<=12)return;
+    const bare=this.freeLand.filter(t=>t.reclaimed&&!t.road&&this.year-(t.builtYear||0)>14).sort((a,b)=>(a.builtYear||0)-(b.builtYear||0)||a.variant-b.variant)[0];
+    if(bare)this.plantPolder(bare);
+  }
+  // The story never ends on a building site: water that was half drained is finished or given back, scaffolding comes
+  // down, and the newest land gets something to grow on it.
+  finishGround() {
+    const p=this.project,keep=p&&p.stage>=2;
+    for(const t of this.tiles.values()){
+      if(t.kind==='construction'){
+        delete t.progress;if(t.building==='pump'&&!keep)t.building=null;
+        if(keep){t.kind='land';t.reclaimed=true;t.elevation=.15+this.dikeLevel*.07;t.builtYear=this.year;t.polder=this.projectCount;t.district=districtFor(this,t);}
+        else{t.kind='water';t.elevation=.08;}
+      }else if(t.kind==='flooded'){t.kind='land';t.damage=0;t.floodYears=0;}
+      if(t.kind==='land'&&t.buildSite){t.building=t.buildSite.type;t.architecture=t.buildSite.architecture||this.age.id;t.builtYear=this.year;t.buildSite=null;}
+    }
+    this.project=null;
+    for(const t of this.freeLand)if(t.reclaimed&&!t.road&&(this.year-(t.builtYear||0)<70||t.variant<.5))this.plantPolder(t);
+    this.tidyBridges();this.rebuildRoads();
+  }
   upgradeDistricts() {
     const houses=this.houses.filter(t=>!t.foundingHome&&!t.castle&&!['manor','palace','royal-palace'].includes(t.building));
     const upgrade=houses[Math.floor(this.random()*houses.length)];
@@ -811,6 +858,8 @@ export class Civilization {
     const total=this.land.length+this.reclaimed.filter(t=>t.kind==='flooded').length;
     const limit=this.growthLimit;
     if(total>=limit) return false;
+    // In the last chapter only the engineers who want the whole ocean still start something new.
+    if(this.endgameStarted&&this.finalPlan!=='last-drop'&&this.year-this.endgameAt>40)return false;
     const buildable=this.land.filter(t=>!t.landform).length;
     const reserve=Math.max(3,Math.min(8,Math.floor(buildable*.04)));
     const pressure=this.freeLand.length<=reserve && (this.pressure>.86 || this.food<this.population*.5);
@@ -819,9 +868,10 @@ export class Civilization {
     // Polder ambition: with mills, and later pumps, the island keeps winning land while free ground runs low.
     const polder=(this.housingBoom>=1||this.era>=2)&&this.freeLand.length<=Math.max(reserve,Math.floor(buildable*(this.era>=2?.45:.3)))&&this.prosperity>35;
     if(!pressure && !polder && !ambition) return false;
-    const maxBatch=[0,8,14,20,ambition?30:26][this.era];
-    const batch=Math.min(maxBatch,limit-total);
-    const costs={wood:batch*(this.era===1?5:2),stone:batch*(this.era===1?1:3),wealth:batch*(this.era===1?3:5)};
+    const maxBatch=[0,8,16,26,32][this.era],wanted=Math.min(maxBatch,limit-total);
+    // An island with little money builds a smaller polder rather than none at all.
+    const price=ambition?0:this.era===1?3:4,affordable=this.era<2?wanted:Math.floor(Math.min(this.wood/2,this.stone/3,price?this.wealth/price:wanted)),batch=affordable>=6?Math.min(wanted,affordable):wanted;
+    const costs={wood:batch*(this.era===1?5:2),stone:batch*(this.era===1?1:3),wealth:batch*price};
     if(this.wood<costs.wood || this.stone<costs.stone || this.wealth<costs.wealth) return false;
     const frontier=[...this.tiles.values()].filter(t=>t.kind==='water' && !t.building && !this.inHarborBasin(t) && !t.naturalBay && neighbors(t).some(([x,y])=>this.tile(x,y)?.kind==='land') && (ambition||!neighbors(t).some(([x,y])=>this.tile(x,y)?.protectedCoast)));
     if(!frontier.length) return false;
@@ -863,9 +913,10 @@ export class Civilization {
     if(!p) return;
     if(this.storm || (this.pumpBroken && p.stage===2 && !p.manual && (!this.brokenPump||p.tiles.includes(this.brokenPump)))) return;
     const upkeep=p.tiles.length*.055;
-    if(this.wood<upkeep || this.wealth<upkeep) return;
+    // Nobody asks what the last ocean costs: that project runs on ambition alone.
+    if(this.wood<upkeep || !p.ambitious&&this.wealth<upkeep) return;
     this.wood-=upkeep;
-    this.wealth-=upkeep;
+    this.wealth=Math.max(0,this.wealth-upkeep);
     p.elapsed+=p.ambitious?12:this.inspiration?2:1;
     // Modern pumping stations and machines work through a polder in a little over half the time.
     const duration=Math.max(1,Math.round(PROJECT_STAGES[p.stage].duration * (p.manual && p.stage===2 ? 1.7 : 1) * (this.era>=3?.6:1)));
@@ -882,7 +933,7 @@ export class Civilization {
     for(const id of p.tiles) {
       const t=this.tiles.get(id);
       t.kind='land'; t.reclaimed=true; t.elevation=.15+this.dikeLevel*.07; t.builtYear=this.year; t.progress=1;
-      t.district=districtFor(this,t);t.polder=this.projectCount;t.oldDike=neighbors(t).some(([x,y])=>!p.tiles.includes(key(x,y))&&this.tile(x,y)?.kind!=='land');
+      t.district=districtFor(this,t);t.polder=this.projectCount;if(this.year>=1920&&t.variant<.4)t.newTown=true;t.oldDike=neighbors(t).some(([x,y])=>!p.tiles.includes(key(x,y))&&this.tile(x,y)?.kind!=='land');
       if(!t.building) t.building=null;
     }
     // Like real polders, part of the new land becomes farmland when the island needs more food.
@@ -1042,7 +1093,7 @@ export class Civilization {
   static restore(data) {
     try {
       const parsed=JSON.parse(data);
-      if(parsed.version!==SAVE_VERSION || !Array.isArray(parsed.tiles) || ![625,841,961].includes(parsed.tiles.length) || !Number.isFinite(parsed.year) || !Array.isArray(parsed.history)) return null;
+      if(parsed.version!==SAVE_VERSION || !Array.isArray(parsed.tiles) || ![625,841,961,1089].includes(parsed.tiles.length) || !Number.isFinite(parsed.year) || !Array.isArray(parsed.history)) return null;
       if(!parsed.tiles.every(pair=>Array.isArray(pair)&&typeof pair[0]==='string'&&Number.isFinite(pair[1]?.x)&&Number.isFinite(pair[1]?.y))) return null;
       const sim=new Civilization(parsed.seed);
       Object.assign(sim,parsed);

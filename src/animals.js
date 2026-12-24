@@ -99,6 +99,8 @@ function straySheep(r,herd,t){
  return w;
 }
 const flipped=(r,x,right,draw)=>{if(right)return draw();const c=r.ctx;c.save();c.translate(x*2,0);c.scale(-1,1);draw();c.restore();};
+// The herd stays a little smaller than the cars that drive past it.
+const smaller=(r,x,y,draw)=>{const c=r.ctx;c.save();c.translate(x*.14,y*.14);c.scale(.86,.86);draw();c.restore();};
 export function drawAnimals(r){
  const s=r.sim,still=r.reduced,t=still?0:r.activityTime,dark=r.light?.darkness||0,herd=herdOf(r),here=[],add=(id,x,y,depth,draw)=>here.push({id,x,y,depth,draw});
  // At dusk the herd ambles to its own spot and lies down; horses sleep on their feet.
@@ -106,10 +108,10 @@ export function drawAnimals(r){
  for(const tile of r.visibleTiles||[]){
   if(tile.kind!=='land')continue;const p=r.p(tile.x,tile.y),h=animalHash(tile.x,tile.y),at=`${tile.x},${tile.y}`;
   if(tile.building==='farm'&&isPasture(tile)&&!tile.fire){
-   const kind=grazerOn(tile,s.year),n=kind==='sheep'?3:kind==='cow'?2:1;
+   const kind=grazerOn(tile,s.year),n=kind==='sheep'?2:1;
    // The pasture itself is part of the building pass, so the animals must come after it but before the front fence.
-   for(let i=0;i<n;i++){const drift=still?0:Math.sin(t*.12+i*2+h*9)*5*(1-settle),x=p.x-10+i*9+drift,y=p.y+(i%2?3:-2),phase=still?0:Math.sin(t*2+i)*(1-rest);
-    add(`${at}|${kind}|${i}`,x,y,p.y+6+(y-p.y)*.05,()=>kind==='sheep'?sheep(r,x,y,h>.2?'#f4f1e6':'#5c5752',phase,rest):kind==='cow'?cow(r,x,y,phase,rest):grazingHorse(r,x,y,phase));}
+   for(let i=0;i<n;i++){const drift=still?0:Math.sin(t*.12+i*2+h*9)*5*(1-settle),x=p.x-(n>1?7:1)+i*12+drift,y=p.y+(i%2?3:-2),phase=still?0:Math.sin(t*2+i)*(1-rest);
+    add(`${at}|${kind}|${i}`,x,y,p.y+6+(y-p.y)*.05,()=>smaller(r,x,y,()=>kind==='sheep'?sheep(r,x,y,h>.2?'#f4f1e6':'#5c5752',phase,rest):kind==='cow'?cow(r,x,y,phase,rest):grazingHorse(r,x,y,phase)));}
   }else if(tile.building==='forest'&&h<.3){
    const x=p.x+Math.sin(t*.08+h*20)*8,y=p.y+4;add(`${at}|deer`,x,y,y+1,()=>deer(r,x,y,still?0:Math.sin(t*1.5)));
   }else if(!tile.building&&!tile.road&&!tile.buildSite&&!tile.landform&&h<.06){

@@ -125,9 +125,10 @@ export function advanceEnvironment(s){
   const factories=s.buildings.filter(t=>t.building==='factory').length;
   const coal=s.buildings.filter(t=>t.building==='powerplant').length;
   const parks=s.buildings.filter(t=>['park','garden','royal-garden'].includes(t.building)).length;
-  const dirty=bound(factories*5+coal*7+s.reclaimed.length*.11-s.forests.length*1.5-parks-(s.policies.conservation?12:0),0,95);
+  // Trees clean the air, but no wood is large enough to make up for a skyline of chimneys.
+  const dirty=bound(factories*5+coal*7+s.reclaimed.length*.11-Math.min(42,s.forests.length*1.5+parks)-(s.policies.conservation?12:0),0,95);
   s.pollution+=(dirty-s.pollution)*.04;
-  const target=bound(98-s.reclaimed.length*.1-s.pollution*.65+s.forests.length*.9+parks*.8,10,100);
+  const target=bound(98-s.reclaimed.length*.1-s.pollution*.65+Math.min(30,s.forests.length*.9+parks*.8),10,100);
   s.environment+=(target-s.environment)*.025;
   const wells=s.buildings.filter(t=>t.building==='well').length;
   const springs=Math.min(3,s.land.filter(t=>t.spring).length);
@@ -203,6 +204,7 @@ export function islandCalling(s){
 }
 export function finishStory(s,id){
   if(s.outcome&&!s.sandbox)return;
+  s.finishGround?.();
   s.ending=true;s.endingSeen=false;startCinema(s,id);
   if(id==='last-drop'){s.freshwater=0;s.drought=9999;s.food=Math.min(s.food,3);}
   s.outcome={id,...ENDINGS[id],scores:islandScores(s),year:s.year,population:Math.round(s.population),land:s.land.length,reclaimed:s.reclaimed.length,environment:Math.round(s.environment),interferences:s.interferences,influence:{...s.influence},lastConsequence:s.interventionLedger.at(-1)?.consequence||'',coast:s.land.map(t=>`${t.x},${t.y}`),chronicle:s.history.filter(e=>['palace','reform','flood','endgame','legacy'].includes(e.type)).slice(-5)};
